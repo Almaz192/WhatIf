@@ -1,0 +1,357 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 14
+  },
+  {
+   "text": "woke up",
+   "f0": 14,
+   "f1": 29
+  },
+  {
+   "text": "and everyone",
+   "f0": 29,
+   "f1": 57
+  },
+  {
+   "text": "on Earth",
+   "f0": 57,
+   "f1": 74
+  },
+  {
+   "text": "was gone?",
+   "f0": 74,
+   "f1": 106
+  },
+  {
+   "text": "No cars",
+   "f0": 106,
+   "f1": 124
+  },
+  {
+   "text": "No planes",
+   "f0": 138,
+   "f1": 166
+  },
+  {
+   "text": "Just birds",
+   "f0": 166,
+   "f1": 189
+  },
+  {
+   "text": "By noon,",
+   "f0": 201,
+   "f1": 226
+  },
+  {
+   "text": "your phone",
+   "f0": 226,
+   "f1": 238
+  },
+  {
+   "text": "loses signal:",
+   "f0": 238,
+   "f1": 262
+  },
+  {
+   "text": "cell tower batteries",
+   "f0": 274,
+   "f1": 300
+  },
+  {
+   "text": "only last",
+   "f0": 300,
+   "f1": 318
+  },
+  {
+   "text": "a few hours",
+   "f0": 318,
+   "f1": 339
+  },
+  {
+   "text": "That night,",
+   "f0": 352,
+   "f1": 372
+  },
+  {
+   "text": "with no one",
+   "f0": 372,
+   "f1": 389
+  },
+  {
+   "text": "to run them,",
+   "f0": 389,
+   "f1": 414
+  },
+  {
+   "text": "the power plants",
+   "f0": 414,
+   "f1": 435
+  },
+  {
+   "text": "shut down,",
+   "f0": 435,
+   "f1": 457
+  },
+  {
+   "text": "and the city",
+   "f0": 457,
+   "f1": 473
+  },
+  {
+   "text": "goes dark",
+   "f0": 473,
+   "f1": 502
+  },
+  {
+   "text": "And for",
+   "f0": 502,
+   "f1": 510
+  },
+  {
+   "text": "the first time,",
+   "f0": 510,
+   "f1": 543
+  },
+  {
+   "text": "you see",
+   "f0": 543,
+   "f1": 552
+  },
+  {
+   "text": "the Milky Way",
+   "f0": 552,
+   "f1": 570
+  },
+  {
+   "text": "over it",
+   "f0": 570,
+   "f1": 592
+  },
+  {
+   "text": "By the next day,",
+   "f0": 592,
+   "f1": 622
+  },
+  {
+   "text": "the taps",
+   "f0": 622,
+   "f1": 634
+  },
+  {
+   "text": "run dry:",
+   "f0": 634,
+   "f1": 652
+  },
+  {
+   "text": "water needs",
+   "f0": 665,
+   "f1": 681
+  },
+  {
+   "text": "electric pumps",
+   "f0": 681,
+   "f1": 703
+  },
+  {
+   "text": "In a week,",
+   "f0": 715,
+   "f1": 739
+  },
+  {
+   "text": "every fridge",
+   "f0": 739,
+   "f1": 758
+  },
+  {
+   "text": "in town",
+   "f0": 758,
+   "f1": 772
+  },
+  {
+   "text": "is rotting,",
+   "f0": 772,
+   "f1": 799
+  },
+  {
+   "text": "so you live",
+   "f0": 799,
+   "f1": 814
+  },
+  {
+   "text": "on canned food",
+   "f0": 814,
+   "f1": 850
+  },
+  {
+   "text": "It lasts",
+   "f0": 850,
+   "f1": 863
+  },
+  {
+   "text": "for years",
+   "f0": 863,
+   "f1": 882
+  },
+  {
+   "text": "You hook up",
+   "f0": 882,
+   "f1": 909
+  },
+  {
+   "text": "solar panels,",
+   "f0": 909,
+   "f1": 941
+  },
+  {
+   "text": "and yours",
+   "f0": 941,
+   "f1": 951
+  },
+  {
+   "text": "is the only",
+   "f0": 951,
+   "f1": 975
+  },
+  {
+   "text": "lit window",
+   "f0": 975,
+   "f1": 993
+  },
+  {
+   "text": "in the city",
+   "f0": 993,
+   "f1": 1020
+  },
+  {
+   "text": "In a few months,",
+   "f0": 1020,
+   "f1": 1048
+  },
+  {
+   "text": "the gas",
+   "f0": 1048,
+   "f1": 1058
+  },
+  {
+   "text": "in every car",
+   "f0": 1058,
+   "f1": 1084
+  },
+  {
+   "text": "goes bad,",
+   "f0": 1084,
+   "f1": 1103
+  },
+  {
+   "text": "so you ride",
+   "f0": 1115,
+   "f1": 1130
+  },
+  {
+   "text": "a bike",
+   "f0": 1130,
+   "f1": 1142
+  },
+  {
+   "text": "Deer walk down",
+   "f0": 1155,
+   "f1": 1175
+  },
+  {
+   "text": "the highway",
+   "f0": 1175,
+   "f1": 1189
+  },
+  {
+   "text": "Grass breaks through",
+   "f0": 1203,
+   "f1": 1232
+  },
+  {
+   "text": "the roads",
+   "f0": 1232,
+   "f1": 1248
+  },
+  {
+   "text": "But the real danger",
+   "f0": 1260,
+   "f1": 1284
+  },
+  {
+   "text": "isn't hunger",
+   "f0": 1284,
+   "f1": 1310
+  },
+  {
+   "text": "Scientists say",
+   "f0": 1322,
+   "f1": 1344
+  },
+  {
+   "text": "loneliness",
+   "f0": 1344,
+   "f1": 1357
+  },
+  {
+   "text": "is as bad",
+   "f0": 1357,
+   "f1": 1381
+  },
+  {
+   "text": "for you",
+   "f0": 1381,
+   "f1": 1393
+  },
+  {
+   "text": "as smoking",
+   "f0": 1393,
+   "f1": 1406
+  },
+  {
+   "text": "fifteen cigarettes",
+   "f0": 1406,
+   "f1": 1440
+  },
+  {
+   "text": "a day",
+   "f0": 1440,
+   "f1": 1465
+  },
+  {
+   "text": "So every night,",
+   "f0": 1465,
+   "f1": 1495
+  },
+  {
+   "text": "you leave",
+   "f0": 1495,
+   "f1": 1505
+  },
+  {
+   "text": "your light on",
+   "f0": 1505,
+   "f1": 1531
+  },
+  {
+   "text": "just in case",
+   "f0": 1531,
+   "f1": 1546
+  },
+  {
+   "text": "someone out there",
+   "f0": 1546,
+   "f1": 1566
+  },
+  {
+   "text": "sees it",
+   "f0": 1566,
+   "f1": 1581
+  }
+ ]
+}

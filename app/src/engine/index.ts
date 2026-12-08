@@ -1,0 +1,21 @@
+// What If render engine (fork of the Glitch History engine, 2026-11-29, incl. the per-frame camera near/far fix in post.tsx).
+export * from "./words";
+export * from "./camera";
+export * from "./looks";
+export { Post } from "./post";
+export type { PostProps, GradeArg } from "./post";
+export { NOINK, InkPass, noInkFallback } from "./ink";
+export type { InkOptions } from "./ink";
+export { GradeEffect } from "./grade";
+export type { GradeParams } from "./grade";
+export { untone, untoneLinear, UNTONE_GLSL } from "./tone";
+export { useStage } from "./context";
+export type { StageInfo } from "./context";
+export { LookRig } from "./rig";
+export type { RigProps } from "./rig";
+export * from "./assets";
+export { DISPLAY, HAND, useFonts, loadFonts } from "./fonts";
+export { Shots, Stage, layersAt } from "./Stage";
+export type { Shot, ShotCtx, Dof } from "./Stage";
+export { VhsTune, VhsEffect, VHS_DEFAULT, VHS_LOOKS } from "./vhs";
+export { SSAA, ssaaFactor, LOGDEPTH_GLSL, addLogDepth, patchLogDepth } from "./antiflicker";

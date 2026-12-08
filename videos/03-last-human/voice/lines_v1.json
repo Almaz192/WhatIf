@@ -1,0 +1,131 @@
+{
+ "lines": [
+  {
+   "id": "N1",
+   "start": 0.3,
+   "end": 2.84,
+   "device": "phone"
+  },
+  {
+   "id": "N2",
+   "start": 3.19,
+   "end": 6.53,
+   "device": "phone"
+  },
+  {
+   "id": "J1",
+   "start": 6.78,
+   "end": 10.89,
+   "device": null
+  },
+  {
+   "id": "N3",
+   "start": 11.19,
+   "end": 13.8,
+   "device": "phone"
+  },
+  {
+   "id": "J2",
+   "start": 14.7,
+   "end": 16.32,
+   "device": null
+  },
+  {
+   "id": "RG",
+   "start": 16.82,
+   "end": 18.58,
+   "device": "phone"
+  },
+  {
+   "id": "J3",
+   "start": 18.93,
+   "end": 23.26,
+   "device": null
+  },
+  {
+   "id": "J4",
+   "start": 24.86,
+   "end": 25.97,
+   "device": null
+  },
+  {
+   "id": "J5",
+   "start": 27.37,
+   "end": 29.08,
+   "device": null
+  },
+  {
+   "id": "J6",
+   "start": 29.68,
+   "end": 32.61,
+   "device": null
+  },
+  {
+   "id": "J7",
+   "start": 33.11,
+   "end": 35.49,
+   "device": null
+  },
+  {
+   "id": "J8",
+   "start": 37.09,
+   "end": 40.18,
+   "device": null
+  },
+  {
+   "id": "J9",
+   "start": 41.58,
+   "end": 42.63,
+   "device": null
+  },
+  {
+   "id": "J10",
+   "start": 43.23,
+   "end": 44.62,
+   "device": null
+  },
+  {
+   "id": "A1",
+   "start": 44.92,
+   "end": 51.64,
+   "device": "laptop"
+  },
+  {
+   "id": "J11",
+   "start": 52.14,
+   "end": 53.41,
+   "device": null
+  },
+  {
+   "id": "A2",
+   "start": 53.71,
+   "end": 57.39,
+   "device": "laptop"
+  },
+  {
+   "id": "J12",
+   "start": 58.79,
+   "end": 59.66,
+   "device": null
+  },
+  {
+   "id": "A3",
+   "start": 61.46,
+   "end": 65.79,
+   "device": "phone"
+  },
+  {
+   "id": "J13",
+   "start": 66.29,
+   "end": 66.88,
+   "device": null
+  },
+  {
+   "id": "B1",
+   "start": 68.08,
+   "end": 70.87,
+   "device": null
+  }
+ ],
+ "total": 71.87
+}

@@ -1,0 +1,117 @@
+# Лицензии ассетов (канал What If)
+
+Все ассеты ниже под **CC0** (public domain), если не указано иное. Автора храним для порядка.
+
+## Мир (src/world, папка app/public/assets/world) — 2026-11-29
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| concrete_floor_02 (2k) | Poly Haven, https://polyhaven.com/a/concrete_floor_02 | Rob Tuytel | CC0 |
+| granular_concrete (1k) | Poly Haven, https://polyhaven.com/a/granular_concrete | Dario Barresi, Michael Jenkins | CC0 |
+| clean_pebbles (1k) | Poly Haven, https://polyhaven.com/a/clean_pebbles | Dario Barresi, Charlotte Baglioni | CC0 |
+| asphalt_02 (1k) | Poly Haven, https://polyhaven.com/a/asphalt_02 | Rob Tuytel | CC0 |
+| dry_river_pebbles (1k) | Poly Haven, https://polyhaven.com/a/dry_river_pebbles | Amal Kumar | CC0 |
+| playground_sand (1k) | Poly Haven, https://polyhaven.com/a/playground_sand | eye-candy.xyz | CC0 |
+| dirt_floor (1k) | Poly Haven, https://polyhaven.com/a/dirt_floor | eye-candy.xyz | CC0 |
+| forest_ground_05 (1k) | Poly Haven, https://polyhaven.com/a/forest_ground_05 | Charlotte Baglioni | CC0 |
+| rocky_trail_02 (1k) | Poly Haven, https://polyhaven.com/a/rocky_trail_02 | Amal Kumar | CC0 |
+| lichen_rock (1k) | Poly Haven, https://polyhaven.com/a/lichen_rock | Rico Cilliers | CC0 |
+| rock_boulder_dry (1k) | Poly Haven, https://polyhaven.com/a/rock_boulder_dry | Dimitrios Savva, Rico Cilliers | CC0 |
+| dry_decay_leaves (1k) | Poly Haven, https://polyhaven.com/a/dry_decay_leaves | Amal Kumar | CC0 |
+| mossy_rock (1k) | Poly Haven, https://polyhaven.com/a/mossy_rock | Rob Tuytel | CC0 |
+| urban_street_03 (HDRI 2k) | Poly Haven, https://polyhaven.com/a/urban_street_03 | Andreas Mischok | CC0 |
+| `sfx/street_ground.mp3`, `garden_insects.mp3`, `giant_footstep.mp3`, `centipede_legs.mp3`, `cold_crickets.mp3` | Фоны и эффекты ролика 01 | ElevenLabs Sound Effects v3 (2026-11-29, аккаунт владельца) | По условиям ElevenLabs; для монетизации — платный тариф |
+
+## Мир v2 (2026-11-30): улица в 3D, небо без домов, закат
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| red_brick_03 (1k) | Poly Haven, https://polyhaven.com/a/red_brick_03 | Rob Tuytel | CC0 |
+| roof_slates_02 (1k) | Poly Haven, https://polyhaven.com/a/roof_slates_02 | Rob Tuytel | CC0 |
+| bark_brown_02 (1k) | Poly Haven, https://polyhaven.com/a/bark_brown_02 | Rob Tuytel | CC0 |
+| kloofendal_overcast_puresky (HDRI 2k) | Poly Haven, https://polyhaven.com/a/kloofendal_overcast_puresky | Greg Zaal | CC0 |
+| belfast_sunset_puresky (HDRI 2k) | Poly Haven, https://polyhaven.com/a/belfast_sunset_puresky | Greg Zaal, Dimitrios Savva, Jarod Guest | CC0 |
+
+## Ролик 02 «Invisible», сегмент 4 «Зона 51» (агент D, 2026-12-04) — копии из Generations, папка app/public/assets/inv/area51
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| dark_wood (стол инопланетян) | Poly Haven, https://polyhaven.com/a/dark_wood | Dimitrios Savva, Dario Barresi, Rico Cilliers | CC0 |
+| small_empty_room_1 (HDRI 1k, отражения в лаборатории) | Poly Haven, https://polyhaven.com/a/small_empty_room_1 | Sergej Majboroda | CC0 |
+
+## Ролик 02 «Invisible», сегмент 2 «Арена» (агент B, 2026-12-04) — копии из Generations, папка app/public/assets/inv/arena
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| wood_floor (волокно паркета площадки, тонируется шейдером под клён) | Poly Haven, https://polyhaven.com/a/wood_floor | Dimitrios Savva | CC0 |
+
+## Ролик 02 «Invisible», сегмент 3 «Магазин» (агент C, 2026-12-04) — копии из Generations, папка app/public/assets/inv/store
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| painted_plaster_wall (стены и потолок магазина) | Poly Haven, https://polyhaven.com/a/painted_plaster_wall | Amal Kumar | CC0 |
+| large_square_pattern_01 (тротуар у входа) | Poly Haven, https://polyhaven.com/a/large_square_pattern_01 | Rob Tuytel | CC0 |
+| wall_clock (часы над кассой) | Poly Haven, https://polyhaven.com/a/wall_clock | PierreB3D | CC0 |
+| cardboard_box_01 (коробки за кассой) | Poly Haven, https://polyhaven.com/a/cardboard_box_01 | Rahul Chaudhary | CC0 |
+| trash_can (из metal_trash_can, урна у входа) | Poly Haven, https://polyhaven.com/a/metal_trash_can | GurJas Studios | CC0 |
+| small_empty_room_1 (HDRI 1k, отражения в магазине) | Poly Haven, https://polyhaven.com/a/small_empty_room_1 | Sergej Majboroda | CC0 |
+
+## Ролик 02 «Invisible», звук (звуковой агент, 2026-12-04) — папка assets/sfx_inv
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| `arena_crowd_loop.mp3` (25 с, баскетбольная арена, рёв и аплодисменты), `crowd_erupts.mp3` (10 с, взрыв трибун), `slam_dunk.mp3` (3 с, данк: удар по кольцу + дребезг щита), `high_five.mp3` (1 с, хлопок «дай пять»), `court_sneakers.mp3` (15 с, дриблинг и скрип кроссовок), `stadium_plaza_loop.mp3` (30 с, болельщики у стадиона вечером), `cash_register.mp3` (4 с, клавиша кассы + звонок + ящик), `banknotes_rustle.mp3` (4 с, шелест купюр), `sliding_doors.mp3` (4 с, автоматические раздвижные двери), `desert_wind_loop.mp3` (25 с, сухой ветер пустыни), `guard_sneeze.mp3` (3 с, чих мужчины «а-апчхи»), `freight_lift.mp3` (15 с, грузовой лифт: пуск, гул, торможение, стоп), `vault_door_open.mp3` / `vault_door_shut.mp3` (6 с, круглая гермодверь открывается / закрывается с лязгом), `nervous_gulp.mp3` (2 с, нервный глоток), `apartment_tone_loop.mp3` (25 с, тихая квартира ночью) | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`), поток «What If 02 Invisible SFX», 16 генераций по 1 дублю, 17 кредитов каждая = 272 кредита, аккаунт владельца | сгенерировано | Условия ElevenLabs (бесплатный план — не для коммерческого использования; перед монетизацией перегенерировать на платном плане теми же промптами) |
+| `chips_chew.mp3`, `whistle.mp3`, `amb_dusk_crickets.mp3` (копии из `<ROOT>\Generations\videos\03-home-before-dark\audio\el`), `cards_sweep.mp3`, `amb_cafeteria_silent.mp3` (копии из `<ROOT>\Generations\videos\04-school-bans\audio\el`) | ElevenLabs Sound Effects v3, сгенерировано в аккаунте владельца для Generations (см. `LICENSES.md` в тех папках) | сгенерировано | Условия ElevenLabs (бесплатный план — перед монетизацией перегенерировать) |
+| `k_*.ogg` (30 файлов: `footstep_concrete/wood/snow_000..004`, `impactGeneric_light_*`, `impactSoft_medium_*`, `doorOpen_1/2`, `doorClose_1`, `creak1..3`, `handleCoins`, `metalClick`, `metalLatch`) — копии из `<ROOT>\GlitchHistory\assets\sfx\kenney` | Kenney «Impact Sounds» и «RPG Audio», kenney.nl | Kenney | CC0 1.0 |
+
+## Ролик 03 «Last Human», инфраструктура (агент C, 2026-12-04) — копии из Generations, папка app/public/assets/last
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| evening_road_01_puresky (HDRI 1k, голубое небо с облаками над крышей с вышкой, план 3b) — `last/hdri/` | Poly Haven, https://polyhaven.com/a/evening_road_01_puresky | Jarod Guest, Sergej Majboroda | CC0 |
+
+## Ролик 03 «Last Human», квартира героя (агент A, 2026-12-04) — копии из Generations, папка app/public/assets/last/home
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| laminate_floor_02 (пол квартиры) — `last/home/tex/` | Poly Haven, https://polyhaven.com/a/laminate_floor_02 | Dario Barresi, Charlotte Baglioni | CC0 |
+| painted_plaster_wall (стены и потолок квартиры) — `last/home/tex/` | Poly Haven, https://polyhaven.com/a/painted_plaster_wall | Amal Kumar | CC0 |
+| waffle_pique_cotton (одеяло и подушка) — `last/home/tex/` | Poly Haven, https://polyhaven.com/a/waffle_pique_cotton | colormass, Rico Cilliers | CC0 |
+| dark_wood (обеденный стол, тумбочка, стулья) — `last/home/tex/` | Poly Haven, https://polyhaven.com/a/dark_wood | Dimitrios Savva, Dario Barresi, Rico Cilliers | CC0 |
+| potted_plant_04 (растение на подоконнике) — `last/home/models/` | Poly Haven, https://polyhaven.com/a/potted_plant_04 | James Ray Cock | CC0 |
+| small_empty_room_1 (HDRI 1k, отражения и мягкий свет в квартире) — `last/home/` | Poly Haven, https://polyhaven.com/a/small_empty_room_1 | Sergej Majboroda | CC0 |
+
+## Ролик 02 «Invisible», звук, черновик 2 (звуковой агент, 2026-12-04) — папка assets/sfx_inv
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| `jet_flyover.mp3` (16 с, пара военных реактивных истребителей низко пролетает над базой), `tank_idle_roll.mp3` (18 с, танк: дизель на холостых, лязг гусениц, медленный проезд), `blaster_shots.mp3` (5 с, серия выстрелов инопланетных бластеров, режется на 4 выстрела), `night_base_loop.mp3` (30 с, секретная военная база ночью: гул генераторов, жужжание прожекторов, далёкий вертолёт, ветер пустыни) | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`), поток «What If 02 Invisible SFX v2», 4 генерации по 1 дублю, 17 кредитов каждая = 68 кредитов, новый аккаунт (бесплатный план) | сгенерировано | Условия ElevenLabs (бесплатный план — не для коммерческого использования; перед монетизацией перегенерировать на платном плане теми же промптами) |
+
+## Ролик 03 «Last Human», звук (звуковой агент, 2026-12-04) — папка assets/sfx_last
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| `city_morning_birds_loop.mp3` (30 с, пустой город утром: ветер, далёкие птицы, без машин), `pigeons_coo_takeoff.mp3` (8 с, голуби воркуют и взлетают с хлопками крыльев), `plant_alarm_horn.mp3` (5 с, сирена тревоги на электростанции), `breakers_trip.mp3` (6 с, щелчки силовых автоматов), `turbine_winddown.mp3` (10 с, турбина затихает), `night_wind_owl_loop.mp3` (20 с, ночной ветер, далёкая сова), `tap_sputter_dry.mp3` (8 с, кран: струя, кашель воздуха, последние капли), `pump_hall_winddown.mp3` (15 с, гул насосной станции), `flies_buzz_loop.mp3` (15 с, мухи), `tin_can_eating.mp3` (8 с, консервная банка, ложка, жевание), `drill_bursts.mp3` (6 с, шуруповёрт), `bike_leaves_loop.mp3` (15 с, велосипед по листьям: цепь, трещотка, шины), `autumn_wind_leaves_loop.mp3` (20 с, осенний ветер с листьями), `deer_hooves_asphalt.mp3` (8 с, копыта оленей по асфальту), `deer_snort.mp3` (2 с, фырканье оленя), `spring_field_birds_loop.mp3` (25 с, весенние птицы в поле) | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`), поток «What If 03 Last Human SFX», 16 генераций по 1 дублю, 17 кредитов каждая = 272 кредита, новый аккаунт (бесплатный план) | сгенерировано | Условия ElevenLabs (бесплатный план — не для коммерческого использования; перед монетизацией перегенерировать на платном плане теми же промптами) |
+| `sodium_lamp_on.mp3`, `pigeon_coo.mp3` (копии из `<ROOT>\Generations\videos\03-home-before-dark\audio\el`) | ElevenLabs Sound Effects v3, сгенерировано в аккаунте владельца для Generations (см. `LICENSES.md` в той папке) | сгенерировано | Условия ElevenLabs (бесплатный план — перед монетизацией перегенерировать) |
+| `k_*.ogg` (25 файлов: `cloth1..4`, `impactGlass_light_000..002`, `impactMetal_light_000..004`, `impactMetal_medium_000..002`, `impactPlate_light_000..004`, `impactTin_medium_000..004`) — копии из `<ROOT>\GlitchHistory\assets\sfx\kenney` | Kenney «Impact Sounds» и «RPG Audio», kenney.nl | Kenney | CC0 1.0 |
+| Повторно из `assets/sfx_inv` (без копирования): `apartment_tone_loop.mp3`, `desert_wind_loop.mp3`, Kenney `k_creak*` | см. раздел «Ролик 02 «Invisible», звук» выше | — | как указано выше |
+| Всё остальное (тиканье реле, писк «нет сети», гул шкафа и щитов, далёкие раскаты, гул города, стрелка манометра, выдохи, ветер в траве, скрежет ложки; пэд и пианино) | синтез в коде `<ROOT>\WhatIf\tools\audio\sfx_last_gen.py`, `music_last.py` | звуковой агент | собственное, без ограничений |
+
+## Ролик 04 «Ten Million», агент D (2026-12-06): копии из Generations (`app/public/assets/ten/`)
+
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| grass004 | ambientCG, https://ambientcg.com/a/Grass004 (копия из <ROOT>\Generations) | ambientCG (Lennart Demes) | CC0 |
+| woodsiding008 | ambientCG, https://ambientcg.com/a/WoodSiding008 (копия из <ROOT>\Generations) | ambientCG (Lennart Demes) | CC0 |
+| asphalt_04 | Poly Haven, https://polyhaven.com/a/asphalt_04 (копия из <ROOT>\Generations) | Jenelle van Heerden, Sergej Majboroda | CC0 |
+| marble012 | ambientCG, https://ambientcg.com/a/Marble012 (копия из <ROOT>\Generations) | ambientCG (Lennart Demes) | CC0 |
+
+## Ролик 04 «Ten Million», звук (звуковой агент, 2026-12-07) — папка assets/sfx_ten
+
+| Ассет | Источник | Автор | Лицензия |
+|---|---|---|---|
+| `city_traffic_loop.mp3` (25 с, утренняя улица: поток машин, далёкие гудки), `police_sirens.mp3` (15 с, несколько полицейских сирен приближаются), `tyre_screech.mp3` (4 с, визг шин при резком торможении), `truck_pothole_doors.mp3` (4 с, тяжёлый инкассаторский грузовик бьётся колёсами о яму, задние двери распахиваются), `cash_bag_thuds.mp3` (3 с, тяжёлые мешки с деньгами падают на асфальт), `diner_loop.mp3` (30 с, закусочная: тихий говор, посуда, кухня, кофемашина), `car_wash_loop.mp3` (15 с, автомойка: струи воды и щётки), `airport_hall_loop.mp3` (25 с, зал аэропорта: гул толпы, далёкое объявление, чемоданы на колёсиках), `razor_shave.mp3` (12 с, бритьё станком крупно), `car_pass_by.mp3` (8 с, старая машина проезжает мимо по загородной дороге), `handcuffs_click.mp3` (2 с, щелчки наручников), `coffee_drop_splash.mp3` (3 с, стакан кофе падает на тротуар и расплёскивается), `motel_room_loop.mp3` (30 с, номер мотеля ночью: старый оконный кондиционер, гудение неоновой вывески) | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`), поток «What If 04 Ten Million SFX», 13 генераций по 1 дублю, 17 кредитов каждая = 221 кредит, аккаунт владельца (бесплатный план) | сгенерировано | Условия ElevenLabs (бесплатный план — не для коммерческого использования; перед монетизацией перегенерировать на платном плане теми же промптами) |
+| `glasses_fold.mp3`, `paper_rustle.mp3` (копии из `<ROOT>\Generations\videos\06-santa\audio\el`), `phone_vibrate_carpet.mp3` (из `03-home-before-dark\audio\el`), `drawer_open_full.mp3`, `drawer_slam.mp3` (из `04-school-bans\audio\el`), `museum_crowd_walla_loop.mp3` (из `<ROOT>\GlitchHistory\assets\sfx\elevenlabs`) | ElevenLabs Sound Effects v3, сгенерировано в аккаунте владельца для Generations / Glitch History (см. `LICENSES.md` в тех папках) | сгенерировано | Условия ElevenLabs (бесплатный план — перед монетизацией перегенерировать) |
+| `k_*.ogg` (40 файлов: `impactPlank_medium_000..004`, `impactSoft_heavy_000..004`, `impactWood_light_000..004`, `impactWood_medium_000..004`, `footstep_carpet_000..004`, `impactPlate_medium_000..004`, `dropLeather`, `handleSmallLeather`, `handleSmallLeather2`, `bookFlip1/2`, `bookOpen`, `beltHandle1`, `clothBelt`, `doorOpen_1`, `doorClose_2`) — копии из `<ROOT>\GlitchHistory\assets\sfx\kenney` | Kenney «Impact Sounds» и «RPG Audio», kenney.nl | Kenney | CC0 1.0 |
+| Повторно без копирования: из `assets/sfx_last` — `city_morning_birds_loop.mp3`, `spring_field_birds_loop.mp3`, Kenney `k_cloth*`, `k_impactMetal_*`, `k_impactPlate_light_*`; из `assets/sfx_inv` — `apartment_tone_loop.mp3`, `desert_wind_loop.mp3`, `banknotes_rustle.mp3`, `cash_register.mp3`, `nervous_gulp.mp3`, Kenney `k_footstep_concrete_*`, `k_impactSoft_medium_*` | см. разделы роликов 02 и 03 выше | — | как указано выше |
+| Всё остальное (зуммер паспортного контроля, писк сканера, сигнал банковского монитора, звон кассы, щелчок тачпада, «динь» бронирования, скрип половиц, вентиляционный короб, кольца шторки, ролики стула, кряхтение, пена, гул полицейских огней, гул монитора, ванная, капель; вся музыка: бас пиццикато, щёточная установка, вибрафон, пэды) | синтез в коде `<ROOT>\WhatIf\tools\audio\sfx_ten_gen.py`, `music_ten.py` | звуковой агент | собственное, без ограничений |

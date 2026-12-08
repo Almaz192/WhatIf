@@ -1,0 +1,103 @@
+{
+ "lines": [
+  {
+   "id": "N1",
+   "start": 0.143,
+   "end": 3.6,
+   "device": null
+  },
+  {
+   "id": "J3",
+   "start": 3.933,
+   "end": 8.057,
+   "device": null
+  },
+  {
+   "id": "N2",
+   "start": 8.629,
+   "end": 10.267,
+   "device": null
+  },
+  {
+   "id": "J4",
+   "start": 11.124,
+   "end": 12.181,
+   "device": null
+  },
+  {
+   "id": "J6",
+   "start": 13.038,
+   "end": 15.829,
+   "device": null
+  },
+  {
+   "id": "J7",
+   "start": 16.162,
+   "end": 18.429,
+   "device": null
+  },
+  {
+   "id": "J8",
+   "start": 19.476,
+   "end": 22.419,
+   "device": null
+  },
+  {
+   "id": "J9",
+   "start": 23.371,
+   "end": 24.371,
+   "device": null
+  },
+  {
+   "id": "J10",
+   "start": 24.752,
+   "end": 26.076,
+   "device": null
+  },
+  {
+   "id": "A1",
+   "start": 26.362,
+   "end": 32.762,
+   "device": "laptop"
+  },
+  {
+   "id": "J11",
+   "start": 33.143,
+   "end": 34.352,
+   "device": null
+  },
+  {
+   "id": "A2",
+   "start": 34.638,
+   "end": 38.143,
+   "device": "laptop"
+  },
+  {
+   "id": "J12",
+   "start": 39.095,
+   "end": 39.924,
+   "device": null
+  },
+  {
+   "id": "A3",
+   "start": 41.829,
+   "end": 45.952,
+   "device": "phone"
+  },
+  {
+   "id": "J13",
+   "start": 46.333,
+   "end": 46.895,
+   "device": null
+  },
+  {
+   "id": "B1",
+   "start": 47.848,
+   "end": 50.505,
+   "device": null
+  }
+ ],
+ "total": 50.89,
+ "tempo": 1.05,
+ "source": "dialogue_v1.wav + raw_narrator_v3.mp3"
+}

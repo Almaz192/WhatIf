@@ -1,0 +1,258 @@
+// "You" faces in the Retro-modern manner (<ROOT>\Generations\saved\retro-modern\styles\retro.js face kit): ink-dot eyes
+// under arched lids, big white eyes with small pupils for shock, thick tapered brows with sharp corners, mouths and
+// whites PRINTED with the colour plate off-register, halftone blush. Painted with the same brush (brush.ts) into a
+// transparent canvas that the head shader projects onto the front of the head (toon.ts HEAD); the wedge nose and the
+// ears are 3D. Units are the retro sheet's pixels with the head half-width A = 42 <-> DIM.headR[0] m.
+// Expressions switch (cartoon) or crossfade two textures; blinks are 0 / 0.5 / 1 drawings. Cached per drawing.
+import * as THREE from "three";
+import { canvasTexture } from "../engine/texcache";
+import { arcPts, blob, clip, dab, fill, halftone, lerpP, movePts, outline, Pt, resample, roundPoly, stroke, wobble } from "./brush";
+import { DIM } from "./rig";
+import { INK } from "./toon";
+
+export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "relieved", "cold", "sad", "gasp", "ohno", "laugh", "determined",
+  // What If 04 "Ten Million" (additive): serious / tense faces, a forced "all fine" smile, a tight satisfied half-smile
+  "grim", "worried", "wary", "tense", "strain", "forced", "smirk"] as const;
+export type ExprName = (typeof EXPR_NAMES)[number];
+/** identity variations for the people built from the hero model: eyelashes, freckles */
+export type FaceId = { lashes?: boolean; freckles?: boolean };
+
+const C = { white: "#fdf7ea", mouth: "#6b2020", tongue: "#e0705e", coral: "#e2704f" };
+const A = 42;                                   // head half-width in sheet px == DIM.headR[0] m
+export const FACE_R = DIM.headR[1];             // canvas half-size in metres (head half-height)
+const U = (FACE_R / DIM.headR[0]) * A;          // canvas half-size in sheet px
+const OFF: Pt = [2.8, 2.3];                     // print misregistration of every colour plate
+const HEAVY = Math.PI * 0.7;                    // outlines heavier on the lower-left
+
+type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze";
+type Brow = "neutral" | "shock" | "worried" | "angry" | "curious";
+type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile";
+type Spec = { eye: Eye; brow: Brow; mouth: Mouth; blush: number; look?: Pt };
+export const EXPRS: Record<ExprName, Spec> = {
+  neutral: { eye: "arch", brow: "neutral", mouth: "line", blush: 0.6 },
+  curious: { eye: "arch", brow: "curious", mouth: "hmm", blush: 0.6 },
+  wonder: { eye: "kid", brow: "shock", mouth: "o", blush: 0.8, look: [1.2, -3.2] },
+  scared: { eye: "shock", brow: "worried", mouth: "small", blush: 0 },
+  shout: { eye: "shock", brow: "angry", mouth: "scream", blush: 0.7 },
+  relieved: { eye: "closed", brow: "neutral", mouth: "smile", blush: 1 },
+  cold: { eye: "heavy", brow: "worried", mouth: "chatter", blush: 1.6 },
+  sad: { eye: "sadlid", brow: "worried", mouth: "down", blush: 0.4 },
+  gasp: { eye: "shock", brow: "shock", mouth: "gasp", blush: 0.3, look: [1.2, 0.5] },
+  ohno: { eye: "kid", brow: "worried", mouth: "wobble", blush: 0.9, look: [0.6, 2.2] },
+  laugh: { eye: "happy", brow: "shock", mouth: "grin", blush: 1.2 },
+  determined: { eye: "half", brow: "angry", mouth: "set", blush: 0.4 },
+  grim: { eye: "half", brow: "angry", mouth: "down", blush: 0.3 },                     // a hard frown
+  worried: { eye: "kid", brow: "worried", mouth: "tight", blush: 0.5, look: [0.8, 1.6] }, // open eyes, knitted brows, lips pressed
+  wary: { eye: "kid", brow: "angry", mouth: "tight", blush: 0.3, look: [3.4, 0.6] },     // a suspicious side glance
+  tense: { eye: "half", brow: "angry", mouth: "tight", blush: 0.4 },                    // focused, jaw set, no smile
+  strain: { eye: "squeeze", brow: "angry", mouth: "chatter", blush: 1.3 },              // heavy effort: eyes squeezed, teeth clenched
+  forced: { eye: "kid", brow: "worried", mouth: "forced", blush: 0.7, look: [2.8, 1.8] }, // "all fine!" - a thin strained smile under worried brows
+  smirk: { eye: "half", brow: "neutral", mouth: "halfsmile", blush: 0.6 },              // a small tight satisfied half-smile
+};
+
+// layout (sheet px, origin = head centre, y down); the two eyes are never identical
+const EYES = [{ side: -1, x: -15.5, y: -1, s: 1.0 }, { side: 1, x: 16.5, y: -2.2, s: 0.9 }];
+const BROW_Y = -17, MX = 1.5, MY = 27;
+
+const hp = (pts: Pt[], r: number | number[], seed: number, amp = 0.9) => wobble(roundPoly(pts, r, 1.5), amp * 1.35, seed, true, [3, 5, 8, 13]);
+const dist = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+function roundOpen(pts: Pt[], r = 3): Pt[] {
+  const out: Pt[] = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1], p = pts[i], p1 = pts[i + 1], d0 = dist(p, p0), d1 = dist(p, p1), rr = Math.min(r, d0 / 2, d1 / 2);
+    const a = lerpP(p, p0, rr / d0), b = lerpP(p, p1, rr / d1);
+    for (let j = 0; j <= 6; j++) { const t = j / 6, u = 1 - t; out.push([u * u * a[0] + 2 * u * t * p[0] + t * t * b[0], u * u * a[1] + 2 * u * t * p[1] + t * t * b[1]]); }
+  }
+  out.push(pts[pts.length - 1]);
+  return resample(out, false, 1.2);
+}
+/** ink line (open), tapered */
+function line(g: CanvasRenderingContext2D, pts: Pt[], w: number, seed: number, taper: [number, number] = [0.25, 0.35], o: { sharp?: boolean; r?: number; wob?: number } = {}) {
+  const P = o.sharp ? roundOpen(pts, o.r ?? 3) : pts;
+  stroke(g, P, { w, seed, taper, color: INK, wob: o.wob ?? 0.45, smooth: !o.sharp, tip: 0.14, jit: 0.22 });
+}
+/** the print: colour + off-register colour plate, then one brush outline heavier on the lower-left */
+function shape(g: CanvasRenderingContext2D, pts: Pt[], col: string, w: number, seed: number, ink = true) {
+  fill(g, pts, col); fill(g, movePts(pts, OFF[0], OFF[1]), col);
+  if (ink) outline(g, pts, { w, seed, heavy: HEAVY, k: 0.5, color: INK });
+}
+
+function eye(g: CanvasRenderingContext2D, x: number, y: number, s: number, kind: Eye, side: number, blink: number, skin: string, sd: () => number, look: Pt = [1.2, 1.5]) {
+  if (blink >= 0.75 && kind !== "closed") kind = "closed";
+  if (kind === "happy") { // laughing: squeezed into upturned arcs
+    line(g, arcPts(x, y + 3 * s, 8.5 * s, 7 * s, Math.PI * 1.12, Math.PI * 1.88, 14), 3.2, sd(), [0.3, 0.3]);
+    return;
+  }
+  if (kind === "squeeze") { // squeezed shut with effort: a ">" / "<" pointing at the nose
+    const o = -side; // toward the nose
+    line(g, [[x - o * 7 * s, y - 4.5 * s], [x + o * 5 * s, y - 0.5 * s], [x - o * 7 * s, y + 3.5 * s]], 3.2, sd(), [0.3, 0.3], { sharp: true, r: 2 });
+    return;
+  }
+  if (kind === "closed") {
+    line(g, arcPts(x, y - 2.5 * s, 8.5 * s, 7.5 * s, Math.PI * 0.18, Math.PI * 0.82, 14), 3.0, sd(), [0.3, 0.3]);
+    return;
+  }
+  if (kind === "shock" || kind === "kid") {
+    const big = kind === "shock";
+    const cx = x, cy = big ? y - 5 * s : y;
+    const W = big ? blob(cx, cy, 13 * s, 16.5 * s, { nTop: 1.7, nBot: 2.3, wob: 0.06, seed: sd(), n: 60 }) : blob(cx, cy, 10.5 * s, 12 * s, { nTop: 1.8, nBot: 2.2, wob: 0.06, seed: sd(), n: 60 });
+    shape(g, W, C.white, big ? 3.4 : 2.8, sd());
+    if (big) dab(g, cx + look[0] * s, cy + 1 + look[1], 3.1 * s, 3.5 * s, INK, sd());
+    else dab(g, cx + look[0] * s, cy + look[1] * s, 5.4 * s, 6.3 * s, INK, sd());
+    if (blink > 0.2) { // a skin lid over the top half
+      const ly = cy - (big ? 16.5 : 12) * s * 0.05;
+      clip(g, W, () => fill(g, [[cx - 20, cy - 30], [cx + 20, cy - 30], [cx + 20, ly], [cx - 20, ly]], skin));
+      line(g, [[cx - 12 * s, ly + 0.5], [cx, ly - 0.8], [cx + 12 * s, ly + 0.5]], 3.0, sd(), [0.2, 0.3]);
+    }
+    return;
+  }
+  if (kind === "arch" && blink < 0.25) {
+    dab(g, x, y, 3.9 * s, 4.8 * s, INK, sd());
+    line(g, arcPts(x, y + 3 * s, 8.5 * s, 9.5 * s, Math.PI * 1.14, Math.PI * 1.86, 16), 2.8, sd(), [0.3, 0.35]);
+    return;
+  }
+  // lidded dot: "half" (lid just over the top), "heavy" (lid low), "sadlid" (heavy, outer corner down); blink 0.5 = heavy
+  const k2 = kind === "arch" ? "heavy" : kind;
+  const ly = y + (k2 === "half" ? -1.2 : 0.8) * s, tilt = k2 === "sadlid" ? 0.18 * side : 0.02 * -side;
+  clip(g, [[x - 12 * s, ly - tilt * 10], [x + 12 * s, ly + tilt * 10], [x + 12 * s, y + 14 * s], [x - 12 * s, y + 14 * s]], () => dab(g, x, y, 4.4 * s, 5.3 * s, INK, sd()));
+  line(g, [[x - 8.5 * s, ly - tilt * 8.5 + 0.8], [x, ly - 0.6], [x + 8.5 * s, ly + tilt * 8.5 + 0.6]], 3.0, sd(), [0.2, 0.3]);
+}
+/** brows: x, y = middle; inward = direction toward the nose (+1 / -1) */
+function brow(g: CanvasRenderingContext2D, x: number, y: number, s: number, inward: number, kind: Brow, sd: () => number, lift = 0, w = 4.6) {
+  let P: Pt[];
+  switch (kind) {
+    case "shock": P = [[x - inward * 13 * s, y - 6 * s], [x - inward * 2 * s, y - 18 * s], [x + inward * 11 * s, y - 12 * s]]; break;
+    case "worried": P = [[x - inward * 11 * s, y + 2 * s], [x - inward * 1 * s, y - 2 * s], [x + inward * 9 * s, y - 9 * s]]; break;
+    case "angry": P = [[x - inward * 11 * s, y - 6 * s], [x - inward * 1 * s, y - 2 * s], [x + inward * 10 * s, y + 4 * s]]; break;
+    default: P = [[x - inward * 10 * s, y + 1.5 * s], [x - inward * 1 * s, y - 2.5 * s - lift], [x + inward * 9 * s, y + 0.5 * s - lift * 0.4]];
+  }
+  line(g, P, w, sd(), inward > 0 ? [0.55, 0.15] : [0.15, 0.55], { sharp: true, r: 5 });
+}
+/** open mouth with tongue (+ top teeth): retro shockMouth */
+function scream(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, sd: () => number, teeth = true) {
+  const P = hp([[x - w * 0.5, y - h * 0.38], [x + w * 0.48, y - h * 0.46], [x + w * 0.36, y + h * 0.36], [x - w * 0.02, y + h * 0.56], [x - w * 0.42, y + h * 0.38]], [6, 6, 9, 9, 9], sd(), 0.6);
+  fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+  clip(g, P, () => {
+    fill(g, blob(x + 2, y + h * 0.55, w * 0.36, h * 0.3, { seed: sd(), wob: 0.05, n: 40 }), C.tongue);
+    if (teeth) { const top = y - h * 0.7, bot = (k: number) => y - h * 0.24 + k; fill(g, hp([[x - w * 0.6, top], [x + w * 0.6, top], [x + w * 0.6, bot(-1)], [x - w * 0.6, bot(1)]], 2, sd(), 0.5), C.white); }
+  });
+  outline(g, P, { w: 3.8, seed: sd(), heavy: HEAVY, k: 0.5, color: INK });
+}
+function blush(g: CanvasRenderingContext2D, x: number, y: number, r: number, amt: number, sd: () => number) {
+  halftone(g, blob(x, y, r, r * 0.8, { seed: sd(), wob: 0.08, n: 40 }), { step: 3.6, rMax: 1.25 * Math.min(1.5, amt), t0: -4, t1: 1, color: C.coral });
+}
+
+function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin: string, id: FaceId = {}) {
+  const S = EXPRS[e];
+  let n = 1;
+  const sd = () => (n += 1.37) * 7.1;
+  if (S.blush > 0) { blush(g, -25, 13, 7.5, S.blush, sd); blush(g, 26, 12, 6.8, S.blush, sd); }
+  if (id.freckles) for (const sx of [-1, 1]) for (const [fx, fy] of [[20, 6], [26, 9], [31, 5], [23, 13], [29, 14]]) dab(g, sx * fx + 1, fy, 0.9, 0.8, "#a0603e", sd());
+  for (const E of EYES) eye(g, E.x, E.y, E.s, S.eye, E.side, blink, skin, sd, S.look);
+  if (id.lashes && S.eye !== "happy" && blink < 0.75) for (const E of EYES) {
+    const big = S.eye === "shock" || S.eye === "kid", ox = E.x + E.side * (big ? 11 : 7.5) * E.s, oy = E.y - (big ? 9 : 3) * E.s;
+    line(g, [[ox, oy], [ox + E.side * 4.5, oy - 3.5]], 2.2, sd(), [0.1, 0.7]);
+    line(g, [[ox - E.side * 1.5, oy - 3], [ox + E.side * 2.5, oy - 7]], 2.0, sd(), [0.1, 0.7]);
+  }
+  for (const E of EYES) {
+    const inward = -E.side;
+    if (S.brow === "curious") brow(g, E.x, E.y + BROW_Y + (E.side > 0 ? -5 : 1.5), E.s, inward, "neutral", sd, E.side > 0 ? 5 : -1.5);
+    else brow(g, E.x, E.y + BROW_Y, E.s, inward, S.brow, sd);
+  }
+  const x = MX, y = MY;
+  switch (S.mouth) {
+    case "line":
+      line(g, [[x - 12, y], [x + 2, y + 1], [x + 16, y - 4]], 3.2, sd(), [0.25, 0.4], { sharp: true });
+      line(g, [[x - 3, y + 7], [x + 6, y + 7]], 2.2, sd(), [0.3, 0.3]);
+      break;
+    case "hmm": // pursed to one side, a tuck in that cheek
+      line(g, [[x - 6, y + 1], [x + 6, y], [x + 13, y - 3]], 3.1, sd(), [0.25, 0.3], { sharp: true });
+      line(g, [[x + 16, y - 6], [x + 17, y + 0.5]], 2.0, sd(), [0.4, 0.4]);
+      line(g, [[x + 0, y + 6.5], [x + 6, y + 6.5]], 2.0, sd(), [0.3, 0.3]);
+      break;
+    case "o": {
+      const P = hp([[x - 6, y - 4], [x + 5, y - 5], [x + 8, y + 4], [x + 1, y + 10], [x - 6, y + 5]], [4, 4, 5, 5, 4], sd(), 0.4);
+      fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+      clip(g, P, () => fill(g, blob(x + 1, y + 8, 5, 3.5, { seed: sd(), n: 30 }), C.tongue));
+      outline(g, P, { w: 3.2, seed: sd(), heavy: HEAVY, color: INK });
+      break;
+    }
+    case "small": scream(g, x, y + 3, 20, 18, sd); break;
+    case "scream": scream(g, x, y + 6, 32, 34, sd); break;
+    case "smile":
+      line(g, [[x - 14, y - 4], [x - 5, y + 3], [x + 6, y + 3], [x + 16, y - 5]], 3.2, sd(), [0.25, 0.3], { sharp: true, r: 6 });
+      line(g, [[x + 17, y - 8], [x + 19, y - 3]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    case "chatter": { // clenched, chattering teeth
+      const P = hp([[x - 13, y - 3], [x + 14, y - 4.5], [x + 15, y + 6], [x - 12, y + 7]], 3, sd(), 0.4);
+      shape(g, P, C.white, 3.2, sd());
+      const Z: Pt[] = [];
+      for (let i = 0; i <= 8; i++) Z.push([x - 11 + i * 3.1, y + 1.2 + (i % 2 ? 1.4 : -1.4)]);
+      stroke(g, Z, { w: 1.6, taper: [0.2, 0.2], tip: 0.3, jit: 0.2, seed: sd(), color: INK, smooth: false });
+      break;
+    }
+    case "down":
+      line(g, [[x - 11, y + 4], [x + 1, y - 1.5], [x + 13, y + 4.5]], 3.2, sd(), [0.3, 0.35], { sharp: true, r: 5 });
+      break;
+    case "gasp": { // a small dropped-open oval: the sharp intake of breath
+      const P = hp([[x - 5, y - 3], [x + 5, y - 4], [x + 7, y + 7], [x + 1, y + 13], [x - 5, y + 8]], [4, 4, 5, 5, 4], sd(), 0.4);
+      fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+      clip(g, P, () => fill(g, blob(x + 1, y + 11, 4.5, 3, { seed: sd(), n: 30 }), C.tongue));
+      outline(g, P, { w: 3.2, seed: sd(), heavy: HEAVY, color: INK });
+      break;
+    }
+    case "grin": { // laughing: a wide open D with top teeth and tongue
+      const P = hp([[x - 17, y - 5], [x + 18, y - 6], [x + 12, y + 9], [x + 1, y + 15], [x - 11, y + 9]], [5, 5, 8, 8, 8], sd(), 0.6);
+      fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+      clip(g, P, () => {
+        fill(g, blob(x + 1, y + 12, 9, 5, { seed: sd(), wob: 0.05, n: 40 }), C.tongue);
+        fill(g, hp([[x - 20, y - 9], [x + 21, y - 9], [x + 20, y - 0.5], [x - 19, y + 0.5]], 2, sd(), 0.5), C.white);
+      });
+      outline(g, P, { w: 3.6, seed: sd(), heavy: HEAVY, k: 0.5, color: INK });
+      for (const sx of [-1, 1]) line(g, [[x + sx * 20, y - 9], [x + sx * 22, y - 3]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    }
+    case "set": // determined: a short straight line, one corner pulled in
+      line(g, [[x - 9, y + 1], [x + 3, y + 1.5], [x + 11, y]], 3.4, sd(), [0.15, 0.2], { sharp: true });
+      line(g, [[x + 13, y - 2.5], [x + 13.5, y + 2.5]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    case "tight": // lips pressed together: a short flat line, the corners pulled down, a crease under the lip
+      line(g, [[x - 10, y + 3], [x - 4, y + 0.5], [x + 6, y + 0.5], [x + 12, y + 3.5]], 3.4, sd(), [0.2, 0.2], { sharp: true, r: 4 });
+      line(g, [[x - 2, y + 8], [x + 4, y + 8]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    case "forced": // a thin, too-wide closed smile with strained corners
+      line(g, [[x - 11, y - 0.5], [x - 4, y + 2], [x + 6, y + 2], [x + 12, y - 1]], 3.0, sd(), [0.2, 0.2], { sharp: true, r: 5 });
+      for (const sx of [-1, 1]) line(g, [[x + 1 + sx * 13.5, y - 3.5], [x + 1 + sx * 13, y + 1.5]], 1.9, sd(), [0.4, 0.4]);
+      line(g, [[x - 2, y + 8], [x + 4, y + 8]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    case "halfsmile": // one corner tucked up, the rest flat
+      line(g, [[x - 9, y + 1.5], [x + 3, y + 1.5], [x + 11, y - 2.5]], 3.2, sd(), [0.2, 0.3], { sharp: true, r: 4 });
+      line(g, [[x + 13.5, y - 5], [x + 14, y - 0.5]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    case "wobble": { // oh no: a wavy, slightly open grimace
+      const P: Pt[] = [];
+      for (let i = 0; i <= 8; i++) { const u = -1 + i / 4; P.push([x + u * 12, y + 2 - 2.5 * u * u + 1.8 * Math.sin(u * Math.PI * 2.4)]); }
+      line(g, P, 3.0, sd(), [0.25, 0.25]);
+      line(g, [[x - 3, y + 9], [x + 4, y + 9.5]], 2.0, sd(), [0.4, 0.4]);
+      break;
+    }
+  }
+}
+
+/** blink drawings: 0 open, 0.5 half, 1 shut */
+export const quantBlink = (b: number) => (b < 0.25 ? 0 : b < 0.75 ? 0.5 : 1);
+/** the face texture of an expression at a blink step, `res` px square (512 / 1024 / 2048) */
+export function faceTexture(e: ExprName, blink: number, skin: string, res: number, frame: number, id: FaceId = {}): THREE.Texture {
+  const b = quantBlink(blink), k = res / (2 * U);
+  const tex = canvasTexture(`wiFaceRetro|${e}|${b}|${skin}|${id.lashes ? 1 : 0}${id.freckles ? 1 : 0}`, res, res, k, frame, (g) => { g.translate(U, U); drawFace(g, e, b, skin, id); });
+  if (!tex.premultiplyAlpha) { tex.premultiplyAlpha = true; tex.needsUpdate = true; }
+  return tex;
+}
+/** automatic blinks: one every ~3-5 s, sometimes double, deterministic per seed */
+export function autoBlink(t: number, seed: number) {
+  const T = 3.3 + (seed % 7) * 0.23, d = 0.16;
+  const ph = (((t + (seed % 11) * 0.41) % T) + T) % T;
+  if (ph < d) return Math.sin((Math.PI * ph) / d);
+  if (seed % 3 === 0 && ph > 0.27 && ph < 0.27 + d) return Math.sin((Math.PI * (ph - 0.27)) / d);
+  return 0;
+}

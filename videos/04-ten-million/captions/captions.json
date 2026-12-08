@@ -1,0 +1,402 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 14
+  },
+  {
+   "text": "found ten",
+   "f0": 14,
+   "f1": 36
+  },
+  {
+   "text": "million dollars",
+   "f0": 36,
+   "f1": 45
+  },
+  {
+   "text": "and every cop",
+   "f0": 45,
+   "f1": 101
+  },
+  {
+   "text": "in the state",
+   "f0": 101,
+   "f1": 119
+  },
+  {
+   "text": "is looking",
+   "f0": 119,
+   "f1": 133
+  },
+  {
+   "text": "for it?",
+   "f0": 133,
+   "f1": 153
+  },
+  {
+   "text": "In your motel room,",
+   "f0": 153,
+   "f1": 183
+  },
+  {
+   "text": "it's over two",
+   "f0": 183,
+   "f1": 207
+  },
+  {
+   "text": "hundred pounds",
+   "f0": 207,
+   "f1": 228
+  },
+  {
+   "text": "of cash,",
+   "f0": 228,
+   "f1": 246
+  },
+  {
+   "text": "so first you",
+   "f0": 259,
+   "f1": 285
+  },
+  {
+   "text": "hide it in",
+   "f0": 285,
+   "f1": 303
+  },
+  {
+   "text": "four different places",
+   "f0": 303,
+   "f1": 349
+  },
+  {
+   "text": "From now on,",
+   "f0": 349,
+   "f1": 376
+  },
+  {
+   "text": "you have",
+   "f0": 376,
+   "f1": 392
+  },
+  {
+   "text": "to look broke,",
+   "f0": 392,
+   "f1": 413
+  },
+  {
+   "text": "so you wear",
+   "f0": 428,
+   "f1": 443
+  },
+  {
+   "text": "an old jacket,",
+   "f0": 443,
+   "f1": 474
+  },
+  {
+   "text": "and at",
+   "f0": 474,
+   "f1": 482
+  },
+  {
+   "text": "the gas station,",
+   "f0": 482,
+   "f1": 510
+  },
+  {
+   "text": "you pay",
+   "f0": 510,
+   "f1": 523
+  },
+  {
+   "text": "with just one",
+   "f0": 523,
+   "f1": 547
+  },
+  {
+   "text": "ten-dollar bill",
+   "f0": 547,
+   "f1": 570
+  },
+  {
+   "text": "from the bags",
+   "f0": 570,
+   "f1": 602
+  },
+  {
+   "text": "Then you get",
+   "f0": 602,
+   "f1": 622
+  },
+  {
+   "text": "a new passport",
+   "f0": 622,
+   "f1": 642
+  },
+  {
+   "text": "with a new",
+   "f0": 642,
+   "f1": 663
+  },
+  {
+   "text": "name and move",
+   "f0": 663,
+   "f1": 688
+  },
+  {
+   "text": "to a town",
+   "f0": 688,
+   "f1": 703
+  },
+  {
+   "text": "where nobody",
+   "f0": 703,
+   "f1": 723
+  },
+  {
+   "text": "knows you",
+   "f0": 723,
+   "f1": 744
+  },
+  {
+   "text": "You never take",
+   "f0": 744,
+   "f1": 766
+  },
+  {
+   "text": "the cash",
+   "f0": 766,
+   "f1": 778
+  },
+  {
+   "text": "to a bank,",
+   "f0": 778,
+   "f1": 795
+  },
+  {
+   "text": "because deposits over",
+   "f0": 795,
+   "f1": 829
+  },
+  {
+   "text": "ten thousand",
+   "f0": 829,
+   "f1": 847
+  },
+  {
+   "text": "dollars get reported",
+   "f0": 847,
+   "f1": 877
+  },
+  {
+   "text": "You don't buy",
+   "f0": 877,
+   "f1": 905
+  },
+  {
+   "text": "a sports car,",
+   "f0": 905,
+   "f1": 934
+  },
+  {
+   "text": "you don't",
+   "f0": 934,
+   "f1": 948
+  },
+  {
+   "text": "post online,",
+   "f0": 948,
+   "f1": 976
+  },
+  {
+   "text": "and you don't",
+   "f0": 976,
+   "f1": 993
+  },
+  {
+   "text": "tell anyone,",
+   "f0": 993,
+   "f1": 1029
+  },
+  {
+   "text": "not even",
+   "f0": 1029,
+   "f1": 1039
+  },
+  {
+   "text": "your mom",
+   "f0": 1039,
+   "f1": 1063
+  },
+  {
+   "text": "Then you buy",
+   "f0": 1063,
+   "f1": 1082
+  },
+  {
+   "text": "a small",
+   "f0": 1082,
+   "f1": 1095
+  },
+  {
+   "text": "car wash,",
+   "f0": 1095,
+   "f1": 1113
+  },
+  {
+   "text": "so the cash",
+   "f0": 1113,
+   "f1": 1135
+  },
+  {
+   "text": "can slowly",
+   "f0": 1135,
+   "f1": 1152
+  },
+  {
+   "text": "hide inside real",
+   "f0": 1152,
+   "f1": 1185
+  },
+  {
+   "text": "customers' money",
+   "f0": 1185,
+   "f1": 1218
+  },
+  {
+   "text": "Two years later,",
+   "f0": 1218,
+   "f1": 1240
+  },
+  {
+   "text": "the money",
+   "f0": 1240,
+   "f1": 1252
+  },
+  {
+   "text": "looks clean,",
+   "f0": 1252,
+   "f1": 1276
+  },
+  {
+   "text": "so you book",
+   "f0": 1276,
+   "f1": 1299
+  },
+  {
+   "text": "a flight",
+   "f0": 1299,
+   "f1": 1309
+  },
+  {
+   "text": "to a beach",
+   "f0": 1309,
+   "f1": 1335
+  },
+  {
+   "text": "At the airport,",
+   "f0": 1335,
+   "f1": 1358
+  },
+  {
+   "text": "a camera scans",
+   "f0": 1358,
+   "f1": 1384
+  },
+  {
+   "text": "your face",
+   "f0": 1384,
+   "f1": 1411
+  },
+  {
+   "text": "and an officer",
+   "f0": 1411,
+   "f1": 1434
+  },
+  {
+   "text": "asks you",
+   "f0": 1434,
+   "f1": 1453
+  },
+  {
+   "text": "to step aside",
+   "f0": 1453,
+   "f1": 1485
+  },
+  {
+   "text": "Because the bank",
+   "f0": 1485,
+   "f1": 1506
+  },
+  {
+   "text": "had the number",
+   "f0": 1506,
+   "f1": 1521
+  },
+  {
+   "text": "of every bill",
+   "f0": 1521,
+   "f1": 1549
+  },
+  {
+   "text": "in that truck,",
+   "f0": 1549,
+   "f1": 1579
+  },
+  {
+   "text": "and when",
+   "f0": 1579,
+   "f1": 1586
+  },
+  {
+   "text": "the gas station",
+   "f0": 1586,
+   "f1": 1606
+  },
+  {
+   "text": "took your ten",
+   "f0": 1606,
+   "f1": 1624
+  },
+  {
+   "text": "to the bank,",
+   "f0": 1624,
+   "f1": 1652
+  },
+  {
+   "text": "the police checked",
+   "f0": 1652,
+   "f1": 1674
+  },
+  {
+   "text": "its camera",
+   "f0": 1674,
+   "f1": 1692
+  },
+  {
+   "text": "and saw your face",
+   "f0": 1692,
+   "f1": 1747
+  },
+  {
+   "text": "Ten million dollars",
+   "f0": 1747,
+   "f1": 1801
+  },
+  {
+   "text": "and you got caught",
+   "f0": 1801,
+   "f1": 1822
+  },
+  {
+   "text": "over ten dollars of gas",
+   "f0": 1822,
+   "f1": 1873
+  }
+ ]
+}

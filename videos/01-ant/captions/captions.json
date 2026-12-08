@@ -1,0 +1,352 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 15
+  },
+  {
+   "text": "were the size",
+   "f0": 15,
+   "f1": 33
+  },
+  {
+   "text": "of an ant?",
+   "f0": 33,
+   "f1": 72
+  },
+  {
+   "text": "At just five",
+   "f0": 85,
+   "f1": 106
+  },
+  {
+   "text": "millimeters tall,",
+   "f0": 106,
+   "f1": 141
+  },
+  {
+   "text": "walking a hundred",
+   "f0": 141,
+   "f1": 164
+  },
+  {
+   "text": "meters would",
+   "f0": 164,
+   "f1": 186
+  },
+  {
+   "text": "take you about",
+   "f0": 186,
+   "f1": 202
+  },
+  {
+   "text": "seven hours,",
+   "f0": 202,
+   "f1": 233
+  },
+  {
+   "text": "and if you scream",
+   "f0": 246,
+   "f1": 260
+  },
+  {
+   "text": "for help,",
+   "f0": 260,
+   "f1": 285
+  },
+  {
+   "text": "nobody hears you,",
+   "f0": 285,
+   "f1": 319
+  },
+  {
+   "text": "because your voice",
+   "f0": 319,
+   "f1": 336
+  },
+  {
+   "text": "is now so high",
+   "f0": 336,
+   "f1": 375
+  },
+  {
+   "text": "it sounds like",
+   "f0": 375,
+   "f1": 390
+  },
+  {
+   "text": "a dog whistle",
+   "f0": 390,
+   "f1": 410
+  },
+  {
+   "text": "Then it starts",
+   "f0": 423,
+   "f1": 442
+  },
+  {
+   "text": "to rain,",
+   "f0": 442,
+   "f1": 466
+  },
+  {
+   "text": "and every raindrop",
+   "f0": 466,
+   "f1": 497
+  },
+  {
+   "text": "is heavier",
+   "f0": 497,
+   "f1": 513
+  },
+  {
+   "text": "than you are,",
+   "f0": 513,
+   "f1": 546
+  },
+  {
+   "text": "so each one",
+   "f0": 546,
+   "f1": 564
+  },
+  {
+   "text": "hits you like",
+   "f0": 564,
+   "f1": 583
+  },
+  {
+   "text": "a bathtub of water",
+   "f0": 583,
+   "f1": 615
+  },
+  {
+   "text": "falling from the sky",
+   "f0": 615,
+   "f1": 648
+  },
+  {
+   "text": "Thirsty?",
+   "f0": 661,
+   "f1": 683
+  },
+  {
+   "text": "One drop of dew",
+   "f0": 683,
+   "f1": 706
+  },
+  {
+   "text": "holds more water",
+   "f0": 706,
+   "f1": 732
+  },
+  {
+   "text": "than you need",
+   "f0": 732,
+   "f1": 753
+  },
+  {
+   "text": "for a whole day,",
+   "f0": 753,
+   "f1": 782
+  },
+  {
+   "text": "but be careful,",
+   "f0": 782,
+   "f1": 815
+  },
+  {
+   "text": "because at this size",
+   "f0": 815,
+   "f1": 848
+  },
+  {
+   "text": "water sticks to you",
+   "f0": 848,
+   "f1": 880
+  },
+  {
+   "text": "like glue,",
+   "f0": 880,
+   "f1": 907
+  },
+  {
+   "text": "and if you fall in,",
+   "f0": 907,
+   "f1": 938
+  },
+  {
+   "text": "you can't get out",
+   "f0": 938,
+   "f1": 970
+  },
+  {
+   "text": "Then something",
+   "f0": 970,
+   "f1": 995
+  },
+  {
+   "text": "crawls out",
+   "f0": 995,
+   "f1": 1014
+  },
+  {
+   "text": "from under a rock",
+   "f0": 1014,
+   "f1": 1047
+  },
+  {
+   "text": "It has thirty legs,",
+   "f0": 1047,
+   "f1": 1089
+  },
+  {
+   "text": "it's as long",
+   "f0": 1089,
+   "f1": 1105
+  },
+  {
+   "text": "as a bus,",
+   "f0": 1105,
+   "f1": 1135
+  },
+  {
+   "text": "and at your size",
+   "f0": 1135,
+   "f1": 1165
+  },
+  {
+   "text": "it runs like a car",
+   "f0": 1165,
+   "f1": 1194
+  },
+  {
+   "text": "doing five hundred",
+   "f0": 1194,
+   "f1": 1216
+  },
+  {
+   "text": "kilometers an hour",
+   "f0": 1216,
+   "f1": 1266
+  },
+  {
+   "text": "It's a centipede,",
+   "f0": 1266,
+   "f1": 1294
+  },
+  {
+   "text": "and it hunts things",
+   "f0": 1294,
+   "f1": 1318
+  },
+  {
+   "text": "exactly your size,",
+   "f0": 1318,
+   "f1": 1366
+  },
+  {
+   "text": "so you hide",
+   "f0": 1366,
+   "f1": 1383
+  },
+  {
+   "text": "under a stone",
+   "f0": 1383,
+   "f1": 1403
+  },
+  {
+   "text": "until it's gone",
+   "f0": 1403,
+   "f1": 1434
+  },
+  {
+   "text": "But when the sun",
+   "f0": 1434,
+   "f1": 1451
+  },
+  {
+   "text": "goes down,",
+   "f0": 1451,
+   "f1": 1475
+  },
+  {
+   "text": "the real danger",
+   "f0": 1475,
+   "f1": 1495
+  },
+  {
+   "text": "starts,",
+   "f0": 1495,
+   "f1": 1511
+  },
+  {
+   "text": "because tiny bodies",
+   "f0": 1523,
+   "f1": 1548
+  },
+  {
+   "text": "lose heat",
+   "f0": 1548,
+   "f1": 1570
+  },
+  {
+   "text": "super fast",
+   "f0": 1570,
+   "f1": 1596
+  },
+  {
+   "text": "To stay warm,",
+   "f0": 1596,
+   "f1": 1638
+  },
+  {
+   "text": "you'd have to eat",
+   "f0": 1638,
+   "f1": 1655
+  },
+  {
+   "text": "your own weight",
+   "f0": 1655,
+   "f1": 1677
+  },
+  {
+   "text": "in food",
+   "f0": 1677,
+   "f1": 1692
+  },
+  {
+   "text": "every couple",
+   "f0": 1692,
+   "f1": 1716
+  },
+  {
+   "text": "of hours,",
+   "f0": 1716,
+   "f1": 1730
+  },
+  {
+   "text": "all night long,",
+   "f0": 1730,
+   "f1": 1767
+  },
+  {
+   "text": "while the ants",
+   "f0": 1767,
+   "f1": 1781
+  },
+  {
+   "text": "just slow down",
+   "f0": 1781,
+   "f1": 1812
+  },
+  {
+   "text": "and wait for the sun",
+   "f0": 1812,
+   "f1": 1845
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 1,
+   "f1": 19
+  },
+  {
+   "text": "woke up invisible",
+   "f0": 19,
+   "f1": 64
+  },
+  {
+   "text": "for one day?",
+   "f0": 64,
+   "f1": 99
+  },
+  {
+   "text": "No tickets,",
+   "f0": 99,
+   "f1": 111
+  },
+  {
+   "text": "no locks,",
+   "f0": 124,
+   "f1": 147
+  },
+  {
+   "text": "and nobody",
+   "f0": 147,
+   "f1": 163
+  },
+  {
+   "text": "can stop you",
+   "f0": 163,
+   "f1": 195
+  },
+  {
+   "text": "So first,",
+   "f0": 195,
+   "f1": 220
+  },
+  {
+   "text": "you go to",
+   "f0": 220,
+   "f1": 230
+  },
+  {
+   "text": "the NBA Finals",
+   "f0": 230,
+   "f1": 259
+  },
+  {
+   "text": "You walk right",
+   "f0": 274,
+   "f1": 291
+  },
+  {
+   "text": "past security",
+   "f0": 291,
+   "f1": 309
+  },
+  {
+   "text": "and sit courtside,",
+   "f0": 309,
+   "f1": 351
+  },
+  {
+   "text": "close enough",
+   "f0": 351,
+   "f1": 366
+  },
+  {
+   "text": "to high-five",
+   "f0": 366,
+   "f1": 387
+  },
+  {
+   "text": "the stars",
+   "f0": 387,
+   "f1": 402
+  },
+  {
+   "text": "Two seats",
+   "f0": 418,
+   "f1": 427
+  },
+  {
+   "text": "like this",
+   "f0": 427,
+   "f1": 441
+  },
+  {
+   "text": "just sold",
+   "f0": 441,
+   "f1": 457
+  },
+  {
+   "text": "for almost",
+   "f0": 457,
+   "f1": 470
+  },
+  {
+   "text": "two hundred",
+   "f0": 470,
+   "f1": 491
+  },
+  {
+   "text": "eighty thousand",
+   "f0": 491,
+   "f1": 512
+  },
+  {
+   "text": "dollars",
+   "f0": 512,
+   "f1": 524
+  },
+  {
+   "text": "You paid",
+   "f0": 543,
+   "f1": 556
+  },
+  {
+   "text": "nothing",
+   "f0": 556,
+   "f1": 568
+  },
+  {
+   "text": "Next, a store",
+   "f0": 592,
+   "f1": 612
+  },
+  {
+   "text": "You open",
+   "f0": 624,
+   "f1": 631
+  },
+  {
+   "text": "the cash register",
+   "f0": 631,
+   "f1": 652
+  },
+  {
+   "text": "and grab",
+   "f0": 652,
+   "f1": 669
+  },
+  {
+   "text": "a pile of money",
+   "f0": 669,
+   "f1": 708
+  },
+  {
+   "text": "But money",
+   "f0": 708,
+   "f1": 721
+  },
+  {
+   "text": "isn't invisible",
+   "f0": 721,
+   "f1": 747
+  },
+  {
+   "text": "Every camera",
+   "f0": 760,
+   "f1": 776
+  },
+  {
+   "text": "in the store",
+   "f0": 776,
+   "f1": 795
+  },
+  {
+   "text": "films a stack",
+   "f0": 795,
+   "f1": 819
+  },
+  {
+   "text": "of cash",
+   "f0": 819,
+   "f1": 832
+  },
+  {
+   "text": "floating down",
+   "f0": 832,
+   "f1": 858
+  },
+  {
+   "text": "the aisle",
+   "f0": 858,
+   "f1": 868
+  },
+  {
+   "text": "by itself",
+   "f0": 868,
+   "f1": 883
+  },
+  {
+   "text": "So you run",
+   "f0": 903,
+   "f1": 925
+  },
+  {
+   "text": "Then",
+   "f0": 925,
+   "f1": 943
+  },
+  {
+   "text": "the big one:",
+   "f0": 943,
+   "f1": 978
+  },
+  {
+   "text": "Area 51",
+   "f0": 978,
+   "f1": 1004
+  },
+  {
+   "text": "You slip past",
+   "f0": 1020,
+   "f1": 1039
+  },
+  {
+   "text": "guard after guard,",
+   "f0": 1039,
+   "f1": 1082
+  },
+  {
+   "text": "deeper",
+   "f0": 1082,
+   "f1": 1091
+  },
+  {
+   "text": "and deeper",
+   "f0": 1091,
+   "f1": 1111
+  },
+  {
+   "text": "underground",
+   "f0": 1111,
+   "f1": 1122
+  },
+  {
+   "text": "The last door",
+   "f0": 1144,
+   "f1": 1158
+  },
+  {
+   "text": "opens",
+   "f0": 1158,
+   "f1": 1168
+  },
+  {
+   "text": "and inside,",
+   "f0": 1168,
+   "f1": 1206
+  },
+  {
+   "text": "a room",
+   "f0": 1206,
+   "f1": 1218
+  },
+  {
+   "text": "full of aliens",
+   "f0": 1218,
+   "f1": 1248
+  },
+  {
+   "text": "They all turn",
+   "f0": 1264,
+   "f1": 1282
+  },
+  {
+   "text": "and look",
+   "f0": 1282,
+   "f1": 1294
+  },
+  {
+   "text": "straight at you",
+   "f0": 1294,
+   "f1": 1326
+  },
+  {
+   "text": "Turns out,",
+   "f0": 1326,
+   "f1": 1340
+  },
+  {
+   "text": "they don't",
+   "f0": 1340,
+   "f1": 1357
+  },
+  {
+   "text": "see light",
+   "f0": 1357,
+   "f1": 1385
+  },
+  {
+   "text": "They see heat",
+   "f0": 1385,
+   "f1": 1419
+  },
+  {
+   "text": "And to them,",
+   "f0": 1419,
+   "f1": 1440
+  },
+  {
+   "text": "you're glowing",
+   "f0": 1440,
+   "f1": 1456
+  },
+  {
+   "text": "like a light bulb",
+   "f0": 1456,
+   "f1": 1487
+  },
+  {
+   "text": "So you run",
+   "f0": 1500,
+   "f1": 1520
+  },
+  {
+   "text": "again",
+   "f0": 1520,
+   "f1": 1528
+  },
+  {
+   "text": "Finally,",
+   "f0": 1540,
+   "f1": 1558
+  },
+  {
+   "text": "you sneak into",
+   "f0": 1558,
+   "f1": 1580
+  },
+  {
+   "text": "your girlfriend's",
+   "f0": 1580,
+   "f1": 1600
+  },
+  {
+   "text": "apartment",
+   "f0": 1600,
+   "f1": 1606
+  },
+  {
+   "text": "to surprise her",
+   "f0": 1606,
+   "f1": 1643
+  },
+  {
+   "text": "She's on",
+   "f0": 1643,
+   "f1": 1651
+  },
+  {
+   "text": "the phone,",
+   "f0": 1651,
+   "f1": 1662
+  },
+  {
+   "text": "whispering",
+   "f0": 1662,
+   "f1": 1677
+  },
+  {
+   "text": "Don't worry",
+   "f0": 1690,
+   "f1": 1714
+  },
+  {
+   "text": "he'll never",
+   "f0": 1714,
+   "f1": 1726
+  },
+  {
+   "text": "find out",
+   "f0": 1726,
+   "f1": 1745
+  }
+ ]
+}

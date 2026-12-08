@@ -1,0 +1,839 @@
+{
+"words": [
+{
+"w": "What",
+"start": 0.0,
+"end": 0.18
+},
+{
+"w": "if",
+"start": 0.18,
+"end": 0.34
+},
+{
+"w": "you",
+"start": 0.34,
+"end": 0.5
+},
+{
+"w": "were",
+"start": 0.5,
+"end": 0.62
+},
+{
+"w": "invisible?",
+"start": 0.62,
+"end": 0.96
+},
+{
+"w": "No",
+"start": 1.64,
+"end": 1.72
+},
+{
+"w": "tickets,",
+"start": 1.72,
+"end": 1.96
+},
+{
+"w": "no",
+"start": 2.46,
+"end": 2.58
+},
+{
+"w": "locks,",
+"start": 2.58,
+"end": 2.88
+},
+{
+"w": "and",
+"start": 3.24,
+"end": 3.3
+},
+{
+"w": "nobody",
+"start": 3.3,
+"end": 3.76
+},
+{
+"w": "can",
+"start": 3.76,
+"end": 4.02
+},
+{
+"w": "stop",
+"start": 4.02,
+"end": 4.3
+},
+{
+"w": "you.",
+"start": 4.3,
+"end": 4.54
+},
+{
+"w": "So",
+"start": 4.84,
+"end": 4.96
+},
+{
+"w": "first,",
+"start": 4.96,
+"end": 5.28
+},
+{
+"w": "you",
+"start": 5.66,
+"end": 5.74
+},
+{
+"w": "go",
+"start": 5.74,
+"end": 5.9
+},
+{
+"w": "to",
+"start": 5.9,
+"end": 6.0
+},
+{
+"w": "the",
+"start": 6.0,
+"end": 6.1
+},
+{
+"w": "NBA",
+"start": 6.1,
+"end": 6.3
+},
+{
+"w": "Finals.",
+"start": 6.3,
+"end": 6.9
+},
+{
+"w": "You",
+"start": 7.46,
+"end": 7.52
+},
+{
+"w": "walk",
+"start": 7.52,
+"end": 7.7
+},
+{
+"w": "right",
+"start": 7.7,
+"end": 8.02
+},
+{
+"w": "past",
+"start": 8.02,
+"end": 8.26
+},
+{
+"w": "security",
+"start": 8.26,
+"end": 8.62
+},
+{
+"w": "and",
+"start": 8.62,
+"end": 8.98
+},
+{
+"w": "sit",
+"start": 8.98,
+"end": 9.2
+},
+{
+"w": "courtside,",
+"start": 9.2,
+"end": 9.88
+},
+{
+"w": "close",
+"start": 10.04,
+"end": 10.28
+},
+{
+"w": "enough",
+"start": 10.28,
+"end": 10.54
+},
+{
+"w": "to",
+"start": 10.54,
+"end": 10.74
+},
+{
+"w": "high-five",
+"start": 10.74,
+"end": 11.24
+},
+{
+"w": "the",
+"start": 11.24,
+"end": 11.42
+},
+{
+"w": "stars.",
+"start": 11.42,
+"end": 11.66
+},
+{
+"w": "Two",
+"start": 12.28,
+"end": 12.34
+},
+{
+"w": "seats",
+"start": 12.34,
+"end": 12.56
+},
+{
+"w": "like",
+"start": 12.56,
+"end": 12.8
+},
+{
+"w": "this",
+"start": 12.8,
+"end": 13.04
+},
+{
+"w": "just",
+"start": 13.04,
+"end": 13.34
+},
+{
+"w": "sold",
+"start": 13.34,
+"end": 13.58
+},
+{
+"w": "for",
+"start": 13.58,
+"end": 13.76
+},
+{
+"w": "almost",
+"start": 13.76,
+"end": 14.0
+},
+{
+"w": "two",
+"start": 14.0,
+"end": 14.348
+},
+{
+"w": "hundred",
+"start": 14.348,
+"end": 14.696
+},
+{
+"w": "eighty",
+"start": 14.696,
+"end": 15.044
+},
+{
+"w": "thousand",
+"start": 15.044,
+"end": 15.392
+},
+{
+"w": "dollars.",
+"start": 15.392,
+"end": 15.74
+},
+{
+"w": "You",
+"start": 16.42,
+"end": 16.62
+},
+{
+"w": "paid",
+"start": 16.62,
+"end": 16.86
+},
+{
+"w": "nothing.",
+"start": 16.86,
+"end": 17.2
+},
+{
+"w": "Next,",
+"start": 18.08,
+"end": 18.08
+},
+{
+"w": "a",
+"start": 18.26,
+"end": 18.38
+},
+{
+"w": "store.",
+"start": 18.38,
+"end": 18.66
+},
+{
+"w": "You",
+"start": 19.12,
+"end": 19.16
+},
+{
+"w": "open",
+"start": 19.16,
+"end": 19.38
+},
+{
+"w": "the",
+"start": 19.38,
+"end": 19.54
+},
+{
+"w": "cash",
+"start": 19.54,
+"end": 19.68
+},
+{
+"w": "register",
+"start": 19.68,
+"end": 20.08
+},
+{
+"w": "and",
+"start": 20.08,
+"end": 20.4
+},
+{
+"w": "grab",
+"start": 20.4,
+"end": 20.64
+},
+{
+"w": "a",
+"start": 20.64,
+"end": 20.78
+},
+{
+"w": "pile",
+"start": 20.78,
+"end": 21.08
+},
+{
+"w": "of",
+"start": 21.08,
+"end": 21.36
+},
+{
+"w": "money.",
+"start": 21.36,
+"end": 21.62
+},
+{
+"w": "But",
+"start": 21.94,
+"end": 22.16
+},
+{
+"w": "money",
+"start": 22.16,
+"end": 22.38
+},
+{
+"w": "isn't",
+"start": 22.38,
+"end": 22.86
+},
+{
+"w": "invisible.",
+"start": 22.86,
+"end": 23.16
+},
+{
+"w": "Every",
+"start": 23.68,
+"end": 23.88
+},
+{
+"w": "camera",
+"start": 23.88,
+"end": 24.2
+},
+{
+"w": "in",
+"start": 24.2,
+"end": 24.44
+},
+{
+"w": "the",
+"start": 24.44,
+"end": 24.52
+},
+{
+"w": "store",
+"start": 24.52,
+"end": 24.82
+},
+{
+"w": "films",
+"start": 24.82,
+"end": 25.18
+},
+{
+"w": "a",
+"start": 25.18,
+"end": 25.42
+},
+{
+"w": "stack",
+"start": 25.42,
+"end": 25.62
+},
+{
+"w": "of",
+"start": 25.62,
+"end": 25.82
+},
+{
+"w": "cash",
+"start": 25.82,
+"end": 26.08
+},
+{
+"w": "floating",
+"start": 26.08,
+"end": 26.52
+},
+{
+"w": "down",
+"start": 26.52,
+"end": 26.94
+},
+{
+"w": "the",
+"start": 26.94,
+"end": 27.04
+},
+{
+"w": "aisle",
+"start": 27.04,
+"end": 27.28
+},
+{
+"w": "by",
+"start": 27.28,
+"end": 27.54
+},
+{
+"w": "itself.",
+"start": 27.54,
+"end": 27.7
+},
+{
+"w": "So",
+"start": 28.42,
+"end": 28.58
+},
+{
+"w": "you",
+"start": 28.58,
+"end": 28.9
+},
+{
+"w": "run.",
+"start": 28.9,
+"end": 29.16
+},
+{
+"w": "Then",
+"start": 29.16,
+"end": 29.78
+},
+{
+"w": "the",
+"start": 29.78,
+"end": 30.18
+},
+{
+"w": "big",
+"start": 30.18,
+"end": 30.46
+},
+{
+"w": "one:",
+"start": 30.46,
+"end": 30.68
+},
+{
+"w": "Area",
+"start": 30.92,
+"end": 31.06
+},
+{
+"w": "51.",
+"start": 31.06,
+"end": 31.72
+},
+{
+"w": "You",
+"start": 32.32,
+"end": 32.38
+},
+{
+"w": "slip",
+"start": 32.38,
+"end": 32.64
+},
+{
+"w": "past",
+"start": 32.64,
+"end": 32.96
+},
+{
+"w": "guard",
+"start": 32.96,
+"end": 33.26
+},
+{
+"w": "after",
+"start": 33.26,
+"end": 33.64
+},
+{
+"w": "guard,",
+"start": 33.64,
+"end": 34.1
+},
+{
+"w": "deeper",
+"start": 34.4,
+"end": 34.7
+},
+{
+"w": "and",
+"start": 34.7,
+"end": 35.02
+},
+{
+"w": "deeper",
+"start": 35.02,
+"end": 35.38
+},
+{
+"w": "underground.",
+"start": 35.38,
+"end": 35.68
+},
+{
+"w": "The",
+"start": 36.46,
+"end": 36.48
+},
+{
+"w": "last",
+"start": 36.48,
+"end": 36.68
+},
+{
+"w": "door",
+"start": 36.68,
+"end": 36.92
+},
+{
+"w": "opens...",
+"start": 36.92,
+"end": 37.26
+},
+{
+"w": "and",
+"start": 37.26,
+"end": 37.78
+},
+{
+"w": "inside,",
+"start": 37.78,
+"end": 38.24
+},
+{
+"w": "a",
+"start": 38.52,
+"end": 38.64
+},
+{
+"w": "room",
+"start": 38.64,
+"end": 38.92
+},
+{
+"w": "full",
+"start": 38.92,
+"end": 39.38
+},
+{
+"w": "of",
+"start": 39.38,
+"end": 39.54
+},
+{
+"w": "aliens.",
+"start": 39.54,
+"end": 39.86
+},
+{
+"w": "They",
+"start": 40.46,
+"end": 40.56
+},
+{
+"w": "all",
+"start": 40.56,
+"end": 40.78
+},
+{
+"w": "turn",
+"start": 40.78,
+"end": 41.08
+},
+{
+"w": "and",
+"start": 41.08,
+"end": 41.3
+},
+{
+"w": "look",
+"start": 41.3,
+"end": 41.46
+},
+{
+"w": "straight",
+"start": 41.46,
+"end": 41.84
+},
+{
+"w": "at",
+"start": 41.84,
+"end": 42.14
+},
+{
+"w": "you.",
+"start": 42.14,
+"end": 42.36
+},
+{
+"w": "Turns",
+"start": 42.54,
+"end": 42.68
+},
+{
+"w": "out,",
+"start": 42.68,
+"end": 43.0
+},
+{
+"w": "they",
+"start": 43.0,
+"end": 43.4
+},
+{
+"w": "don't",
+"start": 43.4,
+"end": 43.58
+},
+{
+"w": "see",
+"start": 43.58,
+"end": 43.78
+},
+{
+"w": "light.",
+"start": 43.78,
+"end": 44.06
+},
+{
+"w": "They",
+"start": 44.5,
+"end": 44.6
+},
+{
+"w": "see",
+"start": 44.6,
+"end": 44.82
+},
+{
+"w": "heat.",
+"start": 44.82,
+"end": 45.22
+},
+{
+"w": "And",
+"start": 45.64,
+"end": 45.7
+},
+{
+"w": "to",
+"start": 45.7,
+"end": 45.88
+},
+{
+"w": "them,",
+"start": 45.88,
+"end": 46.08
+},
+{
+"w": "you're",
+"start": 46.34,
+"end": 46.62
+},
+{
+"w": "glowing",
+"start": 46.62,
+"end": 46.88
+},
+{
+"w": "like",
+"start": 46.88,
+"end": 47.26
+},
+{
+"w": "a",
+"start": 47.26,
+"end": 47.36
+},
+{
+"w": "light",
+"start": 47.36,
+"end": 47.62
+},
+{
+"w": "bulb.",
+"start": 47.62,
+"end": 47.84
+},
+{
+"w": "So",
+"start": 48.32,
+"end": 48.5
+},
+{
+"w": "you",
+"start": 48.5,
+"end": 48.82
+},
+{
+"w": "run",
+"start": 48.82,
+"end": 49.0
+},
+{
+"w": "again.",
+"start": 49.0,
+"end": 49.2
+},
+{
+"w": "Finally,",
+"start": 49.68,
+"end": 50.04
+},
+{
+"w": "you",
+"start": 50.28,
+"end": 50.48
+},
+{
+"w": "sneak",
+"start": 50.48,
+"end": 50.7
+},
+{
+"w": "into",
+"start": 50.7,
+"end": 51.0
+},
+{
+"w": "your",
+"start": 51.0,
+"end": 51.16
+},
+{
+"w": "girlfriend's",
+"start": 51.16,
+"end": 51.68
+},
+{
+"w": "apartment",
+"start": 51.68,
+"end": 51.88
+},
+{
+"w": "to",
+"start": 51.88,
+"end": 52.24
+},
+{
+"w": "surprise",
+"start": 52.24,
+"end": 52.52
+},
+{
+"w": "her.",
+"start": 52.52,
+"end": 52.82
+},
+{
+"w": "She's",
+"start": 53.1,
+"end": 53.28
+},
+{
+"w": "on",
+"start": 53.28,
+"end": 53.38
+},
+{
+"w": "the",
+"start": 53.38,
+"end": 53.5
+},
+{
+"w": "phone,",
+"start": 53.5,
+"end": 53.74
+},
+{
+"w": "whispering.",
+"start": 53.74,
+"end": 54.16
+},
+{
+"w": "Don't",
+"start": 54.68,
+"end": 54.88
+},
+{
+"w": "worry...",
+"start": 54.88,
+"end": 55.12
+},
+{
+"w": "he'll",
+"start": 55.46,
+"end": 55.54
+},
+{
+"w": "never",
+"start": 55.54,
+"end": 55.88
+},
+{
+"w": "find",
+"start": 55.88,
+"end": 56.2
+},
+{
+"w": "out.",
+"start": 56.2,
+"end": 56.42
+}
+]
+}

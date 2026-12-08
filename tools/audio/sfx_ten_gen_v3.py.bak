@@ -1,0 +1,302 @@
+# Sound generators for What If 04 "Ten Million" (the asset machinery is a copy of sfx_last_gen.py, which stays untouched;
+# sfx_last_gen.py and sfx_ant2_gen.py are imported read-only for their synth helpers). REAL recorded-sounding sounds:
+# assets/sfx_ten (ElevenLabs Sound Effects v3 generated for this video: morning city traffic, police sirens, a tyre
+# screech, the armored truck hitting the pothole, cash bags thudding, a diner, a car wash, an airport hall, a razor, a
+# car passing, handcuffs, a coffee cup dropped, a motel room; copies of Generations / Glitch History ElevenLabs sounds:
+# glasses folding, paper rustle, phone vibrating, drawers, a museum crowd murmur; Kenney CC0 foley), falling back to
+# assets/sfx_last and assets/sfx_inv (room tone, birds, wind, banknotes, cash register, Kenney steps / cloth / clicks).
+# Own numpy synthesis for what no recording covers (scanner / alarm beeps, UI blips and chimes, a till bell, the police
+# light hum, monitor hum, floorboard creaks, the vent grille, curtain rings, chair casters, grunts, a tension tick ...).
+import os
+import shutil
+import subprocess
+import numpy as np
+from dsp_ant2 import SR, TAU, ns, tt, lp, hp, bp, peq, colored, smooth_noise, fades, phase, pan, st, widen, place
+import sfx_ant2_gen as G0
+from sfx_ant2_gen import pan_t, addm, texture, grain, ring, cloth, turn_air, low_hit, tick, formant_voice
+from sfx_last_gen import scan_beep, swish, gasp_h, exhale, ceramic, fluoro_hum, monitor_hum, clock_ticks, relay_tick,     phone_tick, ui_pop, tin_scrape, paper_flutter, power_die, servo_whirr
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSET_DIRS = [os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", d) for d in ("sfx_ten", "sfx_last", "sfx_inv")]
+ASSET_DIR = ASSET_DIRS[0]
+FFMPEG = shutil.which("ffmpeg") or os.path.join("G:" + os.sep, "Generations", "tools", "bin", "ffmpeg.exe")
+
+# ================================================================ assets
+_A = {}
+
+
+def asset(name):
+    """decode assets/sfx_ten (else sfx_last, sfx_inv)/<name>.(mp3|ogg|wav) -> stereo float at SR (cached)"""
+    if name not in _A:
+        p = next((os.path.join(d, name + e) for d in ASSET_DIRS for e in (".mp3", ".ogg", ".wav") if os.path.exists(os.path.join(d, name + e))), None)
+        if p is None:
+            raise FileNotFoundError(name)
+        r = subprocess.run([FFMPEG, "-v", "error", "-i", p, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True)
+        _A[name] = np.frombuffer(r.stdout, np.float32).reshape(-1, 2).T.astype(np.float64)
+    return _A[name]
+
+
+def resample(x, rate):
+    if rate == 1.0:
+        return x
+    n = int(x.shape[1] / rate)
+    pos = np.arange(n) * rate
+    i0 = np.floor(pos).astype(np.int64)
+    fr_ = pos - i0
+    i1 = np.minimum(i0 + 1, x.shape[1] - 1)
+    return x[:, i0] * (1 - fr_)[None, :] + x[:, i1] * fr_[None, :]
+
+
+def clip(name, a=0.0, b=None, rate=1.0, fin=0.004, fout=0.03):
+    """the slice [a, b) s of an asset (short fades), at playback speed `rate`"""
+    x = asset(name)
+    i0, i1 = ns(a), (x.shape[1] if b is None else min(x.shape[1], ns(b)))
+    return fades(resample(x[:, i0:i1].copy(), rate), fin, fout)
+
+
+def tame(x, above=8.0, ratio=4.0, win=0.08):
+    return G0.tame(x, above, ratio, win)
+
+
+def _seamless(x, xfade):
+    L = x.shape[1]
+    X = min(ns(xfade), L // 3)
+    u = np.linspace(0, 1, X)
+    z = x[:, :L - X].copy()
+    z[:, :X] = x[:, :X] * np.sqrt(u)[None, :] + x[:, L - X:] * np.sqrt(1 - u)[None, :]
+    return z
+
+
+_L = {}
+
+
+def loop(name, n, r, xfade=1.2, rate=1.0, start=None, a=0.0, b=None, tame_db=None):
+    """n samples of a seamless loop of the slice [a, b) s of an asset (tail cross-faded into the head); rate = playback
+    speed, scalar or per-sample curve (varispeed)"""
+    key = (name, a, b, xfade, tame_db)
+    if key not in _L:
+        x = asset(name)
+        x = x[:, ns(a):(x.shape[1] if b is None else ns(b))]
+        if tame_db is not None:
+            x = tame(x, tame_db)
+        _L[key] = _seamless(x, xfade)
+    z = _L[key]
+    Lz = z.shape[1]
+    s0 = float(r.integers(0, Lz)) if start is None else float(ns(start) % Lz)
+    if np.isscalar(rate) and rate == 1.0:
+        return z[:, (int(s0) + np.arange(n)) % Lz]
+    rt = np.broadcast_to(np.asarray(rate, float), (n,))
+    pos = s0 + np.concatenate([[0.0], np.cumsum(rt[:-1])])
+    i0 = np.floor(pos).astype(np.int64)
+    fr_ = pos - i0
+    return z[:, i0 % Lz] * (1 - fr_)[None, :] + z[:, (i0 + 1) % Lz] * fr_[None, :]
+
+
+def fit(x, n):
+    """pad / trim the last axis to n samples"""
+    x = np.asarray(x, float)
+    if x.shape[-1] >= n:
+        return x[..., :n]
+    return np.pad(x, [(0, 0)] * (x.ndim - 1) + [(0, n - x.shape[-1])])
+
+
+def onset(x, k=0.25):
+    """time (s) of the first sample above k x the peak"""
+    m = np.abs(st(x)).max(0)
+    return float(np.argmax(m >= k * m.max())) / SR
+
+
+def kenney(r, base, n_var, rate=None, k=None):
+    """one random variant of a Kenney one-shot (k_<base>_00i or k_<base>i), random small varispeed; -> (x, onset)"""
+    i = int(r.integers(0, n_var)) if k is None else k
+    for nm in (f"k_{base}_{i:03d}", f"k_{base}{i + 1}", f"k_{base}_{i + 1}", f"k_{base}"):
+        if any(os.path.exists(os.path.join(d, nm + ".ogg")) for d in ASSET_DIRS):
+            break
+    else:
+        raise FileNotFoundError(f"kenney {base} {i}")
+    x = resample(asset(nm), float(r.uniform(0.93, 1.07)) if rate is None else rate)
+    x = fades(x, 0.001, 0.02)
+    return x, onset(x)
+
+
+def kstep(r, surface="concrete", weight=1.0, rate=None):
+    """a REAL footstep (Kenney CC0 'Impact Sounds': concrete, wood, carpet, snow = gravel crunch); anchor = the heel"""
+    x, a = kenney(r, f"footstep_{surface}", 5, rate)
+    return x * weight, a
+
+
+
+# ================================================================ What If 04 "Ten Million": own synthesis
+def alarm_beep(r, n_beeps=2, f=880.0, gap=0.16, dur=0.12, g=1.0):
+    """passport control flags him: a low, hard two-tone error buzzer (square-ish, slightly detuned), n short beeps"""
+    out = np.zeros(ns(n_beeps * (dur + gap) + 0.15))
+    for k in range(n_beeps):
+        t = tt(dur)
+        y = np.sign(np.sin(TAU * f * t)) * 0.5 + 0.5 * np.sign(np.sin(TAU * f * 1.26 * t + 0.4))
+        y = lp(y, 5000, 2) * np.clip(t / 0.003, 0, 1) * np.clip((dur - t) / 0.008, 0, 1)
+        G0.put1(out, y, k * (dur + gap))
+    return fades(out * g, 0.0005, 0.02)
+
+
+def chime(r, notes=(1318.5, 1760.0), step=0.075, g=1.0):
+    """a soft app chime (booking confirmed): two round sine notes up, a little bell overtone"""
+    out = np.zeros(ns(step * len(notes) + 0.7))
+    for k, f in enumerate(notes):
+        t = tt(0.6)
+        y = (np.sin(TAU * f * t) + 0.18 * np.sin(TAU * 2.76 * f * t) * np.exp(-t / 0.05)) * np.exp(-t / 0.18) * np.clip(t / 0.003, 0, 1)
+        G0.put1(out, y * (1.0 if k else 0.8), k * step)
+    return fades(out * g, 0.001, 0.05)
+
+
+def alert_blip(r, g=1.0):
+    """a red warning pops on the bank monitor: a short descending double 'bdup' error blip"""
+    out = np.zeros(ns(0.4))
+    for k, (f, t0) in enumerate(((990.0, 0.0), (740.0, 0.09))):
+        t = tt(0.16)
+        y = (0.7 * np.sin(TAU * f * t) + 0.3 * np.sign(np.sin(TAU * f * t))) * np.exp(-t / 0.05) * np.clip(t / 0.002, 0, 1)
+        G0.put1(out, lp(y, 6000, 1), t0)
+    return fades(out * g, 0.0005, 0.03)
+
+
+def till_bell(r, f=2350.0, g=1.0):
+    """the cash drawer's little bell (ding): a bright struck bell, inharmonic partials, long-ish ring"""
+    t = tt(1.2)
+    y = sum(a * np.exp(-t / tau) * np.sin(TAU * f * m * t + r.uniform(0, TAU)) for m, a, tau in ((1.0, 1.0, 0.45), (2.32, 0.45, 0.2), (4.1, 0.25, 0.08), (5.4, 0.12, 0.05)))
+    y += hp(r.standard_normal(len(t)), 3000) * np.exp(-t / 0.001) * 0.3
+    return fades(y * np.clip(t / 0.0008, 0, 1) * g, 0.0003, 0.1)
+
+
+def pad_click(r, g=1.0):
+    """a laptop trackpad click: a tight plastic tick with a tiny low body"""
+    t = tt(0.05)
+    y = hp(r.standard_normal(len(t)), 2500) * np.exp(-t / 0.0012) + np.sin(TAU * 420 * t) * np.exp(-t / 0.006) * 0.5
+    return fades(y * g, 0.0002, 0.01)
+
+
+def tension_tick(r, g=1.0):
+    """the waitress's stare: one dry clock tick + a soft low thump under it (anchor = the tick)"""
+    t = tt(0.5)
+    tk = hp(r.standard_normal(len(t)), 2000) * np.exp(-t / 0.0015) + np.sin(TAU * 1900 * t) * np.exp(-t / 0.01) * 0.4
+    th = np.sin(TAU * 55 * t * (1 + 0.3 * np.exp(-t / 0.02))) * np.exp(-t / 0.15) * np.clip(t / 0.004, 0, 1)
+    return fades(tk * 0.6 + th * 0.9, 0.0003, 0.05) * g
+
+
+def creak(r, dur=0.6, f0=170.0, g=1.0):
+    """a floorboard / old wood creak: a slow stick-slip (irregular pulses at ~f0) through wood resonances"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    f = f0 * (1 + 0.25 * smooth_noise(n, r, 3.0)) * (1 + 0.2 * np.sin(np.pi * t / dur))
+    ph = phase(f)
+    pulses = np.maximum(np.sin(ph), 0) ** 12 * (0.6 + 0.4 * smooth_noise(n, r, 25.0))
+    y = sum(G0.reson(pulses, fr_, q) * a for fr_, q, a in ((420, 8, 1.0), (980, 10, 0.6), (1900, 12, 0.35), (3100, 14, 0.2)))
+    e = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.7
+    y = y / (np.abs(y).max() + 1e-9) * e
+    return fades(y * g, 0.01, 0.05)
+
+
+def grille_scrape(r, dur=0.5, g=1.0):
+    """the vent: a bag shoved into a sheet-metal duct - a hollow tinny scrape with the duct ringing"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    fr_ = bp(colored(n, r, 0.4), 600, 6000, 2) * (0.5 + 0.5 * np.abs(smooth_noise(n, r, 14.0)))
+    duct = sum(G0.reson(fr_, f, 25) * a for f, a in ((310, 1.0), (640, 0.7), (1150, 0.5), (2300, 0.3)))
+    y = fr_ * 0.5 + duct / (np.abs(duct).max() + 1e-9) * 0.7
+    e = np.clip(t / 0.03, 0, 1) * np.clip((dur - t) / 0.08, 0, 1)
+    return fades(y / (np.abs(y).max() + 1e-9) * e * g, 0.005, 0.04)
+
+
+def curtain_rings(r, dur=0.45, n_rings=9, g=1.0):
+    """a shower curtain drawn: metal rings sliding along the rod (a run of tiny bright clicks) + plastic swish"""
+    n = ns(dur + 0.1)
+    out = np.zeros(n)
+    for k in range(n_rings):
+        t0 = dur * (k / n_rings) ** 0.8 + r.uniform(-0.01, 0.01)
+        G0.put1(out, ring(r, 0.05, [r.uniform(3200, 4400), r.uniform(6500, 7600)], 0.008, 0.4) * r.uniform(0.4, 1.0), max(0.0, t0))
+    t = np.arange(n) / SR
+    sw = bp(colored(n, r, 0.5), 1500, 8000, 1) * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.5 * 0.5
+    return fades(out + sw * 0.6, 0.002, 0.04) * g
+
+
+def caster_roll(r, dur=0.6, g=1.0):
+    """an office chair pushed back: casters rolling on a hard floor (a low rumbly grind) + a seat creak at the start"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    rumble = lp(colored(n, r, 1.0), 900, 2) * (0.6 + 0.4 * np.sin(TAU * 23 * t) ** 2)
+    grit = texture(n, r, 220 + 0 * t, [grain(r, 0.004, 800, 5000, 0.0012) for _ in range(5)], sigma=0.6) * 0.3
+    e = np.clip(t / 0.04, 0, 1) * np.exp(-t / (dur * 0.6))
+    y = (rumble / (np.abs(rumble).max() + 1e-9) + grit) * e
+    G0.put1(y, creak(r, 0.25, 230, 0.4), 0.0)
+    return fades(y * g, 0.003, 0.05)
+
+
+def grunt(r, dur=0.35, low=1.0, g=1.0):
+    """an effort grunt ('hnh!'): a short voiced push through closed vowels + breath, pitch falling"""
+    pts = [(0.0, 150 * low), (dur * 0.3, 165 * low), (dur, 110 * low)]
+    y = formant_voice(r, dur, pts, [(0.0, "u"), (dur, "e")], breath=0.4, jitter=0.03, tilt=1.4, fscale=0.95)
+    t = np.arange(len(y)) / SR
+    e = np.clip(t / 0.02, 0, 1) * np.exp(-t / (dur * 0.45))
+    return fades(y / (np.abs(y).max() + 1e-9) * e * g, 0.003, 0.04)
+
+
+def strain(r, dur=0.5, g=1.0):
+    """lifting a 50-pound bag: a held strained 'nnngh' (low, through the nose) rising in effort"""
+    pts = [(0.0, 120), (dur, 150)]
+    y = formant_voice(r, dur, pts, [(0.0, "u"), (dur, "u")], breath=0.5, jitter=0.04, tilt=1.6, fscale=0.9)
+    t = np.arange(len(y)) / SR
+    e = np.clip(t / (dur * 0.5), 0, 1) ** 1.3 * np.clip((dur - t) / 0.06, 0, 1)
+    return fades(y / (np.abs(y).max() + 1e-9) * e * g, 0.01, 0.04)
+
+
+def foam_blast(r, dur=1.3, g=1.0):
+    """the foam cannon hits the car: a pressurised hiss burst + wet fizzing bubbles (anchor = start)"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    hiss = bp(colored(n, r, 0.2), 1500, 11000, 2) * np.clip(t / 0.015, 0, 1) * np.exp(-t / (dur * 0.5))
+    fizz = texture(n, r, 900 * np.exp(-t / 0.8) + 40, [grain(r, 0.003, 2500, 9000, 0.0009) for _ in range(6)], sigma=0.5) * 0.6
+    thump = np.sin(TAU * 70 * t) * np.exp(-t / 0.05) * 0.6
+    return widen(fades(hiss + fizz + thump, 0.002, 0.2) * g, r, 9, 0.6)
+
+
+def police_glow(n, r):
+    """the flashback: a police car parked outside the diner at night - no siren, only its light bar: a faint electrical
+    hum swelling with each red / blue sweep (~1.4 Hz), heard through the glass"""
+    t = np.arange(n) / SR
+    sw = 0.5 + 0.5 * np.sin(TAU * 1.4 * t) ** 2
+    y = (0.5 * np.sin(TAU * 120 * t) + 0.25 * np.sin(TAU * 240 * t + 0.4) + 0.15 * bp(colored(n, r, 0.6), 300, 2500, 1)) * sw
+    y += lp(colored(n, r, 1.4), 250, 2) * 0.4
+    return widen(lp(y, 2500, 1) * 0.5, r, 13, 0.6)
+
+
+def bathroom_tone(n, r):
+    """a small tiled bathroom: dark room tone (pink air, a faint fan) + a slow drip from the tap"""
+    t = np.arange(n) / SR
+    air = lp(np.stack([colored(n, r, 1.1), colored(n, r, 1.1)]), 1200, 2) * 0.5
+    fan = bp(colored(n, r, 0.5), 200, 1800, 1) * (1 + 0.15 * np.sin(TAU * 29 * t)) * 0.12
+    drip = np.zeros(n)
+    for t0 in np.arange(r.uniform(0.3, 1.0), n / SR, 1.9):
+        k = ns(t0)
+        tl = tt(0.08)
+        d = np.sin(phase(1200 + 900 * np.exp(-tl / 0.01))) * np.exp(-tl / 0.02)
+        if k + len(d) < n:
+            drip[k:k + len(d)] += d * r.uniform(0.5, 1.0)
+    return air + st(fan + drip * 0.25)
+
+
+def kitchen_far(n, r):
+    """the closed diner at night: the fridge compressor through the kitchen door, low"""
+    t = np.arange(n) / SR
+    y = 0.5 * np.sin(TAU * 50 * t) + 0.25 * np.sin(TAU * 100 * t + 0.5) + 0.3 * lp(colored(n, r, 1.0), 400, 1)
+    return widen(y * (0.9 + 0.1 * smooth_noise(n, r, 0.2)) * 0.5, r, 17, 0.5)
+
+
+def thaw_drips(n, r, rate=2.5):
+    """the snow melting outside the window (time lapse): drips and a soft trickle"""
+    out = np.zeros(n)
+    tm = r.uniform(0.05, 0.3)
+    while tm < n / SR - 0.1:
+        tl = tt(0.07)
+        d = np.sin(phase(r.uniform(900, 2200) * (1 + np.exp(-tl / 0.008)))) * np.exp(-tl / 0.018)
+        G0.put1(out, d * r.uniform(0.3, 1.0), tm)
+        tm += r.exponential(1.0 / rate)
+    tr = bp(colored(n, r, 0.4), 1500, 6000, 1) * (0.5 + 0.5 * smooth_noise(n, r, 4.0)) * 0.15
+    return widen(lp(out + tr, 5000, 1), r, 9, 0.7)

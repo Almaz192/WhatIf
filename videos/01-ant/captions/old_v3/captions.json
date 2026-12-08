@@ -1,0 +1,502 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 17
+  },
+  {
+   "text": "were the size",
+   "f0": 17,
+   "f1": 37
+  },
+  {
+   "text": "of an ant?",
+   "f0": 37,
+   "f1": 89
+  },
+  {
+   "text": "At just five",
+   "f0": 89,
+   "f1": 110
+  },
+  {
+   "text": "millimeters tall,",
+   "f0": 110,
+   "f1": 146
+  },
+  {
+   "text": "one step covers",
+   "f0": 146,
+   "f1": 174
+  },
+  {
+   "text": "two millimeters,",
+   "f0": 174,
+   "f1": 210
+  },
+  {
+   "text": "so a single",
+   "f0": 210,
+   "f1": 233
+  },
+  {
+   "text": "meter takes",
+   "f0": 233,
+   "f1": 253
+  },
+  {
+   "text": "five hundred steps,",
+   "f0": 253,
+   "f1": 297
+  },
+  {
+   "text": "about four minutes,",
+   "f0": 297,
+   "f1": 332
+  },
+  {
+   "text": "and crossing",
+   "f0": 332,
+   "f1": 343
+  },
+  {
+   "text": "the street",
+   "f0": 343,
+   "f1": 361
+  },
+  {
+   "text": "would take you",
+   "f0": 361,
+   "f1": 381
+  },
+  {
+   "text": "forty minutes",
+   "f0": 381,
+   "f1": 415
+  },
+  {
+   "text": "You scream",
+   "f0": 415,
+   "f1": 426
+  },
+  {
+   "text": "for help,",
+   "f0": 426,
+   "f1": 450
+  },
+  {
+   "text": "but nobody",
+   "f0": 450,
+   "f1": 462
+  },
+  {
+   "text": "hears you,",
+   "f0": 462,
+   "f1": 487
+  },
+  {
+   "text": "because your voice",
+   "f0": 487,
+   "f1": 507
+  },
+  {
+   "text": "is now so high",
+   "f0": 507,
+   "f1": 538
+  },
+  {
+   "text": "that it sounds",
+   "f0": 538,
+   "f1": 553
+  },
+  {
+   "text": "like a dog whistle",
+   "f0": 553,
+   "f1": 592
+  },
+  {
+   "text": "In the dirt",
+   "f0": 592,
+   "f1": 611
+  },
+  {
+   "text": "you find",
+   "f0": 611,
+   "f1": 619
+  },
+  {
+   "text": "a crater",
+   "f0": 619,
+   "f1": 631
+  },
+  {
+   "text": "twenty meters wide,",
+   "f0": 631,
+   "f1": 679
+  },
+  {
+   "text": "so stay away",
+   "f0": 679,
+   "f1": 699
+  },
+  {
+   "text": "from the edge,",
+   "f0": 699,
+   "f1": 714
+  },
+  {
+   "text": "because at",
+   "f0": 714,
+   "f1": 733
+  },
+  {
+   "text": "the bottom",
+   "f0": 733,
+   "f1": 753
+  },
+  {
+   "text": "an antlion hides",
+   "f0": 753,
+   "f1": 786
+  },
+  {
+   "text": "under the sand,",
+   "f0": 786,
+   "f1": 814
+  },
+  {
+   "text": "waiting for something",
+   "f0": 814,
+   "f1": 838
+  },
+  {
+   "text": "to slide in",
+   "f0": 838,
+   "f1": 860
+  },
+  {
+   "text": "Thirsty?",
+   "f0": 860,
+   "f1": 885
+  },
+  {
+   "text": "One drop of dew",
+   "f0": 885,
+   "f1": 915
+  },
+  {
+   "text": "holds more water",
+   "f0": 915,
+   "f1": 940
+  },
+  {
+   "text": "than you need",
+   "f0": 940,
+   "f1": 959
+  },
+  {
+   "text": "for a whole day,",
+   "f0": 959,
+   "f1": 997
+  },
+  {
+   "text": "but be careful,",
+   "f0": 997,
+   "f1": 1026
+  },
+  {
+   "text": "because at",
+   "f0": 1026,
+   "f1": 1036
+  },
+  {
+   "text": "this size",
+   "f0": 1036,
+   "f1": 1056
+  },
+  {
+   "text": "water sticks",
+   "f0": 1056,
+   "f1": 1073
+  },
+  {
+   "text": "like glue,",
+   "f0": 1073,
+   "f1": 1102
+  },
+  {
+   "text": "and if you",
+   "f0": 1102,
+   "f1": 1113
+  },
+  {
+   "text": "fall in,",
+   "f0": 1113,
+   "f1": 1133
+  },
+  {
+   "text": "you can't",
+   "f0": 1133,
+   "f1": 1149
+  },
+  {
+   "text": "get out",
+   "f0": 1149,
+   "f1": 1170
+  },
+  {
+   "text": "Then something",
+   "f0": 1170,
+   "f1": 1194
+  },
+  {
+   "text": "crawls out",
+   "f0": 1194,
+   "f1": 1212
+  },
+  {
+   "text": "from under a rock",
+   "f0": 1212,
+   "f1": 1249
+  },
+  {
+   "text": "It has",
+   "f0": 1249,
+   "f1": 1255
+  },
+  {
+   "text": "thirty legs,",
+   "f0": 1255,
+   "f1": 1287
+  },
+  {
+   "text": "it's as long",
+   "f0": 1287,
+   "f1": 1301
+  },
+  {
+   "text": "as a bus,",
+   "f0": 1301,
+   "f1": 1330
+  },
+  {
+   "text": "and its",
+   "f0": 1330,
+   "f1": 1338
+  },
+  {
+   "text": "front legs",
+   "f0": 1338,
+   "f1": 1352
+  },
+  {
+   "text": "have turned",
+   "f0": 1352,
+   "f1": 1366
+  },
+  {
+   "text": "into venom fangs",
+   "f0": 1366,
+   "f1": 1401
+  },
+  {
+   "text": "It's a centipede,",
+   "f0": 1414,
+   "f1": 1442
+  },
+  {
+   "text": "and it hunts",
+   "f0": 1442,
+   "f1": 1456
+  },
+  {
+   "text": "things exactly",
+   "f0": 1456,
+   "f1": 1485
+  },
+  {
+   "text": "your size",
+   "f0": 1485,
+   "f1": 1520
+  },
+  {
+   "text": "You hide",
+   "f0": 1520,
+   "f1": 1530
+  },
+  {
+   "text": "until it's gone,",
+   "f0": 1530,
+   "f1": 1560
+  },
+  {
+   "text": "but when",
+   "f0": 1560,
+   "f1": 1570
+  },
+  {
+   "text": "the sun",
+   "f0": 1570,
+   "f1": 1579
+  },
+  {
+   "text": "goes down,",
+   "f0": 1579,
+   "f1": 1603
+  },
+  {
+   "text": "the real",
+   "f0": 1603,
+   "f1": 1613
+  },
+  {
+   "text": "danger starts,",
+   "f0": 1613,
+   "f1": 1645
+  },
+  {
+   "text": "because tiny bodies",
+   "f0": 1645,
+   "f1": 1674
+  },
+  {
+   "text": "lose heat",
+   "f0": 1674,
+   "f1": 1695
+  },
+  {
+   "text": "super fast",
+   "f0": 1695,
+   "f1": 1721
+  },
+  {
+   "text": "Ants are cold-blooded,",
+   "f0": 1721,
+   "f1": 1774
+  },
+  {
+   "text": "so they",
+   "f0": 1774,
+   "f1": 1783
+  },
+  {
+   "text": "don't need",
+   "f0": 1783,
+   "f1": 1794
+  },
+  {
+   "text": "to stay warm,",
+   "f0": 1794,
+   "f1": 1821
+  },
+  {
+   "text": "but you do",
+   "f0": 1821,
+   "f1": 1852
+  },
+  {
+   "text": "The smallest mammal",
+   "f0": 1852,
+   "f1": 1873
+  },
+  {
+   "text": "on Earth,",
+   "f0": 1873,
+   "f1": 1903
+  },
+  {
+   "text": "a shrew",
+   "f0": 1903,
+   "f1": 1914
+  },
+  {
+   "text": "as light as",
+   "f0": 1914,
+   "f1": 1938
+  },
+  {
+   "text": "a paperclip,",
+   "f0": 1938,
+   "f1": 1965
+  },
+  {
+   "text": "has to eat",
+   "f0": 1965,
+   "f1": 1979
+  },
+  {
+   "text": "every few hours",
+   "f0": 1979,
+   "f1": 2010
+  },
+  {
+   "text": "or it dies,",
+   "f0": 2010,
+   "f1": 2031
+  },
+  {
+   "text": "and you're",
+   "f0": 2043,
+   "f1": 2055
+  },
+  {
+   "text": "a thousand times",
+   "f0": 2055,
+   "f1": 2082
+  },
+  {
+   "text": "lighter than that",
+   "f0": 2082,
+   "f1": 2116
+  },
+  {
+   "text": "You survived",
+   "f0": 2116,
+   "f1": 2124
+  },
+  {
+   "text": "the crater,",
+   "f0": 2124,
+   "f1": 2142
+  },
+  {
+   "text": "the water",
+   "f0": 2155,
+   "f1": 2174
+  },
+  {
+   "text": "and the monster,",
+   "f0": 2174,
+   "f1": 2201
+  },
+  {
+   "text": "but the cold",
+   "f0": 2201,
+   "f1": 2217
+  },
+  {
+   "text": "would get you",
+   "f0": 2217,
+   "f1": 2250
+  },
+  {
+   "text": "Subscribe if you",
+   "f0": 2250,
+   "f1": 2273
+  },
+  {
+   "text": "think you'd make",
+   "f0": 2273,
+   "f1": 2289
+  },
+  {
+   "text": "it to sunrise",
+   "f0": 2289,
+   "f1": 2304
+  }
+ ]
+}
