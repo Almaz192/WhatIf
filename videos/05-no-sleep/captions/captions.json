@@ -1,0 +1,407 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 16
+  },
+  {
+   "text": "never needed",
+   "f0": 16,
+   "f1": 39
+  },
+  {
+   "text": "to sleep?",
+   "f0": 39,
+   "f1": 67
+  },
+  {
+   "text": "Three AM",
+   "f0": 67,
+   "f1": 94
+  },
+  {
+   "text": "Everyone's asleep",
+   "f0": 94,
+   "f1": 127
+  },
+  {
+   "text": "A burglar climbs",
+   "f0": 127,
+   "f1": 154
+  },
+  {
+   "text": "through the window",
+   "f0": 154,
+   "f1": 174
+  },
+  {
+   "text": "and finds you",
+   "f0": 174,
+   "f1": 202
+  },
+  {
+   "text": "on the couch,",
+   "f0": 202,
+   "f1": 226
+  },
+  {
+   "text": "watching TV",
+   "f0": 226,
+   "f1": 255
+  },
+  {
+   "text": "You wave",
+   "f0": 255,
+   "f1": 277
+  },
+  {
+   "text": "He runs",
+   "f0": 277,
+   "f1": 291
+  },
+  {
+   "text": "Nobody even",
+   "f0": 304,
+   "f1": 319
+  },
+  {
+   "text": "woke up",
+   "f0": 319,
+   "f1": 341
+  },
+  {
+   "text": "Every night,",
+   "f0": 341,
+   "f1": 360
+  },
+  {
+   "text": "you get eight",
+   "f0": 360,
+   "f1": 380
+  },
+  {
+   "text": "free hours",
+   "f0": 380,
+   "f1": 412
+  },
+  {
+   "text": "You get ripped",
+   "f0": 412,
+   "f1": 444
+  },
+  {
+   "text": "You learn guitar",
+   "f0": 444,
+   "f1": 475
+  },
+  {
+   "text": "You read",
+   "f0": 475,
+   "f1": 486
+  },
+  {
+   "text": "every book,",
+   "f0": 486,
+   "f1": 516
+  },
+  {
+   "text": "binge every show,",
+   "f0": 516,
+   "f1": 549
+  },
+  {
+   "text": "and learn",
+   "f0": 549,
+   "f1": 557
+  },
+  {
+   "text": "to cook",
+   "f0": 557,
+   "f1": 570
+  },
+  {
+   "text": "every dish",
+   "f0": 570,
+   "f1": 601
+  },
+  {
+   "text": "At four AM,",
+   "f0": 601,
+   "f1": 629
+  },
+  {
+   "text": "in a diner,",
+   "f0": 629,
+   "f1": 654
+  },
+  {
+   "text": "you meet",
+   "f0": 654,
+   "f1": 664
+  },
+  {
+   "text": "a nurse",
+   "f0": 664,
+   "f1": 676
+  },
+  {
+   "text": "coming off",
+   "f0": 676,
+   "f1": 690
+  },
+  {
+   "text": "the night shift",
+   "f0": 690,
+   "f1": 717
+  },
+  {
+   "text": "You marry her",
+   "f0": 717,
+   "f1": 742
+  },
+  {
+   "text": "You have",
+   "f0": 742,
+   "f1": 748
+  },
+  {
+   "text": "a daughter",
+   "f0": 748,
+   "f1": 768
+  },
+  {
+   "text": "She cries at",
+   "f0": 768,
+   "f1": 788
+  },
+  {
+   "text": "three AM,",
+   "f0": 788,
+   "f1": 804
+  },
+  {
+   "text": "and you're",
+   "f0": 804,
+   "f1": 822
+  },
+  {
+   "text": "already there",
+   "f0": 822,
+   "f1": 841
+  },
+  {
+   "text": "Your wife doesn't",
+   "f0": 841,
+   "f1": 874
+  },
+  {
+   "text": "wake up once",
+   "f0": 874,
+   "f1": 903
+  },
+  {
+   "text": "But every night",
+   "f0": 903,
+   "f1": 921
+  },
+  {
+   "text": "at eleven,",
+   "f0": 921,
+   "f1": 945
+  },
+  {
+   "text": "they say,",
+   "f0": 945,
+   "f1": 966
+  },
+  {
+   "text": "See you tomorrow",
+   "f0": 966,
+   "f1": 995
+  },
+  {
+   "text": "And you sit",
+   "f0": 995,
+   "f1": 1006
+  },
+  {
+   "text": "by the window,",
+   "f0": 1006,
+   "f1": 1033
+  },
+  {
+   "text": "waiting for morning",
+   "f0": 1033,
+   "f1": 1063
+  },
+  {
+   "text": "Except for you,",
+   "f0": 1063,
+   "f1": 1095
+  },
+  {
+   "text": "tomorrow",
+   "f0": 1095,
+   "f1": 1102
+  },
+  {
+   "text": "never comes",
+   "f0": 1102,
+   "f1": 1134
+  },
+  {
+   "text": "Monday just turns",
+   "f0": 1134,
+   "f1": 1159
+  },
+  {
+   "text": "into Tuesday",
+   "f0": 1159,
+   "f1": 1187
+  },
+  {
+   "text": "You talk",
+   "f0": 1187,
+   "f1": 1197
+  },
+  {
+   "text": "to the streetlights",
+   "f0": 1197,
+   "f1": 1231
+  },
+  {
+   "text": "They're the only",
+   "f0": 1231,
+   "f1": 1243
+  },
+  {
+   "text": "ones awake",
+   "f0": 1243,
+   "f1": 1260
+  },
+  {
+   "text": "Sleep wasn't stealing",
+   "f0": 1272,
+   "f1": 1296
+  },
+  {
+   "text": "your time",
+   "f0": 1296,
+   "f1": 1318
+  },
+  {
+   "text": "It was giving",
+   "f0": 1318,
+   "f1": 1332
+  },
+  {
+   "text": "you tomorrow",
+   "f0": 1332,
+   "f1": 1361
+  },
+  {
+   "text": "At seventy,",
+   "f0": 1361,
+   "f1": 1385
+  },
+  {
+   "text": "your wife falls",
+   "f0": 1385,
+   "f1": 1405
+  },
+  {
+   "text": "asleep holding",
+   "f0": 1405,
+   "f1": 1425
+  },
+  {
+   "text": "your hand",
+   "f0": 1425,
+   "f1": 1450
+  },
+  {
+   "text": "See you tomorrow",
+   "f0": 1450,
+   "f1": 1475
+  },
+  {
+   "text": "All those nights",
+   "f0": 1475,
+   "f1": 1496
+  },
+  {
+   "text": "add up to",
+   "f0": 1496,
+   "f1": 1512
+  },
+  {
+   "text": "twenty-three",
+   "f0": 1512,
+   "f1": 1529
+  },
+  {
+   "text": "extra years",
+   "f0": 1529,
+   "f1": 1564
+  },
+  {
+   "text": "alone,",
+   "f0": 1564,
+   "f1": 1584
+  },
+  {
+   "text": "waiting for morning",
+   "f0": 1584,
+   "f1": 1612
+  },
+  {
+   "text": "For you,",
+   "f0": 1612,
+   "f1": 1632
+  },
+  {
+   "text": "it was",
+   "f0": 1632,
+   "f1": 1641
+  },
+  {
+   "text": "one long day",
+   "f0": 1641,
+   "f1": 1672
+  },
+  {
+   "text": "that lasted",
+   "f0": 1672,
+   "f1": 1693
+  },
+  {
+   "text": "seventy years",
+   "f0": 1693,
+   "f1": 1723
+  },
+  {
+   "text": "Would you",
+   "f0": 1737,
+   "f1": 1757
+  },
+  {
+   "text": "give up sleep?",
+   "f0": 1757,
+   "f1": 1787
+  },
+  {
+   "text": "Yes or no?",
+   "f0": 1787,
+   "f1": 1819
+  },
+  {
+   "text": "Follow for more",
+   "f0": 1819,
+   "f1": 1835
+  }
+ ]
+}
