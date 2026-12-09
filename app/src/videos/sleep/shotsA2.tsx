@@ -14,7 +14,7 @@ import { You } from "../../cast/You";
 import type { PoseDef } from "../../cast/rig";
 import { LR, LivingRoom, LivingLight, CerealBowl, Spoon } from "../../world/sleep/parents";
 import { heroAt, HERO_SEED } from "./cast";
-import { SEG2, W2, TOTAL } from "./timeline2";
+import { SEG2, TOTAL } from "./timeline2";
 import { exprSeq, ss, lerp, toWorld, V3, D2R } from "./shotsA_kit";
 
 const OLD = heroAt(3);
@@ -23,8 +23,9 @@ const S0 = SEG2.question;
 const OP: V3 = [-0.52, 0, 1.36];
 const OYAW = 180;
 /** the sigh after "sleep?" */
-const INH: [number, number] = [W2.sleep3End + 1, W2.sleep3End + 12];
-const EXH: [number, number] = [W2.sleep3End + 12, W2.sleep3End + 36];
+// draft 4: the question is cut, the shot is a silent tail - the sigh comes right after the cut (S0 = 1900)
+const INH: [number, number] = [S0 + 8, S0 + 19];
+const EXH: [number, number] = [S0 + 19, S0 + 43];
 /** person space: the bowl rests on his lap, both hands loosely round it */
 const BOWL: V3 = [0.0, 0.6, 0.36];
 const HAND_L: V3 = [0.12, 0.63, 0.34];

@@ -171,7 +171,9 @@ def inv_index():
     return inv
 
 
-DROP_NAMES = ("spoon_crunch@1741", "spoon_clink@1740", "eyebrow@1766", "spoon_crunch@200", "spoon_clink@199")
+DROP_NAMES = ("spoon_crunch@1741", "spoon_clink@1740", "eyebrow@1766", "spoon_crunch@200", "spoon_clink@199",
+              # draft 4: no final question / YES-NO / "Follow for more" - the title slams for the removed words go
+              "title_would@1738", "title_give@1758", "title_sleep@1767", "title_yes@1788", "title_no@1801")
 DROP_HOOK = ("tiptoe", "freeze_gulp", "freeze_boing", "sack_thud", "sack_cloth", "wave_swish", "wave_cloth", "scramble", "scramble_cloth", "window_bang")
 
 
@@ -608,14 +610,11 @@ def cues_v2():
     clipc(1046, "wife_laugh2", "...and again (REAL woman_laugh.mp3)", "woman_laugh", 0.65, 1.5, 0.76, -21, p=-0.3, fout=0.15, room="street", send=0.12)
     clipc(1050, "kids_far", "the little ones play on the lawn (REAL kids_laughing.mp3)", "kids_laughing", 5.0, 7.3, 5.2, -26, p=0.2, fout=0.3, cut=1064 / FPS, room="street", send=0.15)
 
-    # ================================================================ the sad final shot (1900-2018, "Draft 2 - A")
-    synth(1943, "title_yes", "YES: a warm positive ding", lambda: G.yes_ding(sd("yes")), -17, p=-0.3, bus="hits")
-    synth(1948, "title_slash", '"/" ticks between YES and NO', lambda: G.ui_pop(sd("sl2"), 0.5), -28, p=0.0, bus="hits")
-    synth(1950, "title_no", "NO: a low soft comic buzz", lambda: G.no_buzz(sd("no")), -19, p=0.3, bus="hits")
-    synth(1959, "follow_pop", "the FOLLOW FOR MORE sign pops in: a soft pop", lambda: G.ui_pop(sd("fp"), 1.0), -20, p=0.0, bus="hits")
-    synth(1942, "old_inhale", "the old man's slow tired inhale (soft, close)", lambda: G.inhale(sd("oi"), 0.37, 1.0), -24, p=0.0, room="house", send=0.15)
-    synth(1953, "old_sigh", "...and a long exhale: a sigh (soft, close)", lambda: G.long_exhale(sd("os"), 0.8, 1.0), -21, p=0.0, room="house", send=0.2)
-    kc(1960, "couch_creak", "a faint couch creak as he sinks (REAL Kenney creak)", "creak", 3, -27, rate=0.7, room="house", send=0.15)
+    # ================================================================ the sad final shot (1900-TOTAL, draft 4: a SILENT tail, no question / YES-NO / Follow sign)
+    # the voice ends at 1896 ("...seventy years."); his sigh: inhale 1908-1919, exhale 1919-1943 (shotsA2 INH / EXH); the picture fades 1940-1960
+    synth(1908, "old_inhale", "the old man's slow tired inhale (soft, close) - frames 1908-1919", lambda: G.inhale(sd("oi"), 0.37, 1.0), -24, p=0.0, room="house", send=0.15)
+    synth(1919, "old_sigh", "...and a long exhale: a sigh (soft, close) - frames 1919-1943", lambda: G.long_exhale(sd("os"), 0.8, 1.0), -21, p=0.0, room="house", send=0.2)
+    kc(1932, "couch_creak", "a faint couch creak as he sinks into the cushions (REAL Kenney creak)", "creak", 3, -27, rate=0.7, room="house", send=0.15)
     return C
 
 

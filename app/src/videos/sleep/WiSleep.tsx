@@ -88,9 +88,8 @@ export const WiSleepCaptions: React.FC = () => {
   const [handle] = useState(() => delayRender("caption font"));
   useEffect(() => { loadFont().then(() => { setReady(true); continueRender(handle); }); }, [handle]);
   if (!ready) return null;
-  // no captions where the same words are already on screen at the top: the opening question (the header title) and
-  // the final question + "Follow for more" (owner, draft 1 notes)
-  if (f < W2.three - 2 || f >= W2.would - 2) return null;
+  // no captions under the opening question (the same words are on screen at the top); the silent tail has none
+  if (f < W2.three - 2 || f >= SEG2.question) return null;
   const g = (CAPS as Groups).groups.find((x) => f >= x.f0 && f < x.f1);
   if (!g) return null;
   const t = f - g.f0, pop = [0.9, 0.98, 1.04, 1.015][t] ?? 1, rise = [5, 2, 0, 0][t] ?? 0;
@@ -105,24 +104,26 @@ export const WiSleepCaptions: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- header: title + the awake counter (owner, draft 1)
-// Every video now opens with a header at the top. Here: the title "WHAT IF YOU NEVER SLEPT?" and a counter of his age
-// and the hours he has been awake (never asleep: age x 8760 h), counting from 20 to 70 as the story ages him, to the
-// end. At the final question the title line gives way to the question; the counter stays (AGE 70 . 613,200 h).
-const AGE_KEYS: [number, number][] = [
-  [0, 20], [SEG2.montage, 20.4], [SEG2.diner, 24], [W2.marry, 27], [W2.daughter, 30], [SEG2.rich, 33], [W2.happyEnd, 40],
-  [W2.monday, 48], [SEG2.late, 52], [W2.seventy, 70],
+// ---------------------------------------------------------------- header: his age (owner, draft 1 + draft 3 notes)
+// Every video opens with a header at the top. Here: "AGE 20" in the title style for the whole video. Owner on draft 3:
+// no "awake" hours, and the age follows the story - it holds still and only ticks up (a quick roll + bump) at the
+// beats where years pass: the diner (25), the wedding (27), the daughter (30), "every goal checked" (40),
+// Monday -> Tuesday (50), "at seventy" (70).
+const AGE_STEPS: [number, number][] = [
+  [0, 20], [W2.four, 25], [W2.marry, 27], [W2.daughter, 30], [W2.goal, 40], [W2.monday, 50], [W2.seventy, 70],
 ];
+const ROLL = 8;   // frames the number rolls up over
 export const ageAt = (f: number) => {
-  for (let i = 1; i < AGE_KEYS.length; i++) {
-    const [f0, a0] = AGE_KEYS[i - 1], [f1, a1] = AGE_KEYS[i];
-    if (f < f1) return a0 + (a1 - a0) * Math.max(0, (f - f0) / (f1 - f0));
+  let age = AGE_STEPS[0][1];
+  for (let i = 1; i < AGE_STEPS.length; i++) {
+    const [k, a] = AGE_STEPS[i];
+    if (f >= k) age = f >= k + ROLL ? a : Math.round(AGE_STEPS[i - 1][1] + (a - AGE_STEPS[i - 1][1]) * ((f - k + 1) / ROLL));
   }
-  return AGE_KEYS[AGE_KEYS.length - 1][1];
+  return age;
 };
 // Owner on draft 2: the header must look like the final titles (the channel's 3D title style), and the title line
 // shows only at the start. So: the opening "WHAT IF YOU NEVER SLEPT?" slams in the title band over the first line
-// (no captions there), and the counter stays on top for the whole video in the same title style.
+// (no captions there), and the age stays on top for the whole video in the same title style.
 const TFONT = "WiTitle";   // loaded by useTitleFont (tenmil/titles.tsx)
 const tExtrude = (c: string, n: number) => Array.from({ length: n }, (_, i) => `${i * 0.5 + 0.5}px ${i + 1}px 0 ${c}`).join(", ") + ", 4px 12px 14px rgba(0,0,0,0.55)";
 const tLetters = (p: { fill: string; stroke: string; ext: string }, size: number): React.CSSProperties => ({
@@ -139,18 +140,16 @@ const Header: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
   if (!ready) return null;
-  const age = ageAt(f), hours = Math.round(age * 8760);
+  const age = ageAt(f);
   const pop = [0.35, 0.8, 1.14, 1.08, 0.98, 1.0][f] ?? 1;
-  const ageBump = (() => { const i = AGE_KEYS.findIndex(([k]) => f >= k && f < k + 5); return i > 0 ? [1.14, 1.09, 1.05, 1.02, 1][f - AGE_KEYS[i][0]] : 1; })();
-  const S = 66;
+  // the bump lands when the roll finishes
+  const ageBump = (() => { const st = AGE_STEPS.find(([k], i) => i > 0 && f >= k && f < k + ROLL + 6); if (!st) return 1; const t = f - st[0]; return t < ROLL ? 1.06 : [1.2, 1.12, 1.06, 1.03, 1.01, 1][t - ROLL]; })();
+  const S = 78;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 118, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 30, transform: `rotate(-2deg) scale(${pop})` }}>
+      <div style={{ position: "absolute", top: 112, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `rotate(-2deg) scale(${pop})` }}>
         <span style={{ display: "inline-block", transform: `scale(${ageBump})` }}>
-          <span style={tLetters(PAL.white, S)}>AGE </span><Digits text={String(Math.floor(age))} size={S} pal={PAL.yellow} />
-        </span>
-        <span>
-          <span style={tLetters(PAL.white, S)}>AWAKE </span><Digits text={hours.toLocaleString("en-US")} size={S} pal={PAL.money} /><span style={tLetters(PAL.money, S)}> H</span>
+          <span style={tLetters(PAL.white, S)}>AGE </span><Digits text={String(age)} size={S} pal={PAL.yellow} />
         </span>
       </div>
     </AbsoluteFill>
@@ -158,7 +157,7 @@ const Header: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- motion titles (channel style, tenmil/titles.tsx)
-// Under the header now (band y 330-760). "3 AM", "+8 HOURS", MONDAY -> TUESDAY, "+23 YEARS", the final question.
+// Under the header now (band y 330-760). "3 AM", "+8 HOURS", MONDAY -> TUESDAY, "+23 YEARS" (draft 4: no final question).
 const Titles: React.FC = () => {
   const ready = useTitleFont();
   if (!ready) return null;
@@ -173,39 +172,11 @@ const Titles: React.FC = () => {
       <Slam at={W2.monday} until={W2.tuesday - 3} y={340} size={130} pal={PAL.white} rot={-3} text="MONDAY" />
       <Slam at={W2.tuesday} until={W2.tuesdayEnd + 4} y={340} size={130} pal={PAL.yellow} rot={3} text="TUESDAY" />
       <Slam at={W2.twentyThree} until={W2.alone - 2} y={330} size={150} pal={PAL.yellow} rot={-3} text="+23 YEARS" />
-      <Slam at={W2.would} until={TOTAL} y={300} size={96} pal={PAL.white} rot={-2} slam={false}
-        words={[{ text: "WOULD", at: W2.would }, { text: "YOU", at: W2.would + 4 }, { text: "GIVE", at: W2.giveUp }, { text: "UP", at: W2.giveUp + 5 }]} />
-      <Slam at={W2.sleep3} until={TOTAL} y={410} size={130} pal={PAL.yellow} rot={-2} text="SLEEP?" />
-      <Slam at={W2.sleep3End + 2} until={TOTAL} y={580} size={130} pal={PAL.money} rot={-6} slam={false}
-        words={[{ text: "YES", at: W2.sleep3End + 2 }, { text: "/", at: W2.sleep3End + 7 }]} />
-      <Slam at={W2.sleep3End + 9} until={TOTAL} y={700} size={130} pal={PAL.red} rot={5} text="NO" />
     </>
   );
 };
 
-// ---------------------------------------------------------------- "Follow for more" sign (owner, draft 1 notes)
-const Follow: React.FC = () => {
-  const f = useCurrentFrame();
-  const t = f - W2.follow;
-  if (t < 0) return null;
-  const k = [0.3, 0.75, 1.12, 1.06, 0.97, 1.0][t] ?? 1 + 0.035 * Math.sin((t - 6) * 0.35);
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 1420, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-        <div style={{
-          transform: `scale(${k})`, display: "flex", alignItems: "center", gap: 22, padding: "22px 48px 24px 34px", borderRadius: 999,
-          background: "#ff3b30", border: "7px solid #fff", boxShadow: "0 12px 30px rgba(0,0,0,0.6)",
-          fontFamily: FAMILY, fontWeight: 900, fontSize: 64, color: "#fff", letterSpacing: 1,
-        }}>
-          <span style={{ display: "inline-flex", width: 70, height: 70, borderRadius: 999, background: "#fff", color: "#ff3b30", alignItems: "center", justifyContent: "center", fontSize: 70, lineHeight: 1, paddingBottom: 6 }}>+</span>
-          FOLLOW FOR MORE
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-// the picture fades to black at the end; the header, the question and the Follow sign stay on top of the black
+// the picture fades to black at the end; the header stays on top of the black
 const FadeOut: React.FC = () => {
   const f = useCurrentFrame();
   const a = interpolate(f, [TOTAL - 26, TOTAL - 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -216,7 +187,7 @@ export const WiSleep: React.FC<{ voice?: boolean; captions?: boolean; titles?: b
   <AbsoluteFill style={{ background: "#000" }}>
     <Shots shots={WI_SLEEP_SHOTS} />
     <FadeOut />
-    {titles ? <><Header /><Titles /><Follow /></> : null}
+    {titles ? <><Header /><Titles /></> : null}
     {captions ? <WiSleepCaptions /> : null}
     {voice ? <Audio src={staticFile("audio/sleep/voice.wav")} /> : null}
   </AbsoluteFill>

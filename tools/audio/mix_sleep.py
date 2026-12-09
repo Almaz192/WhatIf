@@ -4,8 +4,8 @@
 # lullaby, a sparse sad A-minor piano from the "See you tomorrow" turn, a gentle sunrise swell, a very quiet old age, a slow
 # "long day" build, a sparse sad final shot, and (draft 2) a very quiet sad night-ambience bed under the loneliness half) - sidechain-ducked under the voice. Safety net: SFX and then music dip wherever a
 # spoken word would be less than PROTECT_LU above them in the speech band. Master to -14 LUFS integrated, own 4x-oversampled
-# look-ahead limiter (<= -1 dBTP), exactly the video length (TOTAL frames of timeline2.ts = 2018, draft 2), 48 kHz / stereo / 24-bit. The
-# end: the voice ends at VOICE_END (1973); the picture holds, then fades to black FADE0-FADE1 (TOTAL-26 .. TOTAL-6 = 1992-2012):
+# look-ahead limiter (<= -1 dBTP), exactly the video length (TOTAL frames of timeline2.ts = 1966, draft 4), 48 kHz / stereo / 24-bit. The
+# end (draft 4): the voice ends at VOICE_END (1896, "...seventy years."); a silent tail (his sigh), then the picture fades to black FADE0-FADE1 (TOTAL-26 .. TOTAL-6 = 1940-1960):
 # SFX + music fade with it (equal-power), then digital silence to TOTAL.
 #
 #   source <ROOT>/WhatIf/tools/env.sh

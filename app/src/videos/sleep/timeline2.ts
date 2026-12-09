@@ -14,8 +14,11 @@ export const FPS = 30;
 export const T2 = makeTimeline(WORDS, FPS);
 const at = T2.at;
 
-export const VOICE_END = at("more>");            // "...Follow for more."
-export const TAIL = 45;
+// Draft 4 (owner on draft 3): no final question and no "Follow for more" - the video ends on "...that lasted seventy
+// years." (voice v4 = v2 cut there, with the 0.55 s splice gap inside "year|s" closed). The sad couch shot holds as a
+// silent tail with his sigh, then the fade.
+export const VOICE_END = at("years#2>");         // "...that lasted seventy years."
+export const TAIL = 70;
 export const TOTAL = VOICE_END + TAIL;
 
 /** draft-1 audio kept in v2: [v1 from, v1 to) -> starts at v2 frame `to2` (offset = to2 - from) */
@@ -23,7 +26,6 @@ export const MAP: { from: number; to: number; at: number }[] = [
   { from: 0, to: 408, at: 0 },          // hook + "eight free hours" (A1-A5, D2)
   { from: 598, to: 899, at: 658 },      // diner, wedding, baby (B4a-C6c)            +60
   { from: 899, to: 1782, at: 1064 },    // goodnight .. "give up sleep?" (C7a-D14)   +165
-  { from: 1814, to: 99999, at: 1953 },  // "Follow for more."                          +139
 ];
 
 /** v2 segments. Owner in brackets. */
@@ -35,7 +37,7 @@ export const SEG2 = {
   rich: 959,                    // [C] NEW: "Every goal, checked. You're rich. You're happy."
   night: 1064,                   // draft-1 shots +165 ("But every night at eleven" ..)
   late: 1433,                    // draft-1 shots +165 ("Sleep wasn't stealing your time" .. D14)
-  question: 1900,                // [A] NEW sad final shot (was A15-eyebrow at v1 1735 -> 1900)
+  question: 1900,                // [A] NEW sad final shot (was A15-eyebrow at v1 1735 -> 1900); draft 4: a silent tail, no question
   end: 0,
 };
 SEG2.end = TOTAL;
@@ -53,5 +55,4 @@ export const W2 = {
   but: at("but"), monday: at("monday"), tuesday: at("tuesday"), tuesdayEnd: at("tuesday>"),
   sleep2: at("sleep#2"), seventy: at("seventy#1"), twentyThree: at("twentythree"), alone: at("alone"),
   forYou: at("for#4"), long: at("long"), day: at("day"), years2: at("years#2"), years2End: at("years#2>"),
-  would: at("would"), giveUp: at("give"), sleep3: at("sleep#3"), sleep3End: at("sleep#3>"), follow: at("follow"), more: at("more"),
 };

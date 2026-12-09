@@ -11,7 +11,7 @@
 #                      Tuesday, the streetlight, the doorway; a gentle sunrise swell (F major)
 #   old       1525-1774 very quiet and tender for the old couple, then the empty bed and the lonely window
 #   long day  1774-1899 a slow build: a rising pad over a soft growing pulse, peaking on "years", a cut
-#   final     1896-2018 the SAD final shot (old him alone on the couch): a few soft A-minor piano notes + a thin pad (no playful button)
+#   final     1896-TOTAL the SAD final shot (draft 4: a silent tail after "seventy years"): a few soft A-minor piano notes + a thin pad settling on the tonic, fading with the picture
 #   night ambience 338-408 + 1064-end: a VERY quiet sad night-ambience bed (about -40 LUFS on its own): a low A drone, slow A-minor
 #                      pads, a few soft piano notes - the owner's draft-2 request
 # Grid: 120 bpm, one beat = 15 frames, one bar = 60 frames, bars from frame 0. Every section edge is a SEG / W anchor.
@@ -584,22 +584,23 @@ def rich():
 
 
 def final_sad():
-    """the sad final shot (1900-2018, v2): old him alone on the couch at night - the question 'Would you give up sleep?' (1904-1941), YES / NO (1943 / 1950),
-    'Follow for more' (1959-1973): a sparse A-minor piano and a thin pad, no playful button"""
+    """the sad final shot (1900-TOTAL, draft 4): old him alone on the couch at night - a SILENT tail after "...seventy years." (the voice ends 1896),
+    his sigh (inhale 1908-1919, exhale 1919-1943), then the fade to black 1940-1960: a few soft A-minor piano notes and a thin pad that settle on the tonic
+    and fade with the picture (no playful button, nothing chopped)"""
     r = rng(67)
-    Pf = Part("final_piano", 1896, 2016, -29, desc="the sad final shot: a few soft A-minor piano notes under the question (a held unresolved B4 on 'sleep?' 1932), a low A on NO (1950), "
-                                                    "a quiet fall to the tonic on 'Follow for more' (1959-1973)", verb=0.55)
-    Pa = Part("final_pad", 1896, 2016, -30, desc="a thin warm pad under the last shot: Am -> Fmaj7 -> Am, swelling softly on 'Follow for more' and fading with the picture (1992-2012)", verb=0.6)
-    for f, nt, v in ((1906, "E4", 0.18), (1918, "A4", 0.15), (1932, "B4", 0.17), (1944, "G4", 0.14), (1950, "A2", 0.3), (1962, "E4", 0.16), (1970, "C4", 0.14), (1980, "A3", 0.13)):
+    Pf = Part("final_piano", 1896, TOTAL, -29, desc="the sad final shot (silent tail): a few soft A-minor piano notes (E4 1906, A4 1920 with the exhale, C4 1930) settling on a low A3 (1938) as the picture fades", verb=0.55)
+    Pa = Part("final_pad", 1896, TOTAL, -30, desc="a thin warm pad under the last shot: Am -> Fmaj7 (1922) -> Am (1936), resolving on the tonic while the picture fades to black (1940-1960)", verb=0.6)
+    for f, nt, v in ((1906, "E4", 0.18), (1920, "A4", 0.15), (1930, "C4", 0.13), (1938, "A3", 0.12)):
         Pf.put(piano(hz(nt), 2.8, r, vel=v), f, p=0.1)
     Pa.put(chord_pad(["A2", "E3", "A3", "C4"], 3.0, r, att=1.5, rel=1.5, warm=700), 1898, 0.8)
-    Pa.put(chord_pad(["F2", "C3", "A3", "E4"], 2.6, r, att=1.2, rel=1.5, warm=800), 1952, 0.9)
-    Pa.put(chord_pad(["A2", "E3", "A3", "C4", "E4"], 2.6, r, att=1.0, rel=2.0, warm=800), 1972, 0.9)
-    Pf.gain_curve([(1896, 0.0), (1902, 1.0), (FADE0, 1.0), (FADE1, 0.0), (2016, 0.0)])
-    Pa.gain_curve([(1896, 0.0), (1912, 1.0), (FADE0, 1.0), (FADE1, 0.0), (2016, 0.0)])
+    Pa.put(chord_pad(["F2", "C3", "A3", "E4"], 2.4, r, att=1.2, rel=1.5, warm=800), 1922, 0.9)
+    Pa.put(chord_pad(["A2", "E3", "A3", "C4", "E4"], 2.6, r, att=1.0, rel=2.0, warm=800), 1936, 0.9)
+    Pf.gain_curve([(1896, 0.0), (1902, 1.0), (FADE0, 1.0), (FADE1, 0.0), (TOTAL, 0.0)])
+    Pa.gain_curve([(1896, 0.0), (1912, 1.0), (FADE0, 1.0), (FADE1, 0.0), (TOTAL, 0.0)])
     return [Pf, Pa]
 
 
+OLD_TOTAL = 2018             # draft-3 length: the ambience is built to it, so its notes / drone are identical to the approved mix and just fade with the picture
 AMBIENT_PRE_DB = -49.0       # the night ambience's own integrated loudness BEFORE the master gain (~ -40 LUFS in the mix)
 
 
@@ -622,12 +623,12 @@ def ambient():
             k += 1
 
     bed(338, 412, 0)
-    bed(1064, TOTAL, 0)
-    Pn.put(drone(hz("A1"), S(TOTAL - 1064), r, att=3.0, rel=3.0, beat=0.17), 1064, 0.8)
+    bed(1064, OLD_TOTAL, 0)
+    Pn.put(drone(hz("A1"), S(OLD_TOTAL - 1064), r, att=3.0, rel=3.0, beat=0.17), 1064, 0.8)   # draft-3 length: the drone runs on under the tail, the picture fade ends it
     Pn.put(drone(hz("A1"), S(76), r, att=2.0, rel=2.0, beat=0.17), 338, 0.6)
     pent = ["A3", "C4", "D4", "E4", "G4", "A4", "E5"]
     f, i = 1088, 0
-    while f < TOTAL - 70:
+    while f < OLD_TOTAL - 70:
         Pn.put(piano(hz(pent[(i * 3 + i // 2) % len(pent)]), 3.2, r, vel=0.1 + 0.03 * ((i % 3) / 2.0)), f, p=0.4 * (-1) ** i)
         f += 98 + 22 * (i % 3)
         i += 1
