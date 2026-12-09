@@ -15,6 +15,7 @@
 //   A15 [1734, end)  "Would you give up sleep? Yes or no? Follow for more.": the same couch at 3 AM, a slow push; he eats,
 //                    turns his head to us (1752-1762) and raises one eyebrow (1766), small head tilts on "Yes" / "no".
 import React from "react";
+import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { Person } from "../../cast/people";
 import type { PoseDef, PoseInput } from "../../cast/rig";
@@ -25,7 +26,9 @@ import { tiptoe, freeze, climbIn, Sack } from "../../world/sleep/burglar";
 import { NightStreet, WinCtl } from "../../world/sleep/street";
 import { PARENTS, MOM_SEED, DAD_SEED } from "./cast";
 import { SEG, W } from "./timeline";
-import { CouchHero, Burglar, exprSeq, ss, lerp, lerp3, V3 } from "./shotsA_kit";
+import { CouchHero, Burglar, BUR, exprSeq, ss, lerp, lerp3, V3 } from "./shotsA_kit";
+import { fk } from "../../cast/rig";
+import { youRig } from "../../cast/You";
 
 // ---------------------------------------------------------------- frames
 const F = {
@@ -89,6 +92,16 @@ const burglarA3 = (f: number): BState => {
   if (f < F.climb[1]) {
     const u = (f - F.climb[0]) / (F.climb[1] - F.climb[0]);
     const position = u < 0.5 ? lerp3(O_OUT, O_SILL, ss(0, 0.5, u)) : lerp3(O_SILL, O_IN, ss(0.5, 1, u));
+    // draft 1 QA: the hands used to drop off the sash rail in one frame at climb start (a visible pop); now they
+    // glide from the rail to where the climb pose puts them over the first 6 frames of the climb
+    const let_go = ss(F.climb[0], F.climb[0] + 6, f);
+    if (let_go < 1) {
+      const yRail = LR.win.y0 + LR.win.lift + 0.02 - O_OUT[1];
+      const m = fk(youRig({ spec: BUR, pose: climbIn(u), t }));
+      const nat = (b: "haL" | "haR"): V3 => { const v = new THREE.Vector3().setFromMatrixPosition(m[b]); return [v.x, v.y, v.z]; };
+      const hold = (x: number, b: "haL" | "haR") => ({ hand: lerp3([x, yRail, 0.4], nat(b), let_go) });
+      return { pose: climbIn(u), position, rotationY: 180, look: [0, 0], expr: "wary", t, reachL: hold(0.26, "haL"), reachR: hold(-0.26, "haR") };
+    }
     return { pose: climbIn(u), position, rotationY: 180, look: [0, 0], expr: "wary", t };
   }
   const tt = (f - F.climb[1]) / 30;

@@ -5,7 +5,9 @@
 // Coordinator file: agents do not edit it.
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
+import { useSceneState } from "../../engine/assets";
 import { shotsA } from "./shotsA";
 import { shotsB } from "./shotsB";
 import { shotsC } from "./shotsC";
@@ -16,8 +18,17 @@ import { PAL, Slam, useTitleFont } from "../tenmil/titles";
 import CAPS from "../../../../videos/05-no-sleep/captions/captions.json";
 
 export const WI_SLEEP_FRAMES = TOTAL;
+// Draft 1 QA (2026-12-09): a shot that sets no environment / fog / background of its own inherited the previous shot's
+// (an HDRI from the diner or the street), so in a full render C6a and E13a came out ~50% brighter than their stills and
+// a render split into chunks jumped at the chunk start. Every shot now starts from the clean scene a still starts from;
+// its own LookRig / HDRI (later in the tree) write over this.
+const SceneReset: React.FC = () => {
+  const scene = useThree((s) => s.scene);
+  useSceneState(scene, "reset", () => ({ environment: null, environmentIntensity: 1, fog: null, background: null }));
+  return null;
+};
 export const WI_SLEEP_SHOTS: Shot[] = [...shotsA(), ...shotsB(), ...shotsC(), ...shotsD(), ...shotsE()]
-  .map((s) => ({ ...s, xfade: undefined }))
+  .map((s) => ({ ...s, xfade: undefined, scene: (c: Parameters<Shot["scene"]>[0]) => <><SceneReset />{s.scene(c)}</> }))
   .sort((a, b) => a.from - b.from);
 WI_SLEEP_SHOTS.forEach((s, i) => {
   const prev = i ? WI_SLEEP_SHOTS[i - 1].to : 0;
