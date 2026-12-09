@@ -120,27 +120,38 @@ export const ageAt = (f: number) => {
   }
   return AGE_KEYS[AGE_KEYS.length - 1][1];
 };
-const HSTROKE: React.CSSProperties = { WebkitTextStroke: "9px #000", paintOrder: "stroke fill", textShadow: SHADOW };
+// Owner on draft 2: the header must look like the final titles (the channel's 3D title style), and the title line
+// shows only at the start. So: the opening "WHAT IF YOU NEVER SLEPT?" slams in the title band over the first line
+// (no captions there), and the counter stays on top for the whole video in the same title style.
+const TFONT = "WiTitle";   // loaded by useTitleFont (tenmil/titles.tsx)
+const tExtrude = (c: string, n: number) => Array.from({ length: n }, (_, i) => `${i * 0.5 + 0.5}px ${i + 1}px 0 ${c}`).join(", ") + ", 4px 12px 14px rgba(0,0,0,0.55)";
+const tLetters = (p: { fill: string; stroke: string; ext: string }, size: number): React.CSSProperties => ({
+  fontFamily: TFONT, fontSize: size, lineHeight: 1, color: p.fill, WebkitTextStroke: `${Math.round(size / 19)}px ${p.stroke}`,
+  paintOrder: "stroke fill", textShadow: tExtrude(p.ext, Math.round(size / 12.5)), letterSpacing: 2, whiteSpace: "nowrap",
+});
+/** digits in fixed-width cells so the ticking number does not wobble */
+const Digits: React.FC<{ text: string; size: number; pal: { fill: string; stroke: string; ext: string } }> = ({ text, size, pal }) => (
+  <>{text.split("").map((ch, i) => (
+    <span key={i} style={{ ...tLetters(pal, size), display: "inline-block", width: /[0-9]/.test(ch) ? size * 0.6 : ch === "," ? size * 0.28 : undefined, textAlign: "center", letterSpacing: 0 }}>{ch}</span>
+  ))}</>
+);
 const Header: React.FC = () => {
   const f = useCurrentFrame();
-  const [ready, setReady] = useState(false);
-  const [handle] = useState(() => delayRender("header font"));
-  useEffect(() => { loadFont().then(() => { setReady(true); continueRender(handle); }); }, [handle]);
+  const ready = useTitleFont();
   if (!ready) return null;
   const age = ageAt(f), hours = Math.round(age * 8760);
-  const ticking = f > 2 && Math.abs(ageAt(f) - ageAt(f - 2)) > 1e-6;
-  const titleA = interpolate(f, [W2.would - 6, W2.would], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const inK = interpolate(f, [0, 5], [0.85, 1], { extrapolateRight: "clamp" });
-  const ageBump = (() => { const i = AGE_KEYS.findIndex(([k]) => f >= k && f < k + 5); return i > 0 ? [1.12, 1.08, 1.04, 1.02, 1][f - AGE_KEYS[i][0]] : 1; })();
+  const pop = [0.35, 0.8, 1.14, 1.08, 0.98, 1.0][f] ?? 1;
+  const ageBump = (() => { const i = AGE_KEYS.findIndex(([k]) => f >= k && f < k + 5); return i > 0 ? [1.14, 1.09, 1.05, 1.02, 1][f - AGE_KEYS[i][0]] : 1; })();
+  const S = 66;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 92, left: 0, right: 0, textAlign: "center", fontFamily: FAMILY, fontWeight: 900, fontSize: 60, lineHeight: 1.1, color: "#fff", opacity: titleA, transform: `scale(${inK})`, ...HSTROKE }}>
-        WHAT IF YOU NEVER SLEPT?
-      </div>
-      <div style={{ position: "absolute", top: 178, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 26, fontFamily: FAMILY, fontWeight: 900, fontSize: 50, lineHeight: 1.1, color: "#fff", fontVariantNumeric: "tabular-nums", ...HSTROKE }}>
-        <span style={{ display: "inline-block", transform: `scale(${ageBump})` }}>AGE <span style={{ color: "#ffd21f" }}>{Math.floor(age)}</span></span>
-        <span>·</span>
-        <span>AWAKE <span style={{ color: ticking ? "#7dff8a" : "#4fd65a" }}>{hours.toLocaleString("en-US")} h</span></span>
+      <div style={{ position: "absolute", top: 118, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 30, transform: `rotate(-2deg) scale(${pop})` }}>
+        <span style={{ display: "inline-block", transform: `scale(${ageBump})` }}>
+          <span style={tLetters(PAL.white, S)}>AGE </span><Digits text={String(Math.floor(age))} size={S} pal={PAL.yellow} />
+        </span>
+        <span>
+          <span style={tLetters(PAL.white, S)}>AWAKE </span><Digits text={hours.toLocaleString("en-US")} size={S} pal={PAL.money} /><span style={tLetters(PAL.money, S)}> H</span>
+        </span>
       </div>
     </AbsoluteFill>
   );
@@ -153,6 +164,9 @@ const Titles: React.FC = () => {
   if (!ready) return null;
   return (
     <>
+      <Slam at={0} until={W2.three - 6} y={330} size={120} pal={PAL.white} rot={-3} slam={false}
+        words={[{ text: "WHAT", at: 0 }, { text: "IF", at: 4 }, { text: "YOU", at: 8 }]} />
+      <Slam at={14} until={W2.three - 6} y={470} size={135} pal={PAL.yellow} rot={-3} text="NEVER SLEPT?" />
       <Slam at={W2.three} until={W2.burglar - 4} y={330} size={150} pal={PAL.yellow} rot={-4}
         words={[{ text: "3", at: W2.three }, { text: "AM", at: W2.am }]} />
       <Slam at={W2.eight - 2} until={SEG2.montage - 6} y={330} size={140} pal={PAL.money} rot={-3} text="+8 HOURS" />
