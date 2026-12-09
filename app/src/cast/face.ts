@@ -12,10 +12,15 @@ import { INK } from "./toon";
 
 export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "relieved", "cold", "sad", "gasp", "ohno", "laugh", "determined",
   // What If 04 "Ten Million" (additive): serious / tense faces, a forced "all fine" smile, a tight satisfied half-smile
-  "grim", "worried", "wary", "tense", "strain", "forced", "smirk"] as const;
+  "grim", "worried", "wary", "tense", "strain", "forced", "smirk",
+  // What If 05 "No Sleep" (additive): sleeping, snoring, a baby's cry, deadpan, one raised eyebrow, warm smiles, tired /
+  // wistful, talking (lip flap), a yawn
+  "asleep", "snore", "cry", "deadpan", "eyebrow", "smile", "tender", "tired", "wistful", "talk", "yawn", "munch", "chew", "shock"] as const;
 export type ExprName = (typeof EXPR_NAMES)[number];
-/** identity variations for the people built from the hero model: eyelashes, freckles */
-export type FaceId = { lashes?: boolean; freckles?: boolean };
+/** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
+ *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
+ *  lower eyes, a smaller mouth, rosier cheeks); mask = a domino eye mask in this colour */
+export type FaceId = { lashes?: boolean; freckles?: boolean; age?: number; kid?: boolean; mask?: string };
 
 const C = { white: "#fdf7ea", mouth: "#6b2020", tongue: "#e0705e", coral: "#e2704f" };
 const A = 42;                                   // head half-width in sheet px == DIM.headR[0] m
@@ -25,8 +30,8 @@ const OFF: Pt = [2.8, 2.3];                     // print misregistration of ever
 const HEAVY = Math.PI * 0.7;                    // outlines heavier on the lower-left
 
 type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze";
-type Brow = "neutral" | "shock" | "worried" | "angry" | "curious";
-type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile";
+type Brow = "neutral" | "shock" | "worried" | "angry" | "curious" | "raise";
+type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile" | "wail";
 type Spec = { eye: Eye; brow: Brow; mouth: Mouth; blush: number; look?: Pt };
 export const EXPRS: Record<ExprName, Spec> = {
   neutral: { eye: "arch", brow: "neutral", mouth: "line", blush: 0.6 },
@@ -48,6 +53,21 @@ export const EXPRS: Record<ExprName, Spec> = {
   strain: { eye: "squeeze", brow: "angry", mouth: "chatter", blush: 1.3 },              // heavy effort: eyes squeezed, teeth clenched
   forced: { eye: "kid", brow: "worried", mouth: "forced", blush: 0.7, look: [2.8, 1.8] }, // "all fine!" - a thin strained smile under worried brows
   smirk: { eye: "half", brow: "neutral", mouth: "halfsmile", blush: 0.6 },              // a small tight satisfied half-smile
+  // What If 05
+  asleep: { eye: "closed", brow: "neutral", mouth: "line", blush: 0.7 },                // peacefully asleep
+  snore: { eye: "closed", brow: "neutral", mouth: "small", blush: 0.8 },                  // asleep, mouth hanging open
+  cry: { eye: "squeeze", brow: "worried", mouth: "wail", blush: 1.6 },                  // a baby's wail: eyes scrunched, mouth wide open
+  deadpan: { eye: "half", brow: "neutral", mouth: "line", blush: 0.4 },                 // flat, unimpressed, calm
+  eyebrow: { eye: "half", brow: "raise", mouth: "halfsmile", blush: 0.5, look: [0, 0.6] }, // one eyebrow up: "well?"
+  smile: { eye: "arch", brow: "neutral", mouth: "smile", blush: 1.1 },                  // a warm open-eyed smile
+  tender: { eye: "half", brow: "worried", mouth: "smile", blush: 1.1 },                 // soft, loving
+  tired: { eye: "heavy", brow: "neutral", mouth: "line", blush: 0.3 },                  // heavy lids, flat
+  wistful: { eye: "sadlid", brow: "worried", mouth: "halfsmile", blush: 0.4 },          // lonely, a faint smile
+  talk: { eye: "arch", brow: "neutral", mouth: "o", blush: 0.7 },                       // mid-word (alternate with neutral / smile)
+  yawn: { eye: "squeeze", brow: "worried", mouth: "wail", blush: 0.9 },                 // a big yawn
+  munch: { eye: "arch", brow: "neutral", mouth: "o", blush: 0.6 },                      // awake, mouth open for the spoon
+  chew: { eye: "arch", brow: "neutral", mouth: "halfsmile", blush: 0.6 },                // chewing (alternate with neutral: same eyes)
+  shock: { eye: "shock", brow: "shock", mouth: "small", blush: 0.2 },                   // frozen, caught: wide eyes, tiny mouth
 };
 
 // layout (sheet px, origin = head centre, y down); the two eyes are never identical
@@ -142,13 +162,43 @@ function blush(g: CanvasRenderingContext2D, x: number, y: number, r: number, amt
   halftone(g, blob(x, y, r, r * 0.8, { seed: sd(), wob: 0.08, n: 40 }), { step: 3.6, rMax: 1.25 * Math.min(1.5, amt), t0: -4, t1: 1, color: C.coral });
 }
 
+/** What If 05: the age lines (soft brown, thin): under-eye bags, smile lines, crow's feet, jowls; drawn under the eyes */
+function ageLines(g: CanvasRenderingContext2D, age: number, eyeKind: Eye, sd: () => number) {
+  const col = "#7a4a36", w = 1.5 + 0.9 * age;
+  const ln = (pts: Pt[], k = 1) => stroke(g, pts, { w: w * k, seed: sd(), taper: [0.35, 0.45], color: col, wob: 0.35, smooth: true, tip: 0.2, jit: 0.2 });
+  for (const E of EYES) {
+    const x = E.x, y = E.y, s = E.s;
+    if (age >= 0.15) ln(arcPts(x + E.side * 0.5, y + 6.5 * s, 8.5 * s, 4.5 * s, Math.PI * 0.18, Math.PI * 0.82, 14), 0.9);    // bag
+    if (age >= 0.6) ln(arcPts(x + E.side * 0.5, y + 9.5 * s, 7.5 * s, 4 * s, Math.PI * 0.25, Math.PI * 0.75, 12), 0.7);      // a second fold
+    if (age >= 0.45 && eyeKind !== "shock") for (const k of [-1, 0, 1]) {                                                      // crow's feet
+      const ox = x + E.side * 12.5 * s, oy = y + k * 3.5 * s;
+      ln([[ox, oy], [ox + E.side * 6 * s, oy + k * 2.2 * s]], 0.75);
+    }
+  }
+  if (age >= 0.3) for (const sx of [-1, 1]) {                                                                                  // smile lines
+    const k = Math.min(1, (age - 0.2) / 0.5);
+    ln([[MX + sx * 11, 12], [MX + sx * (15 + 2 * k), 20], [MX + sx * (16.5 + 2 * k), 22 + 8 * k]], 0.55 + 0.45 * k);
+  }
+  if (age >= 0.7) for (const sx of [-1, 1]) ln([[MX + sx * 15, MY + 8], [MX + sx * 13.5, MY + 14]], 0.7);                     // jowls
+}
+/** What If 05: a domino mask across the eyes, with skin-coloured holes for the eyes */
+function domino(g: CanvasRenderingContext2D, col: string, skin: string, sd: () => number) {
+  const P = hp([[-33, -9], [-10, -11], [1.5, -6], [13, -11], [35, -10], [33, 8], [14, 9.5], [1.5, 4], [-11, 10], [-31, 8]], [6, 4, 3, 4, 6, 7, 5, 3, 5, 7], sd(), 0.5);
+  shape(g, P, col, 3.4, sd());
+  for (const E of EYES) dab(g, E.x + 0.5, E.y - 0.5, 9.5 * E.s, 8 * E.s, skin, sd());
+}
+
 function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin: string, id: FaceId = {}) {
   const S = EXPRS[e];
   let n = 1;
   const sd = () => (n += 1.37) * 7.1;
-  if (S.blush > 0) { blush(g, -25, 13, 7.5, S.blush, sd); blush(g, 26, 12, 6.8, S.blush, sd); }
+  if (id.kid) { g.translate(0, 3); }                                   // a child's features sit lower on the head
+  if (S.blush > 0) { blush(g, -25, 13, 7.5, S.blush * (id.kid ? 1.5 : 1), sd); blush(g, 26, 12, 6.8, S.blush * (id.kid ? 1.5 : 1), sd); }
   if (id.freckles) for (const sx of [-1, 1]) for (const [fx, fy] of [[20, 6], [26, 9], [31, 5], [23, 13], [29, 14]]) dab(g, sx * fx + 1, fy, 0.9, 0.8, "#a0603e", sd());
-  for (const E of EYES) eye(g, E.x, E.y, E.s, S.eye, E.side, blink, skin, sd, S.look);
+  if (id.age && id.age > 0) ageLines(g, id.age, S.eye, sd);
+  if (id.mask) domino(g, id.mask, skin, sd);
+  const eyeK = id.kid ? 1.22 : 1;
+  for (const E of EYES) eye(g, E.x, E.y, E.s * eyeK, e === "eyebrow" && E.side > 0 ? "arch" : S.eye, E.side, blink, skin, sd, e === "eyebrow" ? [0.6, 0.8] : S.look);
   if (id.lashes && S.eye !== "happy" && blink < 0.75) for (const E of EYES) {
     const big = S.eye === "shock" || S.eye === "kid", ox = E.x + E.side * (big ? 11 : 7.5) * E.s, oy = E.y - (big ? 9 : 3) * E.s;
     line(g, [[ox, oy], [ox + E.side * 4.5, oy - 3.5]], 2.2, sd(), [0.1, 0.7]);
@@ -156,10 +206,15 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
   }
   for (const E of EYES) {
     const inward = -E.side;
-    if (S.brow === "curious") brow(g, E.x, E.y + BROW_Y + (E.side > 0 ? -5 : 1.5), E.s, inward, "neutral", sd, E.side > 0 ? 5 : -1.5);
+    if (S.brow === "raise") {   // one brow arched up over a wide eye, the other low and flat over a lidded eye (kept under the fringe)
+      if (E.side > 0) line(g, [[E.x - 11, E.y + BROW_Y + 3], [E.x - 1, E.y + BROW_Y - 3.5], [E.x + 10, E.y + BROW_Y + 1]], 4.6, sd(), [0.15, 0.55], { sharp: true, r: 6 });
+      else brow(g, E.x, E.y + BROW_Y + 5, E.s, inward, "angry", sd);
+    }
+    else if (S.brow === "curious") brow(g, E.x, E.y + BROW_Y + (E.side > 0 ? -5 : 1.5), E.s, inward, "neutral", sd, E.side > 0 ? 5 : -1.5);
     else brow(g, E.x, E.y + BROW_Y, E.s, inward, S.brow, sd);
   }
   const x = MX, y = MY;
+  if (id.kid) { g.translate(x, y - 4); g.scale(0.8, 0.8); g.translate(-x, -y); }   // a smaller mouth, closer to the eyes
   switch (S.mouth) {
     case "line":
       line(g, [[x - 12, y], [x + 2, y + 1], [x + 16, y - 4]], 3.2, sd(), [0.25, 0.4], { sharp: true });
@@ -229,6 +284,7 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
       line(g, [[x - 9, y + 1.5], [x + 3, y + 1.5], [x + 11, y - 2.5]], 3.2, sd(), [0.2, 0.3], { sharp: true, r: 4 });
       line(g, [[x + 13.5, y - 5], [x + 14, y - 0.5]], 2.0, sd(), [0.4, 0.4]);
       break;
+    case "wail": scream(g, x, y + 5, 26, 28, sd, false); break;   // wide open, no teeth (baby cry / yawn)
     case "wobble": { // oh no: a wavy, slightly open grimace
       const P: Pt[] = [];
       for (let i = 0; i <= 8; i++) { const u = -1 + i / 4; P.push([x + u * 12, y + 2 - 2.5 * u * u + 1.8 * Math.sin(u * Math.PI * 2.4)]); }
@@ -244,7 +300,8 @@ export const quantBlink = (b: number) => (b < 0.25 ? 0 : b < 0.75 ? 0.5 : 1);
 /** the face texture of an expression at a blink step, `res` px square (512 / 1024 / 2048) */
 export function faceTexture(e: ExprName, blink: number, skin: string, res: number, frame: number, id: FaceId = {}): THREE.Texture {
   const b = quantBlink(blink), k = res / (2 * U);
-  const tex = canvasTexture(`wiFaceRetro|${e}|${b}|${skin}|${id.lashes ? 1 : 0}${id.freckles ? 1 : 0}`, res, res, k, frame, (g) => { g.translate(U, U); drawFace(g, e, b, skin, id); });
+  const extra = (id.age ? `|a${id.age.toFixed(2)}` : "") + (id.kid ? "|kid" : "") + (id.mask ? `|m${id.mask}` : "");
+  const tex = canvasTexture(`wiFaceRetro|${e}|${b}|${skin}|${id.lashes ? 1 : 0}${id.freckles ? 1 : 0}${extra}`, res, res, k, frame, (g) => { g.translate(U, U); drawFace(g, e, b, skin, id); });
   if (!tex.premultiplyAlpha) { tex.premultiplyAlpha = true; tex.needsUpdate = true; }
   return tex;
 }

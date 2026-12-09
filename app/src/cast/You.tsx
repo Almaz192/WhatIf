@@ -19,7 +19,7 @@ import { makeToon, setToon, makeHull, setHull, ToonMat, Screen, OffReg, sblob, l
 import { useGlassKit } from "./invisible";
 import { canvasTexture } from "../engine/texcache";
 
-export type HairStyle = "short" | "long" | "bun" | "ponytail" | "cap" | "buzz" | "curly";
+export type HairStyle = "short" | "long" | "bun" | "ponytail" | "cap" | "buzz" | "curly" | "pigtails" | "beanie";
 export type YouSpec = {
   skin: string; hair: string; hairDots: string; hoodie: string; hoodieIn: string; strings: string;   // hoodieIn / strings: unused since the hood was dropped (kept for API compatibility)
   jeans: string; shoe: string; sole: string; accent: string;
@@ -43,6 +43,20 @@ export type YouSpec = {
   shag?: number;               // 0..1 longer, messy hair: locks in front of / behind the ears, at the nape, a ragged fringe, bed-head spikes
   // ---- What If 04 "Ten Million": optional, nothing changes when left out
   shades?: string;             // sunglasses: frame colour (dark wrap lenses, a bridge, temples to the ears)
+  // ---- What If 05 "No Sleep" (a life from 20 to 70, a child, a burglar): optional, nothing changes when left out
+  age?: number;                // 0..1 face ageing (face.ts): under-eye bags, smile lines, crow's feet, jowls; also a slightly bigger nose / ears
+  greyTemples?: string;        // grey patches of hair at the temples, this colour (greying)
+  stoop?: number;              // 0..1 an old person's stoop on top of any pose: rounded upper back, head pushed forward
+  kid?: number;                // 0..1 a child's proportions: a bigger head (x1.4 at 1), smaller nose / ears, a child's face (pair with height ~0.62)
+  badge?: string;              // a blank ID badge on a clip at the chest (card colour)
+  flowers?: string;            // a little cluster of flowers pinned in the hair (petal colour)
+  stripes?: string;            // horizontal stripes round the top and the sleeves (stripe colour)
+  muscle?: number;            // What If 05: 0..1 thicker shoulders, upper arms, forearms + a broader chest (sleeves follow); animatable
+  tie?: string;                // What If 05: with top "jacket": a narrow shirt panel with a necktie of this colour (suit)
+  mask?: string;               // a domino eye mask (colour), painted on the face
+  hairTie?: string;            // "ponytail" / "pigtails": the hair tie colour (default: accent)
+  specs?: string;              // proper spectacles (frame colour): two rounded frames round the eyes, a bridge, temples to the ears
+  noCowlick?: boolean;         // hairStyle "short" without the two crown spikes (neater / older hair)
 };
 /** the retro palette (coral / denim / cream + a teal accent): reads on grey asphalt, golden sand, green moss, cold blue */
 export const YOU: YouSpec = {
@@ -75,7 +89,7 @@ export type YouProps = {
 const D2R = Math.PI / 180;
 const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-type RigArgs = Pick<YouProps, "pose" | "t" | "look" | "shiver" | "reachL" | "reachR" | "breathe">;
+type RigArgs = Pick<YouProps, "pose" | "t" | "look" | "shiver" | "reachL" | "reachR" | "breathe"> & { spec?: YouSpec };
 /** the final rig of this frame (pose stack + breathing + shiver + look + reach) */
 export function youRig(p: RigArgs): Rig {
   const t = p.t ?? 0;
@@ -91,6 +105,11 @@ export function youRig(p: RigArgs): Rig {
     addRot(rig, "spine", [0, 0, 1.3 * sv * s]); addRot(rig, "neck", [0.6 * sv * s, 0, -1.6 * sv * s]); addRot(rig, "head", [1.0 * sv * s, 0, 0]);
     addRot(rig, "shL", [0, 0, -2.2 * sv * s]); addRot(rig, "shR", [0, 0, 2.2 * sv * s]);
   }
+  const stoop = Math.min(1, Math.max(0, p.spec?.stoop ?? 0));
+  if (stoop > 0) {   // What If 05: rounded upper back, head pushed forward but the face kept up, shoulders rolled in
+    addRot(rig, "spine", [13 * stoop, 0, 0]); addRot(rig, "neck", [16 * stoop, 0, 0]); addRot(rig, "head", [-22 * stoop, 0, 0]);
+    addRot(rig, "shL", [-5 * stoop, 0, 0]); addRot(rig, "shR", [-5 * stoop, 0, 0]);
+  }
   const [ly, lp, lr = 0] = p.look ?? [0, 0, 0];
   if (ly || lp || lr) { addRot(rig, "neck", [-lp * 0.35, ly * 0.35, lr * 0.35]); addRot(rig, "head", [-lp * 0.65, ly * 0.65, lr * 0.65]); }
   if (p.reachL) solveArm(rig, 1, p.reachL);
@@ -102,8 +121,13 @@ const rootMatrix = (p: Placed) => new THREE.Matrix4().compose(
   new THREE.Vector3(...(p.position ?? [0, 0, 0])),
   new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (p.rotationY ?? 0) * D2R),
   new THREE.Vector3().setScalar(p.scale ?? 1));
-/** world position of a point given in a bone's space */
-export const youPoint = (p: Placed, bone: Bone, local: V3 = [0, 0, 0]) => new THREE.Vector3(...local).applyMatrix4(fk(youRig(p))[bone]).applyMatrix4(rootMatrix(p));
+/** What If 05: the head scale of a child (spec.kid), about the top of the neck */
+export const kidHead = (spec?: YouSpec) => 1 + 0.4 * Math.min(1, Math.max(0, spec?.kid ?? 0));
+/** world position of a point given in a bone's space (pass `spec` for a child: head points scale with the head) */
+export const youPoint = (p: Placed, bone: Bone, local: V3 = [0, 0, 0]) => {
+  const k = bone === "head" ? kidHead(p.spec) : 1;
+  return new THREE.Vector3(local[0] * k, local[1] * k, local[2] * k).applyMatrix4(fk(youRig(p))[bone]).applyMatrix4(rootMatrix(p));
+};
 /** world centre of the head */
 export const youHead = (p: Placed) => youPoint(p, "head", [0, DIM.headC, 0]);
 const MOUTH_DY = (30 / 42) * DIM.headR[0];      // face.ts mouth (sheet px) -> m below the head centre
@@ -210,6 +234,14 @@ const capDomeHighGeo = () => geo("you:capDomeHigh", () => {
   g.translate(0, 0.085, -0.012);
   g.computeVertexNormals();
   return lumpy(g, 0.003, 8, 6);
+});
+/** What If 05: a knit beanie (head-centre space): a tall soft dome from just above the brows + a folded cuff */
+const beanieGeo = () => geo("you:beanie", () => {
+  const g = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5);
+  g.scale(HR[0] * 1.1, HR[1] * 1.0, HR[2] * 1.14);
+  g.translate(0, 0.1, -0.012);
+  g.computeVertexNormals();
+  return lumpy(g, 0.004, 9, 6);
 });
 
 // ---------------------------------------------------------------- What If 03: stubble, full beard, shaggy hair
@@ -330,6 +362,10 @@ const stubbleTex = (amount: number, frame: number) => canvasTexture(`you:stubble
     g.beginPath(); g.arc(u * 1024, (1 - v) * 512, r, 0, Math.PI * 2); g.fill();
   }
 });
+/** What If 05: grey hair at the temples: a thin shell over the hair just above the hairline, in front of / above the ears */
+const templeGeo = (s: 1 | -1) => shellGeo(`you:temple2${s}`, s > 0 ? 0.9 : -1.62, s > 0 ? 1.62 : -0.9,
+  (az) => elAtHair(az, 0.16 - 0.05 * ss(1.2, 1.6, Math.abs(az))), (az) => elAtHair(az, -0.004),
+  (az, v) => (0.0125 + 0.002 * v) * (0.6 + 0.4 * Math.sin(Math.PI * (Math.abs(az) - 0.9) / 0.72)), 18, 8);
 type Lock = { az: number; e: number; len: number; w: number; th: number; bend: number; out?: number };
 /** one lock of hair: a faceted wedge rooted above the hairline and lying down along the head (head-centre space) */
 const lockGeo = (key: string, L: Lock) => geo(`you:lock:${key}`, () => {
@@ -427,7 +463,8 @@ export const You: React.FC<YouProps> = (props) => {
   const [eA, eB, eW] = Array.isArray(ex) ? ex : [ex, ex, 0];
   const blink = props.blink ?? autoBlink(t, seed);
   const frame = st?.f ?? 0;
-  const fid = { lashes: spec.lashes, freckles: spec.freckles };
+  const kidK = kidHead(spec), kid = Math.min(1, Math.max(0, spec.kid ?? 0)), ageK = Math.min(1, Math.max(0, spec.age ?? 0));
+  const fid = { lashes: spec.lashes, freckles: spec.freckles, ...(ageK > 0 ? { age: Math.round(ageK * 20) / 20 } : {}), ...(kid > 0.5 ? { kid: true } : {}), ...(spec.mask ? { mask: spec.mask } : {}) };
   const faceA = faceTexture(eA, blink, spec.skin, res, frame, fid), faceB = eW > 0 ? faceTexture(eB, blink, spec.skin, res, frame, fid) : faceA;
   const hairStyle = spec.hairStyle ?? "short";
   const hairCol = hairStyle === "buzz" ? mixHex(spec.hair, spec.skin, 0.35) : spec.hair;
@@ -479,14 +516,15 @@ export const You: React.FC<YouProps> = (props) => {
   const bone = (b: Bone, kids: React.ReactNode) => <group key={b} matrixAutoUpdate={false} matrix={M[b]}>{kids}</group>;
 
   // ---------------- head (head bone space; head centre at headC)
+  const earK = (1 - 0.22 * kid) * (1 + 0.12 * ageK);
   const earKids = [-1, 1].map((s) => (
-    <group key={`ear${s}`} position={[s * (HR[0] + 0.006), -0.028, -0.02]} rotation={[0, s * 0.55, s * -0.12]}>
+    <group key={`ear${s}`} position={[s * (HR[0] + 0.006), -0.028, -0.02]} rotation={[0, s * 0.55, s * -0.12]} scale={earK === 1 ? undefined : earK}>
       {part(sblob(0.022, 0.074, 0.056, 2.4, 0.08, 5 + s, 22), skin, [s * 0.012, 0, 0])}
       {part(tubePath(`you:earC2${s}`, [[s * 0.03, 0.036, 0.026], [s * 0.036, 0.0, 0.034], [s * 0.032, -0.036, 0.02]], 0.0042, 10), inkM, undefined, undefined, undefined, { hull: false, plate: false, shadow: false })}
     </group>
   ));
   const hairKids: React.ReactNode[] = [];
-  if (hairStyle === "short" || hairStyle === "buzz") { if (hairStyle === "short") for (const i of [0, 1]) hairKids.push(<React.Fragment key={`cl${i}`}>{part(cowlickGeo(i), hair, undefined, undefined, undefined, { hull: 0.5 })}</React.Fragment>); }
+  if (hairStyle === "short" || hairStyle === "buzz") { if (hairStyle === "short" && !spec.noCowlick) for (const i of [0, 1]) hairKids.push(<React.Fragment key={`cl${i}`}>{part(cowlickGeo(i), hair, undefined, undefined, undefined, { hull: 0.5 })}</React.Fragment>); }
   const shag = Math.min(1, Math.max(0, spec.shag ?? 0));
   if (shag > 0) {
     const k = 0.45 + 0.55 * shag;
@@ -498,8 +536,25 @@ export const You: React.FC<YouProps> = (props) => {
     for (const s of [-1, 1]) hairKids.push(<React.Fragment key={`lock${s}`}>{part(sblob(0.03, 0.15, 0.06, 2.4, 0.08, 31 + s, 18), hair, [s * (HR[0] + 0.004), -0.07, 0.03], [0.1, 0, s * 0.08])}</React.Fragment>);
   }
   if (hairStyle === "bun") hairKids.push(<React.Fragment key="bun">{part(sblob(0.075, 0.07, 0.07, 2.2, 0.1, 33, 20), hair, [0, 0.16, -0.12])}</React.Fragment>);
+  const tieM = spec.hairTie ? role("hairTie", spec.hairTie) : accent;
+  if (hairStyle === "pigtails") for (const s of [-1, 1]) {   // What If 05: two bunches at the sides, tied with bobbles
+    hairKids.push(<React.Fragment key={`pt${s}`}>{part(sblob(0.03, 0.03, 0.03, 2, 0.05, 37 + s, 14), tieM, [s * (HR[0] + 0.01), 0.06, -0.07])}</React.Fragment>);
+    hairKids.push(<React.Fragment key={`pg${s}`}>{part(tubePath(`you:pigtail${s}`, [[s * (HR[0] + 0.012), 0.06, -0.07], [s * (HR[0] + 0.06), 0.02, -0.08], [s * (HR[0] + 0.085), -0.06, -0.07], [s * (HR[0] + 0.075), -0.13, -0.05]], 0.032, 14), hair)}</React.Fragment>);
+  }
+  if (hairStyle === "beanie") {
+    hairKids.push(<React.Fragment key="beanie">{part(beanieGeo(), capM)}</React.Fragment>);
+    hairKids.push(<React.Fragment key="cuff">{part(ring(HR[0] * 1.1, HR[2] * 1.14, 0.06, 0.014, 0.05, 38, 2.6), capM, [0, 0.125, -0.012])}</React.Fragment>);
+  }
+  if (spec.flowers) {
+    const fl = role("flowers", spec.flowers), fc = role("flowerC", "#e3ae45");
+    ([[0.15, 0.1, 0.05, 0.03], [0.165, 0.05, 0.0, 0.026], [0.15, 0.13, -0.035, 0.022]] as [number, number, number, number][]).forEach(([x, y, z, r], i) => {
+      hairKids.push(<React.Fragment key={`fl${i}`}>{part(sblob(r, r, r * 0.55, 2.2, 0.12, 60 + i, 14), fl, [x, y, z], [0.2, 1.2, 0.3])}</React.Fragment>);
+      hairKids.push(<React.Fragment key={`fc${i}`}>{part(sblob(r * 0.35, r * 0.35, r * 0.3, 2, 0.05, 63 + i, 10), fc, [x + 0.012, y, z], undefined, undefined, { hull: false })}</React.Fragment>);
+    });
+  }
+  if (spec.greyTemples) for (const s of [-1, 1] as const) hairKids.push(<React.Fragment key={`tp${s}`}>{part(templeGeo(s), role("temples", spec.greyTemples, { shade: mixHex(spec.greyTemples, spec.hairDots, 0.5) }), undefined, undefined, undefined, { hull: 0.5 })}</React.Fragment>);
   if (hairStyle === "ponytail") {
-    hairKids.push(<React.Fragment key="tie">{part(sblob(0.035, 0.03, 0.03, 2, 0.05, 34, 14), accent, [0, 0.08, -0.19])}</React.Fragment>);
+    hairKids.push(<React.Fragment key="tie">{part(sblob(0.035, 0.03, 0.03, 2, 0.05, 34, 14), tieM, [0, 0.08, -0.19])}</React.Fragment>);
     hairKids.push(<React.Fragment key="tail">{part(tubePath("you:ponytail", [[0, 0.08, -0.19], [0, 0.02, -0.25], [0, -0.1, -0.27], [0, -0.22, -0.24]], 0.038, 16), hair)}</React.Fragment>);
   }
   if (hairStyle === "curly") for (let i = 0; i < 9; i++) {
@@ -532,6 +587,15 @@ export const You: React.FC<YouProps> = (props) => {
     for (const s of [-1, 1]) faceExtras.push(<React.Fragment key={`gl${s}`}>{part(ring(0.045, 0.006, 0.006, 0.003, 0, 2, 3.2), gm, [s * 0.064, 0.0, HR[2] + 0.012], [Math.PI / 2, 0, 0], [1, 1, 0.8], { hull: false, plate: false })}</React.Fragment>);
     faceExtras.push(<React.Fragment key="glb">{part(rbox(0.03, 0.006, 0.006, 0.002), gm, [0, 0.008, HR[2] + 0.014], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
   }
+  if (spec.specs) {   // What If 05: proper frames (eye centres from face.ts: x -15.5 / 16.5, y -1 / -2.2 sheet px)
+    const gm = role("specs", spec.specs), px = HR[0] / 42;
+    for (const s of [-1, 1]) {
+      const ex = (s < 0 ? -15.5 : 16.5) * px, ey = -(s < 0 ? -1 : -2.2) * px - 0.004;
+      faceExtras.push(<React.Fragment key={`spc${s}`}>{part(ring(0.05, 0.043, 0.01, 0.007, 0, 2, 3.2), gm, [ex, ey, HR[2] + 0.018], [Math.PI / 2 - 0.04, s * 0.14, 0], undefined, { hull: 0.5, plate: false })}</React.Fragment>);
+      faceExtras.push(<React.Fragment key={`spt${s}`}>{part(rbox(0.008, 0.01, 0.17, 0.003), gm, [s * (HR[0] + 0.01), ey + 0.012, 0.085], [0, s * 0.04, 0], undefined, { hull: false, plate: false, shadow: false })}</React.Fragment>);
+    }
+    faceExtras.push(<React.Fragment key="spb">{part(rbox(0.03, 0.009, 0.009, 0.003), gm, [0.003, 0.012, HR[2] + 0.024], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
+  }
   if (spec.shades) {
     const fm = role("shadesFrame", spec.shades), lm = role("shadesLens", "#1e2329", { shade: "#0d0f12" });
     for (const s of [-1, 1]) {
@@ -541,13 +605,13 @@ export const You: React.FC<YouProps> = (props) => {
     faceExtras.push(<React.Fragment key="sgb">{part(rbox(0.04, 0.012, 0.012, 0.004), fm, [0, 0.026, HR[2] + 0.028], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
   }
   const headKids = (
-    <group position={[0, DIM.headC, 0]}>
+    <group position={[0, DIM.headC * (props.headOnly ? 1 : kidK), 0]} scale={kidK === 1 || props.headOnly ? undefined : kidK}>
       {glassOn ? kit.meshes(headGeo(), mats.head, mats.headPlate, mats.hull, { layer, cast: sh, recv: sh, head: true }) : <>
         <mesh geometry={headGeo()} material={mats.head} castShadow={sh} receiveShadow={sh} layers={layer} />
         <mesh geometry={headGeo()} material={mats.headPlate} receiveShadow={sh} layers={layer} renderOrder={1} />
         <mesh geometry={headGeo()} material={mats.hull} layers={layer} renderOrder={2} />
       </>}
-      {part(noseGeo(), nose, undefined, undefined, undefined, { plate: false })}
+      {(() => { const k = (1 - 0.45 * kid) * (1 + 0.1 * ageK), P: V3 = [0.004, -0.05, NOSE_Z]; return k === 1 ? part(noseGeo(), nose, undefined, undefined, undefined, { plate: false }) : part(noseGeo(), nose, [P[0] * (1 - k), P[1] * (1 - k), P[2] * (1 - k)], undefined, k, { plate: false }); })()}
       {earKids}
       {hairKids}
       {faceExtras}
@@ -564,15 +628,36 @@ export const You: React.FC<YouProps> = (props) => {
 
   // ---------------- torso (spine space): boxy crew-neck sweatshirt / tee / open jacket, hem band, rib collar
   const bw = spec.build ?? 1, top = spec.top ?? "sweat";
+  const mu = Math.min(1, Math.max(0, spec.muscle ?? 0));
+  const bwx = bw * (1 + 0.2 * mu), bwz = bw * (1 + 0.14 * mu);          // = bw without muscle
+  /** sleeve / limb thickening about the bone axis (undefined without muscle: geometry unchanged) */
+  const ms = (k: number): V3 | undefined => (mu > 0 ? [1 + k * mu, 1, 1 + k * mu] : undefined);
   const torsoKids = [
-    part(lathe("you:torsoR", TORSO, TSX, TSZ, 40, 0.025, 4, SQ), hood, undefined, undefined, [bw, 1, bw]),
+    part(lathe("you:torsoR", TORSO, TSX, TSZ, 40, 0.025, 4, SQ), hood, undefined, undefined, [bwx, 1, bwz]),
     part(ring(0.074, 0.064, 0.042, 0.014, 0.04, 5, 2.4), top === "tee" ? top2 : hood, [0, 0.338, 0.004], [0.1, 0, 0], undefined, { hull: 0.5 }),
   ];
-  if (top === "sweat") torsoKids.push(part(rbox(0.21, 0.11, 0.028, 0.008, 0.06, 3), hood, [0.004, -0.02, front(-0.02) * bw - 0.002], [-0.05, 0, 0.02], [bw, 1, 1]));
+  if (top === "sweat" && !spec.stripes) torsoKids.push(part(rbox(0.21, 0.11, 0.028, 0.008, 0.06, 3), hood, [0.004, -0.02, front(-0.02) * bwz - 0.002], [-0.05, 0, 0.02], [bwx, 1, 1]));
+  if (spec.badge) {   // a blank ID card on a clip, left chest
+    const bz = front(0.16, 0.08) * bwz;
+    torsoKids.push(part(rbox(0.055, 0.075, 0.008, 0.004), role("badge", spec.badge), [0.08, 0.15, bz + 0.012], [-0.05, 0, 0.04], undefined, { hull: 0.5, plate: false }));
+    torsoKids.push(part(rbox(0.012, 0.02, 0.01, 0.003), inkM, [0.08, 0.197, bz + 0.012], undefined, undefined, { hull: false, plate: false, shadow: false }));
+  }
+  if (spec.stripes) {   // bands round the torso (the sweatshirt shape), each a thin lathe ring just outside the surface
+    const sm = role("stripes", spec.stripes);
+    [-0.1, -0.02, 0.06, 0.14, 0.22].forEach((y, i) => {
+      const r0 = torsoR(y) + 0.004, r1 = torsoR(y + 0.04) + 0.004;
+      torsoKids.push(part(lathe(`you:stripe${i}`, [[r0 - 0.003, y - 0.001], [r0, y], [r1, y + 0.04], [r1 - 0.003, y + 0.041]], TSX, TSZ, 40, 0, 4, SQ), sm, undefined, undefined, [bwx, 1, bwz], { hull: false }));
+    });
+  }
   if (top === "jacket") {
-    torsoKids.push(part(rbox(0.1, 0.4, 0.02, 0.008, 0.04, 4), top2, [0, 0.1, front(0.1) * bw + 0.002], [-0.04, 0, 0], undefined, { hull: 0.5 }));
+    const fz = front(0.1) * bwz;
+    torsoKids.push(part(rbox(0.1, 0.4, 0.02, 0.008, 0.04, 4), top2, [0, 0.1, fz + 0.002], [-0.04, 0, 0], spec.tie ? [0.62, 1, 1] : undefined, { hull: 0.5 }));
     for (const s of [-1, 1]) torsoKids.push(part(facets(`you:lapel${s}`, [[s * 0.02, 0.33, 0.07], [s * 0.1, 0.3, 0.07], [s * 0.05, 0.14, front(0.14) + 0.01], [s * 0.03, 0.3, 0.1]]), hood, undefined, undefined, undefined, { hull: 0.5 }));
-    torsoKids.push(part(rbox(0.006, 0.36, 0.01, 0.002), inkM, [0, 0.1, front(0.1) * bw + 0.012], undefined, undefined, { hull: false, plate: false, shadow: false }));
+    if (spec.tie) {   // a necktie down the narrow shirt panel: knot under the collar, a long blade with a pointed end
+      const tm = role("tie", spec.tie);
+      torsoKids.push(part(rbox(0.036, 0.03, 0.016, 0.006), tm, [0, 0.305, fz + 0.016], [-0.05, 0, 0], undefined, { hull: 0.5, plate: false }));
+      torsoKids.push(part(facets("you:tieBlade", [[-0.014, 0.29, 0.012], [0.014, 0.29, 0.012], [0.024, 0.05, 0.012], [0, 0.02, 0.012], [-0.024, 0.05, 0.012], [-0.014, 0.29, 0], [0.014, 0.29, 0], [0.024, 0.05, 0], [0, 0.02, 0], [-0.024, 0.05, 0]]), tm, [0, 0, fz + 0.004], [-0.04, 0, 0], undefined, { hull: 0.5, plate: false }));
+    } else torsoKids.push(part(rbox(0.006, 0.36, 0.01, 0.002), inkM, [0, 0.1, fz + 0.012], undefined, undefined, { hull: false, plate: false, shadow: false }));
   }
 
   // ---------------- pelvis: the waist, two cheeks of the seat and a crotch (reads right from below, even as a giant)
@@ -591,15 +676,21 @@ export const You: React.FC<YouProps> = (props) => {
     const b = s > 0 ? (["shL", "elL", "haL"] as const) : (["shR", "elR", "haR"] as const);
     const shortSleeve = top === "tee";
     const up = shortSleeve
-      ? [part(sblob(0.07, 0.07, 0.066, 2.4, 0.05, 20 + s, 22), hood, [0, -0.012, 0]), part(taper(0.069, 0.064, 0.12, 0.05, 21 + s, 0.6, 2.6), hood), part(taper(0.046, 0.04, DIM.upper, 0.03, 61 + s, 0.6), skin, undefined, undefined, undefined, { hull: 1 })]
-      : [part(sblob(0.07, 0.07, 0.066, 2.4, 0.05, 20 + s, 22), hood, [0, -0.012, 0]), part(taper(0.067, 0.058, DIM.upper, 0.05, 21 + s, 0.6, 2.6), hood)];
+      ? [part(sblob(0.07, 0.07, 0.066, 2.4, 0.05, 20 + s, 22), hood, [0, -0.012, 0], undefined, ms(0.75)), part(taper(0.069, 0.064, 0.12, 0.05, 21 + s, 0.6, 2.6), hood, undefined, undefined, ms(0.85)), part(taper(0.046, 0.04, DIM.upper, 0.03, 61 + s, 0.6), skin, undefined, undefined, ms(1.0), { hull: 1 })]
+      : [part(sblob(0.07, 0.07, 0.066, 2.4, 0.05, 20 + s, 22), hood, [0, -0.012, 0], undefined, ms(0.75)), part(taper(0.067, 0.058, DIM.upper, 0.05, 21 + s, 0.6, 2.6), hood, undefined, undefined, ms(0.85))];
+    if (mu > 0) up.push(part(sblob(0.06, 0.08, 0.055, 2.2, 0.04, 90 + s, 18), shortSleeve ? skin : hood, [0, -0.13, 0.04 * mu], undefined, [mu, mu, mu], { hull: 0.5 }));   // the biceps
     const fo = shortSleeve
-      ? [part(taper(0.04, 0.034, DIM.fore, 0.03, 63 + s, 0.6), skin)]
+      ? [part(taper(0.04, 0.034, DIM.fore, 0.03, 63 + s, 0.6), skin, undefined, undefined, ms(0.7))]
       : [
-        part(taper(0.06, 0.05, DIM.fore - 0.03, 0.05, 23 + s, 0.6, 2.6), hood),
-        part(ring(0.048, 0.046, 0.04, 0.009, 0, 2, 2.6), hood, [0, -DIM.fore + 0.035, 0]),
-        part(taper(0.038, 0.034, DIM.fore, 0, 1), skin, undefined, undefined, undefined, { hull: false, plate: false }),
+        part(taper(0.06, 0.05, DIM.fore - 0.03, 0.05, 23 + s, 0.6, 2.6), hood, undefined, undefined, ms(0.6)),
+        part(ring(0.048, 0.046, 0.04, 0.009, 0, 2, 2.6), hood, [0, -DIM.fore + 0.035, 0], undefined, ms(0.5)),
+        part(taper(0.038, 0.034, DIM.fore, 0, 1), skin, undefined, undefined, ms(0.5), { hull: false, plate: false }),
       ];
+    if (spec.stripes && !shortSleeve) {
+      const sm = role("stripes", spec.stripes);
+      up.push(...[0.07, 0.15].map((y) => part(ring(0.068 - 0.03 * y, 0.068 - 0.03 * y, 0.035, 0.006, 0, 2, 2.6), sm, [0, -y, 0], undefined, ms(0.85), { hull: false })));
+      fo.push(...[0.05, 0.13].map((y) => part(ring(0.06 - 0.04 * y, 0.06 - 0.04 * y, 0.032, 0.006, 0, 2, 2.6), sm, [0, -y, 0], undefined, ms(0.6), { hull: false })));
+    }
     const hand = [
       part(rbox(0.048, 0.092, 0.078, 0.02, 0.06, 25 + s), skin, [0, -0.05, 0.006]),
       part(rbox(0.026, 0.05, 0.03, 0.011, 0.05, 27), skin, [-s * 0.004, -0.024, 0.044], [-0.75, 0, 0], undefined, { hull: 0.5 }),

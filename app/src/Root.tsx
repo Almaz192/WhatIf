@@ -15,6 +15,7 @@ import { WiAnt2, WiAnt2Captions, WI_ANT2_FRAMES } from "./videos/ant2/WiAnt2";
 import { WiInv, WiInvCaptions, WI_INV_FRAMES } from "./videos/invisible/WiInv";
 import { WiLast, WiLastCaptions, WI_LAST_FRAMES } from "./videos/lasthuman/WiLast";
 import { WiTen, WiTenCaptions, WI_TEN_FRAMES } from "./videos/tenmil/WiTen";
+import { WiSleep, WiSleepCaptions, WI_SLEEP_FRAMES } from "./videos/sleep/WiSleep";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -38,5 +39,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WiLastCaptions" component={WiLastCaptions} durationInFrames={WI_LAST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WiTen" component={WiTen} durationInFrames={WI_TEN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true }} />
     <Composition id="WiTenCaptions" component={WiTenCaptions} durationInFrames={WI_TEN_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="WiSleep" component={WiSleep} durationInFrames={WI_SLEEP_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
+    <Composition id="WiSleepCaptions" component={WiSleepCaptions} durationInFrames={WI_SLEEP_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
