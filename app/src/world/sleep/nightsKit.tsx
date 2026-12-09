@@ -121,7 +121,7 @@ export const NightView: React.FC<{ p: V3; yaw?: number; w?: number; h?: number; 
 };
 
 // ---------------------------------------------------------------- wall clock
-const clockFace = () => canvasTex("sl:clockface", 512, 512, (g) => {
+export const clockFace = () => canvasTex("sl:clockface", 512, 512, (g) => {
   g.fillStyle = "#f6f1e4"; g.beginPath(); g.arc(256, 256, 250, 0, Math.PI * 2); g.fill();
   g.strokeStyle = "#2b2622"; g.lineCap = "round"; g.fillStyle = "#2b2622";
   for (let i = 0; i < 12; i++) {

@@ -25,7 +25,7 @@ DUMP_TS = os.path.join(HERE, "beats_sleep_dump.ts")
 CACHE = os.path.join(AUD, "beats.json")
 IDIR = os.path.join(APP, "src", "videos", "sleep")
 SRC_DIRS = [IDIR, os.path.join(APP, "src", "engine")]
-MODS = ["shotsA", "shotsB", "shotsC", "shotsD", "shotsE"]
+MODS = ["shotsA", "shotsB", "shotsC", "shotsD", "shotsE", "shotsA2", "shotsB2", "shotsC2"]
 FPS = 30
 
 # the event frames the picture agents reported (absolute frames, 2026-12-09, videos/05-no-sleep/audio/EVENTS.md); the
@@ -35,8 +35,9 @@ EVENTS = {}
 _NORM = re.compile(r"[^\w]|_", re.UNICODE)
 _ANCHOR = re.compile(r"^(?:@(-?\d+(?:\.\d+)?)|([^#>@]+?)(?:#(\d+))?(>)?)\s*([+-]\s*\d+)?$")
 CORE_TS = (
-    'import { SEG, W, TOTAL, VOICE_END, TAIL, FPS } from "../../app/src/videos/sleep/timeline";\n'
-    'console.log(JSON.stringify({ FPS, SEG, W, TOTAL, VOICE_END, TAIL, errors: ["core dump only: the shot modules did not build"], EVC: {}, mods: [], shots: [] }));\n')
+    'import { SEG, W } from "../../app/src/videos/sleep/timeline";\n'
+    'import { SEG2, W2, TOTAL, VOICE_END, TAIL, FPS, MAP } from "../../app/src/videos/sleep/timeline2";\n'
+    'console.log(JSON.stringify({ FPS, SEG, W, SEG2, W2, MAP, TOTAL, VOICE_END, TAIL, errors: ["core dump only: the shot modules did not build"], EVC: {}, mods: [], shots: [] }));\n')
 
 
 def norm(w):
@@ -112,6 +113,9 @@ class Beats:
         self.FADE0, self.FADE1 = self.TOTAL - 26, self.TOTAL - 6
         self.SEG = {k: int(v) for k, v in d["SEG"].items()}
         self.W = {k: int(v) for k, v in d["W"].items()}
+        self.SEG2 = {k: int(v) for k, v in d.get("SEG2", {}).items()}
+        self.W2 = {k: int(v) for k, v in d.get("W2", {}).items()}
+        self.MAP = [(int(m["from"]), int(m["to"]), int(m["at"])) for m in d.get("MAP", [])]
         self.words = json.load(open(WORDS, encoding="utf-8"))["words"]
         self._index = {}
         for w in self.words:

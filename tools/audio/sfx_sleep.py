@@ -38,12 +38,13 @@ def fr(f):
 
 
 class Cue:
-    def __init__(self, frame, name, desc, gen, lvl, p=0.0, room=None, send=0.0, bus="main", cut=None, lpf=None, dt=0.0, kind="event", split=None, vtrim=True):
+    def __init__(self, frame, name, desc, gen, lvl, p=0.0, room=None, send=0.0, bus="main", cut=None, lpf=None, dt=0.0, kind="event", split=None, vtrim=True, v2=False):
         self.frame, self.t = frame, frame / FPS + dt
         self.name, self.desc, self.gen, self.lvl = name, desc, gen, lvl
         self.p, self.room, self.send, self.bus, self.cut, self.lpf, self.kind = p, room, send, bus, cut, lpf, kind
         self.split = (bus == "hits") if split is None else split
         self.vtrim = vtrim
+        self.v2 = v2
         self.trim, self.measured = 0.0, None
 
 
@@ -51,7 +52,8 @@ class Bed:
     """(name, frames [a, b), gen(n, r, t0) -> stereo, level LU vs voice (integrated, after `auto`), fade-in / -out frames,
     auto = per-frame linear gain over the whole video (or None), room send)"""
 
-    def __init__(self, name, a, b, gen, lvl, fin=8, fout=8, auto=None, room=None, send=0.0, desc=""):
+    def __init__(self, name, a, b, gen, lvl, fin=8, fout=8, auto=None, room=None, send=0.0, desc="", v2=False):
+        self.v2 = v2
         self.name, self.a, self.b, self.gen, self.lvl, self.fin, self.fout, self.auto = name, a, b, gen, lvl, fin, fout, auto
         self.room, self.send, self.desc = room, send, desc
 
@@ -108,6 +110,110 @@ def b(name, default, off=0):
 
 
 
+
+# ================================================================ draft 2: the v1 cues / beds are authored in v1 frames and moved with MAP
+# (timeline2.ts: v1 [0,408) +0, [598,899) +60, [899,1782) +165, [1814,end) +139; dropped: the old montage [408,598) and [1782,1814));
+# cues in dropped parts vanish, beds are clamped to their piece; new-part cues / beds are v2-native (v2=True).
+V1_TOTAL = 1880
+PIECES = [(a, (b if b < 90000 else V1_TOTAL), at) for a, b, at in BT.MAP]
+
+
+def piece_of(f):
+    for i, (a, b, at) in enumerate(PIECES):
+        if a <= f < b:
+            return i
+    return None
+
+
+def m_event(f):
+    i = piece_of(f)
+    return None if i is None else f + PIECES[i][2] - PIECES[i][0]
+
+
+def m_bed(a, b):
+    """-> (a2, b2) or None; a near the end of a piece snaps to the next piece's start, b just past a piece start to the previous piece's end"""
+    ia, ib = piece_of(a), piece_of(b - 1)
+    nxt = lambda i: next((p for p in PIECES if p[0] > (PIECES[i][0] if i is not None else a)), None)
+    if ia is None:
+        n = next((p for p in PIECES if p[0] > a), None)
+        if n is None:
+            return None
+        a2 = n[2]
+    else:
+        pa, pb, pat = PIECES[ia]
+        if pb - a <= 8 and ia + 1 < len(PIECES):
+            a2 = PIECES[ia + 1][2]
+        else:
+            a2 = a + pat - pa
+    if ib is None:
+        pr = [p for p in PIECES if p[1] <= b - 1]
+        if not pr:
+            return None
+        b2 = pr[-1][2] + pr[-1][1] - pr[-1][0]
+    else:
+        pa, pb, pat = PIECES[ib]
+        if b - 1 - pa < 8 and ib > 0:
+            b2 = PIECES[ib - 1][2] + PIECES[ib - 1][1] - PIECES[ib - 1][0]
+        else:
+            b2 = b + pat - pa
+    return (a2, b2) if b2 > a2 else None
+
+
+def inv_index():
+    inv = np.zeros(TOTAL, int)
+    last = 0
+    for f2 in range(TOTAL):
+        for a, b, at in PIECES:
+            if at <= f2 < at + (b - a):
+                last = f2 - at + a
+                break
+        inv[f2] = min(last, V1_TOTAL + 100)
+    return inv
+
+
+DROP_NAMES = ("spoon_crunch@1741", "spoon_clink@1740", "eyebrow@1766", "spoon_crunch@200", "spoon_clink@199")
+DROP_HOOK = ("tiptoe", "freeze_gulp", "freeze_boing", "sack_thud", "sack_cloth", "wave_swish", "wave_cloth", "scramble", "scramble_cloth", "window_bang")
+
+
+def remap_cues(C):
+    out = []
+    for c in C:
+        if c.v2:
+            out.append(c)
+            continue
+        if f"{c.name}@{c.frame}" in DROP_NAMES or (c.name in DROP_HOOK and 168 <= c.frame < 300):
+            continue
+        i = piece_of(c.frame)
+        if i is None:
+            continue
+        off = PIECES[i][2] - PIECES[i][0]
+        c.frame += off
+        c.t += off / FPS
+        if c.cut is not None:
+            c.cut += off / FPS
+        out.append(c)
+    return out
+
+
+def remap_beds(L):
+    inv = inv_index()
+    out = []
+    for bd in L:
+        if bd.v2:
+            out.append(bd)
+            continue
+        if bd.name.startswith(("nights_", "end_")):
+            continue
+        r = m_bed(bd.a, bd.b)
+        if r is None:
+            continue
+        bd.a, bd.b = r
+        if bd.auto is not None:
+            bd.auto = np.asarray(bd.auto, float)[inv]
+        out.append(bd)
+    return out
+
+
 # ================================================================ beds (absolute frames)
 def L_(name, start=0.0, lpf=None, hpf=None, **kw):
     """a REAL loop as a bed generator (optionally low-passed: heard through a window / a wall)"""
@@ -122,7 +228,7 @@ def Y_(fn):
     return lambda n, r, t0: fn(n, r)
 
 
-def beds():
+def beds_v1():
     S = SEG
     s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15 = (S[f"s{i}"] for i in range(1, 16))
     return [
@@ -191,7 +297,7 @@ def beds():
 
 
 # ================================================================ cues
-def cues():
+def cues_v1():
     C = []
     add = C.append
     S = SEG
@@ -360,6 +466,161 @@ def cues():
     return [c for c in C if c is not None]
 
 
+
+
+# ================================================================ draft 2: the new parts (v2 frames) + the assembled lists
+def beds_v2():
+    return [
+        # ---- the new montage 408-658 (audio/EVENTS.md "Draft 2 - B")
+        Bed("m2_room", 408, 664, L_("apartment_tone_loop", 12.0), -29, 8, 8, v2=True, desc="REAL apartment_tone_loop.mp3: a quiet house at night under the new montage"),
+        Bed("m2_night", 408, 482, L_("amb_dusk_crickets", 14.0, lpf=3500), -34, 8, 8, v2=True, desc="REAL amb_dusk_crickets.mp3, muffled: the night outside (guitar, the all-night study)"),
+        Bed("m2_pen", 446, 474, L_("pen_scribble", 0.0, xfade=0.15), -23, 3, 2, v2=True, desc="REAL pen_scribble.mp3 (ElevenLabs, new): fast pencil scribbling through the all-night study (446-472)"),
+        Bed("m2_dawn", 470, 484, L_("city_morning_birds_loop", 12.0), -26, 8, 6, v2=True, desc="REAL city_morning_birds_loop.mp3: soft dawn birds as he looks up, fresh (470-482)"),
+        Bed("m2_exam", 482, 527, L_("exam_hall_loop", 1.0), -24, 4, 5, v2=True, desc="REAL exam_hall_loop.mp3 (ElevenLabs, new): a sunny exam hall where everyone is asleep - pencils, a far cough, room tone"),
+        Bed("m2_fluoro", 482, 527, Y_(G.fluoro_hum), -34, 4, 5, v2=True, desc="the classroom's faint fluorescent hum (synth)"),
+        Bed("m2_exam_birds", 482, 527, L_("spring_field_birds_loop", 15.0, lpf=5500), -30, 4, 5, v2=True, desc="REAL spring_field_birds_loop.mp3, muffled: birds outside the classroom window"),
+        Bed("m2_tv", 527, 568, L_("tv_next_room_loop", 6.0), -29, 4, 6, v2=True, desc="REAL tv_next_room_loop.mp3: the TV while he binges (from 527)"),
+        Bed("m2_kitchen", 566, 664, Y_(G.kitchen_far), -33, 6, 8, v2=True, desc="the kitchen at night: the fridge's far compressor (synth)"),
+        # ---- "Every goal, checked. You're rich. You're happy." 959-1064 ("Draft 2 - C"): bright daylight; at 1064 the night starts DRY
+        Bed("rich_kitchen", 959, 1004, L_("apartment_tone_loop", 21.0), -30, 10, 4, v2=True, desc="REAL apartment_tone_loop.mp3: a bright kitchen morning, room tone"),
+        Bed("rich_kitchen_birds", 959, 1004, L_("spring_field_birds_loop", 2.0, lpf=4500), -29, 10, 4, v2=True, desc="REAL spring_field_birds_loop.mp3, muffled: a few birds outside the kitchen window"),
+        Bed("rich_street", 1002, 1036, L_("city_morning_birds_loop", 18.0), -24, 3, 3, v2=True, desc="REAL city_morning_birds_loop.mp3: a sunny suburban street - birds"),
+        Bed("rich_street_far", 1002, 1036, L_("city_traffic_loop", 7.0, lpf=900), -32, 3, 3, v2=True, desc="REAL city_traffic_loop.mp3, far: suburban day ambience (a far lawnmower's hum under it)"),
+        Bed("rich_garden", 1034, 1064, L_("spring_field_birds_loop", 11.0), -23, 3, 4, v2=True, desc="REAL spring_field_birds_loop.mp3: golden-hour garden - birds, open air, up to the cut at 1064"),
+        Bed("rich_air", 1002, 1064, L_("desert_wind_loop", 14.0, lpf=1300), -33, 3, 4, v2=True, desc="a warm breeze (low-passed)"),
+        # ---- the sad final shot 1900-end ("Draft 2 - A")
+        Bed("f_tv", 1898, TOTAL, L_("tv_next_room_loop", 9.0), -32, 16, 0, v2=True, desc="REAL tv_next_room_loop.mp3: the TV murmuring to nobody, very low"),
+        Bed("f_house", 1898, TOTAL, L_("apartment_tone_loop", 9.0), -30, 16, 0, v2=True, desc="REAL apartment_tone_loop.mp3: his empty house at night"),
+        Bed("f_clock", 1898, TOTAL, L_("clock_tick_loop", 11.0), -27, 16, 0, v2=True, desc="REAL clock_tick_loop.mp3: the wall clock ticking every second - the only thing that moves (1900-2012)"),
+        Bed("f_crickets", 1898, TOTAL, L_("amb_dusk_crickets", 17.0, lpf=3500), -33, 16, 0, v2=True, desc="REAL amb_dusk_crickets.mp3, thin: the night outside"),
+    ]
+
+
+def beds():
+    return remap_beds(beds_v1()) + beds_v2()
+
+
+def cues_v2():
+    C = []
+    add = C.append
+
+    def clipc(f, name, desc, asset, a, b_, anchor, lvl, rate=1.0, p=0.0, bus="main", room=None, send=0.0, fin=0.004, fout=0.04, cut=None, lpf=None):
+        add(Cue(f, name, desc, A(asset, a, b_, anchor, rate, fin, fout), lvl, p=p, bus=bus, room=room, send=send, cut=cut, lpf=lpf, v2=True))
+
+    def kc(f, name, desc, base, nvar, lvl, p=0.0, rate=None, k=None, room=None, send=0.0, bus="main", lpf=None):
+        add(Cue(f, name, desc, lambda: mono(G.kenney(sd(name, f), base, nvar, rate, k)), lvl, p=p, room=room, send=send, bus=bus, lpf=lpf, v2=True))
+
+    def step(f, name, desc, surf, w, lvl, p=0.0, room=None, send=0.0):
+        add(Cue(f, name, desc, lambda: G.kstep(sd(name, f), surf, w), lvl, p=p, room=room, send=send, v2=True))
+
+    def synth(f, name, desc, fn, lvl, p=0.0, bus="main", room=None, send=0.0, cut=None):
+        add(Cue(f, name, desc, g0(fn), lvl, p=p, bus=bus, room=room, send=send, cut=cut, v2=True))
+
+    # ================================================================ the hook, re-staged (A3-wide 128-188, A4-two 188-305)
+    for f, a_, anc in ((148, 0.62, 0.8), (178, 1.78, 1.83), (204, 2.45, 2.52), (303, 0.62, 0.8)):
+        clipc(f, "spoon_crunch", "he crunches a spoonful of cereal, chewing on (REAL cereal_crunch.mp3, ElevenLabs)", "cereal_crunch", a_, a_ + 0.7, anc, -20, p=-0.15, fout=0.15, room="house", send=0.1)
+        kc(f - 1, "spoon_clink", "...the spoon clinks the bowl", "impactPlate_light", 5, -30, p=-0.15)
+    for f in (168, 181):
+        step(f, "tiptoe", "the burglar tiptoes behind the couch (REAL Kenney wood footstep, soft)", "wood", 0.5, -23, p=0.3 - 0.4 * (f == 181), room="house", send=0.1)
+    synth(190, "floorboard", "...the last step: a soft creaky floorboard", lambda: G.creak(sd("fb"), 0.35, 190), -23, p=0.2, room="house", send=0.1)
+    kc(190, "step_last", "...his foot lands", "footstep_wood", 5, -24, p=0.2, k=2, room="house", send=0.1)
+    synth(193, "freeze_gasp", "the burglar freezes: a small gasp", lambda: G.gasp_h(sd("fg"), 0.3, 0.9), -23, p=0.2, room="house", send=0.1)
+    synth(194, "freeze_boing", "...a tiny comic jolt", lambda: G.comic_boing(sd("fb2"), 0.6), -28, p=0.2)
+    add(Cue(232, "head_turn", "the hero's slow head turn: a tiny cartoon swish", lambda: G.swish(sd("ht"), 0.4, 400, 1800, 0.7), -31, p=0.0, v2=True))
+    synth(243, "sack_slip", "the empty sack slips from the burglar's hand", lambda: G.cloth(sd("ss"), 0.35, 0.7, 0.8, 0.8), -25, p=0.3)
+    kc(250, "sack_thud", "...and thuds softly behind the couch (REAL Kenney soft impact)", "impactSoft_medium", 3, -21, p=0.3, room="house", send=0.1)
+    add(Cue(258, "wave_swish", "his casual wave: a tiny swish of an arm", lambda: G.swish(sd("wv"), 0.22, 500, 2600, 0.8), -29, p=-0.2, v2=True))
+    synth(259, "wave_cloth", "...sleeve", lambda: G.cloth(sd("wv2"), 0.25, 0.6, 0.8, 0.0), -33, p=-0.2)
+    clipc(264, "second_gulp", "the burglar's second jolt: a gulp (REAL nervous_gulp.mp3)", "nervous_gulp", 0.3, 1.2, 0.42, -19, p=0.3, fout=0.1, room="house", send=0.1)
+    add(Cue(284, "spin", "the burglar spins around: a whip of cloth", lambda: G.swish(sd("sp"), 0.25, 600, 3000, 0.9), -24, p=0.2, v2=True))
+    synth(284, "spin_cloth", "...his jumper and sack thrash", lambda: G.cloth(sd("sc3"), 0.45, 1.0, 0.9, 0.7), -25, p=0.0)
+    for i, f in enumerate((287, 290, 293)):
+        step(f, "scramble", "scuffling steps to the window (REAL Kenney wood steps, quick)", "wood", 0.9, -17, p=0.3 - 0.15 * (i % 2), room="house", send=0.1)
+    kc(295, "window_bang", "he hits the window frame", "impactWood_medium", 5, -18, p=0.4, room="house", send=0.15)
+
+    # ================================================================ the new montage 408-658 ("Draft 2 - B")
+    for i, (f, an) in enumerate(zip((408, 416, 424, 432, 440), (1.01, 2.38, 2.92, 3.25, 4.09))):
+        clipc(f, "guitar_strum", "he strums (REAL guitar_strum.mp3, ElevenLabs)", "guitar_strum", an - 0.02, an + 0.5, an, -15 - (0 if i < 4 else 2), p=0.1 - 0.1 * (i % 2), fin=0.002, fout=0.18, room="house", send=0.2)
+    clipc(444, "guitar_last", "...the last chord rings out", "guitar_strum", 4.62, 5.9, 4.67, -19, p=0.0, fin=0.002, fout=0.4, room="house", send=0.25, cut=447 / FPS)
+    # study (446-482): paper flipping onto a pile, the clock race, a twinkle when he looks up
+    for i, f in enumerate(range(449, 473, 2)):
+        kc(f, "paper_flip", "a sheet flies onto the pile (REAL Kenney book flip / paper)", "bookFlip", 2, -27 + (2 if i % 3 == 0 else 0), p=-0.3 + 0.1 * (i % 7), rate=1.15 + 0.03 * (i % 4), room="house", send=0.08)
+    clipc(449, "paper_rustle", "...papers rustle (REAL paper_rustle.mp3)", "paper_rustle", 0.0, 1.1, 0.1, -24, p=0.2, fout=0.2)
+    synth(449, "clock_race", "the wall clock spins through the night: accelerating ticks into a whirr, stopping dead at 474", lambda: G.clock_race(sd("cr"), 0.83, 1.0), -21, p=-0.3, cut=474 / FPS)
+    synth(474, "twinkle", "a tiny bright twinkle as he looks up, fresh", lambda: G.sparkle(sd("tw"), (2637.0, 3136.0, 4186.0), 0.06, 0.9), -22, p=0.2, bus="hits")
+    # the sleepy exam (482-503) + the A+ (503-525)
+    clipc(482, "kid_yawn", "a big yawn: a stretching kid (REAL man_yawn_groan.mp3, ElevenLabs)", "man_yawn_groan", 1.25, 3.9, 2.4, -19, p=-0.5, fin=0.05, fout=0.3, room="house", send=0.12)
+    for i, (f, a_, b_, rt, p_, lv) in enumerate(((483, 4.25, 6.2, 1.0, -0.4, -20), (494, 8.2, 10.3, 1.2, 0.4, -24), (505, 12.0, 13.8, 0.85, 0.0, -23),
+                                                (513, 4.25, 6.2, 1.12, -0.3, -25), (522, 8.2, 10.3, 0.95, 0.35, -27))):
+        clipc(f, "class_snore", "a snoring kid (REAL snore_loop.mp3, ElevenLabs, a different pitch each)", "snore_loop", a_, b_, a_ + 0.2, lv, rate=rt, p=p_, fin=0.1, fout=0.3, room="house", send=0.12)
+    synth(495, "teacher_snort", "the teacher's head jerks up: a sleepy snort", lambda: G.gasp_h(sd("tsn"), 0.3, 0.6), -22, p=0.4, room="house", send=0.12)
+    clipc(482, "exam_scribble", "his fast pencil scribble (REAL pen_scribble.mp3, ElevenLabs)", "pen_scribble", 0.2, 2.0, 0.4, -23, p=0.1, fin=0.02, fout=0.1, cut=497 / FPS)
+    kc(497, "pencil_drop", "a pencil drops on the desk: a small clack (REAL Kenney wood impact)", "impactWood_light", 5, -22, p=0.1, rate=1.3, room="house", send=0.1)
+    clipc(499, "a_plus_paper", "he lifts the marked paper (REAL paper_rustle.mp3)", "paper_rustle", 0.0, 1.0, 0.1, -23, p=0.0, fout=0.2)
+    clipc(505, "stamp_slam", "the red A+ stamp slams (REAL rubber_stamp_thud.mp3, sfx_ten)", "rubber_stamp_thud", 0.2, 1.3, 0.4, -12, p=0.0, bus="hits", room="house", send=0.1)
+    synth(505, "stamp_ding", "...with a bright 'ding'", lambda: G.till_bell(sd("sd"), 2350.0, 0.8), -20, p=0.1, bus="hits")
+    clipc(506, "aplus_laugh", "he laughs, delighted (REAL man_laugh.mp3, ElevenLabs)", "man_laugh", 0.0, 1.6, 0.05, -19, p=0.0, fout=0.2, room="house", send=0.1)
+    # binge (525-566)
+    synth(527, "tv_on", "the TV switches on", lambda: G.tv_on_pop(sd("tvon"), 1.0), -23, p=0.3)
+    kc(528, "sofa_flop", "he flops onto the sofa (REAL Kenney heavy soft impact)", "impactSoft_heavy", 5, -15, p=0.0, rate=0.85, room="house", send=0.1)
+    synth(529, "sofa_cloth", "...cushions and cloth", lambda: G.cloth(sd("sfc"), 0.5, 0.9, 0.5, 0.8), -22)
+    kc(531, "sofa_creak", "...the sofa springs creak (REAL Kenney creak)", "creak", 3, -26, rate=0.9, room="house", send=0.1)
+    kc(538, "remote_click", "remote click (REAL Kenney metal click)", "metalClick", 1, -23, p=0.3, k=0)
+    clipc(547, "his_laugh", "he laughs at the show (REAL man_laugh.mp3, ElevenLabs)", "man_laugh", 0.0, 1.5, 0.05, -18, p=0.0, fout=0.2, room="house", send=0.1)
+    for f in (539, 542, 545, 550, 553):
+        add(Cue(f, "snack_plop", "an empty snack bowl / can lands beside the sofa (REAL Kenney tin / soft impacts)",
+                (lambda f=f: mono(G.kenney(sd("sp", f), "impactTin_medium" if f in (542, 550) else "impactSoft_medium", 5 if f in (542, 550) else 3))), -24, p=0.4 if f % 2 else -0.4, room="house", send=0.1, v2=True))
+    # cook (566-612)
+    clipc(566, "pan_sizzle", "the pan sizzles (REAL pan_sizzle_flame.mp3, ElevenLabs)", "pan_sizzle_flame", 0.3, 3.2, 0.4, -22, fin=0.1, fout=0.5, p=0.1, room="house", send=0.1, cut=612 / FPS)
+    clipc(573, "flame", "the pan flares: a gas flame whoosh, peak at 577 (REAL flame_whoosh.mp3, ElevenLabs)", "flame_whoosh", 0.0, 1.9, 0.3, -12, fin=0.01, fout=0.5, p=0.0, bus="hits", room="house", send=0.1)
+    kc(583, "pancake_land", "the pancake lands in the pan", "impactSoft_medium", 3, -24, p=0.1)
+    kc(583, "pan_clank", "...the pan clanks the burner", "impactMetal_light", 5, -26, p=0.1, rate=0.9)
+    for f in (588, 594, 599, 604):
+        kc(f, "plate_clink", "a finished dish lands on the counter (REAL Kenney plate impact)", "impactPlate_medium", 5, -20, p=-0.4 + 0.25 * (f % 4), room="house", send=0.12)
+    # ripped (612-658): the garage
+    for i, f in enumerate((612, 620, 628)):
+        synth(f, "curl_grunt", "a curl rep: effort", lambda f=f: G.grunt(sd("cg", f), 0.3, 0.9), -27, p=-0.1)
+        kc(f + 1, "curl_creak", "...the dumbbell's handle creaks (REAL Kenney creak)", "creak", 3, -29, p=0.2, rate=1.1, room="house", send=0.08)
+        synth(f, "curl_cloth", "...his shirt strains", lambda f=f: G.cloth(sd("cl", f), 0.4, 0.8, 0.6, 0.5), -29)
+    synth(625, "pump_swell", "the muscle 'pump' swells", lambda: G.pump_swell(sd("ps"), 0.6, 1.0), -22, p=0.0)
+    kc(635, "weights_release", "he lets go of the dumbbells (REAL Kenney metal impact)", "impactMetal_medium", 3, -23, p=0.0, room="house", send=0.12)
+    synth(639, "flex_whoosh", "the flex 'pump' whoosh on 'ripped'", lambda: G.pump_whoosh(sd("pm"), 0.3, 1.0), -19, p=0.0)
+    clipc(647, "dumbbell_clank", "the dumbbells CLANK on the concrete (REAL dumbbell_clank.mp3, ElevenLabs)", "dumbbell_clank", 2.75, 3.4, 2.86, -11, p=-0.2, fout=0.12, bus="hits", room="house", send=0.12)
+    clipc(650, "dumbbell_bounce", "...and bounce once", "dumbbell_clank", 6.15, 6.75, 6.28, -18, p=0.2, fout=0.1, room="house", send=0.12)
+    synth(648, "proud_sparkle", "a proud squeeze and a tiny sparkle sting", lambda: G.sparkle(sd("pr"), (2093.0, 2637.0, 3136.0), 0.07, 0.9), -22, p=0.2, bus="hits")
+
+    # ================================================================ "Every goal, checked. You're rich. You're happy." 959-1064 ("Draft 2 - C")
+    synth(961, "marker_cap", "the marker cap pops off / a squeak in", lambda: G.shoe_squeak(sd("mc"), 0.1, 1900.0, 0.8), -28, p=0.1, room="house", send=0.1)
+    for f, d in ((963, 0.13), (965, 0.13), (967, 0.1), (971, 0.13), (973, 0.13), (975, 0.1), (979, 0.13), (981, 0.13), (983, 0.1)):
+        synth(f, "marker_tick", "a marker tick on the goals list (short squeaky 'tsk')", lambda f=f, d=d: G.marker_tick(sd("mt", f), d, 1.0), -24, p=0.1, room="house", send=0.1)
+    synth(989, "marker_flourish", "the longer flourish tick: the last goal (hit on 'checked' 993)", lambda: G.marker_tick(sd("mf"), 0.3, 1.2), -20, p=0.1, room="house", send=0.1)
+    synth(993, "checked_tick", "...a bright check-mark 'tick'", lambda: G.pad_click(sd("ck"), 1.0), -20, p=0.0, bus="hits")
+    synth(996, "marker_lift", "the marker lifts off the fridge: a last small scratch", lambda: G.marker_tick(sd("ml"), 0.07, 0.6), -29, p=0.1)
+    synth(997, "satisfied_hm", "a tiny satisfied breath ('hm')", lambda: G.exhale(sd("hm"), 0.3, 1.1, 0.5), -29, p=0.0)
+    synth(1003, "ta_da", "arms open: a bright 'ta-da' sparkle", lambda: G.sparkle(sd("td"), (1568.0, 2093.0, 2637.0, 3136.0, 4186.0), 0.05, 1.0), -17, p=0.0, bus="hits")
+    for f, a_, b_, lv in ((1004, 0.3, 1.9, -22), (1013, 0.5, 2.1, -18), (1023, 0.3, 2.0, -17)):
+        clipc(f, "keys_jingle", "the new car's keys jingle and spin (REAL car_keys_jingle.mp3, ElevenLabs)", "car_keys_jingle", a_, b_, a_ + 0.1, lv, p=0.3, fout=0.2, room="street", send=0.1)
+    clipc(1018, "keys_laugh", "a short happy laugh (REAL man_laugh.mp3)", "man_laugh", 0.0, 1.0, 0.05, -21, p=-0.2, fout=0.2, room="street", send=0.15)
+    clipc(1036, "kid_giggle", "the daughter giggles on his shoulders (REAL girl_giggle.mp3, ElevenLabs)", "girl_giggle", 0.0, 1.8, 0.15, -17, p=0.3, fout=0.15, room="street", send=0.12)
+    clipc(1038, "wife_laugh", "his wife laughs (REAL woman_laugh.mp3, ElevenLabs)", "woman_laugh", 2.2, 3.0, 2.28, -18, p=-0.3, fout=0.12, room="street", send=0.12)
+    clipc(1040, "his_laugh_garden", "his laugh (REAL man_laugh.mp3)", "man_laugh", 0.0, 1.6, 0.05, -19, p=-0.1, fout=0.2, room="street", send=0.12)
+    clipc(1042, "kid_wheee", "the kid's delighted squeal (REAL kids_laughing.mp3, ElevenLabs)", "kids_laughing", 2.4, 3.6, 2.56, -18, p=0.4, fout=0.2, room="street", send=0.12)
+    clipc(1046, "wife_laugh2", "...and again (REAL woman_laugh.mp3)", "woman_laugh", 0.65, 1.5, 0.76, -21, p=-0.3, fout=0.15, room="street", send=0.12)
+    clipc(1050, "kids_far", "the little ones play on the lawn (REAL kids_laughing.mp3)", "kids_laughing", 5.0, 7.3, 5.2, -26, p=0.2, fout=0.3, cut=1064 / FPS, room="street", send=0.15)
+
+    # ================================================================ the sad final shot (1900-2018, "Draft 2 - A")
+    synth(1943, "title_yes", "YES: a warm positive ding", lambda: G.yes_ding(sd("yes")), -17, p=-0.3, bus="hits")
+    synth(1948, "title_slash", '"/" ticks between YES and NO', lambda: G.ui_pop(sd("sl2"), 0.5), -28, p=0.0, bus="hits")
+    synth(1950, "title_no", "NO: a low soft comic buzz", lambda: G.no_buzz(sd("no")), -19, p=0.3, bus="hits")
+    synth(1959, "follow_pop", "the FOLLOW FOR MORE sign pops in: a soft pop", lambda: G.ui_pop(sd("fp"), 1.0), -20, p=0.0, bus="hits")
+    synth(1942, "old_inhale", "the old man's slow tired inhale (soft, close)", lambda: G.inhale(sd("oi"), 0.37, 1.0), -24, p=0.0, room="house", send=0.15)
+    synth(1953, "old_sigh", "...and a long exhale: a sigh (soft, close)", lambda: G.long_exhale(sd("os"), 0.8, 1.0), -21, p=0.0, room="house", send=0.2)
+    kc(1960, "couch_creak", "a faint couch creak as he sinks (REAL Kenney creak)", "creak", 3, -27, rate=0.7, room="house", send=0.15)
+    return C
+
+
+def cues():
+    return remap_cues(cues_v1()) + cues_v2()
 
 
 # ================================================================ render

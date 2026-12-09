@@ -73,7 +73,7 @@ const mats = () => memo("sl:nights:mats", () => {
     floorK: new THREE.MeshStandardMaterial({ map: canvasTex("sl:ktile", 256, 256, (g) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? "#e8e0cc" : "#5a8a7a"; g.fillRect(i * 64, j * 64, 64, 64); } g.strokeStyle = "rgba(60,50,40,0.35)"; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 256); g.moveTo(0, i * 64); g.lineTo(256, i * 64); g.stroke(); } }, [1 / 0.8, 1 / 0.8]), roughness: 0.4 }),
     wallK: new THREE.MeshStandardMaterial({ map: canvasTex("sl:kwall", 256, 1024, (g) => { const y = (m: number) => 1024 - (m / 2.7) * 1024; g.fillStyle = "#f1e2b0"; g.fillRect(0, 0, 256, 1024); g.fillStyle = "#6a9a82"; g.fillRect(0, y(0.95), 256, 1024 - y(0.95)); g.fillStyle = "#f2e6c8"; g.fillRect(0, y(1.02), 256, y(0.95) - y(1.02)); g.strokeStyle = "rgba(60,80,60,0.25)"; g.lineWidth = 2; for (let k = 0; k < 8; k++) { g.beginPath(); g.moveTo(k * 32, y(0.95)); g.lineTo(k * 32, 1024); g.stroke(); } }, [1 / 1.0, 1 / 2.7]), roughness: 0.8 }),
     ceilK: std("#efe6cf", 0.95), cab: std("#6f9a86", 0.6), cabD: std("#4f7a68", 0.6), cabTop: std("#e8dcc0", 0.35), steel: std("#c3c7cb", 0.3, 0.9), black: std("#17181a", 0.35), chop: std("#c8985a", 0.7),
-    block: std("#c89a62", 0.6), burner: std("#202226", 0.4, 0.6), fridge: std("#e8ece8", 0.3, 0.3), paper: std("#f4f0e2", 0.8),
+    block: std("#c89a62", 0.6), towel: new THREE.MeshStandardMaterial({ map: canvasTex("sl:towel", 64, 64, (g) => { g.fillStyle = "#f4ead6"; g.fillRect(0, 0, 64, 64); g.fillStyle = "#e2704f"; for (let y = 6; y < 64; y += 16) g.fillRect(0, y, 64, 5); }, [1, 1]), roughness: 0.9 }), burner: std("#202226", 0.4, 0.6), fridge: std("#e8ece8", 0.3, 0.3), paper: std("#f4f0e2", 0.8),
   };
   return M;
 });
@@ -148,13 +148,13 @@ function bedroomParts(): Parts {
   rbox(P, "rug", [-0.7, 0.012, -0.7], [1.9, 0.02, 1.3], 0.006);
   return P;
 }
-export const Bedroom: React.FC<{ clockH?: number; clockM?: number; lamp?: number }> = ({ clockH = 2, clockM = 0, lamp = 1 }) => {
+export const Bedroom: React.FC<{ clockH?: number; clockM?: number; lamp?: number; clock?: boolean }> = ({ clockH = 2, clockM = 0, lamp = 1, clock = true }) => {
   const S = BEDR, M = mats();
   return (
     <group>
       <StaticParts id="bedroom" build={bedroomParts} mats={M} />
       <mesh position={[-0.55, 2.4, S.z0 + 0.028]} material={M.poster}><planeGeometry args={[0.84, 0.26]} /></mesh>
-      <WallClock p={S.clock} h={clockH} m={clockM} r={0.2} rim="#f1ead8" />
+      {clock ? <WallClock p={S.clock} h={clockH} m={clockM} r={0.2} rim="#f1ead8" /> : null}
       <mesh position={[S.lamp[0], S.lamp[1] + 0.18, S.lamp[2]]} material={M.shadeOn}><cylinderGeometry args={[0.1, 0.16, 0.2, 24, 1, true]} /></mesh>
       <NightLights target={[-0.6, 1.2, -1.2]} sun={[S.lamp[0], 1.4, S.lamp[2] + 0.2]} keyColor="#ffd3a0" keyI={0.65}
         lamps={[{ p: [S.lamp[0], S.lamp[1] + 0.2, S.lamp[2] + 0.1], color: "#ffbf78", i: 4.2 * lamp, d: 6, shadow: true }, { p: [-1.1, 1.9, -2.6], color: "#6f8ce8", i: 2.0, d: 5 }, { p: [-0.5, 2.3, 0.2], color: "#ffd9b0", i: 1.4, d: 6 }, { p: [-0.1, 1.5, 0.9], color: "#ffcfa0", i: 1.6, d: 4, decay: 1.2 }]} fill={0.55} env={0.14} />
@@ -237,6 +237,16 @@ function kitchenParts(): Parts {
   // the island: carcase (burgundy-sage), a butcher-block top, stools on the camera side are left out so it never hides the hero
   box(P, "cabD", [is.x0, is.x1], [0.06, is.top - 0.05], [is.z0, is.z1]); box(P, "black", [is.x0 + 0.03, is.x1 - 0.03], [0, 0.06], [is.z0 + 0.05, is.z1 - 0.05]);
   box(P, "block", [is.x0 - 0.04, is.x1 + 0.04], [is.top - 0.05, is.top], [is.z0 - 0.05, is.z1 + 0.05], 0.6);
+  // draft 2: the island's front (camera side) gets shaker doors with brass knobs and a coral tea towel, so a close camera
+  // sees a lit, detailed cabinet face instead of a flat dark slab
+  for (let x = is.x0 + 0.04; x < is.x1 - 0.1; x += 0.52) {
+    const x1 = Math.min(x + 0.48, is.x1 - 0.04);
+    box(P, "cab", [x, x1], [0.1, is.top - 0.09], [is.z1, is.z1 + 0.012]);
+    box(P, "cabD", [x + 0.06, x1 - 0.06], [0.18, is.top - 0.17], [is.z1 + 0.012, is.z1 + 0.018]);
+    cyl(P, "paint", [x1 - 0.06, is.top - 0.16, is.z1 + 0.012], 0.014, 0.014, 0.03, 10, [Math.PI / 2, 0, 0]);
+  }
+  rbox(P, "towel", [0.95, is.top - 0.2, is.z1 + 0.04], [0.26, 0.36, 0.015], 0.006);
+  rbox(P, "steel", [0.95, is.top - 0.03, is.z1 + 0.04], [0.34, 0.02, 0.03], 0.008);
   // the cooktop set into the island: a steel plate, four burners with grates
   const b = S.burner;
   box(P, "steel", [b[0] - 0.42, b[0] + 0.42], [is.top, is.top + 0.012], [b[2] - 0.28, b[2] + 0.28]);
@@ -246,7 +256,7 @@ function kitchenParts(): Parts {
   cyl(P, "steel", [-1.2, 0.92, S.z0 + 0.25], 0.07, 0.07, 0.22, 14); cyl(P, "paint", [-1.45, 0.92, S.z0 + 0.25], 0.05, 0.05, 0.16, 12);
   return P;
 }
-export const Kitchen: React.FC<{ clockH?: number; clockM?: number; glowK?: number }> = ({ clockH = 3, clockM = 50, glowK = 0 }) => {
+export const Kitchen: React.FC<{ clockH?: number; clockM?: number; glowK?: number; front?: number }> = ({ clockH = 3, clockM = 50, glowK = 0, front = 0 }) => {
   const S = KIT, M = mats();
   return (
     <group>
@@ -255,7 +265,7 @@ export const Kitchen: React.FC<{ clockH?: number; clockM?: number; glowK?: numbe
       <mesh position={[S.lamp[0], 2.5, S.lamp[2]]} material={M.cord}><boxGeometry args={[0.012, 0.4, 0.012]} /></mesh>
       <mesh position={[S.lamp[0], 2.22, S.lamp[2]]} material={M.shadeL}><cylinderGeometry args={[0.1, 0.3, 0.26, 28, 1, true]} /></mesh>
       <NightLights target={[0, 1.2, -1.7]} sun={[S.lamp[0], 2.1, S.lamp[2] + 0.3]} keyColor="#ffd3a0" keyI={0.7}
-        lamps={[{ p: [S.lamp[0], 2.1, S.lamp[2] + 0.1], color: "#ffcf98", i: 6.5, d: 7, shadow: true }, { p: [1.3, 1.9, -2.9], color: "#6f8ce8", i: 1.8, d: 5 }, { p: [0.4, 2.4, 0.4], color: "#ffd9b0", i: 0.5, d: 6 },
+        lamps={[{ p: [S.lamp[0], 2.1, S.lamp[2] + 0.1], color: "#ffcf98", i: 6.5, d: 7, shadow: true }, { p: [1.3, 1.9, -2.9], color: "#6f8ce8", i: 1.8, d: 5 }, { p: [0.4, 2.4, 0.4], color: "#ffd9b0", i: 0.5, d: 6 }, { p: [0.3, 0.7, 0.9], color: "#ffc890", i: 1.6 * front, d: 3.5, decay: 1.4 },
           ...(glowK > 0 ? [{ p: [S.burner[0], 1.35, S.burner[2] + 0.1] as V3, color: "#ff9a3a", i: 4.5 * glowK, d: 3.2, decay: 1.6 }] : [])]} fill={0.5} env={0.12} />
       <NightView p={[1.3, 2.1, -6.5]} w={16} h={10} seed={5} moonX={0.3} />
     </group>

@@ -202,768 +202,813 @@
 },
 {
 "w": "You",
-"start": 13.78,
-"end": 13.92
-},
-{
-"w": "get",
-"start": 13.92,
-"end": 14.1
-},
-{
-"w": "ripped.",
-"start": 14.1,
-"end": 14.46
-},
-{
-"w": "You",
-"start": 14.84,
-"end": 14.94
+"start": 13.827,
+"end": 13.927
 },
 {
 "w": "learn",
-"start": 14.94,
-"end": 15.1
+"start": 13.927,
+"end": 14.107
 },
 {
 "w": "guitar.",
-"start": 15.1,
-"end": 15.48
+"start": 14.107,
+"end": 14.447
 },
 {
 "w": "You",
-"start": 15.88,
-"end": 16.02
+"start": 14.887,
+"end": 14.927
 },
 {
-"w": "read",
-"start": 16.02,
-"end": 16.22
+"w": "study",
+"start": 14.927,
+"end": 15.227
+},
+{
+"w": "all",
+"start": 15.227,
+"end": 15.587
+},
+{
+"w": "night",
+"start": 15.587,
+"end": 15.827
+},
+{
+"w": "and",
+"start": 15.827,
+"end": 16.087
+},
+{
+"w": "ace",
+"start": 16.087,
+"end": 16.327
 },
 {
 "w": "every",
-"start": 16.22,
-"end": 16.64
+"start": 16.327,
+"end": 16.767
 },
 {
-"w": "book,",
-"start": 16.64,
-"end": 16.9
+"w": "exam.",
+"start": 16.767,
+"end": 17.187
+},
+{
+"w": "You",
+"start": 17.467,
+"end": 17.567
 },
 {
 "w": "binge",
-"start": 17.22,
-"end": 17.36
+"start": 17.567,
+"end": 17.787
 },
 {
 "w": "every",
-"start": 17.36,
-"end": 17.84
+"start": 17.787,
+"end": 18.247
 },
 {
 "w": "show,",
-"start": 17.84,
-"end": 18.14
-},
-{
-"w": "and",
-"start": 18.32,
-"end": 18.44
+"start": 18.247,
+"end": 18.587
 },
 {
 "w": "learn",
-"start": 18.44,
-"end": 18.6
+"start": 18.927,
+"end": 19.027
 },
 {
 "w": "to",
-"start": 18.6,
-"end": 18.8
+"start": 19.027,
+"end": 19.207
 },
 {
 "w": "cook",
-"start": 18.8,
-"end": 19.02
+"start": 19.207,
+"end": 19.387
 },
 {
 "w": "every",
-"start": 19.02,
-"end": 19.46
+"start": 19.387,
+"end": 19.787
 },
 {
-"w": "dish.",
-"start": 19.46,
-"end": 19.78
-},
-{
-"w": "At",
-"start": 20.08,
-"end": 20.2
-},
-{
-"w": "four",
-"start": 20.2,
-"end": 20.48
-},
-{
-"w": "AM,",
-"start": 20.48,
-"end": 20.76
-},
-{
-"w": "in",
-"start": 21.0,
-"end": 21.16
-},
-{
-"w": "a",
-"start": 21.16,
-"end": 21.28
-},
-{
-"w": "diner,",
-"start": 21.28,
-"end": 21.52
-},
-{
-"w": "you",
-"start": 21.84,
-"end": 22.02
-},
-{
-"w": "meet",
-"start": 22.02,
-"end": 22.18
-},
-{
-"w": "a",
-"start": 22.18,
-"end": 22.36
-},
-{
-"w": "nurse",
-"start": 22.36,
-"end": 22.56
-},
-{
-"w": "coming",
-"start": 22.56,
-"end": 22.82
-},
-{
-"w": "off",
-"start": 22.82,
-"end": 23.04
-},
-{
-"w": "the",
-"start": 23.04,
-"end": 23.18
-},
-{
-"w": "night",
-"start": 23.18,
-"end": 23.34
-},
-{
-"w": "shift.",
-"start": 23.34,
-"end": 23.58
-},
-{
-"w": "You",
-"start": 23.92,
-"end": 24.04
-},
-{
-"w": "marry",
-"start": 24.04,
-"end": 24.3
-},
-{
-"w": "her.",
-"start": 24.3,
-"end": 24.54
-},
-{
-"w": "You",
-"start": 24.76,
-"end": 24.86
-},
-{
-"w": "have",
-"start": 24.86,
-"end": 24.98
-},
-{
-"w": "a",
-"start": 24.98,
-"end": 25.12
-},
-{
-"w": "daughter.",
-"start": 25.12,
-"end": 25.32
-},
-{
-"w": "She",
-"start": 25.64,
-"end": 25.8
-},
-{
-"w": "cries",
-"start": 25.8,
-"end": 26.06
-},
-{
-"w": "at",
-"start": 26.06,
-"end": 26.3
-},
-{
-"w": "three",
-"start": 26.3,
-"end": 26.57
-},
-{
-"w": "AM,",
-"start": 26.57,
-"end": 26.84
+"w": "dish...",
+"start": 19.787,
+"end": 20.127
 },
 {
 "w": "and",
-"start": 26.84,
-"end": 27.24
-},
-{
-"w": "you're",
-"start": 27.24,
-"end": 27.42
-},
-{
-"w": "already",
-"start": 27.42,
-"end": 27.76
-},
-{
-"w": "there.",
-"start": 27.76,
-"end": 28.06
-},
-{
-"w": "Your",
-"start": 28.06,
-"end": 28.42
-},
-{
-"w": "wife",
-"start": 28.42,
-"end": 28.68
-},
-{
-"w": "doesn't",
-"start": 28.68,
-"end": 29.16
-},
-{
-"w": "wake",
-"start": 29.16,
-"end": 29.3
-},
-{
-"w": "up",
-"start": 29.3,
-"end": 29.5
-},
-{
-"w": "once.",
-"start": 29.5,
-"end": 29.84
-},
-{
-"w": "But",
-"start": 30.12,
-"end": 30.28
-},
-{
-"w": "every",
-"start": 30.28,
-"end": 30.54
-},
-{
-"w": "night",
-"start": 30.54,
-"end": 30.74
-},
-{
-"w": "at",
-"start": 30.74,
-"end": 30.9
-},
-{
-"w": "eleven,",
-"start": 30.9,
-"end": 31.14
-},
-{
-"w": "they",
-"start": 31.54,
-"end": 31.66
-},
-{
-"w": "say,",
-"start": 31.66,
-"end": 31.92
-},
-{
-"w": "\"See",
-"start": 32.24,
-"end": 32.46
+"start": 20.407,
+"end": 20.727
 },
 {
 "w": "you",
-"start": 32.46,
-"end": 32.58
+"start": 20.727,
+"end": 21.047
 },
 {
-"w": "tomorrow.\"",
-"start": 32.58,
-"end": 32.84
+"w": "get",
+"start": 21.047,
+"end": 21.307
 },
 {
-"w": "And",
-"start": 33.2,
-"end": 33.28
-},
-{
-"w": "you",
-"start": 33.28,
-"end": 33.38
-},
-{
-"w": "sit",
-"start": 33.38,
-"end": 33.58
-},
-{
-"w": "by",
-"start": 33.58,
-"end": 33.76
-},
-{
-"w": "the",
-"start": 33.76,
-"end": 33.88
-},
-{
-"w": "window,",
-"start": 33.88,
-"end": 34.22
-},
-{
-"w": "waiting",
-"start": 34.48,
-"end": 34.68
-},
-{
-"w": "for",
-"start": 34.68,
-"end": 34.96
-},
-{
-"w": "morning.",
-"start": 34.96,
-"end": 35.24
-},
-{
-"w": "Except",
-"start": 35.46,
-"end": 35.7
-},
-{
-"w": "for",
-"start": 35.7,
-"end": 35.9
-},
-{
-"w": "you,",
-"start": 35.9,
-"end": 36.14
-},
-{
-"w": "tomorrow",
-"start": 36.52,
-"end": 36.76
-},
-{
-"w": "never",
-"start": 36.76,
-"end": 37.04
-},
-{
-"w": "comes.",
-"start": 37.04,
-"end": 37.46
-},
-{
-"w": "Monday",
-"start": 37.84,
-"end": 38.1
-},
-{
-"w": "just",
-"start": 38.1,
-"end": 38.42
-},
-{
-"w": "turns",
-"start": 38.42,
-"end": 38.68
-},
-{
-"w": "into",
-"start": 38.68,
-"end": 38.98
-},
-{
-"w": "Tuesday.",
-"start": 38.98,
-"end": 39.3
-},
-{
-"w": "You",
-"start": 39.6,
-"end": 39.74
-},
-{
-"w": "talk",
-"start": 39.74,
-"end": 39.92
-},
-{
-"w": "to",
-"start": 39.92,
-"end": 40.08
-},
-{
-"w": "the",
-"start": 40.08,
-"end": 40.2
-},
-{
-"w": "streetlights.",
-"start": 40.2,
-"end": 40.7
-},
-{
-"w": "They're",
-"start": 41.06,
-"end": 41.18
-},
-{
-"w": "the",
-"start": 41.18,
-"end": 41.28
-},
-{
-"w": "only",
-"start": 41.28,
-"end": 41.48
-},
-{
-"w": "ones",
-"start": 41.48,
-"end": 41.68
-},
-{
-"w": "awake.",
-"start": 41.68,
-"end": 41.96
-},
-{
-"w": "Sleep",
-"start": 42.44,
-"end": 42.56
-},
-{
-"w": "wasn't",
-"start": 42.56,
-"end": 42.94
-},
-{
-"w": "stealing",
-"start": 42.94,
-"end": 43.22
-},
-{
-"w": "your",
-"start": 43.22,
-"end": 43.44
-},
-{
-"w": "time.",
-"start": 43.44,
-"end": 43.74
-},
-{
-"w": "It",
-"start": 43.98,
-"end": 44.08
-},
-{
-"w": "was",
-"start": 44.08,
-"end": 44.24
-},
-{
-"w": "giving",
-"start": 44.24,
-"end": 44.42
-},
-{
-"w": "you",
-"start": 44.42,
-"end": 44.7
-},
-{
-"w": "tomorrow.",
-"start": 44.7,
-"end": 45.06
+"w": "ripped.",
+"start": 21.307,
+"end": 21.727
 },
 {
 "w": "At",
-"start": 45.4,
-"end": 45.52
+"start": 22.08,
+"end": 22.2
 },
 {
-"w": "seventy,",
-"start": 45.52,
-"end": 45.88
+"w": "four",
+"start": 22.2,
+"end": 22.48
 },
 {
-"w": "your",
-"start": 46.2,
-"end": 46.38
+"w": "AM,",
+"start": 22.48,
+"end": 22.76
+},
+{
+"w": "in",
+"start": 23.0,
+"end": 23.16
+},
+{
+"w": "a",
+"start": 23.16,
+"end": 23.28
+},
+{
+"w": "diner,",
+"start": 23.28,
+"end": 23.52
+},
+{
+"w": "you",
+"start": 23.84,
+"end": 24.02
+},
+{
+"w": "meet",
+"start": 24.02,
+"end": 24.18
+},
+{
+"w": "a",
+"start": 24.18,
+"end": 24.36
+},
+{
+"w": "nurse",
+"start": 24.36,
+"end": 24.56
+},
+{
+"w": "coming",
+"start": 24.56,
+"end": 24.82
+},
+{
+"w": "off",
+"start": 24.82,
+"end": 25.04
+},
+{
+"w": "the",
+"start": 25.04,
+"end": 25.18
+},
+{
+"w": "night",
+"start": 25.18,
+"end": 25.34
+},
+{
+"w": "shift.",
+"start": 25.34,
+"end": 25.58
+},
+{
+"w": "You",
+"start": 25.92,
+"end": 26.04
+},
+{
+"w": "marry",
+"start": 26.04,
+"end": 26.3
+},
+{
+"w": "her.",
+"start": 26.3,
+"end": 26.54
+},
+{
+"w": "You",
+"start": 26.76,
+"end": 26.86
+},
+{
+"w": "have",
+"start": 26.86,
+"end": 26.98
+},
+{
+"w": "a",
+"start": 26.98,
+"end": 27.12
+},
+{
+"w": "daughter.",
+"start": 27.12,
+"end": 27.32
+},
+{
+"w": "She",
+"start": 27.64,
+"end": 27.8
+},
+{
+"w": "cries",
+"start": 27.8,
+"end": 28.06
+},
+{
+"w": "at",
+"start": 28.06,
+"end": 28.3
+},
+{
+"w": "three",
+"start": 28.3,
+"end": 28.57
+},
+{
+"w": "AM,",
+"start": 28.57,
+"end": 28.84
+},
+{
+"w": "and",
+"start": 28.84,
+"end": 29.24
+},
+{
+"w": "you're",
+"start": 29.24,
+"end": 29.42
+},
+{
+"w": "already",
+"start": 29.42,
+"end": 29.76
+},
+{
+"w": "there.",
+"start": 29.76,
+"end": 30.06
+},
+{
+"w": "Your",
+"start": 30.06,
+"end": 30.42
 },
 {
 "w": "wife",
-"start": 46.38,
-"end": 46.6
+"start": 30.42,
+"end": 30.68
 },
 {
-"w": "falls",
-"start": 46.6,
-"end": 46.86
+"w": "doesn't",
+"start": 30.68,
+"end": 31.16
 },
 {
-"w": "asleep",
-"start": 46.86,
-"end": 47.28
+"w": "wake",
+"start": 31.16,
+"end": 31.3
 },
 {
-"w": "holding",
-"start": 47.28,
-"end": 47.52
+"w": "up",
+"start": 31.3,
+"end": 31.5
 },
 {
-"w": "your",
-"start": 47.52,
-"end": 47.78
+"w": "once.",
+"start": 31.5,
+"end": 31.84
 },
 {
-"w": "hand.",
-"start": 47.78,
-"end": 48.06
+"w": "Every",
+"start": 32.173,
+"end": 32.473
+},
+{
+"w": "goal,",
+"start": 32.473,
+"end": 32.773
+},
+{
+"w": "checked.",
+"start": 33.113,
+"end": 33.593
+},
+{
+"w": "You're",
+"start": 33.753,
+"end": 33.953
+},
+{
+"w": "rich.",
+"start": 33.953,
+"end": 34.153
+},
+{
+"w": "You're",
+"start": 34.593,
+"end": 34.713
+},
+{
+"w": "happy.",
+"start": 34.713,
+"end": 35.093
+},
+{
+"w": "But",
+"start": 35.62,
+"end": 35.78
+},
+{
+"w": "every",
+"start": 35.78,
+"end": 36.04
+},
+{
+"w": "night",
+"start": 36.04,
+"end": 36.24
+},
+{
+"w": "at",
+"start": 36.24,
+"end": 36.4
+},
+{
+"w": "eleven,",
+"start": 36.4,
+"end": 36.64
+},
+{
+"w": "they",
+"start": 37.04,
+"end": 37.16
+},
+{
+"w": "say,",
+"start": 37.16,
+"end": 37.42
 },
 {
 "w": "\"See",
-"start": 48.36,
-"end": 48.46
+"start": 37.74,
+"end": 37.96
 },
 {
 "w": "you",
-"start": 48.46,
-"end": 48.6
+"start": 37.96,
+"end": 38.08
 },
 {
 "w": "tomorrow.\"",
-"start": 48.6,
-"end": 48.88
+"start": 38.08,
+"end": 38.34
 },
 {
-"w": "All",
-"start": 49.2,
-"end": 49.38
-},
-{
-"w": "those",
-"start": 49.38,
-"end": 49.62
-},
-{
-"w": "nights",
-"start": 49.62,
-"end": 49.9
-},
-{
-"w": "add",
-"start": 49.9,
-"end": 50.14
-},
-{
-"w": "up",
-"start": 50.14,
-"end": 50.26
-},
-{
-"w": "to",
-"start": 50.26,
-"end": 50.44
-},
-{
-"w": "twenty-three",
-"start": 50.44,
-"end": 51.0
-},
-{
-"w": "extra",
-"start": 51.0,
-"end": 51.46
-},
-{
-"w": "years...",
-"start": 51.46,
-"end": 51.9
-},
-{
-"w": "alone,",
-"start": 52.18,
-"end": 52.54
-},
-{
-"w": "waiting",
-"start": 52.82,
-"end": 53.0
-},
-{
-"w": "for",
-"start": 53.0,
-"end": 53.28
-},
-{
-"w": "morning.",
-"start": 53.28,
-"end": 53.54
-},
-{
-"w": "For",
-"start": 53.78,
-"end": 53.92
-},
-{
-"w": "you,",
-"start": 53.92,
-"end": 54.18
-},
-{
-"w": "it",
-"start": 54.42,
-"end": 54.62
-},
-{
-"w": "was",
-"start": 54.62,
-"end": 54.74
-},
-{
-"w": "one",
-"start": 54.74,
-"end": 55.12
-},
-{
-"w": "long",
-"start": 55.12,
-"end": 55.44
-},
-{
-"w": "day...",
-"start": 55.44,
-"end": 55.78
-},
-{
-"w": "that",
-"start": 55.78,
-"end": 56.14
-},
-{
-"w": "lasted",
-"start": 56.14,
-"end": 56.48
-},
-{
-"w": "seventy",
-"start": 56.48,
-"end": 57.04
-},
-{
-"w": "years.",
-"start": 57.04,
-"end": 57.4
-},
-{
-"w": "Would",
-"start": 57.95,
-"end": 58.41
+"w": "And",
+"start": 38.7,
+"end": 38.78
 },
 {
 "w": "you",
-"start": 58.41,
-"end": 58.59
+"start": 38.78,
+"end": 38.88
 },
 {
-"w": "give",
-"start": 58.59,
-"end": 58.75
+"w": "sit",
+"start": 38.88,
+"end": 39.08
 },
 {
-"w": "up",
-"start": 58.75,
-"end": 58.91
+"w": "by",
+"start": 39.08,
+"end": 39.26
 },
 {
-"w": "sleep?",
-"start": 58.91,
-"end": 59.21
+"w": "the",
+"start": 39.26,
+"end": 39.38
 },
 {
-"w": "Yes",
-"start": 59.59,
-"end": 59.67
+"w": "window,",
+"start": 39.38,
+"end": 39.72
 },
 {
-"w": "or",
-"start": 59.67,
-"end": 60.03
-},
-{
-"w": "no?",
-"start": 60.03,
-"end": 60.27
-},
-{
-"w": "Follow",
-"start": 60.67,
-"end": 60.73
+"w": "waiting",
+"start": 39.98,
+"end": 40.18
 },
 {
 "w": "for",
-"start": 60.73,
-"end": 60.95
+"start": 40.18,
+"end": 40.46
+},
+{
+"w": "morning.",
+"start": 40.46,
+"end": 40.74
+},
+{
+"w": "Except",
+"start": 40.96,
+"end": 41.2
+},
+{
+"w": "for",
+"start": 41.2,
+"end": 41.4
+},
+{
+"w": "you,",
+"start": 41.4,
+"end": 41.64
+},
+{
+"w": "tomorrow",
+"start": 42.02,
+"end": 42.26
+},
+{
+"w": "never",
+"start": 42.26,
+"end": 42.54
+},
+{
+"w": "comes.",
+"start": 42.54,
+"end": 42.96
+},
+{
+"w": "Monday",
+"start": 43.34,
+"end": 43.6
+},
+{
+"w": "just",
+"start": 43.6,
+"end": 43.92
+},
+{
+"w": "turns",
+"start": 43.92,
+"end": 44.18
+},
+{
+"w": "into",
+"start": 44.18,
+"end": 44.48
+},
+{
+"w": "Tuesday.",
+"start": 44.48,
+"end": 44.8
+},
+{
+"w": "You",
+"start": 45.1,
+"end": 45.24
+},
+{
+"w": "talk",
+"start": 45.24,
+"end": 45.42
+},
+{
+"w": "to",
+"start": 45.42,
+"end": 45.58
+},
+{
+"w": "the",
+"start": 45.58,
+"end": 45.7
+},
+{
+"w": "streetlights.",
+"start": 45.7,
+"end": 46.2
+},
+{
+"w": "They're",
+"start": 46.56,
+"end": 46.68
+},
+{
+"w": "the",
+"start": 46.68,
+"end": 46.78
+},
+{
+"w": "only",
+"start": 46.78,
+"end": 46.98
+},
+{
+"w": "ones",
+"start": 46.98,
+"end": 47.18
+},
+{
+"w": "awake.",
+"start": 47.18,
+"end": 47.46
+},
+{
+"w": "Sleep",
+"start": 47.94,
+"end": 48.06
+},
+{
+"w": "wasn't",
+"start": 48.06,
+"end": 48.44
+},
+{
+"w": "stealing",
+"start": 48.44,
+"end": 48.72
+},
+{
+"w": "your",
+"start": 48.72,
+"end": 48.94
+},
+{
+"w": "time.",
+"start": 48.94,
+"end": 49.24
+},
+{
+"w": "It",
+"start": 49.48,
+"end": 49.58
+},
+{
+"w": "was",
+"start": 49.58,
+"end": 49.74
+},
+{
+"w": "giving",
+"start": 49.74,
+"end": 49.92
+},
+{
+"w": "you",
+"start": 49.92,
+"end": 50.2
+},
+{
+"w": "tomorrow.",
+"start": 50.2,
+"end": 50.56
+},
+{
+"w": "At",
+"start": 50.9,
+"end": 51.02
+},
+{
+"w": "seventy,",
+"start": 51.02,
+"end": 51.38
+},
+{
+"w": "your",
+"start": 51.7,
+"end": 51.88
+},
+{
+"w": "wife",
+"start": 51.88,
+"end": 52.1
+},
+{
+"w": "falls",
+"start": 52.1,
+"end": 52.36
+},
+{
+"w": "asleep",
+"start": 52.36,
+"end": 52.78
+},
+{
+"w": "holding",
+"start": 52.78,
+"end": 53.02
+},
+{
+"w": "your",
+"start": 53.02,
+"end": 53.28
+},
+{
+"w": "hand.",
+"start": 53.28,
+"end": 53.56
+},
+{
+"w": "\"See",
+"start": 53.86,
+"end": 53.96
+},
+{
+"w": "you",
+"start": 53.96,
+"end": 54.1
+},
+{
+"w": "tomorrow.\"",
+"start": 54.1,
+"end": 54.38
+},
+{
+"w": "All",
+"start": 54.7,
+"end": 54.88
+},
+{
+"w": "those",
+"start": 54.88,
+"end": 55.12
+},
+{
+"w": "nights",
+"start": 55.12,
+"end": 55.4
+},
+{
+"w": "add",
+"start": 55.4,
+"end": 55.64
+},
+{
+"w": "up",
+"start": 55.64,
+"end": 55.76
+},
+{
+"w": "to",
+"start": 55.76,
+"end": 55.94
+},
+{
+"w": "twenty-three",
+"start": 55.94,
+"end": 56.5
+},
+{
+"w": "extra",
+"start": 56.5,
+"end": 56.96
+},
+{
+"w": "years...",
+"start": 56.96,
+"end": 57.4
+},
+{
+"w": "alone,",
+"start": 57.68,
+"end": 58.04
+},
+{
+"w": "waiting",
+"start": 58.32,
+"end": 58.5
+},
+{
+"w": "for",
+"start": 58.5,
+"end": 58.78
+},
+{
+"w": "morning.",
+"start": 58.78,
+"end": 59.04
+},
+{
+"w": "For",
+"start": 59.28,
+"end": 59.42
+},
+{
+"w": "you,",
+"start": 59.42,
+"end": 59.68
+},
+{
+"w": "it",
+"start": 59.92,
+"end": 60.12
+},
+{
+"w": "was",
+"start": 60.12,
+"end": 60.24
+},
+{
+"w": "one",
+"start": 60.24,
+"end": 60.62
+},
+{
+"w": "long",
+"start": 60.62,
+"end": 60.94
+},
+{
+"w": "day...",
+"start": 60.94,
+"end": 61.28
+},
+{
+"w": "that",
+"start": 61.28,
+"end": 61.64
+},
+{
+"w": "lasted",
+"start": 61.64,
+"end": 61.98
+},
+{
+"w": "seventy",
+"start": 61.98,
+"end": 62.54
+},
+{
+"w": "years.",
+"start": 62.54,
+"end": 62.9
+},
+{
+"w": "Would",
+"start": 63.45,
+"end": 63.91
+},
+{
+"w": "you",
+"start": 63.91,
+"end": 64.09
+},
+{
+"w": "give",
+"start": 64.09,
+"end": 64.25
+},
+{
+"w": "up",
+"start": 64.25,
+"end": 64.41
+},
+{
+"w": "sleep?",
+"start": 64.41,
+"end": 64.71
+},
+{
+"w": "Follow",
+"start": 65.303,
+"end": 65.363
+},
+{
+"w": "for",
+"start": 65.363,
+"end": 65.583
 },
 {
 "w": "more.",
-"start": 60.95,
-"end": 61.15
+"start": 65.583,
+"end": 65.783
 }
 ]
 }

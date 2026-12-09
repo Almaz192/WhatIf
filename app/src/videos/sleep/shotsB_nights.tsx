@@ -26,43 +26,49 @@ import { SEG, W } from "./timeline";
 import { ss, lerp, lerp3, toP, chain, mat } from "./shotsBkit";
 
 const A = SEG.s3, B = 447, C = 481, D = 517, E = 547, END = SEG.s4;
-const LIGHT = { gain: 1.0, tint: 0.45 };
+export const LIGHT = { gain: 1.0, tint: 0.45 };
 const HERO = heroAt(0);
-const common = { look: "night" as const, ink: false, bloom: 0.7, grade: { from: "night" as const, to: "interior" as const, t: 0.5 } };
+export const common = { look: "night" as const, ink: false, bloom: 0.7, grade: { from: "night" as const, to: "interior" as const, t: 0.5 } };
 const D2R = Math.PI / 180;
 
 /** a seated pose on a seat of height `seat` (feet planted on the floor in front, thighs level-ish) */
-const seated = (seat: number, lean = 6, o: Partial<PoseDef> = {}): PoseDef => ({
+export const seated = (seat: number, lean = 6, o: Partial<PoseDef> = {}): PoseDef => ({
   root: [0, seat + 0.13 - DIM.pelvisY, 0], pelvis: [-4, 0, 0], spine: [lean, 0, 0], neck: [4, 0, 0], head: [2, 0, 0],
   ikFL: { ankle: [0.14, 0.08, 0.4], pole: [0.2, 0.6, 1.2], yaw: 6 }, ikFR: { ankle: [-0.14, 0.08, 0.38], pole: [-0.2, 0.6, 1.2], yaw: 6 }, ...o,
 });
-const arm = (hand: V3, side: 1 | -1, pole?: V3, rot: V3 = [0, 0, 0]): IK => ({ hand, pole: pole ?? [side * 0.5, 0, -0.4], rot });
+export const arm = (hand: V3, side: 1 | -1, pole?: V3, rot: V3 = [0, 0, 0]): IK => ({ hand, pole: pole ?? [side * 0.5, 0, -0.4], rot });
 
 // ================================================================ B3a: curls -> drop -> double biceps
-const CURL = { period: 16, drop: 421, land: 425, flex0: 422, flex1: 430 };
+/** curl timing (absolute frames of the time base the shot runs in): start, curl period, arm growth, strain face, the drop,
+ *  the double-biceps flex (in -> held), the smirk, the clock. Draft 1 (v1 time) = CURL_V1; draft 2 re-times it (shotsB2). */
+export type CurlT = { a: number; period: number; grow0: number; grow1: number; strain: number; drop: number; flex0: number; flex1: number; smirk: number; clockH: number; clockM: number; proud?: number };
+export const CURL_V1: CurlT = { a: A, period: 16, grow0: 417, grow1: 440, strain: A + 8, drop: 421, flex0: 422, flex1: 430, smirk: 428, clockH: 1, clockM: 0 };
 const curlHand = (c: number, s: 1 | -1): IK => ({ hand: [s * lerp(0.2, 0.19, c), lerp(0.76, 1.13, c), lerp(0.04, 0.27, c)], pole: [s * 0.3, 0.2, -0.55], rot: [0, 0, 0] });
 /** the double-biceps pose: upper arms out at shoulder height, fists up beside the head */
 const flexHand = (s: 1 | -1): IK => ({ hand: [s * 0.41, 1.43, 0.05], pole: [s * 0.9, -0.1, -0.1], rot: [0, 0, s * 15] });
-const heroCurl = (f: number) => {
-  const p = ((f - A) / CURL.period) * Math.PI * 2;
+const heroCurl = (f: number, T: CurlT) => {
+  const p = ((f - T.a) / T.period) * Math.PI * 2;
   const cL = 0.5 - 0.5 * Math.cos(p - 1.2), cR = 0.5 + 0.5 * Math.cos(p - 1.2);
-  const u = ss(CURL.flex0, CURL.flex1, f);
+  const u = ss(T.flex0, T.flex1, f);
+  // the proud hold (draft 2): a second squeeze of the flex - fists a little higher, chest up
+  const pr = T.proud !== undefined ? Math.sin(Math.PI * ss(T.proud, T.proud + 10, f)) : 0;
+  const fh = (s: 1 | -1): IK => { const b = flexHand(s); return { ...b, hand: [b.hand[0] + s * 0.02 * pr, b.hand[1] + 0.03 * pr, b.hand[2]] }; };
   const mix = (a: IK, b: IK): IK => ({ hand: lerp3(a.hand, b.hand, u), pole: lerp3(a.pole!, b.pole!, u), rot: lerp3(a.rot!, b.rot!, u) });
-  const k = ss(A + 1, CURL.flex1, f) * 0.85;
-  const e = chain(f, [[0, "determined"], [A + 8, "strain"], [CURL.flex0 + 6, "smirk"]]);
-  return { reachL: mix(curlHand(cL, 1), flexHand(1)), reachR: mix(curlHand(cR, -1), flexHand(-1)), k, flex: u, ...e };
+  const k = ss(T.grow0, T.flex1, f) * 0.85 + 0.12 * pr;
+  const e = chain(f, [[0, "determined"], [T.strain, "strain"], [T.smirk, "smirk"]]);
+  return { reachL: mix(curlHand(cL, 1), fh(1)), reachR: mix(curlHand(cR, -1), fh(-1)), k, flex: u, pr, ...e };
 };
-const CurlShot: React.FC<{ f: number }> = ({ f }) => {
-  const h = heroCurl(f);
-  const spec = { ...HERO, top: "tee" as const, muscle: ss(417, 440, f) };
-  const placed = (ff: number) => { const hh = heroCurl(ff); return { pose: "stand" as PoseInput, t: ff / 30, reachL: hh.reachL, reachR: hh.reachR, look: [0, 4 - 6 * hh.flex, 0] as [number, number, number], position: [0, 0, -1.15] as V3, rotationY: 0 }; };
+export const CurlShot: React.FC<{ f: number; T?: CurlT }> = ({ f, T = CURL_V1 }) => {
+  const h = heroCurl(f, T);
+  const spec = { ...HERO, top: "tee" as const, muscle: ss(T.grow0, T.grow1, f) };
+  const placed = (ff: number) => { const hh = heroCurl(ff, T); return { pose: [{ pose: "stand" }, { pose: { spine: [-4 * hh.pr, 0, 0] } as PoseDef, w: 1 }] as PoseInput, t: ff / 30, reachL: hh.reachL, reachR: hh.reachR, look: [0, 4 - 6 * hh.flex + 3 * hh.pr, 0] as [number, number, number], position: [0, 0, -1.15] as V3, rotationY: 0 }; };
   const pl = placed(f);
   // the dumbbells: in the hands until the drop, then they fall, clank on the floor and bounce once
-  const held = f < CURL.drop;
-  const m0 = youMats(placed(CURL.drop - 1)), m = youMats(pl);
+  const held = f < T.drop;
+  const m0 = youMats(placed(T.drop - 1)), m = youMats(pl);
   const fall = (s: 1 | -1) => {
     const hm = s > 0 ? m0.haL : m0.haR, o = new THREE.Vector3(0, -0.055, 0).applyMatrix4(hm);
-    const t = (f - CURL.drop + 1) / 30, tl = Math.sqrt((2 * Math.max(0.01, o.y - 0.085)) / 9.8);
+    const t = (f - T.drop + 1) / 30, tl = Math.sqrt((2 * Math.max(0.01, o.y - 0.085)) / 9.8);
     let y = o.y - 0.5 * 9.8 * t * t;
     if (t > tl) { const tb = t - tl; y = 0.085 + Math.max(0, 0.9 * 1.0 * tb * 1.0 - 0.5 * 9.8 * tb * tb) * 0.35; }
     const drift = Math.min(1, t / tl);
@@ -70,7 +76,7 @@ const CurlShot: React.FC<{ f: number }> = ({ f }) => {
   };
   return (
     <>
-      <Garage clockH={1} clockM={0} />
+      <Garage clockH={T.clockH} clockM={T.clockM} />
       <You spec={spec} {...pl} expr={h.expr} blink={h.blink} light={LIGHT} seed={HERO_SEED} />
       {([[m.haL, 1], [m.haR, -1]] as [THREE.Matrix4, 1 | -1][]).map(([hm, s]) => held
         ? <group key={s} matrixAutoUpdate={false} matrix={hm}><group position={[0, -0.055, 0.0]}><DumbbellBody /></group></group>
@@ -100,7 +106,7 @@ const heroGuitar = (f: number) => {
   const lean = 5 * strum * 0;
   return { pose, reachL, reachR, look: [lerp(0, 8, 1 - lookDown) + lean, -26 * lookDown - 2, 0] as [number, number, number], ...e };
 };
-const GuitarShot: React.FC<{ f: number }> = ({ f }) => {
+export const GuitarShot: React.FC<{ f: number }> = ({ f }) => {
   const h = heroGuitar(f);
   return (
     <>
@@ -157,7 +163,7 @@ const heroBinge = (f: number) => {
   const lk: [number, number, number] = [-8 * 0, 2 + 2 * Math.sin(f * 0.05), 0];
   return { pose, at, reachR: u > 0.5 ? reachR : undefined, reachL: u > 0.5 ? reachL : undefined, look: lk, ...e };
 };
-const BingeShot: React.FC<{ f: number }> = ({ f }) => {
+export const BingeShot: React.FC<{ f: number }> = ({ f }) => {
   const h = heroBinge(f), tv = TVQ(f);
   const placed = { pose: h.pose, t: f / 30, reachR: h.reachR, reachL: h.reachL, look: h.look, position: h.at, rotationY: SOFA_YAW };
   const m = youMats(placed);
@@ -207,7 +213,8 @@ const heroCook = (f: number) => {
   const lean = 6 * ss(FLIP.up - 4, FLIP.up + 4, f) * (1 - ss(FLIP.down, FLIP.down + 8, f));
   return { pose: { spine: [6 + lean, 0, 0], neck: [4, 0, 0], hipL: [0, 0, 3], hipR: [0, 0, -3] } as PoseDef, reachR, reachL, look: [lerp(0, 12, sweep), -14 + 12 * ss(FLIP.down, FLIP.down + 10, f), 0] as [number, number, number], ps, ...e };
 };
-const CookShot: React.FC<{ f: number }> = ({ f }) => {
+/** close = draft 2 (B6f): a lower, closer camera; the dishes cluster on the island right of the cooktop, the island front is lit */
+export const CookShot: React.FC<{ f: number; close?: boolean }> = ({ f, close = false }) => {
   const h = heroCook(f), ps = h.ps;
   const fl = ss(FLIP.whoosh - 3, FLIP.whoosh + 3, f) * (1 - ss(FLIP.whoosh + 6, FLIP.whoosh + 17, f));
   const fp = pancakeFly(f, ps.centre);
@@ -216,15 +223,23 @@ const CookShot: React.FC<{ f: number }> = ({ f }) => {
   const glowK = fl;
   return (
     <>
-      <Kitchen clockH={3} clockM={50} glowK={glowK} />
+      <Kitchen clockH={3} clockM={50} glowK={glowK} front={close ? 1 : 0} />
       <You spec={HERO} pose={h.pose} reachL={h.reachL} reachR={h.reachR} expr={h.expr} blink={h.blink} look={h.look} t={f / 30} position={COOK_AT} rotationY={0} light={LIGHT} seed={HERO_SEED} />
       <Pan p={ps.centre} yaw={0} tilt={ps.tilt} flame={fl * 2.1} pancake={fp ? 0 : f > FLY.b ? 1 : 1} f={f} />
       {fp ? <FlyingPancake p={fp.p} spin={fp.spin} /> : null}
-      <Pancakes p={[-0.2, top, -0.78]} pop={pop(FLIP.down + 1)} />
-      <Pasta p={[0.08, top, -0.78]} pop={pop(FLIP.down + 4)} />
-      <group position={[0.82, 0, 0]} scale={0.8}><Roast p={[0, top / 0.8, -1.58]} pop={pop(FLIP.down + 7)} /></group>
-      <Salad p={[0.36, top, -0.78]} pop={pop(FLIP.down + 10)} />
-      <Cake p={[0.64, top, -0.8]} pop={pop(FLIP.down + 13)} />
+      {close ? <>
+        <Pancakes p={[0.32, top, -0.96]} pop={pop(FLIP.down + 1)} />
+        <Pasta p={[0.56, top, -0.98]} pop={pop(FLIP.down + 4)} />
+        <group position={[0.74, 0, -1.4]} scale={0.8}><Roast p={[0, top / 0.8, 0]} pop={pop(FLIP.down + 7)} /></group>
+        <Salad p={[0.76, top, -1.12]} pop={pop(FLIP.down + 10)} />
+        <Cake p={[0.5, top, -1.36]} pop={pop(FLIP.down + 13)} />
+      </> : <>
+        <Pancakes p={[-0.2, top, -0.78]} pop={pop(FLIP.down + 1)} />
+        <Pasta p={[0.08, top, -0.78]} pop={pop(FLIP.down + 4)} />
+        <group position={[0.82, 0, 0]} scale={0.8}><Roast p={[0, top / 0.8, -1.58]} pop={pop(FLIP.down + 7)} /></group>
+        <Salad p={[0.36, top, -0.78]} pop={pop(FLIP.down + 10)} />
+        <Cake p={[0.64, top, -0.8]} pop={pop(FLIP.down + 13)} />
+      </>}
     </>
   );
 };

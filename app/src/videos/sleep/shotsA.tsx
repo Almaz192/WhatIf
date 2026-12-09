@@ -3,13 +3,18 @@
 //   A1  [0, 95)      "What if you never needed to sleep? Three AM." From the TV: a quick push in on him wide awake on the
 //                    couch, cereal bowl on his belly, spoon to the mouth (bites 12, 50), chewing; the wall clock reads 3:00.
 //   A2  [95, 128)    "Everyone's asleep." His parents in bed, high angle from the foot, slow push: mom asleep, dad snoring.
-//   A3  [128, 188)   "A burglar climbs through the window": inside, facing the sash window: the masked burglar peeks in, the
-//                    lower sash slides up (132-144), he climbs in (144-166) and tiptoes toward us with his empty sack.
-//   A4a [188, 250)   "...and finds you on the couch, watching TV": the burglar's view - the hero in profile, lit by the TV,
-//                    eats a spoonful (bite 200), then slowly turns his head to us (226-238) and stares, deadpan.
-//   A4b [250, 305)   "You wave. He runs.": a two-shot from the TV: the burglar frozen by the couch; the hero gives a small
-//                    friendly wave with the spoon (256-282); the burglar spins round (283), scrambles to the window and
-//                    dives out (296-303).
+//   Draft 2 (owner: "the couch and the burglar in one frame, camera at the other end of the room, wider lens"): A3 and A4
+//   are ONE wide setup from the far end of the room (beside the TV, fov 60-64): the hero on the couch in front, the sash
+//   window behind him on the right, so the burglar climbs in BEHIND the oblivious hero.
+//   A3  [128, 188)   "A burglar climbs through the window": wide, slow push. The hero eats (bites 148, 178), watching TV;
+//                    behind him the burglar peeks in, the lower sash slides up (132-144), he climbs in (144-166) and
+//                    tiptoes behind the couch toward the hero's shoulder with his empty sack (166-192).
+//   A4  [188, 305)   "...and finds you on the couch, watching TV. You wave. He runs.": a cut in to a tighter version of the
+//                    same setup (both faces big, the window still in). The burglar looks down, sees him and freezes
+//                    (jolt 192-197, shock); the hero keeps eating (bite 204), then slowly turns his head to him (226-238),
+//                    deadpan; the sack slips from the burglar's hand (243, thud ~250); the hero waves with the spoon
+//                    (256-282); the burglar spins (283), scrambles to the window and dives out (296-304) while the hero
+//                    turns back to the TV (288-300) and takes another spoonful (303).
 //   A5  [305, 338)   "Nobody even woke up.": the street at night, every window dark except their warm living room (as D2); the burglar
 //                    sprints across the lawn toward us and out of frame.
 //   A15 [1734, end)  "Would you give up sleep? Yes or no? Follow for more.": the same couch at 3 AM, a slow push; he eats,
@@ -18,7 +23,7 @@ import React from "react";
 import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { Person } from "../../cast/people";
-import type { PoseDef, PoseInput } from "../../cast/rig";
+import type { PoseInput } from "../../cast/rig";
 import type { ExprName } from "../../cast/face";
 import { LR, LivingRoom, LivingLight } from "../../world/sleep/parents";
 import { PB, ParentsBedroom, ParentsLight } from "../../world/sleep/parentsBed";
@@ -26,9 +31,9 @@ import { tiptoe, freeze, climbIn, Sack } from "../../world/sleep/burglar";
 import { NightStreet, WinCtl } from "../../world/sleep/street";
 import { PARENTS, MOM_SEED, DAD_SEED } from "./cast";
 import { SEG, W } from "./timeline";
-import { CouchHero, Burglar, BUR, exprSeq, ss, lerp, lerp3, V3 } from "./shotsA_kit";
+import { CouchHero, Burglar, BUR, BUR_SCALE, chewExpr, exprSeq, ss, lerp, lerp3, V3 } from "./shotsA_kit";
 import { fk } from "../../cast/rig";
-import { youRig } from "../../cast/You";
+import { youRig, youHand } from "../../cast/You";
 
 // ---------------------------------------------------------------- frames
 const F = {
@@ -36,9 +41,11 @@ const F = {
   a3: W.burglar - 4,              // 128 ("A burglar")
   sashUp: [132, 144] as [number, number],
   climb: [144, 166] as [number, number],
-  a4a: W.finds,                   // 188
+  a4: W.finds,                    // 188
+  stop: 192,                      // he stops behind the couch and freezes
   turn: [226, 238] as [number, number],
-  a4b: 250,
+  drop: 243,                      // the sack slips from his raised hand
+  back: [288, 300] as [number, number],   // the hero turns back to the TV
   wave: W.wave,                   // 261
   run: W.runs,                    // 283
   dive: [296, 304] as [number, number],
@@ -104,42 +111,72 @@ const burglarA3 = (f: number): BState => {
     }
     return { pose: climbIn(u), position, rotationY: 180, look: [0, 0], expr: "wary", t };
   }
-  const tt = (f - F.climb[1]) / 30;
-  const position: V3 = [O_IN[0], 0, O_IN[2] - TIP_V * Math.max(0, tt - 0.1)];
-  const w = ss(F.climb[1], F.climb[1] + 6, f);
-  return { pose: [climbIn(1), { pose: tiptoe(tt), w }], position, rotationY: 180, look: [26 * Math.sin(tt * 2.6), -6], expr: "wary", t };
+  return burglarFind(f);
 };
 
-// ================================================================ A4b: the wave and the escape
-// The burglar stands behind the couch by the window, facing the camera (TV side), frozen; the hero sits in front of
-// him, deadpan to camera, and waves over his shoulder; at "runs" the burglar spins and dives out of the window.
-const BP: V3 = [-1.25, 0, 2.12];
-const BYAW = 150;
-const burglarA4b = (f: number): BState => {
+// ================================================================ A3 -> A4: sneak, freeze, flee (draft 2: one wide setup)
+// After the climb he tiptoes along the back wall, behind the couch, toward the hero's left shoulder (TIP_YAW: sideways,
+// his head turned to the room), looks down (184-190), sees him and freezes (192-197): the body squares to the camera
+// (BYAW), the eyes stay on the hero. At "runs" he spins to the window, two scrambling steps, dives out.
+const BP: V3 = [-0.8, 0, 2.2];
+const TIP_YAW = 112, BYAW = 160;
+const R0: V3 = [-1.62, 0, 2.36];
+/** where the hero's head is, seen from the burglar: [yaw rel. to his body, pitch] for a body yaw */
+const lookAtHero = (yaw: number): Look => {
+  const d = [-0.12 - BP[0], 1.15 - 1.62, 1.3 - BP[2]];
+  const a = (Math.atan2(d[0], d[2]) * 180) / Math.PI;
+  const pitch = (Math.atan2(d[1], Math.hypot(d[0], d[2])) * 180) / Math.PI;
+  return [a - yaw, pitch];
+};
+function burglarFind(f: number): BState {
   const t = f / 30;
-  if (f < F.run) {
-    const u = ss(F.a4b - 4, F.a4b + 2, f);
-    const jolt = ss(F.wave + 2, F.wave + 5, f) * (1 - ss(F.wave + 5, F.wave + 12, f));   // a second jolt at the wave
-    const pose: PoseDef = freeze(0.21, u);
-    return { pose, position: [BP[0], BP[1] + 0.03 * jolt, BP[2]], rotationY: BYAW, look: [-6, 2 + 6 * jolt], expr: "shock", t };
+  const tt = (f - F.climb[1]) / 30;
+  const e = exprSeq(f, [[0, "wary"], [F.stop, "shock"]]);
+  if (f < F.stop) {
+    const position = lerp3(O_IN, BP, ss(F.climb[1] + 2, F.stop + 2, f));
+    const yaw = lerp(180, TIP_YAW, ss(F.climb[1], F.climb[1] + 8, f));
+    const w = ss(F.climb[1], F.climb[1] + 6, f);
+    const scan: Look = [30 + 22 * Math.sin(tt * 2.6), -6];
+    const down = ss(F.a4 - 4, F.stop, f), h = lookAtHero(TIP_YAW);
+    return {
+      pose: [climbIn(1), { pose: tiptoe(tt), w }], position, rotationY: yaw, t, ...e,
+      look: [lerp(scan[0], h[0], down), lerp(scan[1], h[1], down)],
+    };
   }
-  // spin to the window (283-287), two scrambling steps (287-296), dive out (296-304)
-  const R0: V3 = [-1.62, 0, 2.36];
-  const yaw = lerp(BYAW, -30, ss(F.run, F.run + 4, f));
+  const t0 = (F.stop - F.climb[1]) / 30;
+  if (f < F.run) {
+    const u = ss(F.stop, F.stop + 5, f);
+    const yaw = lerp(TIP_YAW, BYAW, ss(F.stop, F.stop + 7, f));
+    const jolt = ss(F.wave + 2, F.wave + 5, f) * (1 - ss(F.wave + 5, F.wave + 12, f));   // a second jolt at the wave
+    const h = lookAtHero(yaw);
+    return { pose: freeze(t0, u), position: [BP[0], BP[1] + 0.03 * jolt, BP[2]], rotationY: yaw, look: [h[0], h[1] + 6 * jolt], t, ...e };
+  }
+  // spin to the window (283-287), scramble (287-296) turning toward the opening, dive out (296-304)
+  const yaw = f < F.run + 4 ? lerp(BYAW, 283, ss(F.run, F.run + 4, f)) : lerp(283, 352, ss(F.run + 6, F.dive[0], f));
   if (f < F.dive[0]) {
     const u = ss(F.run + 3, F.dive[0], f);
     return { pose: "scramble", position: lerp3(BP, R0, u), rotationY: yaw, look: [0, 0], expr: "scared", t: t * 1.2 };
   }
   const u = (f - F.dive[0]) / (F.dive[1] - F.dive[0]);
   const position: V3 = [lerp(R0[0], -1.72, u), 0.55 + 0.25 * Math.sin(Math.PI * Math.min(1, u * 0.9)), lerp(R0[2], LR.Z1 + 1.3, u)];
-  return { pose: "dive", position, rotationY: -8, look: [0, 0], expr: "scared", t };
-};
-/** at the freeze he drops his empty sack: it falls from his raised left hand behind the couch (sound: thud ~256) */
-const SACK0: V3 = [-1.47, 1.45, 1.88];
+  return { pose: "dive", position, rotationY: 352, look: [0, 0], expr: "scared", t };
+}
+/** the sack slips from his raised left hand at F.drop and falls behind the couch (sound: thud ~250) */
+const SACK_LOCAL: V3 = [0, -0.08, 0.02];
+const sackAtDrop = (() => {
+  let c: V3 | null = null;
+  return (): V3 => {
+    if (c) return c;
+    const b = burglarFind(F.drop);
+    const h = youHand({ spec: BUR, pose: b.pose, t: b.t, position: b.position, rotationY: b.rotationY, scale: BUR_SCALE, look: b.look }, 1, SACK_LOCAL);
+    return (c = [h.x, h.y, h.z]);
+  };
+})();
 const DroppedSack: React.FC<{ f: number }> = ({ f }) => {
-  const u = Math.min(1, Math.max(0, (f - F.a4b) / 7));
-  const y = lerp(SACK0[1], 0.08, u * u), flop = ss(0.7, 1.3, u * 1.25);
-  return <Sack position={[SACK0[0], y, SACK0[2] + 0.06 * u]} swing={[1.45 * flop, 0.25 * flop]} />;
+  const s0 = sackAtDrop();
+  const u = Math.min(1, Math.max(0, (f - F.drop) / 7));
+  const y = lerp(s0[1], 0.08, u * u), flop = ss(0.7, 1.3, u * 1.25);
+  return <Sack position={[s0[0], y, s0[2] + 0.06 * u]} swing={[1.45 * flop, 0.25 * flop]} />;
 };
 
 // ================================================================ A5: the street
@@ -155,6 +192,9 @@ const burglarA5 = (f: number): BState => {
 };
 
 // ================================================================ shots
+// A3 / A4 camera: from the far end of the room, beside the TV (x -0.5..-0.6, the window side of it), looking at the couch
+const CAM_W0: V3 = [-0.62, 1.27, -2.08], CAM_W1: V3 = [-0.6, 1.27, -1.85], LOOK_W: V3 = [-0.75, 1.22, 2.2];
+const CAM_T0: V3 = [-0.5, 1.3, -1.4], CAM_T1: V3 = [-0.49, 1.3, -1.3], LOOK_T: V3 = [-0.55, 1.3, 2.2];
 export const shotsA = (): Shot[] => {
   const end = SEG.end, s15 = SEG.s15;
   const none = { expr: undefined, blink: undefined };
@@ -180,45 +220,39 @@ export const shotsA = (): Shot[] => {
       scene: ({ f }) => <ParentsAsleep f={f} />,
     },
     {
-      id: "A3-window", from: F.a3, to: F.a4a, look: "night", bloom: 0.55, fov: 50,
+      // draft 2: the wide setup from the far end of the room (beside the TV): the hero in front, the window behind him
+      id: "A3-wide", from: F.a3, to: F.a4, look: "night", bloom: 0.55,
       cam: [
-        { f: F.a3, cut: true, pos: [-1.3, 1.2, 0.2], look: [-1.68, 1.18, 2.7] },
-        { f: F.a3, dur: F.a4a - F.a3, pos: [-1.32, 1.18, 0.05], look: [-1.66, 1.1, 2.6] },
+        { f: F.a3, cut: true, pos: CAM_W0, look: LOOK_W, fov: 64 },
+        { f: F.a3, dur: F.a4 - F.a3, pos: CAM_W1, look: LOOK_W, fov: 64 },
       ],
       scene: ({ f }) => (
         <>
-          {couchScene(f, null, sashOpen(f))}
+          {couchScene(f, <CouchHero f={f} bites={[148, 178]} look={[0, -3]} />, sashOpen(f))}
           <Burglar {...burglarA3(f)} />
         </>
       ),
     },
     {
-      id: "A4a-finds", from: F.a4a, to: F.a4b, look: "night", bloom: 0.55, fov: 40,
+      // the same setup, cut in closer: both faces big, the window still in frame for the escape
+      id: "A4-two", from: F.a4, to: F.a5, look: "night", bloom: 0.55,
       cam: [
-        { f: F.a4a, cut: true, pos: [-1.3, 1.5, 0.4], look: [-0.14, 1.12, 1.42] },
-        { f: F.a4a, dur: F.a4b - F.a4a, pos: [-1.18, 1.47, 0.5], look: [-0.14, 1.13, 1.42] },
+        { f: F.a4, cut: true, pos: CAM_T0, look: LOOK_T, fov: 56 },
+        { f: F.a4, dur: F.a5 - F.a4, pos: CAM_T1, look: LOOK_T, fov: 55 },
       ],
       scene: ({ f }) => {
-        const k = ss(F.turn[0], F.turn[1], f);
-        const e = f < F.turn[0] ? none : exprSeq(f, [[0, "neutral"], [F.turn[1] + 3, "deadpan"]]);
-        return couchScene(f, <CouchHero f={f} bites={[200]} look={[lerp(0, 49, k), lerp(-3, 10, k)]} expr={e.expr} blink={e.blink} />, 1);
-      },
-    },
-    {
-      id: "A4b-wave", from: F.a4b, to: F.a5, look: "night", bloom: 0.55, fov: 50,
-      cam: [
-        { f: F.a4b, cut: true, pos: [0.4, 1.24, -0.62], look: [-0.55, 1.34, 1.72] },
-        { f: F.a4b, dur: F.a5 - F.a4b, pos: [0.34, 1.24, -0.44], look: [-0.56, 1.34, 1.72] },
-      ],
-      scene: ({ f }) => {
+        const k = ss(F.turn[0], F.turn[1], f), kb = ss(F.back[0], F.back[1], f), kf = ss(F.run + 2, F.back[0], f);
+        const look: Look = [lerp(lerp(lerp(0, 36, k), 44, kf), 0, kb), lerp(lerp(-3, 16, k), -3, kb)];
         const wave = ss(F.wave - 5, F.wave + 1, f) * (1 - ss(F.wave + 19, F.wave + 25, f));
-        const e = { expr: "deadpan" as const, blink: undefined };
-        const look: Look = [-12, 2];
+        const bites = [204, 303];
+        const seq = exprSeq(f, [[0, "neutral"], [F.turn[1] + 3, "deadpan"], [F.back[0] + 1, "neutral"]]);
+        const shown = f < F.turn[0] || f >= F.back[0] + 4 ? { expr: chewExpr(f, bites), blink: seq.blink } : seq;
+        const b = burglarFind(f);
         return (
           <>
-            {couchScene(f, <CouchHero f={f} look={look} expr={e.expr} blink={e.blink} wave={wave} waveT={(f - F.wave) / 30} wavePos={[-0.3, 1.22, 0.32]} />, 1)}
-            <Burglar {...burglarA4b(f)} sack="none" />
-            <DroppedSack f={f} />
+            {couchScene(f, <CouchHero f={f} bites={bites} look={look} expr={shown.expr} blink={shown.blink} wave={wave} waveT={(f - F.wave) / 30} wavePos={[-0.2, 1.42, 0.3]} />, 1)}
+            <Burglar {...b} sack={f < F.drop ? "left" : "none"} />
+            {f >= F.drop ? <DroppedSack f={f} /> : null}
           </>
         );
       },

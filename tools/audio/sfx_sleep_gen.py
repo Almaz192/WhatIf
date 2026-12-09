@@ -495,3 +495,69 @@ def room_hum(n, r):
 def day_air(n, r):
     """a quiet daytime outside-the-window ambience: soft far traffic and wind (synth bed, very soft)"""
     return st(lp(colored(n, r, 0.9), 900, 2) * (0.6 + 0.4 * smooth_noise(n, r, 0.3)))
+
+
+
+# ================================================================ draft 2 additions
+def marker_tick(r, dur=0.14, g=1.0):
+    """a felt marker's short squeaky stroke on paper ('tsk'): a bright papery scratch with a soft squeak under it"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    sc = bp(colored(n, r, 0.1), 2500, 9000, 1) * np.exp(-t / (dur * 0.5)) * np.clip(t / 0.004, 0, 1)
+    sq = np.sin(phase(1900 + 700 * t / dur)) * 0.12 * np.sin(np.pi * t / dur)
+    return fades((sc + sq) * g, 0.002, 0.03)
+
+
+def clock_race(r, dur=0.85, g=1.0):
+    """a wall clock spinning through the night: ticks that accelerate into a whirr, then stop dead (anchor = the start)"""
+    n = ns(dur)
+    y = np.zeros(n)
+    t_ = 0.0
+    gap = 0.22
+    while t_ < dur - 0.03:
+        G0.put1(y, tick(r, 2300.0 if int(t_ * 40) % 2 else 2900.0, 1.0, 0.03), t_)
+        t_ += gap
+        gap = max(0.022, gap * 0.82)
+    tt_ = np.arange(n) / SR
+    u = tt_ / dur
+    wh = G0.band_sweep(n, r, lambda T: np.interp(T, tt_, 500 + 2600 * u ** 2), 0.8, 0.8, 512) * u ** 2 * 0.5
+    return st(y + wh) * g
+
+
+def pump_swell(r, dur=0.6, g=1.0):
+    """a muscle 'pump' swell: a slow airy rise with a low throb (anchor = the start)"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    y = G0.band_sweep(n, r, lambda T: np.interp(T, t, 300 + 1800 * u), 0.8, 0.8, 512) * np.sin(np.pi * u * 0.5 + 0.1) ** 2
+    th = np.sin(TAU * 62 * t) * (0.5 + 0.5 * np.sin(TAU * 7 * t)) * u * 0.6
+    return fades(st(y * 0.7 + th) * g, 0.05, 0.15)
+
+
+def sparkle(r, notes=(2093.0, 2637.0, 3136.0, 4186.0), step=0.05, g=1.0):
+    """a tiny bright twinkle / 'ta-da' (rising bell notes)"""
+    out = np.zeros(ns(step * len(notes) + 0.9))
+    for k, f in enumerate(notes):
+        t = tt(0.8)
+        y = (np.sin(TAU * f * t) + 0.15 * np.sin(TAU * 2.76 * f * t) * np.exp(-t / 0.05)) * np.exp(-t / 0.22) * np.clip(t / 0.002, 0, 1)
+        G0.put1(out, y * (0.6 + 0.1 * k), k * step)
+    return fades(st(out * g), 0.001, 0.1)
+
+
+def inhale(r, dur=0.37, g=1.0):
+    """an old man's slow tired inhale: low-passed breath noise swelling in (close, soft)"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    y = lp(colored(n, r, 0.5), 2400, 2) * (t / dur) ** 1.4 * np.clip((dur - t) / 0.05, 0, 1)
+    return fades(st(y * g), 0.03, 0.03)
+
+
+def long_exhale(r, dur=0.8, g=1.0):
+    """an old man's long soft exhale / sigh: breath through a relaxed 'hhaah', falling, soft"""
+    n = ns(dur)
+    t = np.arange(n) / SR
+    src = colored(n, r, 0.6)
+    y = sum(a * G0.reson(src, f, q) for f, q, a in ((600, 5, 1.0), (1000, 6, 0.5), (2200, 8, 0.25)))
+    e = np.clip(t / 0.08, 0, 1) * np.exp(-t / (dur * 0.45))
+    return fades(st(lp(y, 3000, 1) / (np.abs(y).max() + 1e-9) * e * g), 0.02, 0.15)
+from sfx_last_gen import squeak as shoe_squeak

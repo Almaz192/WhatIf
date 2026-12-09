@@ -1,17 +1,19 @@
 # What If 05 "No Sleep" music (helpers copied from music_ten.py, which stays untouched; the instruments of instruments_ant2.py
 # are imported read-only). ALL ORIGINAL, synthesized here, no real songs or melodies. The story in sound:
-#   play      0-598    a light playful groove in C major (walking pizzicato bass, brushed kit, vibes stabs, a glock motif): the hook
-#                      with the burglar (sneaky tiptoe notes, a freeze, a comic scramble), then the nights montage at full energy
-#   hush      338-411  "eight free hours": a soft pad + pizzicato quarter notes
-#   warm      598-750  the 4 AM diner and the wedding: a warm G major - felt piano, soft bass, brushes, a glock sparkle on the cheer
-#   lullaby   750-900  the baby: an original music-box lullaby in F major over a warm pad and soft felt piano
-#   sad       900-1360 the turn ("See you tomorrow", 967): sparse A-minor piano + a low drone; lonelier through the window (993),
-#                      the dawn (1064: a slow brightening pad), Monday / Tuesday (1135 / 1169: two low notes), the streetlight
-#                      (1186: a few high bell notes), the doorway (1269); a gentle sunrise swell at 1325 (F major)
-#   old       1360-1609 very quiet and tender for the old couple (1360-1472: a slow felt-piano motif), then the empty bed
-#                      and the lonely window (1472-1609: a drone and single notes)
-#   long day  1609-1734 a slow build: a rising pad over a soft growing pulse, peaking on "years" (1711), a cut at 1734
-#   button    1734-end a light playful button under the final question (pizz + glock), YES / NO answers, a last plink
+#   (draft 2, v2 frames; parts authored in draft-1 frames are moved with the MAP of timeline2.ts: +60 diner..baby, +165 goodnight..give up sleep?)
+#   play      0-658    a light playful groove in C major (walking pizzicato bass, brushed kit, vibes stabs, a glock motif): the hook
+#                      with the burglar (sneaky tiptoe notes, a freeze, a comic scramble), "eight free hours" (338, a soft pad), then the NEW
+#                      montage 408-658 (guitar - study - the sleepy exam, the groove sags - binge - cook - "ripped" 639 last: triumphant)
+#   warm      658-815  the 4 AM diner and the wedding: a warm G major - felt piano, soft bass, brushes, a glock sparkle on the cheer
+#   lullaby   810-960  the baby: an original music-box lullaby in F major over a warm pad and soft felt piano
+#   rich      959-1070 "Every goal, checked. You're rich. You're happy.": a short warm, bright C-major lift resolving at ~1060
+#   sad       1063-1525 the turn ("See you tomorrow"): sparse A-minor piano + a low drone; lonelier at the window, the dawn, Monday /
+#                      Tuesday, the streetlight, the doorway; a gentle sunrise swell (F major)
+#   old       1525-1774 very quiet and tender for the old couple, then the empty bed and the lonely window
+#   long day  1774-1899 a slow build: a rising pad over a soft growing pulse, peaking on "years", a cut
+#   final     1896-2018 the SAD final shot (old him alone on the couch): a few soft A-minor piano notes + a thin pad (no playful button)
+#   night ambience 338-408 + 1064-end: a VERY quiet sad night-ambience bed (about -40 LUFS on its own): a low A drone, slow A-minor
+#                      pads, a few soft piano notes - the owner's draft-2 request
 # Grid: 120 bpm, one beat = 15 frames, one bar = 60 frames, bars from frame 0. Every section edge is a SEG / W anchor.
 #   python tools/audio/music_sleep.py   -> videos/05-no-sleep/audio/music.wav (before ducking) + part levels
 #                        freeze on his face (1705: the hit), a suspended chord held on "ten million dollars" (1744-1800)
@@ -168,24 +170,23 @@ def piano(f, dur, r, vel=0.45, rel=0.35):
 
 # ================================================================ part container
 class Part:
-    """a stereo buffer for frames [f0, f1) (+ tail s); level = LU vs the voice; mode 'int' (integrated) or 'mom' (max momentary)"""
+    """a stereo buffer for frames [f0, f1) (+ tail s); level = LU vs the voice; mode 'int' (integrated) or 'mom' (max momentary).
+    off = frames added to every authored frame (draft 2: the draft-1 parts are authored in v1 frames and moved with MAP)"""
 
-    def __init__(self, name, f0, f1, level, mode="int", tail=0.0, desc="", verb=0.3):
-        self.name, self.f0, self.f1, self.level, self.mode, self.desc, self.verb = name, f0, f1, level, mode, desc, verb
-        self.t0 = S(f0)
+    def __init__(self, name, f0, f1, level, mode="int", tail=0.0, desc="", verb=0.3, off=0):
+        self.off = off
+        self.name, self.f0, self.f1, self.level, self.mode, self.desc, self.verb = name, f0 + off, f1 + off, level, mode, desc, verb
+        self.t0 = S(self.f0)
         self.x = np.zeros((2, ns(S(f1 - f0) + tail)))
 
     def put(self, sig, frame, gain=1.0, p=0.0):
         sig = np.asarray(sig, float)
         sig = pan(sig, p) if sig.ndim == 1 else sig
-        place(self.x, sig, S(frame) - self.t0, gain)
+        place(self.x, sig, S(frame + self.off) - self.t0, gain)
 
     def gain_curve(self, pts):
         t = self.t0 + np.arange(self.x.shape[1]) / SR
-        self.x *= np.interp(t, [S(p[0]) for p in pts], [p[1] for p in pts])[None, :]
-
-
-
+        self.x *= np.interp(t, [S(p[0] + self.off) for p in pts], [p[1] for p in pts])[None, :]
 
 
 # ================================================================ the grid + the kit
@@ -293,10 +294,10 @@ def play_bars(Pb, Pk, Pv, k0, k1, r, vel=1.0, kick_=True, start=None, until=None
 
 def play():
     r = rng(51)
-    Pb = Part("bass", 0, 600, -24, desc="bouncy pizzicato bass (C - Am - F - G): the hook's pulse, the sneaky tiptoe notes, a chromatic run, the montage groove", verb=0.15)
-    Pk = Part("kit", 0, 600, -28, desc="soft brushed kit: felt kick, brush swishes + finger snaps on 2 and 4, swung hat ticks, rim clicks, a snare roll on the scramble", verb=0.2)
-    Pv = Part("vibes", 0, 600, -25, desc="vibraphone stabs + a playful glock / vibes motif; '3 AM' hits (68, 75), a jolt on the freeze (250), sparkles on '+8 HOURS' and the books", verb=0.45)
-    Pd = Part("hush_pad", 90, 420, -29, desc="soft pads: the parents' sleeping room (95-128), the freeze (188-250), 'eight free hours' (338-411)", verb=0.5)
+    Pb = Part("bass", 0, 664, -24, desc="bouncy pizzicato bass (C - Am - F - G): the hook's pulse, the sneaky tiptoe notes, a chromatic run, the montage groove", verb=0.15)
+    Pk = Part("kit", 0, 664, -28, desc="soft brushed kit: felt kick, brush swishes + finger snaps on 2 and 4, swung hat ticks, rim clicks, a snare roll on the scramble", verb=0.2)
+    Pv = Part("vibes", 0, 664, -25, desc="vibraphone stabs + a playful glock / vibes motif; '3 AM' hits (68, 75), a jolt on the freeze (250), sparkles on '+8 HOURS' and the books", verb=0.45)
+    Pd = Part("hush_pad", 90, 664, -29, desc="soft pads: the parents' sleeping room (95-128), the freeze (188-250), 'eight free hours' (338-411), the sleepy exam (503), the 'ripped' swell (639)", verb=0.5)
     # ---- hook 0-95: the TV on the couch: a soft pulse building toward "3 AM"
     for i in range(2, 16):
         f = 3 + 7.5 * i
@@ -345,28 +346,32 @@ def play():
     for j, nt in enumerate(["E5", "G5", "C6", "E6"]):
         Pv.put(vib(nt, r, 0.24, 1.6), 369 + 2.5 * j, p=-0.3 + 0.2 * j)
     Pd.put(chord_pad(["F3", "C4", "A4", "E5"], 1.4, r, att=0.4, rel=0.8, warm=900), 392, 0.5)
-    # ---- s3 (411-598): the nights montage: the full groove, with the picture's stops
-    play_bars(Pb, Pk, Pv, 6, 7, r, vel=1.0, start=411)
-    play_bars(Pb, Pk, Pv, 7, 8, r, vel=1.0, until=447)
-    # guitar (447-481): leave the room for the strums - bass + hat only
-    play_bars(Pb, Pk, Pv, 7, 9, r, vel=0.85, stabs=False, kick_=False, dens=0.6, start=447, until=481)
-    Pv.put(vib("G5", r, 0.22, 1.2), 481, p=0.2)
-    play_bars(Pb, Pk, Pv, 8, 10, r, vel=1.0, start=481, until=517)         # the books: the groove is back
+    # ---- the new montage (408-658, v2): guitar -> study all night -> the sleepy exam -> binge -> cook -> "ripped" (639) last
+    play_bars(Pb, Pk, Pv, 6, 7, r, vel=1.0, start=408, until=420)
+    play_bars(Pb, Pk, Pv, 7, 8, r, vel=0.85, stabs=False, kick_=False, dens=0.6, start=420, until=448)       # guitar: room for the strums
+    Pv.put(vib("G5", r, 0.22, 1.2), 448, p=0.2)
+    play_bars(Pb, Pk, Pv, 7, 9, r, vel=0.8, kick_=False, dens=0.7, start=448, until=503)                    # study all night: a focused, lighter groove
     for j, nt in enumerate(["C5", "E5", "G5", "C6"]):
-        Pv.put(glock(hz(nt), 0.24 + 0.03 * j, r, 1.4), 499 + 3 * j - 4, p=-0.2 + 0.15 * j)    # the tallest book (499)
-    # the flop (517-526): a stop; then the binge groove; the cooking (547-598) builds to the flame (565)
-    Pb.put(bass(hz("G1"), r, 0.5, 0.4), 517)
-    play_bars(Pb, Pk, Pv, 8, 10, r, vel=0.95, start=526, until=547)
-    for j in range(6):
-        Pk.put(snare(0.14 + 0.04 * j, r, 0.1), 553 + 2.2 * j, p=-0.2)
-    play_bars(Pb, Pk, Pv, 9, 10, r, vel=1.0, start=547, until=598)
-    Pv.put(glock(hz("C6"), 0.3, r, 1.5), 565, p=0.0)
-    Pv.put(glock(hz("G6"), 0.26, r, 1.5), 568, p=0.2)
-    Pb.put(bass(hz("C2"), r, 0.7, 0.5), 592)
-    Pk.put(kick(r, 0.5), 592)
+        Pv.put(glock(hz(nt), 0.2 + 0.03 * j, r, 1.4), 483 + 3 * j, p=-0.2 + 0.15 * j)                         # "ace"
+    # the sleepy exam (503-527): the groove sags - sparse bass, a slow falling vibes line, a drowsy low pad
+    for f, nt in ((503, "C2"), (518, "G1")):
+        Pb.put(bass(hz(nt), r, 0.4, 0.8), f)
+    for j, nt in enumerate(["G5", "E5", "D5", "C5"]):
+        Pv.put(vib(nt, r, 0.17, 1.2, 0.5), 506 + 5 * j, p=0.15 - 0.1 * j)
+    Pd.put(chord_pad(["C3", "G3", "E4"], 1.0, r, att=0.4, rel=0.6, warm=500), 503, 0.5)
+    play_bars(Pb, Pk, Pv, 8, 10, r, vel=1.0, start=527, until=568)                                          # binge: playful again
+    play_bars(Pb, Pk, Pv, 9, 11, r, vel=1.05, start=568, until=612)                                         # cook: building
+    for j in range(8):
+        Pk.put(snare(0.12 + 0.04 * j, r, 0.1), 596 + 2.0 * j, p=-0.2)
+    play_bars(Pb, Pk, Pv, 10, 12, r, vel=1.15, start=612, until=656)                                        # you get ... ripped: triumphant
+    for j, nt in enumerate(["C5", "E5", "G5", "C6", "E6"]):
+        Pv.put(glock(hz(nt), 0.28 + 0.02 * j, r, 1.8), 639 + 2.5 * j, p=-0.3 + 0.15 * j)
+    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4"], 0.8, r, att=0.3, rel=0.7, warm=1300), 639, 0.8)
+    Pb.put(bass(hz("C2"), r, 0.75, 0.5), 656)
+    Pk.put(kick(r, 0.55), 656)
     for P in (Pb, Pk, Pv):
-        P.gain_curve([(0, 0.0), (2, 1.0), (338, 1.0), (342, 0.55), (405, 0.55), (414, 1.0), (594, 1.0), (600, 0.0)])
-    Pd.gain_curve([(90, 1.0), (411, 1.0), (418, 0.0)])
+        P.gain_curve([(0, 0.0), (2, 1.0), (338, 1.0), (342, 0.55), (405, 0.55), (412, 1.0), (654, 1.0), (660, 0.0)])
+    Pd.gain_curve([(90, 1.0), (656, 1.0), (664, 0.0)])
     return [Pb, Pk, Pv, Pd]
 
 
@@ -375,7 +380,7 @@ def warm():
     GRID[0] = O
     s4, s5, s6 = SEG["s4"], SEG["s5"], SEG["s6"]
     Pw = Part("warm", s4 - 6, s6 + 6, -26, desc="the 4 AM diner (G - Em - C - D, half-time): soft felt piano chords, a slow upright bass, brushes, vibes dings on the bell (611) "
-                                                 "and her laugh (705); the wedding (715): a pad swell and glock sparkles on the cheer (721)", verb=0.45)
+                                                 "and her laugh (705); the wedding (715): a pad swell and glock sparkles on the cheer (721)", verb=0.45, off=60)
     prog = ["G", "Em", "C", "D"]
     CH = {"G": ["G3", "B3", "D4", "G4"], "Em": ["E3", "G3", "B3", "E4"], "C": ["C3", "E3", "G3", "C4"], "D": ["D3", "F#3", "A3", "D4"]}
     ROOT = {"G": "G1", "Em": "E1", "C": "C2", "D": "D2"}
@@ -424,9 +429,9 @@ def lullaby():
     r = rng(55)
     s6, s7 = SEG["s6"], SEG["s7"]
     Pm = Part("music_box", s6 - 2, s7 + 30, -25, desc="an original music-box lullaby in F major (the nursery at 3 AM, 750-805), under the crying (774-830), calming "
-                                                     "as he rocks her (822-845) and dying away as he walks past the bedroom (853-900)", verb=0.55)
-    Pp = Part("lull_piano", s6, s7 + 20, -29, desc="warm F - Dm - Bb - C felt piano under the lullaby, a held chord when she calms (845)", verb=0.45)
-    Pd = Part("lull_pad", s6 - 4, s7 + 40, -28, desc="a warm F-major pad that opens when he lifts her (808) and thins to a single note as the bedroom comes into view", verb=0.5)
+                                                     "as he rocks her (822-845) and dying away as he walks past the bedroom (853-900)", verb=0.55, off=60)
+    Pp = Part("lull_piano", s6, s7 + 20, -29, desc="warm F - Dm - Bb - C felt piano under the lullaby, a held chord when she calms (845)", verb=0.45, off=60)
+    Pd = Part("lull_pad", s6 - 4, s7 + 40, -28, desc="a warm F-major pad that opens when he lifts her (808) and thins to a single note as the bedroom comes into view", verb=0.5, off=60)
     GRID[0] = O
     beat = SEG["s6"] + 4
     for k_, (nt, q) in enumerate(LULL):
@@ -441,10 +446,10 @@ def lullaby():
     Pd.put(chord_pad(["F3", "C4", "A4"], 2.5, r, att=1.0, rel=1.2, warm=800), 756, 0.5)
     Pd.put(chord_pad(["F3", "A3", "C4", "F4", "A4"], 2.0, r, att=0.6, rel=1.5, warm=1000), 806, 0.8)      # he lifts her
     Pd.put(chord_pad(["Bb2", "F3", "D4"], 1.6, r, att=0.6, rel=1.0, warm=700), 845, 0.6)                   # she calms
-    Pd.put(chord_pad(["A2", "E3"], 1.6, r, att=0.5, rel=1.8, warm=500), 880, 0.5)                          # into the turn
-    Pm.gain_curve([(s6 - 2, 0.0), (s6 + 6, 1.0), (832, 0.8), (868, 0.45), (892, 0.2), (s7 + 28, 0.0)])
-    Pd.gain_curve([(s6 - 4, 0.0), (s6 + 10, 1.0), (880, 1.0), (s7 + 38, 0.0)])
-    Pp.gain_curve([(s6, 0.0), (s6 + 8, 1.0), (880, 0.7), (s7 + 18, 0.0)])
+    Pd.put(chord_pad(["F2", "C3", "A3"], 1.4, r, att=0.5, rel=1.6, warm=700), 880, 0.5)                    # a warm tail into the bright morning
+    Pm.gain_curve([(s6 - 2, 0.0), (s6 + 6, 1.0), (832, 0.8), (868, 0.45), (892, 0.25), (902, 0.0)])
+    Pd.gain_curve([(s6 - 4, 0.0), (s6 + 10, 1.0), (880, 0.9), (904, 0.0)])
+    Pp.gain_curve([(s6, 0.0), (s6 + 8, 1.0), (880, 0.7), (902, 0.0)])
     return [Pm, Pp, Pd]
 
 
@@ -453,11 +458,11 @@ def sad():
     S_ = SEG
     s7, s8, s9, s10, s11, s12 = S_["s7"], S_["s8"], S_["s9"], S_["s10"], S_["s11"], S_["s12"]
     Ps = Part("sad_piano", s7 - 2, s12 + 4, -27, desc="sparse A-minor felt piano: single notes, wide gaps; lonelier at the window (993), a bare low A on Monday / Tuesday "
-                                                      "(1135 / 1169), a few high notes in the street (1186), the doorway (1269)", verb=0.5)
+                                                      "(1135 / 1169), a few high notes in the street (1186), the doorway (1269)", verb=0.5, off=165)
     Pd = Part("sad_pad", s7 - 2, s12 + 14, -30, desc="a low A drone + slow pad chords: the turn (904), 'See you tomorrow' (967: a held Fmaj7, then the doors close and it drops "
                                                      "away at 987), the dawn's slowly brightening pad (1064-1130), the empty street, the sunrise swell (1325: F major) "
-                                                     "that holds through 'tomorrow' (1341) into the old couple", verb=0.55)
-    Pb = Part("bell", s7 - 2, s12 + 10, -27, mode="mom", desc="soft glock / vibes bell notes: the streetlight (1186-1269), the dawn glints, the sunrise sparkle (1325)", verb=0.65)
+                                                     "that holds through 'tomorrow' (1341) into the old couple", verb=0.55, off=165)
+    Pb = Part("bell", s7 - 2, s12 + 10, -27, mode="mom", desc="soft glock / vibes bell notes: the streetlight (1186-1269), the dawn glints, the sunrise sparkle (1325)", verb=0.65, off=165)
     # the turn: "But every night at eleven, they say 'See you tomorrow'"
     for f, nt, v in ((s7 + 1, "A2", 0.3), (918, "E3", 0.24), (934, "A3", 0.26), (948, "C4", 0.24), (960, "E4", 0.2)):
         Ps.put(piano(hz(nt), 2.4, r, vel=v), f, p=-0.1)
@@ -507,8 +512,8 @@ def old():
     S_ = SEG
     s12, s13, s14 = S_["s12"], S_["s13"], S_["s14"]
     Po = Part("old_piano", s12 - 2, s14 + 6, -34, desc="very quiet and tender: a slow two-note felt-piano motif for the old couple (1360-1472), a held chord as she falls asleep "
-                                                      "(1451-1466), then single low notes in the empty room (1472-1609): '+23 YEARS' (1511) a low D, 'alone' (1565) a high one", verb=0.6)
-    Pa = Part("old_pad", s12 - 2, s14 + 10, -33, desc="a thin, warm F-major pad for the couple, thinning to a Dm drone in the empty room, a faint swell on 'alone' leading into the long day", verb=0.6)
+                                                      "(1451-1466), then single low notes in the empty room (1472-1609): '+23 YEARS' (1511) a low D, 'alone' (1565) a high one", verb=0.6, off=165)
+    Pa = Part("old_pad", s12 - 2, s14 + 10, -33, desc="a thin, warm F-major pad for the couple, thinning to a Dm drone in the empty room, a faint swell on 'alone' leading into the long day", verb=0.6, off=165)
     for f, nt, v in ((1364, "F3", 0.2), (1374, "A3", 0.17), (1392, "C4", 0.2), (1404, "A3", 0.15), (1420, "D4", 0.2), (1434, "C4", 0.17),
                      (1446, "Bb3", 0.15), (1458, "A3", 0.12)):
         Po.put(piano(hz(nt), 2.6, r, vel=v), f, p=-0.1 + 0.2 * ((f // 10) % 2))
@@ -537,8 +542,8 @@ def longday():
     S_ = SEG
     s14, s15 = S_["s14"], S_["s15"]
     cut = s15 - 2
-    Pu = Part("long_pad", s14 - 4, cut + 24, -26, desc="the long day: a slow rising pad (Dm - Bb - F - C - Dm9) that opens up as the sky cycles, swelling on 'seventy years' (1694-1711), a cut at 1733", verb=0.6)
-    Pt = Part("long_pulse", s14, cut + 8, -30, desc="a soft felt tick on every beat that quietly grows (the clock never stops), a low D pedal; both stop dead at 1733", verb=0.35)
+    Pu = Part("long_pad", s14 - 4, cut + 24, -26, desc="the long day: a slow rising pad (Dm - Bb - F - C - Dm9) that opens up as the sky cycles, swelling on 'seventy years' (1694-1711), a cut at 1733", verb=0.6, off=165)
+    Pt = Part("long_pulse", s14, cut + 8, -30, desc="a soft felt tick on every beat that quietly grows (the clock never stops), a low D pedal; both stop dead at 1733", verb=0.35, off=165)
     chords = [(1609, ["D3", "A3", "F4", "A4"]), (1636, ["Bb2", "F3", "D4", "F4"]), (1664, ["F3", "C4", "A4", "C5"]), (1688, ["C3", "G3", "E4", "G4"]), (1704, ["D3", "A3", "F4", "A4", "E5"])]
     for i, (f0, nts) in enumerate(chords):
         f1 = chords[i + 1][0] if i + 1 < len(chords) else cut + 4
@@ -556,44 +561,83 @@ def longday():
     return [Pu, Pt]
 
 
-def button():
-    r = rng(63)
-    S_ = SEG
-    s15 = S_["s15"]
-    Pb = Part("bt_bass", s15 - 2, TOTAL, -25, desc="the light playful button under the final question: bouncy pizz bass (C - Am - F - G), a low comic drop on NO (1801)", verb=0.15)
-    Pk = Part("bt_kit", s15 - 2, TOTAL, -29, desc="soft hat ticks, a brush swish and snaps - very light", verb=0.2)
-    Pv = Part("bt_vibes", s15 - 2, TOTAL, -25, desc="glock / vibes: a rising question on 'sleep?' (1767), a bright major stab on YES (1788), a wry two-note answer on NO (1801), the closing plink", verb=0.5)
-    GRID[0] = O
-    k0 = int(np.ceil((s15 + 4) / BAR))
-    # the question: sparse pizz + hat while the question is read (1735-1788)
-    for f, nt in ((1738, "C2"), (1753, "G2"), (1768, "C2"), (1783, "G2")):
-        Pb.put(bass(hz(nt), r, 0.4, 0.5, mute=True), f)
-    for f in range(1740, 1790, 15):
-        Pk.put(hat(r, 0.12), f, p=0.35)
-        Pk.put(rim(r, 0.1, 1900), f + 7, p=-0.3)
-    Pv.put(glock(hz("E6"), 0.22, r, 1.4), 1738, p=-0.2)
-    for j, nt in enumerate(["C5", "E5", "G5", "C6"]):                                   # "sleep?": a rising question
-        Pv.put(vib(nt, r, 0.2 + 0.02 * j, 1.4), 1762 + 2.5 * j, p=-0.3 + 0.2 * j)
-    for j, nt in enumerate(["C5", "E5", "G5", "C6", "E6"]):                              # YES: a bright major stab
-        Pv.put(glock(hz(nt), 0.26 + 0.01 * j, r, 1.6), 1788 + 1.5 * j, p=-0.3 + 0.15 * j)
-    Pb.put(bass(hz("C2"), r, 0.6, 0.5), 1788)
-    for j, nt in enumerate(["Bb4", "E4"]):                                              # NO: a wry descending answer
-        Pv.put(vib(nt, r, 0.22, 1.2), 1801 + 6 * j, p=0.2)
-    Pb.put(bass(hz("Eb2"), r, 0.5, 0.5), 1801)
-    Pb.put(bass(hz("C2"), r, 0.45, 0.7), 1809)
-    # "Follow for more": the groove comes back lightly (1815-1840), a closing plink on the last word
-    play_bars(Pb, Pk, Pv, 30, 31, r, vel=0.8, start=1815, until=1836)
-    play_bars(Pb, Pk, Pv, 31, 32, r, vel=0.7, start=1815, until=1836)
+def rich():
+    """'Every goal, checked. You're rich. You're happy.' (959-1064, v2): a short warm, bright lift in C major, resolved at ~1060,
+    then the night comes back (the sad music starts at 1064)"""
+    r = rng(65)
+    P = Part("rich_lift", 959, 1070, -25, desc="'Every goal, checked. You're rich. You're happy.' (959-1064): a short warm, bright lift - a light C-major groove, a glock fanfare on "
+                                                 "'checked' (993), a sparkle cascade on 'rich' (1019), a warm chord swell on 'happy' (1041) resolving on a C major chord at 1052-1064", verb=0.4)
+    play_bars(P, P, P, 16, 17, r, vel=0.9, start=962, until=1020)
+    play_bars(P, P, P, 17, 18, r, vel=1.0, start=1020, until=1050, prog=["C", "F", "C", "G"])
+    P.put(bass(hz("G1"), r, 0.5, 0.6), 960)
     for j, nt in enumerate(["C5", "E5", "G5", "C6"]):
-        Pv.put(glock(hz(nt), 0.2 + 0.03 * j, r, 2.6), 1832 + 3 * j, p=-0.3 + 0.2 * j)
-    Pb.put(bass(hz("C2"), r, 0.55, 1.2), 1832)
-    Pv.put(glock(hz("G6"), 0.2, r, 2.6), 1844, p=0.2)
-    for P in (Pb, Pk, Pv):
-        P.gain_curve([(s15 - 2, 0.0), (s15 + 2, 1.0), (FADE0, 1.0), (FADE1, 0.0)])
-    return [Pb, Pk, Pv]
+        P.put(glock(hz(nt), 0.3 + 0.02 * j, r, 1.8), 993 + 3 * j, p=-0.3 + 0.2 * j)           # "checked"
+    for j, nt in enumerate(["G5", "B5", "D6", "G6", "B6", "D7"]):
+        P.put(glock(hz(nt), 0.22 + 0.02 * j, r, 1.8), 1019 + 2.5 * j, p=-0.4 + 0.15 * j)       # "rich"
+    P.put(chord_pad(["F3", "C4", "A4", "E5"], 1.4, r, att=0.5, rel=0.8, warm=1400, air=0.04), 1038, 0.8)      # "happy": a warm swell
+    P.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "B4"], 0.9, r, att=0.3, rel=1.0, warm=1500, air=0.04), 1050, 1.0)  # the resolve
+    P.put(bass(hz("C2"), r, 0.6, 0.8), 1050)
+    P.put(vib("E5", r, 0.26, 1.4), 1052, p=0.2)
+    P.put(vib("C6", r, 0.22, 1.4), 1055, p=-0.2)
+    P.gain_curve([(959, 0.0), (964, 1.0), (1052, 1.0), (1062, 0.6), (1070, 0.0)])
+    return [P]
 
 
-PARTS = [play, warm, lullaby, sad, old, longday, button]
+def final_sad():
+    """the sad final shot (1900-2018, v2): old him alone on the couch at night - the question 'Would you give up sleep?' (1904-1941), YES / NO (1943 / 1950),
+    'Follow for more' (1959-1973): a sparse A-minor piano and a thin pad, no playful button"""
+    r = rng(67)
+    Pf = Part("final_piano", 1896, 2016, -29, desc="the sad final shot: a few soft A-minor piano notes under the question (a held unresolved B4 on 'sleep?' 1932), a low A on NO (1950), "
+                                                    "a quiet fall to the tonic on 'Follow for more' (1959-1973)", verb=0.55)
+    Pa = Part("final_pad", 1896, 2016, -30, desc="a thin warm pad under the last shot: Am -> Fmaj7 -> Am, swelling softly on 'Follow for more' and fading with the picture (1992-2012)", verb=0.6)
+    for f, nt, v in ((1906, "E4", 0.18), (1918, "A4", 0.15), (1932, "B4", 0.17), (1944, "G4", 0.14), (1950, "A2", 0.3), (1962, "E4", 0.16), (1970, "C4", 0.14), (1980, "A3", 0.13)):
+        Pf.put(piano(hz(nt), 2.8, r, vel=v), f, p=0.1)
+    Pa.put(chord_pad(["A2", "E3", "A3", "C4"], 3.0, r, att=1.5, rel=1.5, warm=700), 1898, 0.8)
+    Pa.put(chord_pad(["F2", "C3", "A3", "E4"], 2.6, r, att=1.2, rel=1.5, warm=800), 1952, 0.9)
+    Pa.put(chord_pad(["A2", "E3", "A3", "C4", "E4"], 2.6, r, att=1.0, rel=2.0, warm=800), 1972, 0.9)
+    Pf.gain_curve([(1896, 0.0), (1902, 1.0), (FADE0, 1.0), (FADE1, 0.0), (2016, 0.0)])
+    Pa.gain_curve([(1896, 0.0), (1912, 1.0), (FADE0, 1.0), (FADE1, 0.0), (2016, 0.0)])
+    return [Pf, Pa]
+
+
+AMBIENT_PRE_DB = -49.0       # the night ambience's own integrated loudness BEFORE the master gain (~ -40 LUFS in the mix)
+
+
+def ambient():
+    """the very quiet sad night-ambience bed (owner, draft 2: 'add sad night ambience music on the background but it should be very low volume'):
+    a low A drone, slow A-minor pad chords that breathe (Am9 - Fmaj7 - Dm9 - Em7), a very soft piano note now and then; under the whole
+    loneliness half 1064 -> end, and (fainter) under the night street before the montage (338-408)."""
+    r = rng(69)
+    Pn = Part("night_ambience", 338, TOTAL, -40, desc="VERY quiet sad night ambience (about -40 LUFS on its own): a low A drone + slow A-minor pads (Am9 - Fmaj7 - Dm9 - Em7) + a few soft high piano notes; "
+                                                         "faint under the night street (338-408), then from 1064 to the end (the loneliness half)", verb=0.8)
+    chords = [["A2", "E3", "G3", "B3", "C4"], ["F2", "C3", "E3", "A3"], ["D3", "A3", "C4", "E4"], ["E2", "B2", "D3", "G3"]]
+
+    def bed(f0, f1, k0):
+        f = f0
+        k = k0
+        while f < f1:
+            d = 150
+            Pn.put(chord_pad(chords[k % 4], S(d + 70) + 2.0, r, att=3.2, rel=3.5, warm=520), f, 0.9)
+            f += d
+            k += 1
+
+    bed(338, 412, 0)
+    bed(1064, TOTAL, 0)
+    Pn.put(drone(hz("A1"), S(TOTAL - 1064), r, att=3.0, rel=3.0, beat=0.17), 1064, 0.8)
+    Pn.put(drone(hz("A1"), S(76), r, att=2.0, rel=2.0, beat=0.17), 338, 0.6)
+    pent = ["A3", "C4", "D4", "E4", "G4", "A4", "E5"]
+    f, i = 1088, 0
+    while f < TOTAL - 70:
+        Pn.put(piano(hz(pent[(i * 3 + i // 2) % len(pent)]), 3.2, r, vel=0.1 + 0.03 * ((i % 3) / 2.0)), f, p=0.4 * (-1) ** i)
+        f += 98 + 22 * (i % 3)
+        i += 1
+    Pn.put(piano(hz("A3"), 3.0, r, vel=0.09), 352, p=-0.2)
+    Pn.put(piano(hz("E4"), 3.0, r, vel=0.08), 382, p=0.2)
+    Pn.gain_curve([(338, 0.0), (362, 0.55), (396, 0.55), (410, 0.0), (1052, 0.0), (1096, 1.0), (FADE0, 1.0), (FADE1, 0.0), (TOTAL, 0.0)])
+    return [Pn]
+
+
+PARTS = [play, warm, lullaby, rich, sad, old, longday, final_sad, ambient]
 
 
 def source_hash():
@@ -612,6 +656,8 @@ def render(v_ref, log=print):
         for p in fn():
             cur = integrated(p.x) if p.mode == "int" else momentary_max(p.x)
             g = v_ref + p.level + LEVEL_OFFSET - cur if np.isfinite(cur) else 0.0
+            if p.name == 'night_ambience' and np.isfinite(cur):
+                g = AMBIENT_PRE_DB - cur
             p.gain = g
             place(dry, p.x * dbg(g), p.t0)
             place(send, p.x * dbg(g) * p.verb, p.t0)

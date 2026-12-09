@@ -1,7 +1,9 @@
+// FROZEN v1 TIME (2026-12-09, draft 2): every shot written for draft 1 runs in this time base; WiSleep.tsx maps it onto
+// voice v2 (timeline2.ts) with frame offsets. Do not change the numbers here.
 // What If 05 "No Sleep" timeline: every beat anchored to a word of voice v1 (videos/05-no-sleep/voice/words.json,
 // Mike Mills, 61.4 s, 2026-12-09). Absolute frames at 30 fps. Coordinator file: agents do not edit it.
 // Segment rows follow videos/05-no-sleep/shotlist.md. Each segment has ONE owner (agent A-E).
-import WORDS from "../../../../videos/05-no-sleep/voice/words.json";
+import WORDS from "../../../../videos/05-no-sleep/voice/words_v1.json";
 import { makeTimeline } from "../../engine/words";
 
 export const FPS = 30;
