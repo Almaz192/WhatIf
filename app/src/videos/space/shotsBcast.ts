@@ -4,6 +4,6 @@ import type { ExprName } from "../../cast/face";
 export { HERO, HERO_SEED, FRIEND, FRIEND_SEED, FRIEND_NO_HP } from "./cast";
 
 /** expressions B uses (A's new ones from cast/face.ts) */
-export const X: Record<"braceShut" | "peek" | "check" | "tongue" | "scream" | "puzzled" | "alarm" | "panic" | "pound" | "calm", ExprName> = {
-  braceShut: "braceShut", peek: "peek", check: "worried", tongue: "tongue", scream: "scream", puzzled: "curious", alarm: "alarm", panic: "panic", pound: "scream", calm: "deadpan",
+export const X: Record<"braceShut" | "check" | "tongue" | "scream" | "puzzled" | "alarm" | "panic" | "pound" | "calm", ExprName> = {
+  braceShut: "braceShut", check: "worried", tongue: "tongue", scream: "scream", puzzled: "curious", alarm: "alarm", panic: "panic", pound: "scream", calm: "deadpan",
 };

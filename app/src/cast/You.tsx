@@ -89,6 +89,7 @@ export type YouProps = {
   invisible?: number;          // 0..1 (What If 02): 0 = normal, 1 = clear glass with a thin light rim, readable face, no shadow; in between the glass sweeps out from the hands (invisible.ts)
   // ---- What If 06 "No Spacesuit" (all optional; left out = the model is unchanged)
   swell?: number;              // 0..1 hands / fingers puff up (~15 %) and the cheeks a little (vacuum swelling, cartoon-safe)
+  belly?: number;              // 0..1 What If 06: the belly bulges out a little under the shirt (gas)
   cheeks?: number;             // 0..1 puffed cheeks (holding the breath): two 3D cheek bulges (pair with expr "holdBreath")
   chest?: number;              // 0..1 the chest / torso swells (air expanding in the lungs)
 };
@@ -178,7 +179,8 @@ export function printScreen(st: StageInfo | null, W: number, H: number, anchorWo
 const HR = DIM.headR;
 /** the head: a rounded block (superellipsoid) narrowing to a squared jaw, seeded lumps, the hair mass bulging out a
  *  little above the hairline */
-const headGeo = () => geo("you:headRetro", () => {
+/** `puff` (0..1, What If 06): the lower cheeks swell out (holding the breath); the nose / face paint stay put */
+const headGeo = (puff = 0) => geo(puff > 0 ? `you:headRetro:p${puff.toFixed(2)}` : "you:headRetro", () => {
   const g = new THREE.SphereGeometry(1, 72, 54);
   const p = g.attributes.position as THREE.BufferAttribute, n = 2.7;
   for (let i = 0; i < p.count; i++) {
@@ -187,7 +189,12 @@ const headGeo = () => geo("you:headRetro", () => {
     x *= k; y *= k; z *= k;
     const jaw = y < 0 ? 1 - 0.16 * (-y) ** 1.6 : 1 - 0.04 * y * y;    // narrower squared jaw, slightly rounded crown
     const back = z < 0 ? 1.06 : 1;                                     // a fuller back of the skull
-    p.setXYZ(i, x * HR[0] * jaw, y * HR[1], z * HR[2] * back * (y < 0 ? 1 - 0.1 * y * y : 1));
+    let cx = 1, cz = 1;
+    if (puff > 0 && z > 0) {   // two soft swellings low on the cheeks (no seam: a smooth gaussian on the shell)
+      const w = Math.exp(-((Math.abs(x) - 0.6) ** 2) / 0.1 - ((y + 0.36) ** 2) / 0.08) * Math.min(1, z * 2.5);
+      cx = 1 + 0.2 * puff * w; cz = 1 + 0.12 * puff * w;
+    }
+    p.setXYZ(i, x * HR[0] * jaw * cx, y * HR[1], z * HR[2] * back * (y < 0 ? 1 - 0.1 * y * y : 1) * cz);
   }
   g.computeVertexNormals();
   lumpy(g, 0.005, 8, 3);
@@ -630,16 +637,13 @@ export const You: React.FC<YouProps> = (props) => {
     faceExtras.push(<React.Fragment key="hpb">{part(tubePath("you:hpBand", [[-(HR[0] + 0.036), 0.02, -0.02], [-(HR[0] + 0.01), 0.14, -0.02], [0, HR[1] + 0.035, -0.02], [HR[0] + 0.01, 0.14, -0.02], [HR[0] + 0.036, 0.02, -0.02]], 0.014, 28), hp)}</React.Fragment>);
   }
   const cheekK = Math.min(1, Math.max(Math.max(0, props.cheeks ?? 0), 0.55 * Math.min(1, Math.max(0, props.swell ?? 0))));
-  if (cheekK > 0.02) {   // What If 06: puffed cheeks bulge out of the lower face
-    const cm = role("cheek", mixHex(spec.skin, "#e2704f", 0.12 * cheekK));
-    for (const s of [-1, 1]) faceExtras.push(<React.Fragment key={`chk${s}`}>{part(sblob(0.04, 0.036, 0.032, 2.2, 0.02, 75 + s, 22), cm, [s * (0.072 + 0.01 * cheekK), -0.074, 0.104 + 0.03 * cheekK], undefined, undefined, { hull: 0.5 })}</React.Fragment>);
-  }
+  const headPuff = cheekK > 0.02 ? Math.round(cheekK * 10) / 10 : 0;   // What If 06: puffed cheeks = a swollen head shell
   const headKids = (
     <group position={[0, DIM.headC * (props.headOnly ? 1 : kidK), 0]} scale={kidK === 1 || props.headOnly ? undefined : kidK}>
-      {glassOn ? kit.meshes(headGeo(), mats.head, mats.headPlate, mats.hull, { layer, cast: sh, recv: sh, head: true }) : <>
-        <mesh geometry={headGeo()} material={mats.head} castShadow={sh} receiveShadow={sh} layers={layer} />
-        <mesh geometry={headGeo()} material={mats.headPlate} receiveShadow={sh} layers={layer} renderOrder={1} />
-        <mesh geometry={headGeo()} material={mats.hull} layers={layer} renderOrder={2} />
+      {glassOn ? kit.meshes(headGeo(headPuff), mats.head, mats.headPlate, mats.hull, { layer, cast: sh, recv: sh, head: true }) : <>
+        <mesh geometry={headGeo(headPuff)} material={mats.head} castShadow={sh} receiveShadow={sh} layers={layer} />
+        <mesh geometry={headGeo(headPuff)} material={mats.headPlate} receiveShadow={sh} layers={layer} renderOrder={1} />
+        <mesh geometry={headGeo(headPuff)} material={mats.hull} layers={layer} renderOrder={2} />
       </>}
       {(() => { const k = (1 - 0.45 * kid) * (1 + 0.1 * ageK), P: V3 = [0.004, -0.05, NOSE_Z]; return k === 1 ? part(noseGeo(), nose, undefined, undefined, undefined, { plate: false }) : part(noseGeo(), nose, [P[0] * (1 - k), P[1] * (1 - k), P[2] * (1 - k)], undefined, k, { plate: false }); })()}
       {earKids}
@@ -700,6 +704,9 @@ export const You: React.FC<YouProps> = (props) => {
     ...[-1, 1].map((s) => part(sblob(0.085, 0.09, 0.08, 2.2, 0.05, 50 + s, 22), jeans, [s * 0.072 * bw, -0.075, -0.03], [0.15, 0, s * 0.06], undefined, { hull: 0.5 })),
     part(sblob(0.06, 0.06, 0.075, 2.2, 0.04, 53, 18), jeans, [0, -0.105, 0.01], undefined, undefined, { hull: false }),
   ];
+  const bellyK = Math.min(1, Math.max(0, props.belly ?? 0));
+  if (bellyK > 0.01)   // What If 06: a soft bulge of the shirt over the belly (gas)
+    pelvisKids.push(<group key="belly" position={[0, 0.06, 0.072 + 0.03 * bellyK]} scale={[0.8 + 0.2 * bellyK, 0.8 + 0.2 * bellyK, 0.35 + 0.65 * bellyK]}>{part(sblob(0.12, 0.085, 0.07, 2.2, 0.03, 57, 20), hood, undefined, undefined, [bw, 1, 1], { hull: 0.5 })}</group>);
   if (spec.harness) {   // What If 06: webbing belt over the shirt tail + buckle + a steel D-ring on the left hip
     const hm = role("harness", spec.harness), steel = role("steel", "#c9cdd2"), z0 = 0.181 * TSZ * bw;
     pelvisKids.push(part(ring(0.192 * bw, 0.192 * TSZ * bw + 0.012, 0.05, 0.012, 0.02, 7, SQ), hm, [0, 0.0, 0], undefined, undefined, { hull: 0.5 }));

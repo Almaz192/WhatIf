@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { NOINK } from "../../engine";
 import { canvasTexture } from "../../engine/texcache";
 import { StageCtx } from "../../engine/context";
+import { applyCamera } from "../../engine/camera";
 
 type V3 = [number, number, number];
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -43,13 +44,21 @@ export type AirMistProps = {
   seed?: number;
   tint?: string;
   hazeK?: number;            // haze strength (default 0.045)
+  edge?: [number, number];        // only near the left / right frame edges: opacity x smoothstep(e0, e1, |screen x| in -1..1) (keeps faces in the middle clear)
   clearZone?: [number, number];   // sprites closer to the camera than [a, b] metres fade out (keeps faces in front of the lens clear)
 };
 
-export const AirMist: React.FC<AirMistProps> = ({ vents, f, f0, fHaze = 26, haze, speed = 0.075, puffs = 26, size = 1, opacity = 0.8, seed = 1, tint = "#f2f7ff", clearZone, hazeK = 0.045 }) => {
+export const AirMist: React.FC<AirMistProps> = ({ vents, f, f0, fHaze = 26, haze, speed = 0.075, puffs = 26, size = 1, opacity = 0.8, seed = 1, tint = "#f2f7ff", clearZone, edge, hazeK = 0.045 }) => {
   const st = useContext(StageCtx);
   const cp = st?.cam.pos;
-  const clear = (p: V3) => (clearZone && cp ? ss(clearZone[0], clearZone[1], Math.hypot(p[0] - cp[0], p[1] - cp[1], p[2] - cp[2])) : 1);
+  const cam = useMemo(() => new THREE.PerspectiveCamera(40, 9 / 16, 0.05, 1000), []);
+  if (edge && st) applyCamera(cam, st.cam);
+  const _v = new THREE.Vector3();
+  const clear = (p: V3, size = 0) => {
+    let k = clearZone && cp ? ss(clearZone[0], clearZone[1], Math.hypot(p[0] - cp[0], p[1] - cp[1], p[2] - cp[2])) : 1;
+    if (edge && st) { _v.set(p[0], p[1], p[2]).project(cam); const dist = Math.max(0.3, Math.hypot(p[0] - cp![0], p[1] - cp![1], p[2] - cp![2])), r = (0.5 * size) / (dist * Math.tan((st.cam.fov * Math.PI) / 360) * (9 / 16)); k *= ss(edge[0], edge[1], Math.abs(_v.x) - r); }
+    return k;
+  };
   const maps = useMemo(() => [0, 1, 2].map((v) => cloudTex(v, f)), []);   // eslint-disable-line react-hooks/exhaustive-deps
   const sprites: React.ReactNode[] = [];
   if (f >= f0) {
@@ -70,7 +79,7 @@ export const AirMist: React.FC<AirMistProps> = ({ vents, f, f0, fHaze = 26, haze
         const p = new THREE.Vector3(...v.pos).addScaledVector(d, run);
         p.y += 0.0012 * a;   // a slow rise of the cloud
         const s = (0.1 + 0.4 * Math.sqrt(a / 6 + 0.1) * (0.8 + 0.5 * hash(i, vi, seed + 15))) * size * (1 + a / life * 0.8);
-        const o = opacity * 0.55 * ss(0, 3, a) * (1 - ss(life * 0.45, life, a)) * clear([p.x, p.y, p.z]);
+        const o = opacity * 0.55 * ss(0, 3, a) * (1 - ss(life * 0.45, life, a)) * clear([p.x, p.y, p.z], s);
         sprites.push(
           <sprite key={`j${vi}_${i}`} position={p} scale={[s, s, 1]} layers={NOINK} renderOrder={10}>
             <spriteMaterial map={maps[(i + vi) % 3]} color={tint} transparent opacity={o} depthWrite={false} fog={false} rotation={hash(i, vi, seed + 17) * 6.28 + a * 0.004 * (hash(i, vi, 5) - 0.5)} />
@@ -86,7 +95,7 @@ export const AirMist: React.FC<AirMistProps> = ({ vents, f, f0, fHaze = 26, haze
         const s = (0.7 + 0.8 * hash(i, 5, seed)) * Math.max(...haze.size) * 0.5 * (0.5 + 0.5 * k) * size;
         sprites.push(
           <sprite key={`h${i}`} position={p} scale={[s, s, 1]} layers={NOINK} renderOrder={11}>
-            <spriteMaterial map={maps[i % 3]} color={tint} transparent opacity={opacity * hazeK * k * fadeOut * clear(p)} depthWrite={false} fog={false} rotation={hash(i, 6, seed) * 6.28} />
+            <spriteMaterial map={maps[i % 3]} color={tint} transparent opacity={opacity * hazeK * k * fadeOut * (clearZone ? clear(p, s) : 1)} depthWrite={false} fog={false} rotation={hash(i, 6, seed) * 6.28} />
           </sprite>,
         );
       }

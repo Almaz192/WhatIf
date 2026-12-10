@@ -25,6 +25,7 @@ export type StationProps = {
   lamps?: boolean;            // the two floodlights by the hatch glow (default true)
   detail?: boolean;           // small hull boxes etc. (default true)
   pulse?: number;             // the airlock lamp's brightness 0..1 (passed to the airlock interior; default 1)
+  thermos?: boolean;          // the thermos in its clip inside the airlock (default true; false once it has flown out)
 };
 const D2R = Math.PI / 180;
 
@@ -65,7 +66,7 @@ export const Rail: React.FC<{ a: V3; b: V3; n?: V3; r?: number; mat: THREE.Mater
   );
 };
 
-export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, airlockInterior, lamp = "red", lamps = true, detail = true, pulse = 1 }) => {
+export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, airlockInterior, lamp = "red", lamps = true, detail = true, pulse = 1, thermos = true }) => {
   const st = useContext(StageCtx);
   const f = st?.f ?? 0;
   const M = useMemo(() => {
@@ -234,7 +235,7 @@ export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, a
       {radiators}
       {rails.map(([a, b, n], i) => <Rail key={`rl${i}`} a={a} b={b} n={n} mat={M.yellow} post={M.metalDark} />)}
       {interior ? <Module /> : null}
-      {(airlockInterior ?? hatch > 0) ? <Airlock hatch={hatch} lamp={lamp} pulse={pulse} /> : null}
+      {(airlockInterior ?? hatch > 0) ? <Airlock hatch={hatch} lamp={lamp} pulse={pulse} thermos={thermos} /> : null}
     </group>
   );
 };

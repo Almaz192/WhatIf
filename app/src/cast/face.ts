@@ -18,7 +18,7 @@ export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "r
   "asleep", "snore", "cry", "deadpan", "eyebrow", "smile", "tender", "tired", "wistful", "talk", "yawn", "munch", "chew", "shock",
   // What If 06 "No Spacesuit" (additive): panic (wide eyes, lips clamped), holding the breath, blowing out, a scream, the
   // tongue out with crossed eyes, limp / unconscious, eyes squeezed shut bracing, one eye peeking, alarmed, groggy
-  "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain"] as const;
+  "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain", "embarrassed"] as const;
 export type ExprName = (typeof EXPR_NAMES)[number];
 /** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
  *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
@@ -84,6 +84,7 @@ export const EXPRS: Record<ExprName, Spec> = {
   alarm: { eye: "shock", brow: "shock", mouth: "gasp", blush: 0.2 },                    // sudden alarm: wide eyes, brows up, a gasp
   groggy: { eye: "heavy", brow: "worried", mouth: "slack", blush: 0.3 },                 // waking up: heavy lids, lips parted
   holdPanic: { eye: "shock", brow: "worried", mouth: "press", blush: 1.4 },             // still holding the breath, eyes wide in alarm
+  embarrassed: { eye: "shock", brow: "worried", mouth: "small", blush: 1.8 },            // caught out: wide eyes, tiny mouth, red cheeks
   holdStrain: { eye: "squeeze", brow: "worried", mouth: "press", blush: 1.6 },               // straining: eyes squeezed shut, lips pressed (it hurts)
 };
 

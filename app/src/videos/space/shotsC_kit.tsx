@@ -47,6 +47,11 @@ const groupMat = (xf: Xf) => new THREE.Matrix4().compose(new THREE.Vector3(...xf
 type BodyArgs = Pick<YouProps, "pose" | "t" | "look" | "reachL" | "reachR" | "spec">;
 /** world matrix of a bone of a floating body */
 export const bodyMat = (xf: Xf, a: BodyArgs, bone: Parameters<typeof youPoint>[1]) => groupMat(xf).multiply(youMats({ ...a, position: [0, -PELVIS_Y, 0] })[bone]);
+/** world matrices of all bones of a floating body */
+export const bodyMats = (xf: Xf, a: BodyArgs): Record<string, THREE.Matrix4> => {
+  const g = groupMat(xf), m = youMats({ ...a, position: [0, -PELVIS_Y, 0] });
+  return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, g.clone().multiply(v)]));
+};
 /** world point given in a bone's local space */
 export const bodyPoint = (xf: Xf, a: BodyArgs, bone: Parameters<typeof youPoint>[1], local: V3 = [0, 0, 0]): V3 =>
   new THREE.Vector3(...local).applyMatrix4(bodyMat(xf, a, bone)).toArray() as V3;

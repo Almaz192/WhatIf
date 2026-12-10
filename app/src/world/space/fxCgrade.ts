@@ -39,15 +39,17 @@ export function mixGrade(base: LookName | GradeParams, m: Mix): GradeParams {
 
 /** C8 (frames absolute): 1107.. normal, grey from `g0`, the vignette closes `c0`..`c1`, black by `b1` (kept until the shot ends) */
 export const BLACKOUT = { g0: 1206, g1: 1244, c0: 1236, c1: 1262, b0: 1256, b1: 1268 };
-export function blackoutGrade(f: number, base: LookName | GradeParams = "day"): GradeParams {
-  const B = BLACKOUT;
+export type BlackoutKeys = typeof BLACKOUT;
+/** keys for a voice where "dark" starts at frame `dark` and the shot C8b starts at `b8` (v1: dark 1264, b8 1210) */
+export const blackoutAt = (dark: number, b8: number): BlackoutKeys => ({ g0: b8 - 4, g1: dark - 20, c0: dark - 28, c1: dark - 2, b0: dark - 8, b1: dark + 4 });
+export function blackoutGrade(f: number, base: LookName | GradeParams = "day", B: BlackoutKeys = BLACKOUT): GradeParams {
   return mixGrade(base, { grey: ss(B.g0, B.g1, f), close: ss(B.c0, B.c1, f), black: ss(B.b0, B.b1, f) });
 }
 
 /** C9a: black -> face brought up by the heart (beats at b0, b0 + period, ...), colour still washed out, then recovering */
 export const WAKE = { f0: 1293, beat0: 1301, period: 19, f1: 1345 };
-export function wakeGrade(f: number, base: LookName | GradeParams = "day"): GradeParams {
-  const W = WAKE;
+export type WakeKeys = typeof WAKE;
+export function wakeGrade(f: number, base: LookName | GradeParams = "day", W: WakeKeys = WAKE): GradeParams {
   const beat = heartbeat(f, W.beat0, W.period);
   // the light floor rises with every beat (0 -> ~0.55 over the shot), each beat swells it a little further
   const floor = 0.9 * ss(W.beat0 - 2, W.f1 - 6, f);

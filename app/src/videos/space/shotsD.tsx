@@ -42,11 +42,11 @@ export const trap = (u: number, a = 0.3) => {
 };
 
 // ================================================================ cuts
-const A_END = 1696;                         // the push ends just after "sixties" starts (title "1960s" over it)
-const POP = W.lost;                         // 1731: the hose pops off
-const B_END = W.woke - 7;                   // 1756
-const C_END = W.cameBack - 10;              // 1794: inside the chamber, the air comes back
-export const S12 = W.last - 4;              // 1833: back to our airlock
+const A_END = W.sixties + 8;                // 2250: the push ends just after "sixties" starts (title "1960s" over it)
+const POP = W.lost;                         // 2284: the hose pops off
+const B_END = W.woke - 7;                   // 2310
+const C_END = W.cameBack - 10;              // 2348: inside the chamber, the air comes back
+export const S12 = W.last - 4;              // 2386: back to our airlock
 const LEVER = B_END + 6;                    // the engineer yanks the repress lever
 const MIST0 = C_END - 4;
 
@@ -70,8 +70,8 @@ function volunteer(f: number): Vol {
   const pop = f - POP;
   // before the pop: standing still, a slow breath, a small nod to the engineers at the window
   if (f < POP) {
-    const nod = Math.sin(Math.PI * ss(1640, 1658, f));
-    return { pose: SUIT_STAND, position: MAN, look: [4 * Math.sin(t * 0.4), -2 - 8 * nod], ...exprSeq(f, [[0, "grim"], [1712, "tense"]]), pop };
+    const nod = Math.sin(Math.PI * ss(SEG.s11 + 28, SEG.s11 + 46, f));
+    return { pose: SUIT_STAND, position: MAN, look: [4 * Math.sin(t * 0.4), -2 - 8 * nod], ...exprSeq(f, [[0, "grim"], [W.sixties + 24, "tense"]]), pop };
   }
   // the pop: a jolt, both hands to the chest connector, he looks down at it; then wobbles and staggers back to the bench
   const grab = ss(POP + 2, POP + 9, f), sag = ss(POP + 13, POP + 25, f), wobble = ss(POP + 6, POP + 12, f) * (1 - sag);
@@ -91,7 +91,7 @@ function volunteer(f: number): Vol {
   const reachR: IK | undefined = wave > 0 ? { hand: [lerp(-0.33, -0.3, wave), lerp(0.52, 1.36 + 0.03 * w, wave), lerp(0.1, 0.36, wave)], pole: [-0.9, 0.7, -0.1], rot: [0, lerp(0, 10 * w, wave), lerp(0, -10 + 14 * w, wave)] } : undefined;
   return {
     pose: [SLUMP, { pose: SITUP, w: up }], position: SEAT, look: [6 * up, -4 * up], reachR,
-    ...exprSeq(f, [[0, "limp"], [MIST0 + 14, "groggy"], [MIST0 + 30, "relieved"]]), pop,
+    ...exprSeq(f, [[0, "limp"], [MIST0 + 14, "groggy"], [MIST0 + 30, "smile"]]), pop,
   };
 }
 const Volunteer: React.FC<{ f: number }> = ({ f }) => {
@@ -112,11 +112,11 @@ function engineer({ i, f }: Op) {
   let look: [number, number] = [0, -6], spine = 9, expr: { expr: ExprName; blink?: number } = { expr: "neutral" };
   if (i === 0) {
     // operator 1: looks up at the viewport (to his left front), then down at his dials
-    look = [lerp(26, 6, ss(1650, 1666, f)), lerp(2, -14, ss(1650, 1666, f))];
-    expr = exprSeq(f, [[0, "neutral"], [1690, "wary"], [POP + 4, "tense"]]);
+    look = [lerp(26, 6, ss(SEG.s11 + 38, SEG.s11 + 54, f)), lerp(2, -14, ss(SEG.s11 + 38, SEG.s11 + 54, f))];
+    expr = exprSeq(f, [[0, "neutral"], [W.sixties + 2, "wary"], [POP + 4, "tense"]]);
   } else {
     // operator 2: the lever man. c1: the needle at zero -> grabs the lever, pulls, watches the needle, breathes out
-    look = [lerp(-10, -34, ss(1600, 1640, f)), -14];
+    look = [lerp(-10, -34, ss(SEG.s11 - 12, SEG.s11 + 28, f)), -14];
     if (f >= B_END) {
       const reach = ss(B_END, LEVER, f), pull = ss(LEVER, LEVER + 8, f), relief = ss(LEVER + 24, LEVER + 32, f);
       const knob = leverKnob(pull), wrist: V3 = [knob[0], knob[1] + 0.05 + 0.04, knob[2] + 0.06];
@@ -124,7 +124,7 @@ function engineer({ i, f }: Op) {
       reachR = { hand: lerp3(rest, aim, reach), pole: [-0.9, 0.5, -0.3], rot: [lerp(-80, -20, reach), 0, 0] };
       look = [lerp(-30, -42, reach), lerp(-20, -24, reach)];
       spine = lerp(14, 6, relief) + 6 * reach * (1 - relief);
-      expr = exprSeq(f, [[0, "tense"], [LEVER + 28, "relieved"]]);
+      expr = exprSeq(f, [[0, "tense"], [LEVER + 28, "smile"]]);
     }
   }
   const pose: PoseDef = { hipL: [0, 0, 2.5], hipR: [0, 0, -2.5], spine: [spine, 0, 0], neck: [2, 0, 0], head: [-2, 0, 0] };

@@ -43,8 +43,20 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-/** soft particles: "puff" (normal blending, soft lumpy discs) or "spark" (additive glints) */
-export const Particles: React.FC<{ items: Particle[]; kind?: "puff" | "spark"; max?: number; order?: number }> = ({ items, kind = "puff", max = 256, order = 5 }) => {
+const FS_RING = /* glsl */ `
+varying vec2 vUv; varying float vA; varying vec3 vC; varying float vSeed;
+void main() {
+  vec2 d = vUv - 0.5; float r = length(d) * 2.0;
+  float w = fwidth(r) * 1.5;
+  float band = smoothstep(0.66 - w, 0.66 + w, r) * (1.0 - smoothstep(0.86 - w, 0.86 + w, r));
+  float ink = smoothstep(0.58 - w, 0.58 + w, r) * (1.0 - smoothstep(0.94 - w, 0.94 + w, r));
+  vec3 col = mix(vec3(0.11, 0.1, 0.13), vC, band);
+  gl_FragColor = vec4(col, ink * vA);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+/** soft particles: "puff" (normal blending, soft lumpy discs), "spark" (additive glints) or "ring" (a comic ink ring) */
+export const Particles: React.FC<{ items: Particle[]; kind?: "puff" | "spark" | "ring"; max?: number; order?: number }> = ({ items, kind = "puff", max = 256, order = 5 }) => {
   const mesh = useMemo(() => {
     const g = new THREE.PlaneGeometry(1, 1);
     g.setAttribute("aA", new THREE.InstancedBufferAttribute(new Float32Array(max), 1));
@@ -52,8 +64,8 @@ export const Particles: React.FC<{ items: Particle[]; kind?: "puff" | "spark"; m
     g.setAttribute("aRot", new THREE.InstancedBufferAttribute(new Float32Array(max), 1));
     g.setAttribute("aSeed", new THREE.InstancedBufferAttribute(new Float32Array(max), 1));
     const m = new THREE.ShaderMaterial({
-      vertexShader: VS, fragmentShader: kind === "puff" ? FS_PUFF : FS_SPARK, transparent: true, depthWrite: false,
-      blending: kind === "puff" ? THREE.NormalBlending : THREE.AdditiveBlending,
+      vertexShader: VS, fragmentShader: kind === "puff" ? FS_PUFF : kind === "ring" ? FS_RING : FS_SPARK, transparent: true, depthWrite: false,
+      blending: kind === "spark" ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
     const im = new THREE.InstancedMesh(g, m, max);
     im.frustumCulled = false;
@@ -105,28 +117,29 @@ export function burstParticles(origin: V3, dir: V3, t: number, n = 70, scale = 1
 }
 
 /** a breath blown out: a vapour puff + ice crystals that drift on slowly and glint (smooth sines); t s since the start */
-export function breathParticles(mouth: V3, dir: V3, t: number, dur = 1.1): { puff: Particle[]; ice: Particle[] } {
+export function breathParticles(mouth: V3, dir: V3, t: number, dur = 1.1, amount = 1): { puff: Particle[]; ice: Particle[] } {
   if (t < 0) return { puff: [], ice: [] };
   const o = v(mouth), d = v(dir).normalize();
   const a = new THREE.Vector3(0, 1, 0).cross(d); if (a.lengthSq() < 1e-4) a.set(1, 0, 0); a.normalize();
   const b = new THREE.Vector3().crossVectors(d, a);
   const puff: Particle[] = [], ice: Particle[] = [];
-  for (let i = 0; i < 26; i++) {
+  const nP = Math.max(3, Math.round(26 * amount)), nI = Math.round(140 * amount);
+  for (let i = 0; i < nP; i++) {
     const h1 = hash(i, 11), h2 = hash(i, 12), h3 = hash(i, 13);
     const born = h1 * dur, tt = t - born;
     if (tt <= 0) continue;
-    const dist = 0.9 * (1 - Math.exp(-2.2 * tt)) + 0.05 * tt;
+    const dist = (0.25 + 0.65 * amount) * (1 - Math.exp(-2.2 * tt)) + 0.05 * tt;
     const ang = h2 * 6.28, cone = 0.25 * h3;
     const p = o.clone().addScaledVector(d, dist).addScaledVector(a, Math.cos(ang) * cone * dist).addScaledVector(b, Math.sin(ang) * cone * dist);
-    const s = 0.08 + 0.32 * (1 - Math.exp(-1.5 * tt)) + 0.05 * h3;
+    const s = (0.08 + 0.32 * (1 - Math.exp(-1.5 * tt)) + 0.05 * h3) * (0.4 + 0.6 * amount);
     const al = Math.min(1, tt / 0.1) * Math.max(0, 1 - tt / 1.6) ** 1.5 * 0.26;
     if (al > 0.003) puff.push({ p: [p.x, p.y, p.z], s, a: al, c: [0.8, 0.86, 0.94], rot: h2 * 6.28, seed: h1 * 9 });
   }
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < nI; i++) {
     const h1 = hash(i, 21), h2 = hash(i, 22), h3 = hash(i, 23), h4 = hash(i, 24);
     const born = h1 * dur, tt = t - born;
     if (tt <= 0) continue;
-    const sp = 0.5 + 0.9 * h2;
+    const sp = (0.5 + 0.9 * h2) * (0.35 + 0.65 * amount);
     const dist = sp * (1 - Math.exp(-1.6 * tt)) / 1.6 + 0.06 * tt;
     const ang = h3 * 6.28, cone = 0.1 + 0.45 * h4;
     const p = o.clone().addScaledVector(d, dist).addScaledVector(a, Math.cos(ang) * cone * dist).addScaledVector(b, Math.sin(ang) * cone * dist + 0.02 * Math.sin(tt * 0.8 + i));
