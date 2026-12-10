@@ -70,14 +70,15 @@ export type TongueBubblesProps = {
   spread?: [number, number];              // half-width / half-height of the tongue patch (m)
   size?: number;                          // bubble radius scale (1 = 3-9 mm)
   max?: number;                           // bubbles alive at full strength (default 14)
+  tint?: V3; alpha?: number;              // bubble colour (rgb 0..1) and opacity scale (default pale white-blue, 1)
   sun?: V3; seed?: number;
 };
 /** tiny clear spheres growing on the tongue and popping (each with a short ring): a fizz that builds up */
-export const TongueBubbles: React.FC<TongueBubblesProps> = ({ f, f0, f1, anchor, out, up = [0, 1, 0], spread = [0.022, 0.016], size = 1, max = 14, sun = [0.7, 0.5, 0.6], seed = 1 }) => {
+export const TongueBubbles: React.FC<TongueBubblesProps> = ({ f, f0, f1, anchor, out, up = [0, 1, 0], spread = [0.022, 0.016], size = 1, max = 14, sun = [0.7, 0.5, 0.6], seed = 1, tint = [0.8, 0.92, 1.0], alpha = 1 }) => {
   const st = useStage();
   const N = 22;
   const mat = useMemo(() => bubbleMat([0.8, 0.92, 1.0]), []);
-  mat.uniforms.uSun.value.set(...sun);
+  mat.uniforms.uSun.value.set(...sun); mat.uniforms.uTint.value.set(...tint); mat.uniforms.uK.value = alpha;
   const ringMat = useMemo(() => Array.from({ length: N }, () => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, color: "#ffffff", fog: false })), []);
   const rt = ringTex(st.f);
   const z = v3(out).normalize(), x = new THREE.Vector3().crossVectors(v3(up), z).normalize(), y = new THREE.Vector3().crossVectors(z, x);

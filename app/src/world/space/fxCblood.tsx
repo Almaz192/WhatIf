@@ -37,7 +37,7 @@ void main() {
 }`;
 export type VesselsProps = { paths: V3[][]; colors: string[]; t: number; ring: number; ringAmp: number; radius?: number };
 /** tubes along the given paths (uv.x = 0 at the heart .. 1 at the fingertip); `ring` 0..1 position of the pressure ring */
-export const Vessels: React.FC<VesselsProps> = ({ paths, colors, t, ring, ringAmp, radius = 0.011 }) => {
+export const Vessels: React.FC<VesselsProps> = ({ paths, colors, t, ring, ringAmp, radius = 0.0075 }) => {
   const key = paths.flat(2).map((v) => v.toFixed(3)).join(",");
   const geos = useMemo(() => paths.map((p) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q)), false, "centripetal"), 72, radius, 8, false)), [key]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => geos.forEach((g) => g.dispose()), [geos]);

@@ -21,7 +21,7 @@ import type { ExprName } from "../../cast/face";
 import { SEG, W } from "./timeline";
 import { HERO, HERO_SEED, FRIEND, FRIEND_SEED, X } from "./shotsBcast";
 import { TongueBubbles, WaterBall, WarmAura, ToonKey, ss, V3 } from "../../world/space/fxBkit";
-import { SunSweep, BurnPatch, HeatShimmer } from "../../world/space/fxBsun";
+import { SunSweep, BurnPatch, HeatShimmer, TearLine } from "../../world/space/fxBsun";
 import { SpaceBackdrop, SUN_DIR, SPACE_GRADE } from "../../world/space/backdrop";
 import { Thermos } from "../../world/space/airlock";
 import { Station, WINDOW } from "../../world/space/station";
@@ -30,13 +30,16 @@ import { ModuleLights } from "../../world/space/module";
 const D2R = Math.PI / 180;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-/** several expression switches in a row, each on a blink: [[frame, expr], ...] (first entry = the start expression) */
-const exprs = (f: number, list: [number, ExprName][]): { expr: ExprName; blink?: number } => {
-  let e = list[0][1], blink: number | undefined;
+/** natural blink (both eyes, 5 frames) on a global schedule: every 77 frames (offset `off` per person) */
+const nat = (f: number, off = 0): number => { const k = (((f + off - 29) % 77) + 77) % 77, d = Math.min(k, 77 - k); return d < 2.5 ? 1 - d / 2.5 : 0; };
+/** expression switches in a row, each on a blink: [[frame, expr], ...] (first = the start expression). `blink` is ALWAYS set
+ *  (0 = eyes open): the person wants both eyes open, closed only for a blink or a short squeeze (never the engine's random blink) */
+const exprs = (f: number, list: [number, ExprName][], natural = true): { expr: ExprName; blink: number } => {
+  let e = list[0][1], blink = natural ? nat(f) : 0;
   for (let i = 1; i < list.length; i++) {
     const [at, x] = list[i];
     if (f >= at) e = x;
-    if (Math.abs(f - at) < 3) blink = Math.max(blink ?? 0, 1 - Math.abs(f - at) / 3);
+    if (Math.abs(f - at) < 3) blink = Math.max(blink, 1 - Math.abs(f - at) / 3);
   }
   return { expr: e, blink };
 };
@@ -46,15 +49,11 @@ const S4 = SEG.s4, S5 = SEG.s5, ST = SEG.sT, S5B = SEG.s5b, SB = SEG.sB, S6 = SE
 const B7B = SEG.s7 + 48, B7C = SEG.s7 + 92;
 const B4B = 811, B4C = W.strong - 16, B5C = W.body - 17, B6B = W.thermos - 23, SSB = W.nasty - 31;   // "but" (811); the others are word-relative
 
-/** both eyes blink together at these frames (5 frames each); null = leave the expression's own blink */
-const blinks = (f: number, list: number[]): number | undefined => {
-  let b: number | undefined;
-  for (const c of list) { const d = Math.abs(f - c); if (d < 2.5) b = Math.max(b ?? 0, 1 - d / 2.5); }
-  return b;
-};
+/** extra explicit blinks (both eyes, 5 frames each) at these frames */
 const withBlinks = (e: { expr: ExprName; blink?: number }, f: number, list: number[]) => {
-  const b = blinks(f, list);
-  return { expr: e.expr, blink: b === undefined ? e.blink : Math.max(b, e.blink ?? 0) };
+  let b = e.blink ?? 0;
+  for (const c of list) { const d = Math.abs(f - c); if (d < 2.5) b = Math.max(b, 1 - d / 2.5); }
+  return { expr: e.expr, blink: b };
 };
 
 // ---------------------------------------------------------------- poses
@@ -108,8 +107,8 @@ const Space: React.FC<{ at: V3; shadow?: number; children?: React.ReactNode }> =
 const B4a = ({ f }: { f: number }) => {
   const lf = f - S4, t = f / 30;
   const at = drift([0, 1.0, 0], [0, 0.0004, 0], f, S4);
-  const SQ = S4 + 28;                                          // the squeeze ends on a blink (both eyes)
-  const check = ss(SQ + 4, SQ + 22, f);
+  const SQ = S4 + 12;                                          // a short squeeze (both eyes), then eyes open
+  const check = ss(SQ + 8, SQ + 26, f);
   const pose: PoseInput = [BRACE, { pose: HANDS, w: check }];
   const expr = exprs(f, [[0, X.braceShut], [SQ, X.check], [W.movies, X.alarm]]);
   return (
@@ -124,7 +123,7 @@ const B4b = ({ f }: { f: number }) => {
   const t = f / 30;
   const at = drift([0, 1.0, 0], [0, 0.0003, 0], f, B4B);
   const swell = ss(W.skin - 4, W.balloon + 4, f);
-  const expr = withBlinks(exprs(f, [[0, X.check], [W.skin + 8, X.alarm], [W.puff + 14, X.panic]]), f, [B4B + 30]);
+  const expr = withBlinks(exprs(f, [[0, X.check], [W.skin + 8, X.alarm], [W.puff + 14, X.panic]]), f, []);
   return (
     <Space at={at}>
       <Body at={at} rot={[-4, 8, 2]} pose={HANDS} t={t} {...expr} look={[0, 4]} swell={swell} />
@@ -145,7 +144,7 @@ const B4c = ({ f }: { f: number }) => {
   const PAT: PoseDef = { ikR: { hand: [M.x - 0.02, M.y + 0.11 - 0.04 * bob, M.z + 0.0], pole: [-0.7, 0.9, 0.2], rot: [-30, 0, -20] } };
   const pose: PoseInput = ["float", { pose: LARM, w: arm, mask: "armL" }, { pose: PAT, w: ss(W.strong - 2, W.strong + 8, f) * (1 - ss(W.together + 6, W.together + 18, f)), mask: "armR" }];
   const nod = Math.sin(Math.PI * ss(W.together - 14, W.together + 2, f)) * -14;       // a small relieved nod
-  const expr = withBlinks(exprs(f, [[0, X.panic], [W.strong + 4, X.check], [W.together - 8, X.calm]]), f, [W.strong + 4, W.together - 8]);
+  const expr = exprs(f, [[0, X.panic], [W.strong + 12, X.check], [W.together - 8, "smile"]]);
   return (
     <Space at={at}>
       <Body at={at} rot={ROT} pose={pose} t={t} {...expr} look={[lerp(0, 14, arm), nod - 8 * arm]} swell={1} />
@@ -165,7 +164,7 @@ const B5a = ({ f }: { f: number }) => {
   const up = youPoint(placed, "head", [0.006, 0.146, 0.168]).applyMatrix4(g).sub(c).normalize();
   return (
     <Space at={at}>
-      <Body at={at} rot={B5A_ROT} pose="float" t={t} {...withBlinks(exprs(f, [[0, X.tongue]]), f, [S5 + 40])} look={B5A_LOOK} />
+      <Body at={at} rot={B5A_ROT} pose="float" t={t} {...exprs(f, [[0, X.tongue]])} look={B5A_LOOK} />
       <TongueBubbles f={f} f0={S5} f1={W.boiling} anchor={c.toArray() as V3} out={out.toArray() as V3} up={up.toArray() as V3} spread={[0.03, 0.018]} size={4.2} max={14} sun={SUN} />
     </Space>
   );
@@ -178,16 +177,21 @@ const SecT = ({ f }: { f: number }) => {
   const at = drift([0, 1.0, 0], [0, 0.0002, 0], f, ST);
   const placed = { pose: "float" as PoseInput, t, look: ST_LOOK, position: [0, -PELVIS, 0] as V3 };
   const g = groupMatrix(at, ST_ROT);
-  const up = youPoint(placed, "head", [0, 0.28, 0.168]).applyMatrix4(g).sub(youPoint(placed, "head", [0, 0.18, 0.168]).applyMatrix4(g)).normalize();
-  const out = youPoint(placed, "head", [0, 0.18, 0.368]).applyMatrix4(g).sub(youPoint(placed, "head", [0, 0.18, 0.168]).applyMatrix4(g)).normalize();
+  const P = (x: number, y: number, z = 0.17) => youPoint(placed, "head", [x, y, z]).applyMatrix4(g);
+  const up = P(0, 0.28).sub(P(0, 0.18)).normalize(), out = P(0, 0.18, 0.37).sub(P(0, 0.18)).normalize();
   // the wet lower lid of each eye (head space, from the painted eyes of face.ts: x = -15.5 / +16.5 px, 1 px = 0.0039 m)
-  const lid = (x: number, y: number) => youPoint(placed, "head", [x, y, 0.166]).applyMatrix4(g).toArray() as V3;
-  const expr = withBlinks({ expr: X.check }, f, [ST + 22, ST + 44]);
+  const lidPts = (cx: number, y0: number): V3[] => [-1, -0.5, 0, 0.5, 1].map((u) => P(cx + u * 0.04, y0 + 0.013 * u * u).toArray() as V3);
+  const expr = withBlinks({ expr: X.check }, f, [ST + 27, ST + 44]);
+  const BLUE: V3 = [0.42, 0.74, 1.0];
   return (
     <Space at={at}>
       <Body at={at} rot={ST_ROT} pose="float" t={t} {...expr} look={ST_LOOK} />
-      <TongueBubbles f={f} f0={ST} f1={W.eyes} anchor={lid(-0.061, 0.157)} out={out.toArray() as V3} up={up.toArray() as V3} spread={[0.026, 0.003]} size={1.2} max={10} seed={5} sun={SUN} />
-      <TongueBubbles f={f} f0={ST + 3} f1={W.eyes} anchor={lid(0.065, 0.161)} out={out.toArray() as V3} up={up.toArray() as V3} spread={[0.024, 0.003]} size={1.2} max={10} seed={9} sun={SUN} />
+      <TearLine pts={lidPts(-0.061, 0.151)} f={f} f0={ST + 2} />
+      <TearLine pts={lidPts(0.065, 0.155)} f={f} f0={ST + 4} />
+      <TongueBubbles f={f} f0={ST + 12} f1={W.eyes} anchor={P(-0.061, 0.158).toArray() as V3} out={out.toArray() as V3} up={up.toArray() as V3} spread={[0.03, 0.004]} size={0.85} max={9} seed={5} sun={SUN} tint={BLUE} alpha={2.2} />
+      <TongueBubbles f={f} f0={ST + 14} f1={W.eyes} anchor={P(0.065, 0.162).toArray() as V3} out={out.toArray() as V3} up={up.toArray() as V3} spread={[0.028, 0.004]} size={0.85} max={9} seed={9} sun={SUN} tint={BLUE} alpha={2.2} />
+      <HeatShimmer f={f} origin={P(-0.108, 0.17).toArray() as V3} up={up.toArray() as V3} f0={ST + 16} f1={S5B} n={3} width={0.014} height={0.05} spread={0.006} seed={4} color="#e8f6ff" />
+      <HeatShimmer f={f} origin={P(0.112, 0.175).toArray() as V3} up={up.toArray() as V3} f0={ST + 18} f1={S5B} n={3} width={0.014} height={0.05} spread={0.006} seed={7} color="#e8f6ff" />
     </Space>
   );
 };
@@ -206,7 +210,7 @@ const B5b = ({ f }: { f: number }) => {
   const yaw = Math.atan2(b[0], b[2]) / D2R;
   return (
     <Space at={at}>
-      <Body at={at} rot={[4, 6, 2]} pose="float" t={t} {...withBlinks(exprs(f, [[0, X.puzzled], [W.water - 6, X.alarm]]), f, [S5B + 34])} look={[yaw * 0.55, -2]} />
+      <Body at={at} rot={[4, 6, 2]} pose="float" t={t} {...exprs(f, [[0, X.puzzled], [W.water - 6, X.alarm]])} look={[yaw * 0.55, -2]} />
       <WaterBall f={f} center={b} r={BALL_R} boil={BOIL} sun={SUN} />
     </Space>
   );
@@ -239,8 +243,7 @@ const B6a = ({ f }: { f: number }) => {
   const hug = ss(S6 - 2, S6 + 10, f) * (1 - ss(W.empty - 8, W.empty + 4, f));
   const shrug = ss(W.empty - 2, W.empty + 10, f);
   const pose: PoseInput = ["float", { pose: SHRUG, w: shrug }, { pose: "hugFloat", w: hug }];
-  const SQ = W.freeze + 14;                                    // the squeeze ends on a blink: both eyes
-  const expr = withBlinks(exprs(f, [[0, X.braceShut], [SQ, X.check], [W.empty + 2, X.puzzled]]), f, []);
+  const expr = exprs(f, [[0, X.check], [W.freeze - 4, X.braceShut], [W.freeze + 6, X.check], [W.empty + 2, X.puzzled]]);   // a short squeeze (both eyes) on "freeze"
   const look: [number, number] = f < W.empty - 4 ? [0, -4] : [0, -18 * ss(W.empty - 4, W.empty + 8, f)];
   return (
     <Space at={at}>
@@ -273,7 +276,7 @@ const B6b = ({ f }: { f: number }) => {
   const spin = (1 - catchU) * f;
   return (
     <Space at={at}>
-      <Body at={at} rot={ROT} pose={pose} t={t} {...withBlinks(exprs(f, [[0, X.check], [W.thermos + 8, X.puzzled]]), f, [B6B + 14])} look={look} />
+      <Body at={at} rot={ROT} pose={pose} t={t} {...exprs(f, [[0, X.check], [W.thermos + 8, X.puzzled]])} look={look} />
       <Thermos position={pos} rotation={[spin * 0.03 + 0.4, spin * 0.02, 1.1 + 0.2 * catchU]} />
     </Space>
   );
@@ -289,7 +292,7 @@ const SsA = ({ f }: { f: number }) => {
   return (
     <Space at={at}>
       <SunSweep sun={SUN} target={at} off={off} />
-      <Body at={at} rot={SS_ROT} pose="float" t={t} {...withBlinks(exprs(f, [[0, X.calm], [W.sun + 16, X.check]]), f, [SS + 20, SS + 50])} look={[10, -2]} />
+      <Body at={at} rot={SS_ROT} pose="float" t={t} {...exprs(f, [[0, "neutral"], [W.sun - 6, "tense"], [W.sun + 30, X.check]])} look={[10, -2]} />
     </Space>
   );
 };
@@ -303,7 +306,7 @@ const SsB = ({ f }: { f: number }) => {
   const SH: PoseDef = { ikR: { hand: [M.x + 0.03, M.y + 0.12, M.z + 0.02], pole: [-0.7, 0.9, 0.2], rot: [-40, 0, -20] } };
   const pose: PoseInput = ["float", { pose: LARM, w: arm, mask: "armL" }, { pose: SH, w: shade, mask: "armR" }];
   const WINCE = W.nasty - 2;
-  const expr = withBlinks(exprs(f, [[0, X.check], [WINCE, X.braceShut], [WINCE + 12, X.alarm]]), f, []);
+  const expr = exprs(f, [[0, X.check], [WINCE, X.braceShut], [WINCE + 9, X.alarm]]);
   const k = ss(SSB + 2, W.sunburn + 18, f);                          // how burnt: pink about a third in, red at the end
   const look: [number, number] = [lerp(8, 22, arm), lerp(0, -12, arm)];
   const g = groupMatrix(at, SS_ROT);
@@ -339,9 +342,9 @@ const WindowWorld: React.FC<{ inside: boolean; toon: V3; target: V3; children?: 
     {children}
   </>
 );
-const FRIEND_AT: V3 = [6.2, -0.62, 0.55];           // pelvis of the friend, floating at "his laptop" facing the camera (-z), back to the window
+const FRIEND_AT: V3 = [6.2, -0.42, 0.5];           // pelvis of the friend, floating at "his laptop" facing the camera (-z), back to the window
 const Friend: React.FC<{ f: number; at?: V3 }> = ({ f, at = FRIEND_AT }) => (
-  <Body at={at} rot={[0, 180, 0]} pose="floatType" t={f / 30} spec={FRIEND} seed={FRIEND_SEED} expr={X.calm} />
+  <Body at={at} rot={[0, 205, 0]} pose="floatType" t={f / 30} spec={FRIEND} seed={FRIEND_SEED} expr="neutral" blink={nat(f, 29)} />
 );
 const B7a = ({ f }: { f: number }) => {
   const t = f / 30;
@@ -358,7 +361,7 @@ const B7b = ({ f }: { f: number }) => {
   const at = drift(OUT_AT, [0, 0.00008, 0], f, B7B);
   return (
     <WindowWorld inside={false} toon={[0.8, 0.4, -0.2]} target={[WINDOW.center[0], 0.1, GLASS_Z + 0.5]}>
-      <Body at={at} rot={[0, 180, 0]} pose="pound" t={t} {...exprs(f, [[0, X.pound]])} look={[-62, 4]} />
+      <Body at={at} rot={[0, 180, 0]} pose="pound" t={t} {...withBlinks(exprs(f, [[0, X.pound]], false), f, [B7B + 27])} look={[-62, 4]} />
     </WindowWorld>
   );
 };
@@ -367,8 +370,8 @@ const B7c = ({ f }: { f: number }) => {
   const at = drift(OUT_AT, [0, 0.00008, 0], f, B7B);
   return (
     <WindowWorld inside toon={[0.2, 0.5, -0.85]} target={[WINDOW.center[0], 0.2, 1.0]}>
-      <Body at={at} rot={[0, 180, 0]} pose="pound" t={t} {...exprs(f, [[0, X.pound]])} />
-      <Friend f={f} at={[6.2, -0.5, 0.5]} />
+      <Body at={at} rot={[0, 180, 0]} pose="pound" t={t} {...withBlinks(exprs(f, [[0, X.pound]], false), f, [B7C + 21])} />
+      <Friend f={f} at={[6.2, -0.4, 0.5]} />
     </WindowWorld>
   );
 };
@@ -409,7 +412,7 @@ export const shotsB = (): Shot[] => [
   },
   {
     ...base, id: "sT-tears", from: ST, to: S5B,
-    cam: slow(ST, S5B, [0.3, 1.58, 1.35], [0, 1.53, 0.05], [0.18, 1.56, 1.1], [0, 1.53, 0.1], 30),
+    cam: slow(ST, S5B, [0.3, 1.58, 1.2], [0, 1.53, 0.05], [0.18, 1.56, 1.0], [0, 1.53, 0.1], 30),
     dof: { blur: 5, focus: [0, 1.53, 0.17] },
     scene: ({ f }) => <SecT f={f} />,
   },
@@ -452,7 +455,7 @@ export const shotsB = (): Shot[] => [
   {
     ...base, id: "B7a-inside", from: S7, to: B7B,
     cam: slow(S7, B7B, [5.88, 0.3, -1.0], [5.95, 0.12, 2.6], [5.88, 0.26, -0.7], [5.95, 0.12, 2.6], 52),
-    dof: { blur: 4, focus: [5.95, 0.15, 3.0] },
+    dof: { blur: 2.5, focus: [5.95, 0.2, 1.3] },
     scene: ({ f }) => <B7a f={f} />,
   },
   {

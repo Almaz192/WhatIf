@@ -45,7 +45,7 @@ const waveTex = (frame: number) => canvasTexture("wiBWave", 64, 256, 1, frame, (
 });
 
 /** cartoon heat shimmer: soft wavy lines rising from a spot (screen-facing quads that sway and fade) */
-export const HeatShimmer: React.FC<{ f: number; origin: V3; up?: V3; f0: number; f1: number; n?: number; width?: number; height?: number; spread?: number; seed?: number }> = ({ f, origin, up = [0, 1, 0], f0, f1, n = 5, width = 0.05, height = 0.2, spread = 0.12, seed = 1 }) => {
+export const HeatShimmer: React.FC<{ f: number; origin: V3; up?: V3; f0: number; f1: number; n?: number; width?: number; height?: number; spread?: number; seed?: number; color?: string }> = ({ f, origin, up = [0, 1, 0], f0, f1, n = 5, width = 0.05, height = 0.2, spread = 0.12, seed = 1, color = "#ffe6c8" }) => {
   const st = useStage();
   const tex = waveTex(st.f);
   const mats = useMemo(() => Array.from({ length: 12 }, () => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, color: "#ffe6c8" })), []);
@@ -63,8 +63,30 @@ export const HeatShimmer: React.FC<{ f: number; origin: V3; up?: V3; f0: number;
     const c = Math.floor(age / P), u = (age - c * P) / P;
     const x = (hash(i, c, seed + 3) * 2 - 1) * spread;
     const pos = v3(origin).addScaledVector(side, x + 0.012 * Math.sin(u * 9 + i)).addScaledVector(U, 0.03 + height * 1.4 * u);
-    const m = mats[i]; m.map = tex; m.opacity = 0.5 * on * Math.sin(Math.PI * u) ** 1.3;
+    const m = mats[i]; m.map = tex; m.color.set(color); m.opacity = 0.5 * on * Math.sin(Math.PI * u) ** 1.3;
     items.push(<mesh key={i} position={pos} quaternion={q} scale={[width, height, 1]} material={m} renderOrder={5}><planeGeometry args={[1, 1]} /></mesh>);
   }
   return <group>{items}</group>;
+};
+
+/** a wet, glossy tear line along a lower lid: a light-blue tube with two specular dots (pts = world points along the lid) */
+export const TearLine: React.FC<{ pts: V3[]; f: number; f0: number; width?: number }> = ({ pts, f, f0, width = 0.0042 }) => {
+  const a = ss(f0, f0 + 14, f);
+  const key = pts.map((p) => p.map((x) => x.toFixed(4)).join(",")).join("|");
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v3)), 24, width, 6, false), [key, width]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => () => geo.dispose(), [geo]);
+  const m = useMemo(() => ({
+    line: new THREE.MeshBasicMaterial({ color: "#8fd2ff", transparent: true, depthWrite: false, fog: false }),
+    spec: new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, depthWrite: false, fog: false }),
+  }), []);
+  m.line.opacity = 0.9 * a; m.spec.opacity = a;
+  if (a <= 0.01) return null;
+  const n = pts.length - 1, at = (u: number) => { const k = Math.round(u * n); return v3(pts[Math.max(0, Math.min(n, k))]); };
+  return (
+    <group>
+      <mesh geometry={geo} material={m.line} renderOrder={4} />
+      <mesh position={at(0.3)} scale={width * 0.9} material={m.spec} renderOrder={5}><sphereGeometry args={[1, 10, 8]} /></mesh>
+      <mesh position={at(0.72)} scale={width * 0.6} material={m.spec} renderOrder={5}><sphereGeometry args={[1, 10, 8]} /></mesh>
+    </group>
+  );
 };

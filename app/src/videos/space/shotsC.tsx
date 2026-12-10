@@ -234,7 +234,7 @@ const BloodScene: React.FC<{ f: number }> = ({ f }) => {
   const ring = f < SB_BEAT0 ? -1 : age / (strong ? 26 : 30) * 1.15 - 0.08;
   const ringAmp = f < SB_BEAT0 ? 0 : (strong ? 1 : 0.32) * (1 - ss(0.6, 1.1, ring));
   const heartM = M.spine.clone().multiply(new THREE.Matrix4().makeTranslation(0.025, 0.16, 0.135));
-  const spine = (l: V3) => at("spine", l), off = 0.011;
+  const spine = (l: V3) => at("spine", l), off = 0.02;
   const path = (d: number): V3[] => [spine([0.05 + d, 0.2, 0.135]), spine([0.12 + d, 0.28, 0.12]), at("shL", [d, -0.01, 0]), at("shL", [d, -0.13, 0]), at("elL", [d, 0, 0]), at("elL", [d, -0.12, 0]), at("haL", [d, -0.04, 0]), at("haL", [d, -0.1, 0])];
   const spots: SkinSpot[] = [
     ...Array.from({ length: 10 }, () => ({ bone: "elL", y: [-0.04, -0.2] as [number, number], r: 0.047 })),
@@ -245,12 +245,11 @@ const BloodScene: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <SpaceBackdrop shadowTarget={PB} shadowSize={5} />
-      <Station hatch={1} />
       <group position={s.xf.pos} rotation={[s.xf.rot[0] * Math.PI / 180, s.xf.rot[1] * Math.PI / 180, s.xf.rot[2] * Math.PI / 180, "YXZ"]}>
         <You spec={HERO} seed={HERO_SEED} pose={s.pose} t={t} look={s.look} reachL={s.reachL} position={[0, -0.86, 0]} {...(s.expr ?? { expr: "neutral" })} />
         <XRayChest placed={{ pose: s.pose, t, look: s.look, reachL: s.reachL, position: [0, -0.86, 0] }} reveal={ss(SB0, SB0 + 14, f)} beat={Math.max(0.55 * beat, hard, 0.35 * ss(SQ + 18, SQ + 30, f))} t={t} />
       </group>
-      <Vessels paths={[path(-off), path(off)]} colors={["#ff3342", "#c4203a"]} t={t} ring={ring} ringAmp={ringAmp} />
+      <Vessels paths={[path(-off), path(off)]} colors={["#ff3342", "#5b7cf0"]} t={t} ring={ring} ringAmp={ringAmp} />
       <PressureRing mat={heartM} p={strong ? age / 24 : age / 30} a={strong ? 1 : 0.28} />
       <SkinBubbles spots={spots} mats={M} f={f} fadeIn={ss(SB0 + 4, SB0 + 30, f)} />
     </>
@@ -267,7 +266,7 @@ export const shotsC = (): Shot[] => {
   return [
     {
       ...base, id: "sB-blood", from: SEG.sB, to: SEG.s6, grade: SPACE_GRADE, fov: 34,
-      cam: [{ f: SEG.sB, pos: [6.18, -2.95, 6.8], look: [6.14, -3.0, 3.7] }, { f: SEG.sB, dur: SEG.s6 - SEG.sB, pos: [6.16, -2.95, 6.35], look: [6.13, -3.0, 3.7] }],
+      cam: [{ f: SEG.sB, pos: [6.18, -2.35, 6.8], look: [6.14, -3.0, 3.7] }, { f: SEG.sB, dur: SEG.s6 - SEG.sB, pos: [6.16, -2.35, 6.35], look: [6.13, -3.0, 3.7] }],
       dof: { blur: 3, focus: [6.0, -3.1, 3.6] },
       scene: ({ f }) => <BloodScene f={f} />,
     },
