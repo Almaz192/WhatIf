@@ -403,3 +403,12 @@
 - Голос v1 (2026-12-10): новый аккаунт ElevenLabs (free, 10 000), Mike Mills `OjjbeZ9fYwwQS6wNbJCJ`, eleven_v4, 1 дубль,
   1 190 кредитов → паузы 0.28 с, atempo 1.03 → `videos/06-no-spacesuit/voice/voice.wav` 64.5 с, 217 слов, тайминги
   `voice/words.json` (локальный faster-whisper, распознавание = текст). Ждёт отзыва.
+
+## Ролик 07 «What If You Got Sucked Into a Black Hole?» — сценарий (2026-12-10, чат друга владельца morningchel228)
+- Хук 1 выбран: «What if you got sucked into a… black hole?» Ты **в скафандре** (отличие от 06 «без скафандра»): гравитация,
+  спагеттификация (у гиганта Стрелец A* — не страшна), внутри центр = будущее, ~30 с до центра, экипаж видит тебя застывшим.
+- **Финал — зацепка на вторую серию** (решение человека): «some scientists think a spinning black hole could be a door to
+  another time» → «You wake up on Earth, ten years in the past... and through the window, you see yourself.» Серия 2
+  («вернулся в прошлое, есть второй ты») — отдельный ролик позже, конфликт без насилия.
+- Порядок: голос/SFX/сборка 07 — только после черновика 1 ролика 06 (человек: «по очереди, чтобы не нагружать компьютер»).
+  Новый аккаунт ElevenLabs, 10 000 кредитов. Текст — `videos/07-black-hole/SCRIPT.md`.
