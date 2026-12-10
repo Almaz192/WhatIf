@@ -43,3 +43,22 @@
 - ~12–15 с сознания; выживание при возвращении давления до ~90 с; кожа выдерживает, «взрыва» нет; задержка дыхания рвёт лёгкие; слюна кипит при температуре тела; вакуум не отводит тепло (только излучение, медленно); звук не идёт без воздуха — aerospaceweb.org/question/atmosphere/q0291.shtml, livescience.com/space/space-exploration/how-long-could-a-person-survive-in-space-without-a-spacesuit, scientificamerican.com/article/survival-in-space-unprotected-possible/
 - Jim LeBlanc, Хьюстон, вакуумная камера NASA: потерял сознание ~14 с, «чувствовал, как слюна на языке начинает пузыриться», очнулся при возврате давления, без последствий — Guinness World Records, engines.egr.uh.edu/episode/2691. Год расходится (1965/1966) → в тексте «in the sixties». Имя в голосе не называем.
 - «Раздуется вдвое» — источника нет, поэтому только «puff up».
+
+## Текст v2 (2026-12-10, человек: «добавь больше фактов… что происходит с организмом» → «Да, все факты»)
+Новые строки ★. Ожидаемая длина ~80 с.
+1 What if you were in space without a spacesuit... for ninety seconds?
+2 No helmet, no air, and about fifteen seconds before you pass out.
+3 Don't hold your breath, because the air in your lungs would expand and tear them. So you breathe out everything.
+4 ★ Your ears pop, and the gas in your belly forces its way out... both ways. — SEE: хватается за уши, пуф пара изо рта и сзади (смешно)
+5 ★ Then your lungs start working backwards: instead of taking oxygen in, they pull it out of your blood. — SEE: грудь «на просвет», красные точки O₂ уходят из крови в лёгкие и наружу
+6 You don't explode like in the movies, but your skin puffs up like a balloon. ★ It's strong enough to hold you together.
+7 Your spit starts bubbling, like it's boiling, ★ and so do the tears on your eyes, because with no air pressing on them, water boils even at body temperature. — SEE: крупно глаз, пузырьки на слезе, моргает
+8 ★ But your blood doesn't boil, because your heart keeps it squeezed. — SEE: схема сердце → вена, давление держит кровь
+9 You don't freeze, because space works like a thermos. ★ But in the sun, with no air to block it, you'd get a nasty sunburn. — SEE: рука на солнце краснеет
+10 You shout for help, but nobody hears a thing. Sound can't travel without air.
+11 After about ten seconds, your brain runs out of oxygen. Everything goes grey... and then dark.
+12 But your heart keeps beating, and if someone pulls you in before those ninety seconds are up, you'll most likely wake up.
+13 Your friend reels you in by your safety cord, shuts the hatch, and the air rushes back.
+14 And this really happened to a NASA volunteer in the sixties, when his test suit lost its air. He woke up as soon as the air came back, and the last thing he remembered... was his spit starting to bubble.
+
+Проверка новых фактов: газ из желудка и кишечника выходит при декомпрессии (опыты на животных — Wikipedia «Uncontrolled decompression»/Ebullism); газообмен в лёгких идёт наоборот — кислород уходит из крови (Sky at Night, «An astronaut takes off their helmet in space»; Wikipedia «Time of useful consciousness»); кровь не кипит — её держит давление кровообращения (space.com, P. Sutter); слеза и слюна вскипают — ebullism при < 47 мм рт. ст. (Wikipedia Ebullism; aerospaceweb q0291); сильный солнечный ожог от нефильтрованного УФ (NASA Imagine the Universe «Ask an Astrophysicist»). Уши «щёлкают» — перепад давления (баротравма уха).
