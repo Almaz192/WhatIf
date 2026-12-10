@@ -76,7 +76,7 @@ const hero9a = (f: number): BodyState => {
 /** C9b: floating limp beside the window, facing the camera (+z) with a slow drift */
 const heroOut = (f: number): BodyState => {
   const t = sec(f), k = (f - B9) / (SEG.s10 - B9);
-  const xf: Xf = { pos: [6.62 + 0.04 * k, -0.2 + 0.03 * Math.sin(t * 0.6), 3.0], rot: [-6 + 4 * Math.sin(t * 0.5), lerp(-8, -2, k), 8] };
+  const xf: Xf = { pos: [6.44 + 0.03 * k, -0.2 + 0.03 * Math.sin(t * 0.6), 3.0], rot: [-6 + 4 * Math.sin(t * 0.5), lerp(-8, -2, k), 8] };
   return { xf, pose: "limpFloat", look: [4, -6, 6], expr: { expr: "limp" } };
 };
 
@@ -256,6 +256,15 @@ const BloodScene: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+
+/** C9b camera: tight on the window, then ONE long exponential pull-back (constant zoom rate, eased ends) so the hull never races (<= ~10 px/frame) */
+const C9B_A = { pos: [6.02, 0.2, 3.9] as V3, look: [6.02, 0.2, 0.9] as V3 }, C9B_B = { pos: [6.02, 0.2, 6.7] as V3, look: [6.02, 0.2, 3.0] as V3 };
+const c9b = (f: number) => {
+  const u = ss(W.someone + 20, SEG.s10, f), z0 = C9B_A.pos[2] - WINDOW.center[2], z1 = C9B_B.pos[2] - WINDOW.center[2];
+  const z = WINDOW.center[2] + z0 * Math.exp(Math.log(z1 / z0) * u);
+  return { pos: [lerp(C9B_A.pos[0], C9B_B.pos[0], u), lerp(C9B_A.pos[1], C9B_B.pos[1], u), z] as V3, look: lerp3(C9B_A.look, C9B_B.look, u) };
+};
+
 // ================================================================ shots
 const head0 = (s: BodyState): V3 => bodyPoint(s.xf, argsOf(s, 0), "head", [0, 0.18, 0]);
 const base = { look: "day" as const, ink: false, bloom: 0.5 };
@@ -292,7 +301,7 @@ export const shotsC = (): Shot[] => {
     },
     {
       ...base, id: "C9b-window", from: B9, to: SEG.s10, grade: SPACE_GRADE, fov: 30,
-      cam: [{ f: B9, pos: [5.95, 0.2, 3.9], look: [5.95, 0.2, 0.9] }, { f: SM + 47, dur: SEG.s10 - SM - 47, pos: [6.35, 0.3, 7.6], look: [6.3, 0.2, 3.0] }],
+      cam: [{ f: B9, pos: (f) => c9b(f).pos, look: (f) => c9b(f).look }],
       dof: { blur: 2, focus: [5.95, 0.2, 1.0] },
       scene: ({ f }) => <ModuleWindowScene f={f} />,
     },

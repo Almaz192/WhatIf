@@ -102,7 +102,6 @@ export function burstParticles(origin: V3, dir: V3, t: number, n = 70, scale = 1
   for (let i = 0; i < n; i++) {
     const h1 = hash(i, 1), h2 = hash(i, 2), h3 = hash(i, 3), h4 = hash(i, 4);
     const delay = h4 * 0.12, tt = Math.max(0, t - delay);
-    if (tt <= 0) continue;
     const sp = (3.2 + 4.0 * h1) * scale, k = 1.6 + h2;                  // initial speed m/s, drag
     const dist = (sp / k) * (1 - Math.exp(-k * tt));
     const ang = h3 * Math.PI * 2, cone = 0.15 + 0.55 * h2;
@@ -110,7 +109,6 @@ export function burstParticles(origin: V3, dir: V3, t: number, n = 70, scale = 1
     const s = (0.25 + 0.5 * h1) * scale * (1 + 1.6 * (1 - Math.exp(-1.4 * tt)));
     const life = 1.6 + 1.2 * h4;
     const alpha = Math.min(1, tt / 0.06) * Math.max(0, 1 - tt / life) ** 1.4 * (0.35 + 0.35 * h2);
-    if (alpha <= 0.003) continue;
     out.push({ p: [p.x, p.y, p.z], s, a: alpha, c: [0.93, 0.96, 1.0], rot: h1 * 6.28 + tt * (h2 - 0.5), seed: h3 * 10 });
   }
   return out;
@@ -123,28 +121,26 @@ export function breathParticles(mouth: V3, dir: V3, t: number, dur = 1.1, amount
   const a = new THREE.Vector3(0, 1, 0).cross(d); if (a.lengthSq() < 1e-4) a.set(1, 0, 0); a.normalize();
   const b = new THREE.Vector3().crossVectors(d, a);
   const puff: Particle[] = [], ice: Particle[] = [];
-  const nP = Math.max(3, Math.round(26 * amount)), nI = Math.round(140 * amount);
+  const nP = Math.max(3, Math.round(72 * amount)), nI = Math.round(140 * amount);
   for (let i = 0; i < nP; i++) {
     const h1 = hash(i, 11), h2 = hash(i, 12), h3 = hash(i, 13);
-    const born = h1 * dur, tt = t - born;
-    if (tt <= 0) continue;
-    const dist = (0.25 + 0.65 * amount) * (1 - Math.exp(-2.2 * tt)) + 0.05 * tt;
+    const born = h1 * dur, tt = Math.max(0, t - born);
+    const dist = (0.25 + 0.65 * amount) * (1 - Math.exp(-1.3 * tt)) + 0.04 * tt;   // many slow overlapping puffs: no blob jumps
     const ang = h2 * 6.28, cone = 0.25 * h3;
     const p = o.clone().addScaledVector(d, dist).addScaledVector(a, Math.cos(ang) * cone * dist).addScaledVector(b, Math.sin(ang) * cone * dist);
-    const s = (0.08 + 0.32 * (1 - Math.exp(-1.5 * tt)) + 0.05 * h3) * (0.4 + 0.6 * amount);
-    const al = Math.min(1, tt / 0.1) * Math.max(0, 1 - tt / 1.6) ** 1.5 * 0.26;
-    if (al > 0.003) puff.push({ p: [p.x, p.y, p.z], s, a: al, c: [0.8, 0.86, 0.94], rot: h2 * 6.28, seed: h1 * 9 });
+    const s = (0.12 + 0.34 * (1 - Math.exp(-1.5 * tt)) + 0.05 * h3) * (0.4 + 0.6 * amount);
+    const al = Math.min(1, tt / 0.35) * Math.max(0, 1 - tt / 1.8) ** 1.5 * 0.12;
+    puff.push({ p: [p.x, p.y, p.z], s, a: al, c: [0.8, 0.86, 0.94], rot: h2 * 6.28, seed: h1 * 9 });
   }
   for (let i = 0; i < nI; i++) {
     const h1 = hash(i, 21), h2 = hash(i, 22), h3 = hash(i, 23), h4 = hash(i, 24);
-    const born = h1 * dur, tt = t - born;
-    if (tt <= 0) continue;
+    const born = h1 * dur, tt = Math.max(0, t - born);
     const sp = (0.5 + 0.9 * h2) * (0.35 + 0.65 * amount);
     const dist = sp * (1 - Math.exp(-1.6 * tt)) / 1.6 + 0.06 * tt;
     const ang = h3 * 6.28, cone = 0.1 + 0.45 * h4;
     const p = o.clone().addScaledVector(d, dist).addScaledVector(a, Math.cos(ang) * cone * dist).addScaledVector(b, Math.sin(ang) * cone * dist + 0.02 * Math.sin(tt * 0.8 + i));
     const glint = 0.45 + 0.55 * Math.max(0, Math.sin(tt * (1.1 + 1.3 * h4) + h1 * 20)) ** 3;
-    const al = Math.min(1, tt / 0.15) * glint * (0.6 + 0.4 * h2);
+    const al = Math.min(1, tt / 0.3) * glint * (0.6 + 0.4 * h2);   // fade in over 9 frames, glints = slow sines
     ice.push({ p: [p.x, p.y, p.z], s: 0.006 + 0.008 * h4, a: al * 2.2, c: [0.85, 0.93, 1.0], rot: h2 * 3 });
   }
   return { puff, ice };

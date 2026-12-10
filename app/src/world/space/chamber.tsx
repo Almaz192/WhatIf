@@ -385,7 +385,12 @@ export const Console: React.FC<ConsoleState> = ({ gauge, lever, alarm, f }) => {
   const parts = conParts(), M = conMats();
   const k = leverKnob(lever), pv = CON_L.lever;
   const armA = (-34 + 58 * lever) * D2R;
-  const blinkOn = alarm > 0.5 && Math.floor(f / 8) % 2 === 0;
+  // the red alarm lamps pulse smoothly (a 24-frame cosine, fading in over 8 frames): never a hard on/off flip
+  const pulse = alarm * (0.5 - 0.5 * Math.cos((2 * Math.PI * f) / 24));
+  const pm = memo("ch:lampPulse", () => new THREE.MeshBasicMaterial({ color: "#ff4a32", toneMapped: false }));
+  pm.color.set("#3a2c28").lerp(new THREE.Color("#ff4a32").multiplyScalar(2.4), pulse);
+  const gm = memo("ch:lampGreen", () => new THREE.MeshBasicMaterial({ color: "#55ff7a", toneMapped: false }));
+  gm.color.set("#25382a").lerp(new THREE.Color("#55ff7a").multiplyScalar(2.2), 1 - alarm);
   return (
     <group position={CON.pos} rotation={[0, CON.yaw, 0]}>
       {parts.map(([n, g]) => <mesh key={n} geometry={g} material={M[n] ?? M.conBody} castShadow receiveShadow layers={NOINK} />)}
@@ -400,8 +405,8 @@ export const Console: React.FC<ConsoleState> = ({ gauge, lever, alarm, f }) => {
           </group>
         ))}
         {Array.from({ length: 8 }, (_, i) => {
-          const red = i < 3, on = red ? (alarm > 0 && (i !== 1 || blinkOn)) : i < 6 ? alarm < 0.5 : true;
-          return <mesh key={`l${i}`} material={red ? (on ? M.lampR : M.lampOff) : i < 6 ? (on ? M.lampG : M.lampOffG) : M.lampW} position={[-0.7 + i * 0.09, -0.2, 0.014]} layers={NOINK}><circleGeometry args={[0.018, 16]} /></mesh>;
+          const red = i < 3, mat = red ? pm : i < 6 ? gm : M.lampW;
+          return <mesh key={`l${i}`} material={mat} position={[-0.7 + i * 0.09, -0.2, 0.014]} layers={NOINK}><circleGeometry args={[0.018, 16]} /></mesh>;
         })}
       </group>
       {/* the desk-top chamber-pressure gauge: turned 50 deg toward the console's right end, red needle */}
@@ -448,15 +453,15 @@ export const FrostPuff: React.FC<{ at: V3; dir: V3; f: number; f0: number }> = (
   const N = 10;
   const M = usePuffMats(N, "#eef6ff", "frost");
   const t = f - f0;
-  if (t < 0 || t > 40) return null;
+  if (t < 0 || t > 48) return null;
   return (
     <>{Array.from({ length: N }, (_, i) => {
-      const r = rng(i * 7 + 3), d0 = i * 0.8, u = t - d0; if (u <= 0) return null;
-      const out = 1 - Math.exp(-u / 7);
-      const sp = 0.3 + 0.35 * r();
+      const r = rng(i * 7 + 3), d0 = i * 1.3, u = t - d0; if (u <= 0) return null;
+      const out = 1 - Math.exp(-u / 12);
+      const sp = 0.18 + 0.2 * r();
       const p: V3 = [at[0] + (dir[0] + (r() - 0.5) * 0.9) * sp * out, at[1] + (dir[1] + (r() - 0.5) * 0.6) * sp * out, at[2] + (dir[2] + (r() - 0.5) * 0.9) * sp * out];
       const s = 0.08 + 0.38 * out;
-      M[i].opacity = 0.7 * ss(0, 2, u) * (1 - ss(10, 30, u));
+      M[i].opacity = 0.5 * ss(0, 7, u) * (1 - ss(14, 34, u));       // fades in over 7 frames (no pop-in flicker)
       M[i].rotation = r() * 6;
       return <sprite key={i} material={M[i]} position={p} scale={[s, s, 1]} layers={NOINK} renderOrder={6} />;
     })}</>

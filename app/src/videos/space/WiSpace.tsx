@@ -37,6 +37,8 @@ const FAMILY = "WiCaption";
 let loaded: Promise<void> | null = null;
 const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/Montserrat-Variable.ttf")})`, { weight: "100 900" })
   .load().then((f) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(f); });
+// the loop (D11d, back at the porthole): the face sits low in frame, so the captions move up into the black sky
+const LOOP_CAPS_UP = W.last - 4;
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
 export const WiSpaceCaptions: React.FC = () => {
@@ -53,7 +55,7 @@ export const WiSpaceCaptions: React.FC = () => {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{
-        position: "absolute", left: 0, right: 0, top: 1470 - 72 * 0.62 + rise, textAlign: "center", whiteSpace: "nowrap",
+        position: "absolute", left: 0, right: 0, top: (f >= LOOP_CAPS_UP ? 560 : 1470) - 72 * 0.62 + rise, textAlign: "center", whiteSpace: "nowrap",
         transform: `scale(${pop})`, fontFamily: FAMILY, fontWeight: 900, fontSize: 72, lineHeight: 1.2, color: "#ffffff",
         WebkitTextStroke: "10px #000000", paintOrder: "stroke fill", textShadow: SHADOW,
       }}>{g.text}</div>

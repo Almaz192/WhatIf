@@ -11,7 +11,8 @@
 //  sSa  [sS, SSB)       "But in the sun, with no air to block it..."  out of the Earth's shadow into hard sunlight (a shadow edge sweeps over him)
 //  sSb  [SSB, s7)       "...you'd get a nasty sunburn"  the sunlit forearm and cheek go pink then red, heat shimmer; he winces, shades his arm
 //  B7a/b/c [s7, s8)     "You shout for help, but nobody hears a thing. Sound can't travel without air."  porthole: you wave + shout, pound the glass, silent shout
-import React from "react";
+import React, { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { You, YouProps, YouSpec, youPoint, youHand, youMats } from "../../cast/You";
@@ -108,12 +109,13 @@ const B4a = ({ f }: { f: number }) => {
   const lf = f - S4, t = f / 30;
   const at = drift([0, 1.0, 0], [0, 0.0004, 0], f, S4);
   const SQ = S4 + 12;                                          // a short squeeze (both eyes), then eyes open
-  const check = ss(SQ + 8, SQ + 26, f);
+  const check = 0.6 * ss(SQ + 8, SQ + 42, f);   // only partly toward the hands: the cut to B4b hides the rest
+  const tremor = (1 - check) * 1.1 * Math.sin(2 * Math.PI * 3.2 * t);            // a slow body tremor (the camera stays steady)
   const pose: PoseInput = [BRACE, { pose: HANDS, w: check }];
   const expr = exprs(f, [[0, X.braceShut], [SQ, X.check], [W.movies, X.alarm]]);
   return (
     <Space at={at}>
-      <Body at={at} rot={[0 - lf * 0.03, f < SQ ? -14 : lerp(-14, 6, ss(SQ, SQ + 14, f)), 5]} pose={pose} t={t} {...expr} shiver={(1 - check) * 0.5} look={f < SQ ? [0, 14] : [0, -4]} />
+      <Body at={at} rot={[0 - lf * 0.03, f < SQ ? -10 : lerp(-10, 2, ss(SQ + 4, SQ + 46, f)), 5 + tremor]} pose={pose} t={t} {...expr} look={[0, lerp(14, -4, ss(SQ, SQ + 24, f))]} />
     </Space>
   );
 };
@@ -240,30 +242,37 @@ const B6a = ({ f }: { f: number }) => {
   const t = f / 30;
   const at = drift([0, 1.0, 0], [0.0002, 0.0001, 0], f, S6);
   const cold = 1 - ss(W.freeze + 6, W.freeze + 20, f);
-  const hug = ss(S6 - 2, S6 + 10, f) * (1 - ss(W.empty - 8, W.empty + 4, f));
-  const shrug = ss(W.empty - 2, W.empty + 10, f);
+  const hug = 1;                                               // already hugging at the cut: no fast arm swing (speed QA)
+  const shrug = 0;
   const pose: PoseInput = ["float", { pose: SHRUG, w: shrug }, { pose: "hugFloat", w: hug }];
   const expr = exprs(f, [[0, X.check], [W.freeze - 4, X.braceShut], [W.freeze + 6, X.check], [W.empty + 2, X.puzzled]]);   // a short squeeze (both eyes) on "freeze"
-  const look: [number, number] = f < W.empty - 4 ? [0, -4] : [0, -18 * ss(W.empty - 4, W.empty + 8, f)];
+  const look: [number, number] = [0, lerp(-4, -18, ss(W.empty - 4, W.empty + 8, f))];
   return (
     <Space at={at}>
       <WarmAura f={f} center={[at[0] - 0.1, at[1] + 0.35, at[2] - 0.4]} size={1.5} fIn={W.empty - 4} strength={0.5} />
-      <Body at={at} rot={[4, 26, 3]} pose={pose} t={t} {...expr} look={look} shiver={0.55 * cold * hug} />
+      <Body at={at} rot={[4, 26, 3 + 1.3 * cold * hug * Math.sin(2 * Math.PI * 3.4 * t)]} pose={pose} t={t} {...expr} look={look} />
     </Space>
   );
 };
 
+/** the flask casts no shadow on the body: its fast tumble made the halftone shadow edge on the shirt flip (patchflip QA) */
+const NoShadow: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+  const ref = useRef<THREE.Group>(null);
+  const fix = () => ref.current?.traverse((o) => { o.castShadow = false; });
+  useFrame(fix, -1);
+  return <group ref={ref} onUpdate={fix}>{children}</group>;
+};
 // ================================================================ B6b: the thermos
 const thermosPath = (f: number): V3 => {
-  const u = ss(B6B, W.thermos + 2, f);
-  const p = lerp3([0.95, 1.18, 1.0], [0.05, 1.2, 0.62], u);
+  const u = ss(B6B, W.thermos + 1, f);
+  const p = lerp3([0.62, 1.3, 0.95], [0.05, 1.2, 0.62], u);
   return [p[0], p[1] + 0.02 * Math.sin(f * 0.07) * (1 - u), p[2]];
 };
 const B6b = ({ f }: { f: number }) => {
   const t = f / 30;
   const at = drift([0, 1.0, 0], [0, 0, 0], f, B6B);
   const ROT: V3 = [4, 14, 3];
-  const catchU = ss(W.thermos - 10, W.thermos + 2, f);
+  const catchU = ss(W.thermos - 18, W.thermos + 1, f);
   const tp = thermosPath(f);
   const CATCH: PoseDef = { ikR: { hand: [tp[0] - at[0], tp[1] - (at[1] - PELVIS), tp[2] - at[2]], pole: [-0.7, 0.9, 0.1], rot: [-70, 0, 0] } };
   const pose: PoseInput = ["float", { pose: CATCH, w: catchU, mask: "armR" }];
@@ -273,11 +282,11 @@ const B6b = ({ f }: { f: number }) => {
   // after the catch the flask rides with the right hand
   const hand = youHand(placed, -1, [0, -0.1, 0.03]).applyMatrix4(g).toArray() as V3;
   const pos = lerp3(tp, hand, ss(0.5, 1, catchU));
-  const spin = (1 - catchU) * f;
+  const spin = (1 - catchU) * (f - B6B);            // (not * f: its derivative at the catch would spin the flask wildly)
   return (
     <Space at={at}>
       <Body at={at} rot={ROT} pose={pose} t={t} {...exprs(f, [[0, X.check], [W.thermos + 8, X.puzzled]])} look={look} />
-      <Thermos position={pos} rotation={[spin * 0.03 + 0.4, spin * 0.02, 1.1 + 0.2 * catchU]} />
+      <NoShadow><Thermos position={pos} rotation={[spin * 0.02 + 0.4, spin * 0.012, 1.1 + 0.2 * catchU]} /></NoShadow>
     </Space>
   );
 };
@@ -299,7 +308,7 @@ const SsA = ({ f }: { f: number }) => {
 const SsB = ({ f }: { f: number }) => {
   const t = f / 30;
   const at = drift([0, 1.0, 0], [0, 0.0002, 0], f, SSB);
-  const arm = ss(SSB, SSB + 8, f);
+  const arm = ss(SSB, SSB + 22, f);
   const base: PoseInput = ["float", { pose: LARM, w: arm, mask: "armL" }];
   const M = forearmMid(base, t);
   const shade = ss(W.sunburn - 4, W.sunburn + 10, f);
@@ -388,7 +397,7 @@ const base = { look: "day" as const, grade: SPACE_GRADE, ink: false, bloom: 0.12
 export const shotsB = (): Shot[] => [
   {
     ...base, id: "B4a-brace", from: S4, to: B4B,
-    cam: slow(S4, B4B, [0.95, 1.5, 2.9], [0, 1.15, 0], [0.3, 1.5, 2.3], [0, 1.25, 0], 38),
+    cam: slow(S4, B4B, [0.95, 1.5, 2.9], [0, 1.15, 0], [0.78, 1.5, 2.65], [0, 1.2, 0], 38),
     dof: { blur: 5, focus: [0, 1.4, 0] },
     scene: ({ f }) => <B4a f={f} />,
   },

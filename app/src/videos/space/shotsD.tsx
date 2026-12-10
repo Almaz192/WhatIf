@@ -61,6 +61,12 @@ const SLUMP: PoseDef = {
   ikFL: { ankle: [0.2, 0.08, 0.42], pole: [0.25, 1.0, 1.2], yaw: 14 }, ikFR: { ankle: [-0.18, 0.08, 0.38], pole: [-0.25, 1.0, 1.2], yaw: 12 },
   ikL: { hand: [0.33, 0.52, 0.08], pole: [0.8, 0.6, -0.2], rot: [0, 0, 0] }, ikR: { hand: [-0.33, 0.52, 0.1], pole: [-0.8, 0.6, -0.2], rot: [0, 0, 0] },
 };
+/** standing, the arms posed by chest-space IK at the hanging spot (same solver as the grab after the pop: no switch) */
+const SUIT_HANG: PoseDef = {
+  ...SUIT_STAND,
+  ikL: { hand: [0.284, -0.155, 0.04], pole: [0.6, -0.2, 0.1], space: "chest", rot: [0, 0, 0] },
+  ikR: { hand: [-0.284, -0.155, 0.04], pole: [-0.6, -0.2, 0.1], space: "chest", rot: [0, 0, 0] },
+};
 /** awake again, sitting up on the bench (the wave is added on the right arm) */
 const SITUP: PoseDef = { ...SLUMP, pelvis: [-4, 0, 0], spine: [6, 0, 2], neck: [2, 0, 0], head: [-4, 0, 0], ikL: { hand: [0.28, 0.66, 0.3], pole: [0.8, 0.5, -0.1], rot: [0, 0, 0] } };
 
@@ -71,20 +77,26 @@ function volunteer(f: number): Vol {
   // before the pop: standing still, a slow breath, a small nod to the engineers at the window
   if (f < POP) {
     const nod = Math.sin(Math.PI * ss(SEG.s11 + 28, SEG.s11 + 46, f));
-    return { pose: SUIT_STAND, position: MAN, look: [4 * Math.sin(t * 0.4), -2 - 8 * nod], ...exprSeq(f, [[0, "grim"], [W.sixties + 24, "tense"]]), pop };
+    return { pose: SUIT_HANG, position: MAN, look: [4 * Math.sin(t * 0.4), -2 - 8 * nod], ...exprSeq(f, [[0, "grim"], [W.sixties + 24, "tense"]]), pop };
   }
-  // the pop: a jolt, both hands to the chest connector, he looks down at it; then wobbles and staggers back to the bench
-  const grab = ss(POP + 2, POP + 9, f), sag = ss(POP + 13, POP + 25, f), wobble = ss(POP + 6, POP + 12, f) * (1 - sag);
-  if (f < C_END) {
+  // the pop: both hands go to the chest connector, he looks down at it; then he goes faint: the head droops, the hands
+  // slide off his chest and he sways back a little. All slow (speed QA: the shot is close, ~1100 px per metre). The
+  // slump onto the bench happens off-screen during D11c1 (the console shot), so D11c2 opens with him already on it.
+  const grab = ss(POP + 1, POP + 15, f), faint = ss(POP + 12, B_END + 22, f);
+  if (f < B_END) {
+    // one full-weight pose whose chest-space wrist goals glide along a path (no bone slerp blend: that made the hands jump)
+    const k = grab * (1 - 0.55 * faint), bulge = 0.1 * Math.sin(Math.PI * clamp01(grab * 1.0)) * (1 - faint);
+    const hand = (hang: V3, chest: V3): V3 => [lerp(hang[0], chest[0], k), lerp(hang[1], chest[1], k), lerp(hang[2], chest[2], k) + bulge];
     const handsChest: PoseDef = {
-      ...SUIT_STAND, spine: [6, 0, 5 * Math.sin((f - POP) * 0.35) * wobble], neck: [10, 0, 0], head: [12, 0, 0],
-      ikL: { hand: [0.14, 0.2, 0.3], pole: [0.6, -0.2, 0.1], space: "chest", rot: [-20, -50, 0] },
-      ikR: { hand: [-0.02, 0.18, 0.32], pole: [-0.6, -0.2, 0.1], space: "chest", rot: [-20, 50, 0] },
+      ...SUIT_STAND, spine: [1 + 11 * faint, 0, 3 * faint], neck: [10 * grab + 10 * faint, 0, 0], head: [12 * grab + 8 * faint, 0, 4 * faint],
+      ikL: { hand: hand([0.284, -0.155, 0.04], [0.14, 0.2, 0.3]), pole: [0.6, -0.2, 0.1], space: "chest", rot: [-20 * k, -50 * k, 0] },
+      ikR: { hand: hand([-0.284, -0.155, 0.04], [-0.02, 0.18, 0.32]), pole: [-0.6, -0.2, 0.1], space: "chest", rot: [-20 * k, 50 * k, 0] },
     };
-    const pose: PoseInput = [SUIT_STAND, { pose: handsChest, w: grab * (1 - 0.6 * sag) }, { pose: SLUMP, w: sag }];
-    const position = lerp3(MAN, SEAT, ss(POP + 11, POP + 25, f));
-    return { pose, position, look: [0, -10 * grab * (1 - sag)], ...exprSeq(f, [[0, "tense"], [POP + 1, "alarm"], [POP + 10, "worried"], [POP + 21, "limp"]]), pop };
+    const pose: PoseInput = handsChest;
+    const position = lerp3(MAN, SEAT, 0.14 * faint);
+    return { pose, position, look: [0, -10 * grab * (1 - 0.5 * faint)], ...exprSeq(f, [[0, "tense"], [POP + 1, "alarm"], [POP + 10, "worried"], [POP + 21, "limp"]]), pop };
   }
+  if (f < C_END) return { pose: SLUMP, position: SEAT, look: [0, 0], expr: "limp", pop };   // off-screen (D11c1)
   // c2: out cold on the bench, then the air comes back: the head comes up, he sits up and waves at the window
   const up = ss(MIST0 + 9, MIST0 + 20, f), wave = ss(MIST0 + 21, MIST0 + 28, f);
   const w = Math.sin((f - MIST0 - 21) * 0.42);
@@ -118,7 +130,7 @@ function engineer({ i, f }: Op) {
     // operator 2: the lever man. c1: the needle at zero -> grabs the lever, pulls, watches the needle, breathes out
     look = [lerp(-10, -34, ss(SEG.s11 - 12, SEG.s11 + 28, f)), -14];
     if (f >= B_END) {
-      const reach = ss(B_END, LEVER, f), pull = ss(LEVER, LEVER + 8, f), relief = ss(LEVER + 24, LEVER + 32, f);
+      const reach = ss(B_END, LEVER, f), pull = ss(LEVER, LEVER + 12, f), relief = ss(LEVER + 24, LEVER + 32, f);
       const knob = leverKnob(pull), wrist: V3 = [knob[0], knob[1] + 0.05 + 0.04, knob[2] + 0.06];
       const rest = toOp(at, [at[0] + 0.24, CON.top + 0.04, 0.2]), aim = toOp(at, wrist);
       reachR = { hand: lerp3(rest, aim, reach), pole: [-0.9, 0.5, -0.3], rot: [lerp(-80, -20, reach), 0, 0] };
@@ -139,7 +151,7 @@ const Engineer: React.FC<Op> = (o) => {
 const consoleAt = (f: number) => {
   const drop = ss(POP + 1, POP + 10, f), back = ss(LEVER + 4, LEVER + 26, f);
   const over = 0.03 * Math.sin(Math.PI * ss(LEVER + 20, LEVER + 34, f));
-  return { gauge: lerp(lerp(0.52, 0.04, drop), 0.6, back) + over, lever: ss(LEVER, LEVER + 8, f), alarm: f >= POP + 2 && f < LEVER + 22 ? 1 : 0, f };
+  return { gauge: lerp(lerp(0.52, 0.04, drop), 0.6, back) + over, lever: ss(LEVER, LEVER + 12, f), alarm: ss(POP + 2, POP + 10, f) * (1 - ss(LEVER + 16, LEVER + 28, f)), f };   // fades in/out (no hard flip)
 };
 
 // ================================================================ the scenes
@@ -181,8 +193,7 @@ export const shotsD = (): Shot[] => [
   {
     id: "D11b-pop", from: A_END, to: B_END, look: "interior", ink: false, bloom: 0.5, fov: 52,
     cam: [
-      { f: A_END, pos: [0.32, 1.5, 2.66], look: [-0.38, 1.2, 0.95] },
-      { f: A_END, dur: B_END - A_END, pos: [0.24, 1.36, 2.72], look: [-0.4, 0.98, 0.8] },
+      { f: A_END, pos: [0.3, 1.46, 2.67], look: [-0.38, 1.13, 0.9] },     // locked off (speed QA): only he moves
     ],
     dof: { blur: 2.5, focus: [-0.38, 1.15, 0.95] },
     scene: ({ f }) => <World f={f} inside />,

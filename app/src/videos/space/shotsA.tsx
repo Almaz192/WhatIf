@@ -37,7 +37,7 @@ const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], 
 const D2R = Math.PI / 180;
 /** switch expression a -> b on a blink closed at frame `at` (never crossfade two different eye shapes) */
 const swap = (f: number, at: number, a: ExprName, b: ExprName): { expr: ExprName; blink?: number } =>
-  ({ expr: f < at ? a : b, blink: Math.abs(f - at) < 3 ? 1 - Math.abs(f - at) / 3 : undefined });
+  ({ expr: f < at ? a : b, blink: Math.abs(f - at) <= 1 ? 1 : Math.abs(f - at) === 2 ? 0.5 : undefined });   // 5 frames, 3 closed
 /** several swaps in a row: [[frame, expr], ...] (the first entry's frame is ignored) */
 const exprSeq = (f: number, seq: [number, ExprName][]) => {
   for (let i = 1; i < seq.length; i++) if (Math.abs(f - seq[i][0]) < 3) return swap(f, seq[i][0], seq[i - 1][1], seq[i][1]);
@@ -45,7 +45,7 @@ const exprSeq = (f: number, seq: [number, ExprName][]) => {
   for (let i = 1; i < seq.length; i++) if (f >= seq[i][0]) cur = seq[i][1];
   // natural blinks (both eyes) every ~2.8 s, skipped right next to an expression change
   const d = (f + 31) % 83, near = seq.some(([at], i) => i > 0 && Math.abs(f - at) < 8);
-  return { expr: cur, blink: !near && d < 4 ? [0.55, 1, 0.9, 0.4][d] : undefined };
+  return { expr: cur, blink: !near && d < 5 ? [0.5, 1, 1, 1, 0.5][d] : undefined };
 };
 const mixHex = (a: string, b: string, k: number) => {
   const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
@@ -193,9 +193,16 @@ const HEAD_HOLD = youHead({ pose: "float", t: 0, position: HOLD_POS, rotationY: 
 const A2_F = new THREE.Vector3(-0.45, -0.15, -0.88).normalize();         // from your front-left (+x), a little above, toward the station
 const A2_R = new THREE.Vector3().crossVectors(A2_F, new THREE.Vector3(0, 1, 0)).normalize();
 const A2_U = new THREE.Vector3().crossVectors(A2_R, A2_F).normalize();
-const A2_D0 = 1.0, A2_D1 = 62, A2_TAN = Math.tan(22 * D2R);
-/** accelerate, then glide (smootherstep on a slightly skewed time) */
-const a2u = (f: number) => { const u = clamp01((f - A2.a - 3) / (A2.b - A2.a - 6)); const x = u ** 0.9; return x * x * x * (x * (6 * x - 15) + 10); };
+const A2_D0 = 1.35, A2_D1 = 62, A2_TAN = Math.tan(22 * D2R);
+/** constant-ratio dolly (the apparent speed stays even across the whole shot), softened only in the first / last frames */
+// dolly progress retimed from the QA speed measurement so the on-screen speed stays even (~9 px/frame) across the shot
+const A2_E = [0, 0.0543, 0.1225, 0.203, 0.2837, 0.3615, 0.4289, 0.4878, 0.5455, 0.5954, 0.6403, 0.6871, 0.735, 0.7898, 0.8583, 0.9269, 1];
+const a2u = (f: number) => {
+  const x = clamp01((f - A2.a) / (A2.b - A2.a - 1)) * (A2_E.length - 1), i = Math.min(A2_E.length - 2, Math.floor(x)), t = x - i;
+  const p0 = A2_E[Math.max(0, i - 1)], p1 = A2_E[i], p2 = A2_E[i + 1], p3 = A2_E[Math.min(A2_E.length - 1, i + 2)];
+  const m1 = (p2 - p0) / (i > 0 ? 2 : 1), m2 = (p3 - p1) / (i + 2 < A2_E.length ? 2 : 1);
+  return (2 * t ** 3 - 3 * t * t + 1) * p1 + (t ** 3 - 2 * t * t + t) * m1 + (-2 * t ** 3 + 3 * t * t) * p2 + (t ** 3 - t * t) * m2;
+};
 const a2cam = (f: number) => {
   const e = a2u(f);
   const dist = A2_D0 * Math.exp(Math.log(A2_D1 / A2_D0) * e);
@@ -246,9 +253,9 @@ const E2_ROT = (f: number) => lerp(-42, -36, ss(E_SPLIT, SEG.sL, f));
 const L_ROT = -62;
 /** comic "pop" rings at both ears: expand and fade in ~10 frames */
 const popRings = (f: number, at: number, p: ReturnType<typeof freeProps>): Particle[] => {
-  const age = (f - at) / 10;
-  if (age < 0 || age > 1) return [];
-  return ([1, -1] as const).map((sd) => { const v = youPoint(p, "head", [sd * 0.24, 0.18, 0]); return { p: [v.x, v.y, v.z] as V3, s: 0.08 + 0.22 * age, a: 1 - age * age, c: [1, 0.97, 0.85] as V3 }; });
+  const age = (f - at + 2) / 16;   // grows over 16 frames: fades in over 4, out over the rest
+  if (age <= 0 || age >= 1) return [];
+  return ([1, -1] as const).map((sd) => { const v = youPoint(p, "head", [sd * 0.24, 0.18, 0]); return { p: [v.x, v.y, v.z] as V3, s: 0.07 + 0.2 * age, a: ss(0, 0.25, age) * (1 - ss(0.45, 1, age)), c: [1, 0.97, 0.85] as V3 }; });
 };
 const paleSpec = (k: number): YouSpec => { const q = Math.round(k * 8) / 8; return q <= 0 ? HERO : { ...HERO, skin: mixHex(HERO.skin, "#cfd6d8", 0.5 * q) }; };
 
@@ -371,9 +378,9 @@ export const shotsA = (): Shot[] => [
     dof: { blur: 4, focus: (f: number) => freeHead(f, E1_ROT(f)) },
     scene: ({ f }) => {
       const rot = E1_ROT(f), t = f / 30;
-      const ears = ss(W.pop - 6, W.pop + 1, f) * (1 - ss(W.belly - 6, W.belly + 4, f));
-      const hands = ss(W.belly - 2, W.belly + 8, f);
-      const belly = ss(W.belly - 2, W.belly + 8, f) * (0.7 + 0.3 * Math.sin(t * 11) * Math.sin(t * 3.1));
+      const ears = ss(SEG.sE - 12, W.pop + 4, f) * (1 - ss(W.belly + 14, W.belly + 18, f));   // slow, no 2-3 frame arm swings
+      const hands = ss(W.belly - 18, W.belly + 12, f);   // straight from the ears to the belly (overrides the ears layer)
+      const belly = ss(W.belly - 2, W.belly + 12, f) * (0.75 + 0.25 * Math.sin(t * 7) * Math.sin(t * 2.3));
       const look: [number, number, number] = [6, lerp(-2, -30, ss(W.belly, W.belly + 10, f)), 0];
       const expr = exprSeq(f, [[SEG.sE, "scared"], [W.pop, "braceShut"], [W.pop + 16, "alarm"], [W.belly + 3, "scared"], [W.forces + 2, "panic"]]);
       const p = freeProps({ f, rot, look, ears });
@@ -397,7 +404,7 @@ export const shotsA = (): Shot[] => [
     dof: { blur: 2, focus: add(FREE_POS, [0, 1.0, 0]) },
     scene: ({ f }) => {
       const rot = E2_ROT(f);
-      const hands = 1 - ss(W.both + 2, W.both + 12, f);
+      const hands = 1 - ss(W.both - 2, W.both + 16, f);
       const belly = 1 - ss(W.ways, W.ways + 10, f);
       const look: [number, number, number] = [lerp(-4, 22, ss(W.ways + 2, W.ways + 14, f)), lerp(-24, -6, ss(W.both, W.both + 10, f)), 0];
       const expr = exprSeq(f, [[E_SPLIT, "panic"], [W.both, "alarm"], [W.ways + 3, "embarrassed"]]);

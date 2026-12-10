@@ -204,11 +204,11 @@ export function o2Glints(mouth: THREE.Vector3, dir: THREE.Vector3, t: number, am
     const h1 = hash(i, 31), h2 = hash(i, 32), h3 = hash(i, 33);
     const life = 1.6 + 0.8 * h1;
     const age = frac(t / life + h2) * life;
-    if (i / n > amount) continue;
+    const on = clamp01((amount * n - i) / 4);   // a glint joins the stream softly as `amount` grows
     const dist = 0.05 + age * (0.28 + 0.2 * h3);
     const ang = h1 * 6.283, cone = 0.06 + 0.22 * h2;
     const p = mouth.clone().addScaledVector(d, dist).addScaledVector(a, Math.cos(ang) * cone * dist).addScaledVector(b, Math.sin(ang) * cone * dist);
-    const al = Math.min(1, age / 0.15) * Math.max(0, 1 - age / life) * (0.55 + 0.45 * Math.sin(age * 5 + i) ** 2);
+    const al = on * Math.min(1, age / 0.25) * Math.max(0, 1 - age / life) * (0.55 + 0.45 * Math.sin(age * 2.5 + i) ** 2);
     out.push({ p: [p.x, p.y, p.z], s: 0.024 + 0.014 * h3, a: al * 2.6, c: [1.0, 0.35 + 0.4 * (age / life), 0.35 + 0.4 * (age / life)], rot: h2 * 3 });
   }
   return out;

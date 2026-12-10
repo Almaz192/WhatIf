@@ -170,14 +170,16 @@ export const Suit60: React.FC<Suit60Props> = ({ hose, f = 0, ...p }) => {
     const O = new THREE.Vector3(...hose.outlet);
     let end = con.clone();
     if (hose.pop >= 0) {
-      const u = hose.pop, k = 1 - Math.exp(-u / 6);
-      const rest = new THREE.Vector3(O.x - 0.25, 0.08, O.z + 0.32);
+      // a slow droop (patchflip QA: a fast-falling dark hose over the light suit reads as flicker); the stiff hose ends
+      // up dangling from the cart at knee height beside him
+      const u = hose.pop, k = (() => { const x = clamp01(u / 30); return x * x * (3 - 2 * x); })();
+      const rest = new THREE.Vector3(O.x - 0.33, 0.36, O.z + 0.2);
       end = con.clone().lerp(rest, k);
-      end.addScaledVector(conDir, 0.22 * Math.sin(Math.PI * clamp01(u / 10)));      // springs forward first
+      end.addScaledVector(conDir, 0.12 * k);      // drifts out from the chest as it droops (no back-and-forth)
       end.y = Math.max(end.y, 0.06);
     }
     const mid1 = end.clone().addScaledVector(conDir, 0.16); mid1.y -= 0.08;
-    const mid2 = end.clone().lerp(O, 0.55); mid2.y = Math.min(end.y, O.y) - 0.28 * (hose.pop >= 0 ? 0.3 : 1); mid2.y = Math.max(mid2.y, 0.07);
+    const mid2 = end.clone().lerp(O, 0.55); mid2.y = Math.min(end.y, O.y) - 0.28 * (hose.pop >= 0 ? 1 - 0.7 * clamp01(hose.pop / 30) : 1); mid2.y = Math.max(mid2.y, 0.07);
     const pts = [end, mid1, mid2, O.clone().add(new THREE.Vector3(-0.02, 0.05, 0)), O];
     hoseEl = <Hose key="hose" pts={pts} r={0.026} role={hoseM} hull={mats.hullThin} layer={layer} sh={sh} />;
     if (hose.pop >= 0) {
