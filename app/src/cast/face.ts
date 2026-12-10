@@ -15,7 +15,10 @@ export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "r
   "grim", "worried", "wary", "tense", "strain", "forced", "smirk",
   // What If 05 "No Sleep" (additive): sleeping, snoring, a baby's cry, deadpan, one raised eyebrow, warm smiles, tired /
   // wistful, talking (lip flap), a yawn
-  "asleep", "snore", "cry", "deadpan", "eyebrow", "smile", "tender", "tired", "wistful", "talk", "yawn", "munch", "chew", "shock"] as const;
+  "asleep", "snore", "cry", "deadpan", "eyebrow", "smile", "tender", "tired", "wistful", "talk", "yawn", "munch", "chew", "shock",
+  // What If 06 "No Spacesuit" (additive): panic (wide eyes, lips clamped), holding the breath, blowing out, a scream, the
+  // tongue out with crossed eyes, limp / unconscious, eyes squeezed shut bracing, one eye peeking, alarmed, groggy
+  "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain"] as const;
 export type ExprName = (typeof EXPR_NAMES)[number];
 /** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
  *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
@@ -31,7 +34,8 @@ const HEAVY = Math.PI * 0.7;                    // outlines heavier on the lower
 
 type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze";
 type Brow = "neutral" | "shock" | "worried" | "angry" | "curious" | "raise";
-type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile" | "wail";
+type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile" | "wail"
+  | "press" | "blow" | "tongue" | "slack";
 type Spec = { eye: Eye; brow: Brow; mouth: Mouth; blush: number; look?: Pt };
 export const EXPRS: Record<ExprName, Spec> = {
   neutral: { eye: "arch", brow: "neutral", mouth: "line", blush: 0.6 },
@@ -68,6 +72,19 @@ export const EXPRS: Record<ExprName, Spec> = {
   munch: { eye: "arch", brow: "neutral", mouth: "o", blush: 0.6 },                      // awake, mouth open for the spoon
   chew: { eye: "arch", brow: "neutral", mouth: "halfsmile", blush: 0.6 },                // chewing (alternate with neutral: same eyes)
   shock: { eye: "shock", brow: "shock", mouth: "small", blush: 0.2 },                   // frozen, caught: wide eyes, tiny mouth
+  // What If 06
+  panic: { eye: "shock", brow: "worried", mouth: "tight", blush: 0.2 },                // wide eyes, knitted brows, lips clamped shut
+  holdBreath: { eye: "kid", brow: "worried", mouth: "press", blush: 1.3, look: [0.8, 0.8] }, // cheeks puffed, lips pressed (pair with the cheeks prop)
+  blowOut: { eye: "half", brow: "worried", mouth: "blow", blush: 0.6 },                  // lips rounded, blowing all the air out
+  scream: { eye: "shock", brow: "worried", mouth: "scream", blush: 0.6 },                // a scream: wide eyes, mouth wide open
+  tongue: { eye: "kid", brow: "shock", mouth: "tongue", blush: 0.6 },                    // mouth open, tongue tip out, eyes crossed down at it
+  limp: { eye: "closed", brow: "neutral", mouth: "slack", blush: 0.2 },                  // unconscious: eyes closed, calm, lips parted
+  braceShut: { eye: "squeeze", brow: "angry", mouth: "tight", blush: 0.9 },              // eyes squeezed shut, bracing
+  peek: { eye: "kid", brow: "worried", mouth: "tight", blush: 0.7, look: [-1.2, 0.8] },   // one eye squeezed, the other opened a crack (peeking)
+  alarm: { eye: "shock", brow: "shock", mouth: "gasp", blush: 0.2 },                    // sudden alarm: wide eyes, brows up, a gasp
+  groggy: { eye: "heavy", brow: "worried", mouth: "slack", blush: 0.3 },                 // waking up: heavy lids, lips parted
+  holdPanic: { eye: "shock", brow: "worried", mouth: "press", blush: 1.4 },             // still holding the breath, eyes wide in alarm
+  holdStrain: { eye: "squeeze", brow: "worried", mouth: "press", blush: 1.6 },               // straining: eyes squeezed shut, lips pressed (it hurts)
 };
 
 // layout (sheet px, origin = head centre, y down); the two eyes are never identical
@@ -198,7 +215,11 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
   if (id.age && id.age > 0) ageLines(g, id.age, S.eye, sd);
   if (id.mask) domino(g, id.mask, skin, sd);
   const eyeK = id.kid ? 1.22 : 1;
-  for (const E of EYES) eye(g, E.x, E.y, E.s * eyeK, e === "eyebrow" && E.side > 0 ? "arch" : S.eye, E.side, blink, skin, sd, e === "eyebrow" ? [0.6, 0.8] : S.look);
+  for (const E of EYES) {
+    const kind: Eye = e === "eyebrow" && E.side > 0 ? "arch" : e === "peek" && E.side > 0 ? "squeeze" : S.eye;
+    const lk: Pt | undefined = e === "eyebrow" ? [0.6, 0.8] : e === "tongue" ? [-E.side * 3.4, 3.6] : S.look;
+    eye(g, E.x, E.y, E.s * eyeK, kind, E.side, blink, skin, sd, lk);
+  }
   if (id.lashes && S.eye !== "happy" && blink < 0.75) for (const E of EYES) {
     const big = S.eye === "shock" || S.eye === "kid", ox = E.x + E.side * (big ? 11 : 7.5) * E.s, oy = E.y - (big ? 9 : 3) * E.s;
     line(g, [[ox, oy], [ox + E.side * 4.5, oy - 3.5]], 2.2, sd(), [0.1, 0.7]);
@@ -285,6 +306,34 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
       line(g, [[x + 13.5, y - 5], [x + 14, y - 0.5]], 2.0, sd(), [0.4, 0.4]);
       break;
     case "wail": scream(g, x, y + 5, 26, 28, sd, false); break;   // wide open, no teeth (baby cry / yawn)
+    case "press": { // What If 06: lips pressed into a small pucker, the puffed cheeks outlined
+      line(g, [[x - 7, y + 1.5], [x - 2, y - 0.5], [x + 4, y - 0.5], [x + 9, y + 1.5]], 3.4, sd(), [0.2, 0.2], { sharp: true, r: 3 });
+      line(g, [[x - 1, y + 6], [x + 4, y + 6]], 2.0, sd(), [0.4, 0.4]);
+      for (const sx of [-1, 1]) line(g, arcPts(x + sx * 24, y - 6, 9, 13, sx > 0 ? -Math.PI * 0.05 : Math.PI * 0.62, sx > 0 ? Math.PI * 0.38 : Math.PI * 1.05, 12), 2.4, sd(), [0.4, 0.4]);
+      break;
+    }
+    case "blow": { // What If 06: lips rounded forward, a small dark O
+      const P = hp([[x - 4, y - 3], [x + 4, y - 4], [x + 6, y + 3], [x + 1, y + 7], [x - 4, y + 4]], [3, 3, 4, 4, 3], sd(), 0.3);
+      fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+      outline(g, P, { w: 3.6, seed: sd(), heavy: HEAVY, color: INK });
+      for (const sx of [-1, 1]) line(g, [[x + sx * 9, y - 4], [x + sx * 10.5, y + 3]], 1.8, sd(), [0.4, 0.4]);
+      break;
+    }
+    case "tongue": { // What If 06: mouth open, the tongue tip out over the lower lip
+      const P = hp([[x - 10, y - 4], [x + 10, y - 5], [x + 12, y + 5], [x + 1, y + 10], [x - 10, y + 5]], [5, 5, 6, 6, 5], sd(), 0.4);
+      fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
+      outline(g, P, { w: 3.4, seed: sd(), heavy: HEAVY, k: 0.5, color: INK });
+      const T = blob(x + 1.5, y + 9.5, 7.5, 8, { nTop: 2, nBot: 2.2, wob: 0.04, seed: sd(), n: 40 });
+      shape(g, T, C.tongue, 3.0, sd());
+      line(g, [[x + 1.5, y + 5.5], [x + 1.5, y + 11]], 1.6, sd(), [0.4, 0.4]);
+      break;
+    }
+    case "slack": { // What If 06: lips parted, a thin dark sliver
+      const P = hp([[x - 7, y + 0.5], [x + 7, y - 0.5], [x + 6, y + 3.5], [x - 6, y + 3.5]], [2, 2, 2, 2], sd(), 0.3);
+      fill(g, P, C.mouth);
+      outline(g, P, { w: 2.6, seed: sd(), heavy: HEAVY, color: INK });
+      break;
+    }
     case "wobble": { // oh no: a wavy, slightly open grimace
       const P: Pt[] = [];
       for (let i = 0; i <= 8; i++) { const u = -1 + i / 4; P.push([x + u * 12, y + 2 - 2.5 * u * u + 1.8 * Math.sin(u * Math.PI * 2.4)]); }

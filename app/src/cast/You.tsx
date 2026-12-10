@@ -57,6 +57,9 @@ export type YouSpec = {
   hairTie?: string;            // "ponytail" / "pigtails": the hair tie colour (default: accent)
   specs?: string;              // proper spectacles (frame colour): two rounded frames round the eyes, a bridge, temples to the ears
   noCowlick?: boolean;         // hairStyle "short" without the two crown spikes (neater / older hair)
+  // ---- What If 06 "No Spacesuit": optional, nothing changes when left out
+  harness?: string;            // a safety-harness waist belt (webbing colour) with a steel D-ring on the left hip (youHarness)
+  headphones?: string;         // over-ear headphones (colour): a band over the crown and two padded cups over the ears
 };
 /** the retro palette (coral / denim / cream + a teal accent): reads on grey asphalt, golden sand, green moss, cold blue */
 export const YOU: YouSpec = {
@@ -84,6 +87,10 @@ export type YouProps = {
   seed?: number;
   headOnly?: boolean;          // just the head (turned by neck + head), its centre at `position` (sheets, inserts)
   invisible?: number;          // 0..1 (What If 02): 0 = normal, 1 = clear glass with a thin light rim, readable face, no shadow; in between the glass sweeps out from the hands (invisible.ts)
+  // ---- What If 06 "No Spacesuit" (all optional; left out = the model is unchanged)
+  swell?: number;              // 0..1 hands / fingers puff up (~15 %) and the cheeks a little (vacuum swelling, cartoon-safe)
+  cheeks?: number;             // 0..1 puffed cheeks (holding the breath): two 3D cheek bulges (pair with expr "holdBreath")
+  chest?: number;              // 0..1 the chest / torso swells (air expanding in the lungs)
 };
 
 const D2R = Math.PI / 180;
@@ -138,6 +145,16 @@ export function youMouth(p: Placed) {
   const dir = youPoint(p, "head", [MOUTH_LOCAL[0], MOUTH_LOCAL[1] - 0.04, MOUTH_LOCAL[2] + 0.2]).sub(pos).normalize();
   return { pos, dir };
 }
+/** What If 06: the tongue tip (expr "tongue"): world position on the painted tongue and its outward direction */
+export function youTongue(p: Placed) {
+  const y = DIM.headC - (40 / 42) * DIM.headR[0];
+  const pos = youPoint(p, "head", [0.006, y, DIM.headR[2] * 0.9 + 0.012]);
+  const dir = youPoint(p, "head", [0.006, y - 0.03, DIM.headR[2] * 0.9 + 0.2]).sub(pos).normalize();
+  return { pos, dir };
+}
+/** What If 06: the harness D-ring (spec.harness) in pelvis space, and its world position (the safety cord clips here) */
+export const HARNESS_LOCAL: V3 = [0.168, 0.0, 0.07];
+export const youHarness = (p: Placed) => youPoint(p, "pelvis", HARNESS_LOCAL);
 /** where the water blob sits on the right hand (hand-bone space) */
 export const BLOB_LOCAL: V3 = [0.0, -0.115, 0.05];
 /** world centre of the right-hand water blob and of a point the hand holds (leash, props): hand-bone local */
@@ -604,6 +621,19 @@ export const You: React.FC<YouProps> = (props) => {
     }
     faceExtras.push(<React.Fragment key="sgb">{part(rbox(0.04, 0.012, 0.012, 0.004), fm, [0, 0.026, HR[2] + 0.028], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
   }
+  if (spec.headphones) {   // What If 06: over-ear headphones (head-centre space)
+    const hp = role("headphones", spec.headphones), pad = role("hpPad", mixHex(spec.headphones, "#000000", 0.35));
+    for (const s of [-1, 1]) {
+      faceExtras.push(<React.Fragment key={`hpc${s}`}>{part(sblob(0.03, 0.058, 0.052, 2.4, 0.04, 70 + s, 22), hp, [s * (HR[0] + 0.036), -0.03, -0.02])}</React.Fragment>);
+      faceExtras.push(<React.Fragment key={`hpp${s}`}>{part(sblob(0.018, 0.05, 0.045, 2.2, 0.03, 72 + s, 18), pad, [s * (HR[0] + 0.012), -0.03, -0.02], undefined, undefined, { hull: 0.5 })}</React.Fragment>);
+    }
+    faceExtras.push(<React.Fragment key="hpb">{part(tubePath("you:hpBand", [[-(HR[0] + 0.036), 0.02, -0.02], [-(HR[0] + 0.01), 0.14, -0.02], [0, HR[1] + 0.035, -0.02], [HR[0] + 0.01, 0.14, -0.02], [HR[0] + 0.036, 0.02, -0.02]], 0.014, 28), hp)}</React.Fragment>);
+  }
+  const cheekK = Math.min(1, Math.max(Math.max(0, props.cheeks ?? 0), 0.55 * Math.min(1, Math.max(0, props.swell ?? 0))));
+  if (cheekK > 0.02) {   // What If 06: puffed cheeks bulge out of the lower face
+    const cm = role("cheek", mixHex(spec.skin, "#e2704f", 0.12 * cheekK));
+    for (const s of [-1, 1]) faceExtras.push(<React.Fragment key={`chk${s}`}>{part(sblob(0.04, 0.036, 0.032, 2.2, 0.02, 75 + s, 22), cm, [s * (0.072 + 0.01 * cheekK), -0.074, 0.104 + 0.03 * cheekK], undefined, undefined, { hull: 0.5 })}</React.Fragment>);
+  }
   const headKids = (
     <group position={[0, DIM.headC * (props.headOnly ? 1 : kidK), 0]} scale={kidK === 1 || props.headOnly ? undefined : kidK}>
       {glassOn ? kit.meshes(headGeo(), mats.head, mats.headPlate, mats.hull, { layer, cast: sh, recv: sh, head: true }) : <>
@@ -660,6 +690,7 @@ export const You: React.FC<YouProps> = (props) => {
     } else torsoKids.push(part(rbox(0.006, 0.36, 0.01, 0.002), inkM, [0, 0.1, fz + 0.012], undefined, undefined, { hull: false, plate: false, shadow: false }));
   }
 
+  const chestK = Math.min(1, Math.max(0, props.chest ?? 0));
   // ---------------- pelvis: the waist, two cheeks of the seat and a crotch (reads right from below, even as a giant)
   const bottom = spec.bottom ?? "jeans";
   const pelvisKids: React.ReactNode[] = [
@@ -669,6 +700,12 @@ export const You: React.FC<YouProps> = (props) => {
     ...[-1, 1].map((s) => part(sblob(0.085, 0.09, 0.08, 2.2, 0.05, 50 + s, 22), jeans, [s * 0.072 * bw, -0.075, -0.03], [0.15, 0, s * 0.06], undefined, { hull: 0.5 })),
     part(sblob(0.06, 0.06, 0.075, 2.2, 0.04, 53, 18), jeans, [0, -0.105, 0.01], undefined, undefined, { hull: false }),
   ];
+  if (spec.harness) {   // What If 06: webbing belt over the shirt tail + buckle + a steel D-ring on the left hip
+    const hm = role("harness", spec.harness), steel = role("steel", "#c9cdd2"), z0 = 0.181 * TSZ * bw;
+    pelvisKids.push(part(ring(0.192 * bw, 0.192 * TSZ * bw + 0.012, 0.05, 0.012, 0.02, 7, SQ), hm, [0, 0.0, 0], undefined, undefined, { hull: 0.5 }));
+    pelvisKids.push(part(rbox(0.07, 0.055, 0.016, 0.006), steel, [0, 0.0, z0 + 0.02], undefined, undefined, { hull: 0.5, plate: false }));
+    pelvisKids.push(part(ring(0.024, 0.024, 0.008, 0.009, 0, 3), steel, HARNESS_LOCAL, [0, 0, Math.PI / 2], undefined, { hull: 0.5, plate: false }));
+  }
   if (bottom === "skirt") pelvisKids.push(part(lathe("you:skirt", [[0, -0.46], [0.27, -0.46], [0.24, -0.3], [0.19, -0.1], [0.155, 0.06], [0, 0.065]], 1.0, 0.85, 36, 0.03, 9, 2.4), jeans, undefined, undefined, [bw, 1, bw]));
 
   // ---------------- arms: squarish sleeves with flat joint caps (angular elbows), retro mittens
@@ -695,7 +732,8 @@ export const You: React.FC<YouProps> = (props) => {
       part(rbox(0.048, 0.092, 0.078, 0.02, 0.06, 25 + s), skin, [0, -0.05, 0.006]),
       part(rbox(0.026, 0.05, 0.03, 0.011, 0.05, 27), skin, [-s * 0.004, -0.024, 0.044], [-0.75, 0, 0], undefined, { hull: 0.5 }),
     ];
-    return [bone(b[0], up), bone(b[1], fo), bone(b[2], hand)];
+    const sw = Math.min(1, Math.max(0, props.swell ?? 0));
+    return [bone(b[0], up), bone(b[1], fo), bone(b[2], sw > 0 ? <group key="swell" scale={[1 + 0.17 * sw, 1 + 0.07 * sw, 1 + 0.15 * sw]}>{hand}</group> : hand)];
   };
   // ---------------- legs: straight jeans / shorts / bare legs under a skirt, chunky sneakers
   const legKids = (s: 1 | -1) => {
@@ -740,7 +778,7 @@ export const You: React.FC<YouProps> = (props) => {
   return (
     <group position={props.position} rotation={[0, (props.rotationY ?? 0) * D2R, 0]} scale={K}>
       {bone("pelvis", pelvisKids)}
-      {bone("spine", torsoKids)}
+      {bone("spine", chestK > 0 ? <group key="chest" scale={[1 + 0.06 * chestK, 1 + 0.02 * chestK, 1 + 0.2 * chestK]}>{torsoKids}</group> : torsoKids)}
       {bone("neck", part(taper(0.054, 0.058, 0.12, 0.03, 40, 0.6, 2.4), neckM, [0, 0.1, 0]))}
       {bone("head", headKids)}
       {armKids(1)}{armKids(-1)}

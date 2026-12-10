@@ -50,10 +50,10 @@ export function wakeGrade(f: number, base: LookName | GradeParams = "day"): Grad
   const W = WAKE;
   const beat = heartbeat(f, W.beat0, W.period);
   // the light floor rises with every beat (0 -> ~0.55 over the shot), each beat swells it a little further
-  const floor = 0.62 * ss(W.beat0 - 2, W.f1, f);
-  const lit = clamp01(floor + 0.34 * beat * ss(W.beat0 - 2, W.beat0 + 6, f));
-  const black = f < W.f0 ? 1 : 1 - clamp01(lit + 0.08 * ss(W.f0, W.f0 + 6, f) * 0) ;
+  const floor = 0.9 * ss(W.beat0 - 2, W.f1 - 6, f);
+  const lit = clamp01(floor + 0.3 * beat * ss(W.beat0 - 2, W.beat0 + 6, f));
+  const black = f < W.f0 ? 1 : 1 - clamp01(lit);
   return mixGrade(base, {
-    grey: 0.78 * (1 - ss(W.beat0 + 20, W.f1 + 30, f)), close: 0.45 * (1 - ss(W.beat0 + 12, W.f1 + 40, f)), black, expo: 1 + 0.06 * beat,
+    grey: 0.78 * (1 - ss(W.beat0 + 10, W.f1 - 4, f)), close: 0.45 * (1 - ss(W.beat0 + 8, W.f1 + 10, f)), black, expo: 1 + 0.06 * beat,
   });
 }

@@ -459,7 +459,100 @@ export const POSES = {
     // the last 20 %: blend the angles into the crouch on the ledge (root and hands handled by the blend in climbRig)
     return { ...hang, __crouchW: sstep(0.8, 1, u) } as PoseDef;
   },
+  // ---- What If 06 "No Spacesuit": zero-g poses (nothing hangs or stands; no `ground`). t in seconds: slow drift only.
+  //      Place them anywhere with position / rotationY; the pelvis is at y 0.86 + root as usual.
+  /** floating relaxed: limbs slightly bent and spread, a slow drift of the arms and legs */
+  float: (t: number) => {
+    const a = S(TAU * 0.13 * t), b = S(TAU * 0.11 * t + 1.7);
+    return {
+      pelvis: [4, 0, 0], spine: [6 + 2 * a, 0, 0], neck: [-2, 0, 0], head: [-4, 0, 0],
+      shL: [-14 + 6 * a, 0, 34 + 5 * b], elL: -34 - 6 * b, haL: [10, 0, 6], shR: [-10 - 5 * b, 0, -36 - 5 * a], elR: -38 + 6 * a, haR: [10, 0, -6],
+      hipL: [-24 + 5 * b, 0, 7], knL: 38 + 6 * a, ftL: 18, hipR: [-14 - 5 * a, 0, -6], knR: 52 - 6 * b, ftR: 22,
+    } as PoseDef;
+  },
+  /** tumbling out of control: arms windmilling and legs kicking, slowish (rotate the whole body yourself) */
+  tumble: (t: number) => {
+    const p = TAU * 0.9 * t;
+    return {
+      pelvis: [8, 0, 6 * S(p)], spine: [10 + 6 * S(p * 0.7), 6 * C(p), 0], neck: [-6, 0, 0], head: [-10, 8 * S(p * 0.8), 0],
+      shL: [-70 + 55 * S(p), 0, 55 + 20 * C(p)], elL: -40 - 20 * C(p), shR: [-60 - 55 * S(p + 1.1), 0, -55 - 20 * C(p + 0.5)], elR: -45 + 20 * S(p),
+      hipL: [-40 + 30 * S(p + 0.6), 0, 12], knL: 50 + 30 * C(p), ftL: 20, hipR: [-20 - 30 * S(p + 0.6), 0, -12], knR: 40 - 25 * C(p + 0.4), ftR: 25,
+    } as PoseDef;
+  },
+  /** holding a rail in front with both hands (override the wrists with reachL / reachR to put them exactly on the rail) */
+  grabRail: (t: number) => {
+    const a = S(TAU * 0.12 * t);
+    return {
+      pelvis: [10, 0, 0], spine: [8, 0, 0], neck: [-6, 0, 0], head: [-8, 0, 0],
+      hipL: [-26 + 4 * a, 0, 8], knL: 46, ftL: 20, hipR: [-14 - 4 * a, 0, -7], knR: 62, ftR: 24,
+      ikL: { hand: [0.2, 1.28, 0.42], pole: [0.8, 0.9, -0.3], rot: [-70, 0, 20] },
+      ikR: { hand: [-0.2, 1.3, 0.42], pole: [-0.8, 0.9, -0.3], rot: [-70, 0, -20] },
+    } as PoseDef;
+  },
+  /** waving both arms above the head (and shouting), legs floating; t in seconds (~2 waves per second) */
+  waveBoth: (t: number) => {
+    const w = S(TAU * 2.0 * t), w2 = S(TAU * 2.0 * t + 0.9);
+    return {
+      spine: [-2, 0, 2 * w], neck: [-6, 0, 0], head: [-8, 0, -3 * w], pelvis: [2, 0, 0],
+      hipL: [-22, 0, 8], knL: 40, ftL: 18, hipR: [-12, 0, -8], knR: 55, ftR: 20,
+      ikL: { hand: [0.42 + 0.1 * w, 1.66, 0.16], pole: [0.9, 1.1, -0.2], rot: [0, 0, -10 + 25 * w2] },
+      ikR: { hand: [-0.42 + 0.1 * w, 1.66, 0.16], pole: [-0.9, 1.1, -0.2], rot: [0, 0, 10 + 25 * w2] },
+    } as PoseDef;
+  },
+  /** pounding a window in front with the right palm (glass plane at person z = POUND.glassZ), the left palm flat on
+   *  the glass; t in seconds (~1.6 hits per second). POUND.hit(t) = 1 on the frame the palm lands */
+  pound: (t: number) => {
+    const ph = (t * 1.6) % 1, back = ph < 0.55 ? sstep(0, 0.55, ph) : 1 - sstep(0.55, 0.7, ph);
+    return {
+      pelvis: [8, 0, 0], spine: [10, 0, 0], neck: [-4, 0, 0], head: [-4, 0, 0],
+      hipL: [-20, 0, 7], knL: 44, ftL: 20, hipR: [-12, 0, -7], knR: 58, ftR: 22,
+      ikL: { hand: [0.2, 1.36, POUND.glassZ - 0.05], pole: [0.9, 1.0, -0.4], rot: [-150, 0, 70] },
+      ikR: { hand: [-0.2, 1.42 + 0.05 * back, POUND.glassZ - 0.05 - 0.2 * back], pole: [-0.9, 1.0, -0.4], rot: [-150, 0, -70] },
+    } as PoseDef;
+  },
+  /** unconscious, drifting: arms float up and forward to shoulder height, knees and hips bent (the zero-g rest pose) */
+  limpFloat: (t: number) => {
+    const a = S(TAU * 0.08 * t), b = S(TAU * 0.07 * t + 2.1);
+    return {
+      pelvis: [10, 0, 0], spine: [12 + 2 * a, 0, 0], neck: [10, 0, 0], head: [14 + 3 * b, 0, 6],
+      shL: [-58 + 6 * a, 0, 38], elL: -52 + 5 * b, haL: [24, 0, 10], shR: [-54 + 6 * b, 0, -40], elR: -56 + 5 * a, haR: [24, 0, -10],
+      hipL: [-44 + 4 * b, 0, 8], knL: 62, ftL: 26, hipR: [-38 + 4 * a, 0, -8], knR: 70, ftR: 28,
+    } as PoseDef;
+  },
+  /** pushing off a wall: body stretched, arms reaching ahead (over the head), legs straight behind */
+  pushOff: {
+    pelvis: [4, 0, 0], spine: [2, 0, 0], neck: [-14, 0, 0], head: [-16, 0, 0],
+    shL: [-160, 0, 16], elL: -12, shR: [-160, 0, -16], elR: -12,
+    hipL: [10, 0, 4], knL: 14, ftL: 40, hipR: [4, 0, -4], knR: 22, ftR: 40,
+  },
+  /** bracing for a blow: shoulders hunched up, fists tight under the chin, knees pulled up */
+  brace: {
+    pelvis: [16, 0, 0], spine: [18, 0, 0], neck: [10, 0, 0], head: [4, 0, 0],
+    hipL: [-60, 0, 6], knL: 85, ftL: 20, hipR: [-55, 0, -6], knR: 90, ftR: 20,
+    ikL: { hand: [0.09, 0.42, 0.2], pole: [0.6, -0.2, 0.1], space: "chest", rot: [-40, -30, 0] },
+    ikR: { hand: [-0.09, 0.42, 0.2], pole: [-0.6, -0.2, 0.1], space: "chest", rot: [-40, 30, 0] },
+  },
+  /** hugging yourself while floating (bracing for the cold) */
+  hugFloat: {
+    pelvis: [8, 0, 0], spine: [12, 0, 0], neck: [8, 0, 0], head: [2, 0, 0],
+    hipL: [-34, 0, 6], knL: 60, ftL: 20, hipR: [-28, 0, -6], knR: 66, ftR: 22,
+    ikL: { hand: [-0.13, 0.2, 0.12], pole: [0.5, -0.3, 0.4], space: "chest", rot: [0, 70, 0] },
+    ikR: { hand: [0.14, 0.24, 0.13], pole: [-0.5, -0.3, 0.4], space: "chest", rot: [0, -70, 0] },
+  },
+  /** floating "seated" at a laptop (the friend): hips and knees bent as if on an invisible stool, hands on the keys;
+   *  t in seconds (small typing / head-nod motion to music) */
+  floatType: (t: number) => {
+    const nod = S(TAU * 1.9 * t), k = S(TAU * 5.3 * t);
+    return {
+      pelvis: [-4, 0, 0], spine: [12, 0, 0], neck: [6 + 4 * Math.max(0, nod), 0, 0], head: [6 + 6 * Math.max(0, nod), 0, 0],
+      hipL: [-72, 0, 8], knL: 84, ftL: 22, hipR: [-66, 0, -8], knR: 92, ftR: 24,
+      ikL: { hand: [0.14, 1.02 + 0.01 * k, 0.44], pole: [0.8, 0.6, -0.3], rot: [-80, 0, 0] },
+      ikR: { hand: [-0.14, 1.02 - 0.01 * k, 0.44], pole: [-0.8, 0.6, -0.3], rot: [-80, 0, 0] },
+    } as PoseDef;
+  },
 } satisfies Record<string, PoseDef | PoseFn>;
+/** What If 06 "pound": the glass plane in person space, and 1 at the moment the right palm lands (t in seconds) */
+export const POUND = { glassZ: 0.62, hit: (t: number) => { const ph = (t * 1.6) % 1; return ph >= 0.66 && ph < 0.66 + 1.6 / 30 ? 1 : 0; } };
 export type PoseName = keyof typeof POSES;
 export const POSE_NAMES = Object.keys(POSES) as PoseName[];
 
