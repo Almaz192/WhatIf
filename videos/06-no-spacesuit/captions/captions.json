@@ -6,51 +6,51 @@
   {
    "text": "What if you",
    "f0": 0,
-   "f1": 14
+   "f1": 13
   },
   {
    "text": "were in space",
-   "f0": 14,
-   "f1": 31
+   "f0": 13,
+   "f1": 32
   },
   {
    "text": "without a spacesuit",
-   "f0": 31,
-   "f1": 70
+   "f0": 32,
+   "f1": 73
   },
   {
    "text": "for ninety seconds?",
-   "f0": 70,
-   "f1": 114
+   "f0": 73,
+   "f1": 117
   },
   {
    "text": "No helmet,",
-   "f0": 129,
+   "f0": 130,
    "f1": 141
   },
   {
    "text": "no air,",
    "f0": 153,
-   "f1": 178
+   "f1": 181
   },
   {
    "text": "and about fifteen",
-   "f0": 178,
-   "f1": 202
+   "f0": 181,
+   "f1": 205
   },
   {
    "text": "seconds before",
-   "f0": 202,
-   "f1": 228
+   "f0": 205,
+   "f1": 229
   },
   {
    "text": "you pass out",
-   "f0": 228,
-   "f1": 260
+   "f0": 229,
+   "f1": 261
   },
   {
    "text": "Don't hold",
-   "f0": 260,
+   "f0": 261,
    "f1": 271
   },
   {
@@ -66,352 +66,467 @@
   {
    "text": "in your lungs",
    "f0": 310,
-   "f1": 325
+   "f1": 324
   },
   {
    "text": "would expand",
-   "f0": 325,
-   "f1": 345
+   "f0": 324,
+   "f1": 344
   },
   {
-   "text": "and tear them,",
-   "f0": 345,
-   "f1": 381
+   "text": "and tear them",
+   "f0": 344,
+   "f1": 382
   },
   {
-   "text": "so you breathe",
-   "f0": 381,
-   "f1": 399
+   "text": "So you breathe",
+   "f0": 382,
+   "f1": 406
   },
   {
    "text": "out everything",
-   "f0": 399,
-   "f1": 422
+   "f0": 406,
+   "f1": 432
+  },
+  {
+   "text": "Your ears pop,",
+   "f0": 448,
+   "f1": 475
+  },
+  {
+   "text": "and the gas",
+   "f0": 475,
+   "f1": 491
+  },
+  {
+   "text": "in your belly",
+   "f0": 491,
+   "f1": 508
+  },
+  {
+   "text": "forces its",
+   "f0": 508,
+   "f1": 531
+  },
+  {
+   "text": "way out",
+   "f0": 531,
+   "f1": 555
+  },
+  {
+   "text": "both ways",
+   "f0": 555,
+   "f1": 573
+  },
+  {
+   "text": "Then your lungs",
+   "f0": 586,
+   "f1": 609
+  },
+  {
+   "text": "start working",
+   "f0": 609,
+   "f1": 627
+  },
+  {
+   "text": "backwards:",
+   "f0": 627,
+   "f1": 641
+  },
+  {
+   "text": "instead of taking",
+   "f0": 658,
+   "f1": 677
+  },
+  {
+   "text": "oxygen in,",
+   "f0": 677,
+   "f1": 714
+  },
+  {
+   "text": "they pull",
+   "f0": 714,
+   "f1": 724
+  },
+  {
+   "text": "it out",
+   "f0": 724,
+   "f1": 736
+  },
+  {
+   "text": "of your blood",
+   "f0": 736,
+   "f1": 760
   },
   {
    "text": "You don't",
-   "f0": 435,
-   "f1": 443
+   "f0": 760,
+   "f1": 769
   },
   {
    "text": "explode like",
-   "f0": 443,
-   "f1": 468
+   "f0": 769,
+   "f1": 792
   },
   {
    "text": "in the movies,",
-   "f0": 468,
-   "f1": 493
+   "f0": 792,
+   "f1": 810
   },
   {
    "text": "but your skin",
-   "f0": 493,
-   "f1": 513
+   "f0": 810,
+   "f1": 842
   },
   {
-   "text": "starts to puff",
-   "f0": 513,
-   "f1": 536
+   "text": "puffs up",
+   "f0": 842,
+   "f1": 861
   },
   {
-   "text": "up like",
-   "f0": 536,
-   "f1": 550
+   "text": "like a balloon",
+   "f0": 861,
+   "f1": 876
   },
   {
-   "text": "a balloon",
-   "f0": 550,
-   "f1": 561
+   "text": "It's strong enough",
+   "f0": 876,
+   "f1": 908
   },
   {
-   "text": "Then your spit",
-   "f0": 577,
-   "f1": 600
+   "text": "to hold",
+   "f0": 908,
+   "f1": 921
+  },
+  {
+   "text": "you together",
+   "f0": 921,
+   "f1": 935
+  },
+  {
+   "text": "Your spit",
+   "f0": 948,
+   "f1": 959
   },
   {
    "text": "starts bubbling,",
-   "f0": 600,
-   "f1": 633
+   "f0": 959,
+   "f1": 995
   },
   {
    "text": "like it's boiling,",
-   "f0": 633,
-   "f1": 662
+   "f0": 995,
+   "f1": 1022
+  },
+  {
+   "text": "and so do",
+   "f0": 1022,
+   "f1": 1038
+  },
+  {
+   "text": "the tears",
+   "f0": 1038,
+   "f1": 1050
+  },
+  {
+   "text": "on your eyes,",
+   "f0": 1050,
+   "f1": 1081
   },
   {
    "text": "because with no",
-   "f0": 662,
-   "f1": 683
+   "f0": 1081,
+   "f1": 1100
   },
   {
    "text": "air pressing",
-   "f0": 683,
-   "f1": 699
+   "f0": 1100,
+   "f1": 1117
   },
   {
-   "text": "on it,",
-   "f0": 699,
-   "f1": 717
+   "text": "on them,",
+   "f0": 1117,
+   "f1": 1135
   },
   {
    "text": "water boils even",
-   "f0": 717,
-   "f1": 748
+   "f0": 1135,
+   "f1": 1170
   },
   {
    "text": "at body temperature",
-   "f0": 748,
-   "f1": 789
+   "f0": 1170,
+   "f1": 1206
   },
   {
-   "text": "And you",
-   "f0": 789,
-   "f1": 795
+   "text": "But your blood",
+   "f0": 1206,
+   "f1": 1226
   },
   {
-   "text": "don't freeze,",
-   "f0": 795,
-   "f1": 807
+   "text": "doesn't boil,",
+   "f0": 1226,
+   "f1": 1251
   },
   {
-   "text": "because empty space",
-   "f0": 807,
-   "f1": 846
+   "text": "because your heart",
+   "f0": 1251,
+   "f1": 1272
   },
   {
-   "text": "can't pull",
-   "f0": 846,
-   "f1": 866
+   "text": "keeps it squeezed",
+   "f0": 1272,
+   "f1": 1292
   },
   {
-   "text": "the heat out",
-   "f0": 866,
-   "f1": 882
+   "text": "You don't freeze,",
+   "f0": 1309,
+   "f1": 1324
   },
   {
-   "text": "of you",
-   "f0": 882,
-   "f1": 890
+   "text": "because space works",
+   "f0": 1324,
+   "f1": 1360
   },
   {
-   "text": "It works like",
-   "f0": 890,
-   "f1": 911
+   "text": "like a thermos",
+   "f0": 1360,
+   "f1": 1393
   },
   {
-   "text": "a thermos",
-   "f0": 911,
-   "f1": 937
+   "text": "But in",
+   "f0": 1393,
+   "f1": 1407
   },
   {
-   "text": "You wave at",
-   "f0": 937,
-   "f1": 951
+   "text": "the sun,",
+   "f0": 1407,
+   "f1": 1418
   },
   {
-   "text": "the window and",
-   "f0": 951,
-   "f1": 970
+   "text": "with no air",
+   "f0": 1418,
+   "f1": 1443
   },
   {
-   "text": "shout for help,",
-   "f0": 970,
-   "f1": 1003
+   "text": "to block it,",
+   "f0": 1443,
+   "f1": 1463
+  },
+  {
+   "text": "you'd get",
+   "f0": 1463,
+   "f1": 1474
+  },
+  {
+   "text": "a nasty sunburn",
+   "f0": 1474,
+   "f1": 1515
+  },
+  {
+   "text": "You shout",
+   "f0": 1515,
+   "f1": 1525
+  },
+  {
+   "text": "for help,",
+   "f0": 1525,
+   "f1": 1548
   },
   {
    "text": "but nobody hears",
-   "f0": 1003,
-   "f1": 1023
+   "f0": 1548,
+   "f1": 1575
   },
   {
-   "text": "a thing,",
-   "f0": 1023,
-   "f1": 1042
+   "text": "a thing",
+   "f0": 1575,
+   "f1": 1599
   },
   {
-   "text": "because sound can't",
-   "f0": 1042,
-   "f1": 1073
+   "text": "Sound can't travel",
+   "f0": 1599,
+   "f1": 1629
   },
   {
-   "text": "travel without air",
-   "f0": 1073,
-   "f1": 1110
+   "text": "without air",
+   "f0": 1629,
+   "f1": 1647
   },
   {
    "text": "After about",
-   "f0": 1110,
-   "f1": 1123
+   "f0": 1647,
+   "f1": 1668
   },
   {
    "text": "ten seconds,",
-   "f0": 1123,
-   "f1": 1153
+   "f0": 1668,
+   "f1": 1692
   },
   {
    "text": "your brain runs",
-   "f0": 1153,
-   "f1": 1178
+   "f0": 1704,
+   "f1": 1726
   },
   {
    "text": "out of oxygen",
-   "f0": 1178,
-   "f1": 1209
+   "f0": 1726,
+   "f1": 1759
   },
   {
    "text": "Everything goes grey",
-   "f0": 1209,
-   "f1": 1242
-  },
-  {
-   "text": "and then dark",
-   "f0": 1242,
-   "f1": 1283
-  },
-  {
-   "text": "But your heart",
-   "f0": 1295,
-   "f1": 1309
-  },
-  {
-   "text": "keeps beating,",
-   "f0": 1309,
-   "f1": 1339
-  },
-  {
-   "text": "and if someone",
-   "f0": 1339,
-   "f1": 1350
-  },
-  {
-   "text": "pulls you in",
-   "f0": 1350,
-   "f1": 1371
-  },
-  {
-   "text": "before those ninety",
-   "f0": 1371,
-   "f1": 1396
-  },
-  {
-   "text": "seconds are up,",
-   "f0": 1396,
-   "f1": 1426
-  },
-  {
-   "text": "you'll most likely",
-   "f0": 1426,
-   "f1": 1442
-  },
-  {
-   "text": "wake up",
-   "f0": 1442,
-   "f1": 1466
-  },
-  {
-   "text": "Your friend pulls",
-   "f0": 1466,
-   "f1": 1485
-  },
-  {
-   "text": "you back by",
-   "f0": 1485,
-   "f1": 1504
-  },
-  {
-   "text": "your safety cord,",
-   "f0": 1504,
-   "f1": 1533
-  },
-  {
-   "text": "shuts the hatch,",
-   "f0": 1533,
-   "f1": 1565
-  },
-  {
-   "text": "and the air",
-   "f0": 1565,
-   "f1": 1578
-  },
-  {
-   "text": "rushes back in",
-   "f0": 1578,
-   "f1": 1614
-  },
-  {
-   "text": "And this really",
-   "f0": 1614,
-   "f1": 1631
-  },
-  {
-   "text": "happened to",
-   "f0": 1631,
-   "f1": 1653
-  },
-  {
-   "text": "a NASA volunteer",
-   "f0": 1653,
-   "f1": 1672
-  },
-  {
-   "text": "in the sixties,",
-   "f0": 1672,
-   "f1": 1707
-  },
-  {
-   "text": "when his test",
-   "f0": 1707,
-   "f1": 1720
-  },
-  {
-   "text": "suit lost",
-   "f0": 1720,
-   "f1": 1735
-  },
-  {
-   "text": "its air",
-   "f0": 1735,
-   "f1": 1750
-  },
-  {
-   "text": "He woke up",
-   "f0": 1750,
-   "f1": 1776
-  },
-  {
-   "text": "as soon",
-   "f0": 1776,
-   "f1": 1790
-  },
-  {
-   "text": "as the air",
-   "f0": 1790,
+   "f0": 1759,
    "f1": 1803
   },
   {
-   "text": "came back,",
+   "text": "and then dark",
    "f0": 1803,
-   "f1": 1832
+   "f1": 1828
+  },
+  {
+   "text": "But your heart",
+   "f0": 1842,
+   "f1": 1861
+  },
+  {
+   "text": "keeps beating,",
+   "f0": 1861,
+   "f1": 1890
+  },
+  {
+   "text": "and if someone",
+   "f0": 1890,
+   "f1": 1899
+  },
+  {
+   "text": "pulls you in",
+   "f0": 1899,
+   "f1": 1922
+  },
+  {
+   "text": "before those ninety",
+   "f0": 1922,
+   "f1": 1947
+  },
+  {
+   "text": "seconds are up,",
+   "f0": 1947,
+   "f1": 1977
+  },
+  {
+   "text": "you'll most likely",
+   "f0": 1977,
+   "f1": 1994
+  },
+  {
+   "text": "wake up",
+   "f0": 1994,
+   "f1": 2022
+  },
+  {
+   "text": "Your friend reels",
+   "f0": 2022,
+   "f1": 2045
+  },
+  {
+   "text": "you in by",
+   "f0": 2045,
+   "f1": 2059
+  },
+  {
+   "text": "your safety cord,",
+   "f0": 2059,
+   "f1": 2090
+  },
+  {
+   "text": "shuts the hatch,",
+   "f0": 2090,
+   "f1": 2121
+  },
+  {
+   "text": "and the air",
+   "f0": 2121,
+   "f1": 2133
+  },
+  {
+   "text": "rushes back",
+   "f0": 2133,
+   "f1": 2170
+  },
+  {
+   "text": "And this really",
+   "f0": 2170,
+   "f1": 2186
+  },
+  {
+   "text": "happened to",
+   "f0": 2186,
+   "f1": 2206
+  },
+  {
+   "text": "a NASA volunteer",
+   "f0": 2206,
+   "f1": 2227
+  },
+  {
+   "text": "in the sixties,",
+   "f0": 2227,
+   "f1": 2262
+  },
+  {
+   "text": "when his test",
+   "f0": 2262,
+   "f1": 2272
+  },
+  {
+   "text": "suit lost",
+   "f0": 2272,
+   "f1": 2289
+  },
+  {
+   "text": "its air",
+   "f0": 2289,
+   "f1": 2313
+  },
+  {
+   "text": "He woke up",
+   "f0": 2313,
+   "f1": 2328
+  },
+  {
+   "text": "as soon",
+   "f0": 2328,
+   "f1": 2344
+  },
+  {
+   "text": "as the air",
+   "f0": 2344,
+   "f1": 2357
+  },
+  {
+   "text": "came back,",
+   "f0": 2357,
+   "f1": 2380
   },
   {
    "text": "and the last",
-   "f0": 1832,
-   "f1": 1842
+   "f0": 2380,
+   "f1": 2394
   },
   {
    "text": "thing he remembered",
-   "f0": 1842,
-   "f1": 1862
+   "f0": 2394,
+   "f1": 2412
   },
   {
    "text": "was his spit",
-   "f0": 1862,
-   "f1": 1895
+   "f0": 2412,
+   "f1": 2445
   },
   {
    "text": "starting to bubble",
-   "f0": 1895,
-   "f1": 1923
+   "f0": 2445,
+   "f1": 2472
   }
  ]
 }

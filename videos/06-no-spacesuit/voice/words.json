@@ -3,21 +3,21 @@
 {
 "w": "What",
 "start": 0.0,
-"end": 0.22
+"end": 0.18
 },
 {
 "w": "if",
-"start": 0.22,
-"end": 0.34
+"start": 0.18,
+"end": 0.32
 },
 {
 "w": "you",
-"start": 0.34,
-"end": 0.5
+"start": 0.32,
+"end": 0.48
 },
 {
 "w": "were",
-"start": 0.5,
+"start": 0.48,
 "end": 0.62
 },
 {
@@ -28,131 +28,131 @@
 {
 "w": "space",
 "start": 0.74,
-"end": 1.06
+"end": 1.1
 },
 {
 "w": "without",
-"start": 1.06,
-"end": 1.54
+"start": 1.1,
+"end": 1.6
 },
 {
 "w": "a",
-"start": 1.54,
-"end": 1.8
+"start": 1.6,
+"end": 1.84
 },
 {
 "w": "spacesuit...",
-"start": 1.8,
-"end": 2.38
+"start": 1.84,
+"end": 2.46
 },
 {
 "w": "for",
-"start": 2.38,
-"end": 2.84
+"start": 2.46,
+"end": 2.94
 },
 {
 "w": "ninety",
-"start": 2.84,
-"end": 3.22
+"start": 2.94,
+"end": 3.32
 },
 {
 "w": "seconds?",
-"start": 3.22,
-"end": 3.78
+"start": 3.32,
+"end": 3.86
 },
 {
 "w": "No",
-"start": 4.32,
-"end": 4.44
+"start": 4.38,
+"end": 4.48
 },
 {
 "w": "helmet,",
-"start": 4.44,
-"end": 4.66
+"start": 4.48,
+"end": 4.68
 },
 {
 "w": "no",
 "start": 5.12,
-"end": 5.3
+"end": 5.38
 },
 {
 "w": "air,",
-"start": 5.3,
-"end": 5.66
+"start": 5.38,
+"end": 5.72
 },
 {
 "w": "and",
-"start": 5.98,
-"end": 6.08
+"start": 6.06,
+"end": 6.2
 },
 {
 "w": "about",
-"start": 6.08,
-"end": 6.24
+"start": 6.2,
+"end": 6.34
 },
 {
 "w": "fifteen",
-"start": 6.24,
-"end": 6.78
+"start": 6.34,
+"end": 6.88
 },
 {
 "w": "seconds",
-"start": 6.78,
-"end": 7.28
+"start": 6.88,
+"end": 7.34
 },
 {
 "w": "before",
-"start": 7.28,
-"end": 7.64
+"start": 7.34,
+"end": 7.68
 },
 {
 "w": "you",
-"start": 7.64,
-"end": 7.82
+"start": 7.68,
+"end": 7.88
 },
 {
 "w": "pass",
-"start": 7.82,
-"end": 7.98
+"start": 7.88,
+"end": 8.04
 },
 {
 "w": "out.",
-"start": 7.98,
-"end": 8.32
+"start": 8.04,
+"end": 8.4
 },
 {
 "w": "Don't",
-"start": 8.7,
-"end": 8.92
+"start": 8.72,
+"end": 8.94
 },
 {
 "w": "hold",
-"start": 8.92,
+"start": 8.94,
 "end": 9.08
 },
 {
 "w": "your",
 "start": 9.08,
-"end": 9.24
+"end": 9.22
 },
 {
 "w": "breath,",
-"start": 9.24,
+"start": 9.22,
 "end": 9.48
 },
 {
 "w": "because",
 "start": 9.76,
-"end": 10.0
+"end": 9.98
 },
 {
 "w": "the",
-"start": 10.0,
-"end": 10.16
+"start": 9.98,
+"end": 10.14
 },
 {
 "w": "air",
-"start": 10.16,
+"start": 10.14,
 "end": 10.38
 },
 {
@@ -163,927 +163,1197 @@
 {
 "w": "your",
 "start": 10.52,
-"end": 10.64
+"end": 10.62
 },
 {
 "w": "lungs",
-"start": 10.64,
-"end": 10.86
+"start": 10.62,
+"end": 10.84
 },
 {
 "w": "would",
-"start": 10.86,
-"end": 11.14
+"start": 10.84,
+"end": 11.16
 },
 {
 "w": "expand",
-"start": 11.14,
-"end": 11.52
+"start": 11.16,
+"end": 11.5
 },
 {
 "w": "and",
-"start": 11.52,
+"start": 11.5,
 "end": 11.96
 },
 {
 "w": "tear",
 "start": 11.96,
-"end": 12.24
+"end": 12.22
 },
 {
-"w": "them,",
-"start": 12.24,
-"end": 12.46
+"w": "them.",
+"start": 12.22,
+"end": 12.44
 },
 {
-"w": "so",
-"start": 12.72,
+"w": "So",
+"start": 12.78,
 "end": 12.94
 },
 {
 "w": "you",
 "start": 12.94,
-"end": 13.18
+"end": 13.32
 },
 {
 "w": "breathe",
-"start": 13.18,
-"end": 13.34
+"start": 13.32,
+"end": 13.56
 },
 {
 "w": "out",
-"start": 13.34,
-"end": 13.66
+"start": 13.56,
+"end": 13.9
 },
 {
 "w": "everything.",
-"start": 13.66,
-"end": 14.04
-},
-{
-"w": "You",
-"start": 14.54,
-"end": 14.64
-},
-{
-"w": "don't",
-"start": 14.64,
-"end": 14.8
-},
-{
-"w": "explode",
-"start": 14.8,
-"end": 15.22
-},
-{
-"w": "like",
-"start": 15.22,
-"end": 15.62
-},
-{
-"w": "in",
-"start": 15.62,
-"end": 15.76
-},
-{
-"w": "the",
-"start": 15.76,
-"end": 15.84
-},
-{
-"w": "movies,",
-"start": 15.84,
-"end": 16.14
-},
-{
-"w": "but",
-"start": 16.48,
-"end": 16.66
-},
-{
-"w": "your",
-"start": 16.66,
-"end": 16.78
-},
-{
-"w": "skin",
-"start": 16.78,
-"end": 17.12
-},
-{
-"w": "starts",
-"start": 17.12,
-"end": 17.48
-},
-{
-"w": "to",
-"start": 17.48,
-"end": 17.68
-},
-{
-"w": "puff",
-"start": 17.68,
-"end": 17.9
-},
-{
-"w": "up",
-"start": 17.9,
-"end": 18.18
-},
-{
-"w": "like",
-"start": 18.18,
-"end": 18.38
-},
-{
-"w": "a",
-"start": 18.38,
-"end": 18.5
-},
-{
-"w": "balloon.",
-"start": 18.5,
-"end": 18.66
-},
-{
-"w": "Then",
-"start": 19.26,
-"end": 19.44
-},
-{
-"w": "your",
-"start": 19.44,
-"end": 19.7
-},
-{
-"w": "spit",
-"start": 19.7,
-"end": 20.04
-},
-{
-"w": "starts",
-"start": 20.04,
-"end": 20.46
-},
-{
-"w": "bubbling,",
-"start": 20.46,
-"end": 20.92
-},
-{
-"w": "like",
-"start": 21.12,
-"end": 21.3
-},
-{
-"w": "it's",
-"start": 21.3,
-"end": 21.46
-},
-{
-"w": "boiling,",
-"start": 21.46,
-"end": 21.74
-},
-{
-"w": "because",
-"start": 22.1,
-"end": 22.4
-},
-{
-"w": "with",
-"start": 22.4,
-"end": 22.6
-},
-{
-"w": "no",
-"start": 22.6,
-"end": 22.8
-},
-{
-"w": "air",
-"start": 22.8,
-"end": 23.06
-},
-{
-"w": "pressing",
-"start": 23.06,
-"end": 23.34
-},
-{
-"w": "on",
-"start": 23.34,
-"end": 23.62
-},
-{
-"w": "it,",
-"start": 23.62,
-"end": 23.74
-},
-{
-"w": "water",
-"start": 23.94,
-"end": 24.22
-},
-{
-"w": "boils",
-"start": 24.22,
-"end": 24.5
-},
-{
-"w": "even",
-"start": 24.5,
-"end": 24.98
-},
-{
-"w": "at",
-"start": 24.98,
-"end": 25.22
-},
-{
-"w": "body",
-"start": 25.22,
-"end": 25.42
-},
-{
-"w": "temperature.",
-"start": 25.42,
-"end": 25.9
-},
-{
-"w": "And",
-"start": 26.34,
-"end": 26.42
-},
-{
-"w": "you",
-"start": 26.42,
-"end": 26.52
-},
-{
-"w": "don't",
-"start": 26.52,
-"end": 26.72
-},
-{
-"w": "freeze,",
-"start": 26.72,
-"end": 26.94
-},
-{
-"w": "because",
-"start": 26.94,
-"end": 27.56
-},
-{
-"w": "empty",
-"start": 27.56,
-"end": 27.82
-},
-{
-"w": "space",
-"start": 27.82,
-"end": 28.24
-},
-{
-"w": "can't",
-"start": 28.24,
-"end": 28.76
-},
-{
-"w": "pull",
-"start": 28.76,
-"end": 28.9
-},
-{
-"w": "the",
-"start": 28.9,
-"end": 29.04
-},
-{
-"w": "heat",
-"start": 29.04,
-"end": 29.26
-},
-{
-"w": "out",
-"start": 29.26,
-"end": 29.44
-},
-{
-"w": "of",
-"start": 29.44,
-"end": 29.56
-},
-{
-"w": "you.",
-"start": 29.56,
-"end": 29.7
-},
-{
-"w": "It",
-"start": 29.7,
-"end": 30.02
-},
-{
-"w": "works",
-"start": 30.02,
-"end": 30.2
-},
-{
-"w": "like",
-"start": 30.2,
-"end": 30.4
-},
-{
-"w": "a",
-"start": 30.4,
-"end": 30.5
-},
-{
-"w": "thermos.",
-"start": 30.5,
-"end": 30.84
-},
-{
-"w": "You",
-"start": 31.28,
-"end": 31.34
-},
-{
-"w": "wave",
-"start": 31.34,
-"end": 31.58
-},
-{
-"w": "at",
-"start": 31.58,
-"end": 31.74
-},
-{
-"w": "the",
-"start": 31.74,
-"end": 31.84
-},
-{
-"w": "window",
-"start": 31.84,
-"end": 32.04
-},
-{
-"w": "and",
-"start": 32.04,
-"end": 32.36
-},
-{
-"w": "shout",
-"start": 32.36,
-"end": 32.6
-},
-{
-"w": "for",
-"start": 32.6,
-"end": 32.86
-},
-{
-"w": "help,",
-"start": 32.86,
-"end": 33.08
-},
-{
-"w": "but",
-"start": 33.46,
-"end": 33.54
-},
-{
-"w": "nobody",
-"start": 33.54,
-"end": 33.74
-},
-{
-"w": "hears",
-"start": 33.74,
-"end": 34.12
-},
-{
-"w": "a",
-"start": 34.12,
-"end": 34.26
-},
-{
-"w": "thing,",
-"start": 34.26,
-"end": 34.52
-},
-{
-"w": "because",
-"start": 34.78,
-"end": 35.04
-},
-{
-"w": "sound",
-"start": 35.04,
-"end": 35.36
-},
-{
-"w": "can't",
-"start": 35.36,
-"end": 35.8
-},
-{
-"w": "travel",
-"start": 35.8,
-"end": 36.14
-},
-{
-"w": "without",
-"start": 36.14,
-"end": 36.34
-},
-{
-"w": "air.",
-"start": 36.34,
-"end": 36.72
-},
-{
-"w": "After",
-"start": 37.02,
-"end": 37.24
-},
-{
-"w": "about",
-"start": 37.24,
-"end": 37.46
-},
-{
-"w": "ten",
-"start": 37.46,
-"end": 37.78
-},
-{
-"w": "seconds,",
-"start": 37.78,
-"end": 38.14
-},
-{
-"w": "your",
-"start": 38.48,
-"end": 38.62
-},
-{
-"w": "brain",
-"start": 38.62,
-"end": 38.98
-},
-{
-"w": "runs",
-"start": 38.98,
-"end": 39.3
-},
-{
-"w": "out",
-"start": 39.3,
-"end": 39.56
-},
-{
-"w": "of",
-"start": 39.56,
-"end": 39.64
-},
-{
-"w": "oxygen.",
-"start": 39.64,
-"end": 40.0
-},
-{
-"w": "Everything",
-"start": 40.34,
-"end": 40.66
-},
-{
-"w": "goes",
-"start": 40.66,
-"end": 41.04
-},
-{
-"w": "grey...",
-"start": 41.04,
-"end": 41.44
-},
-{
-"w": "and",
-"start": 41.44,
-"end": 41.96
-},
-{
-"w": "then",
-"start": 41.96,
-"end": 42.14
-},
-{
-"w": "dark.",
-"start": 42.14,
-"end": 42.72
-},
-{
-"w": "But",
-"start": 43.2,
-"end": 43.26
-},
-{
-"w": "your",
-"start": 43.26,
-"end": 43.38
-},
-{
-"w": "heart",
-"start": 43.38,
-"end": 43.66
-},
-{
-"w": "keeps",
-"start": 43.66,
-"end": 43.94
-},
-{
-"w": "beating,",
-"start": 43.94,
-"end": 44.28
-},
-{
-"w": "and",
-"start": 44.68,
-"end": 44.74
-},
-{
-"w": "if",
-"start": 44.74,
-"end": 44.82
-},
-{
-"w": "someone",
-"start": 44.82,
-"end": 45.04
-},
-{
-"w": "pulls",
-"start": 45.04,
-"end": 45.34
-},
-{
-"w": "you",
-"start": 45.34,
-"end": 45.56
-},
-{
-"w": "in",
-"start": 45.56,
-"end": 45.74
-},
-{
-"w": "before",
-"start": 45.74,
-"end": 45.9
-},
-{
-"w": "those",
-"start": 45.9,
-"end": 46.32
-},
-{
-"w": "ninety",
-"start": 46.32,
-"end": 46.58
-},
-{
-"w": "seconds",
-"start": 46.58,
-"end": 46.94
-},
-{
-"w": "are",
-"start": 46.94,
-"end": 47.12
-},
-{
-"w": "up,",
-"start": 47.12,
-"end": 47.26
-},
-{
-"w": "you'll",
-"start": 47.56,
-"end": 47.7
-},
-{
-"w": "most",
-"start": 47.7,
-"end": 47.9
-},
-{
-"w": "likely",
-"start": 47.9,
-"end": 48.1
-},
-{
-"w": "wake",
-"start": 48.1,
-"end": 48.36
-},
-{
-"w": "up.",
-"start": 48.36,
-"end": 48.62
+"start": 13.9,
+"end": 14.38
 },
 {
 "w": "Your",
-"start": 48.9,
-"end": 49.02
+"start": 14.98,
+"end": 15.04
 },
 {
-"w": "friend",
-"start": 49.02,
-"end": 49.26
+"w": "ears",
+"start": 15.04,
+"end": 15.28
 },
 {
-"w": "pulls",
-"start": 49.26,
-"end": 49.52
-},
-{
-"w": "you",
-"start": 49.52,
-"end": 49.76
-},
-{
-"w": "back",
-"start": 49.76,
-"end": 49.98
-},
-{
-"w": "by",
-"start": 49.98,
-"end": 50.16
-},
-{
-"w": "your",
-"start": 50.16,
-"end": 50.28
-},
-{
-"w": "safety",
-"start": 50.28,
-"end": 50.48
-},
-{
-"w": "cord,",
-"start": 50.48,
-"end": 50.88
-},
-{
-"w": "shuts",
-"start": 51.12,
-"end": 51.34
-},
-{
-"w": "the",
-"start": 51.34,
-"end": 51.6
-},
-{
-"w": "hatch,",
-"start": 51.6,
-"end": 51.76
+"w": "pop,",
+"start": 15.28,
+"end": 15.56
 },
 {
 "w": "and",
-"start": 52.2,
-"end": 52.24
+"start": 15.88,
+"end": 16.06
 },
 {
 "w": "the",
-"start": 52.24,
-"end": 52.34
+"start": 16.06,
+"end": 16.16
 },
 {
-"w": "air",
-"start": 52.34,
-"end": 52.62
-},
-{
-"w": "rushes",
-"start": 52.62,
-"end": 52.96
-},
-{
-"w": "back",
-"start": 52.96,
-"end": 53.32
-},
-{
-"w": "in.",
-"start": 53.32,
-"end": 53.56
-},
-{
-"w": "And",
-"start": 53.82,
-"end": 53.92
-},
-{
-"w": "this",
-"start": 53.92,
-"end": 54.06
-},
-{
-"w": "really",
-"start": 54.06,
-"end": 54.4
-},
-{
-"w": "happened",
-"start": 54.4,
-"end": 54.9
-},
-{
-"w": "to",
-"start": 54.9,
-"end": 55.12
-},
-{
-"w": "a",
-"start": 55.12,
-"end": 55.22
-},
-{
-"w": "NASA",
-"start": 55.22,
-"end": 55.46
-},
-{
-"w": "volunteer",
-"start": 55.46,
-"end": 55.78
+"w": "gas",
+"start": 16.16,
+"end": 16.4
 },
 {
 "w": "in",
-"start": 55.78,
-"end": 56.2
+"start": 16.4,
+"end": 16.58
 },
 {
-"w": "the",
-"start": 56.2,
-"end": 56.28
+"w": "your",
+"start": 16.58,
+"end": 16.7
 },
 {
-"w": "sixties,",
-"start": 56.28,
-"end": 56.84
+"w": "belly",
+"start": 16.7,
+"end": 16.98
 },
 {
-"w": "when",
-"start": 56.94,
-"end": 57.1
-},
-{
-"w": "his",
-"start": 57.1,
-"end": 57.2
-},
-{
-"w": "test",
-"start": 57.2,
-"end": 57.36
-},
-{
-"w": "suit",
-"start": 57.36,
-"end": 57.7
-},
-{
-"w": "lost",
-"start": 57.7,
-"end": 57.88
+"w": "forces",
+"start": 16.98,
+"end": 17.42
 },
 {
 "w": "its",
-"start": 57.88,
-"end": 58.14
+"start": 17.42,
+"end": 17.74
 },
 {
-"w": "air.",
-"start": 58.14,
-"end": 58.38
+"w": "way",
+"start": 17.74,
+"end": 17.94
 },
 {
-"w": "He",
-"start": 58.38,
-"end": 58.78
+"w": "out...",
+"start": 17.94,
+"end": 18.24
 },
 {
-"w": "woke",
-"start": 58.78,
-"end": 58.98
+"w": "both",
+"start": 18.54,
+"end": 18.74
+},
+{
+"w": "ways.",
+"start": 18.74,
+"end": 19.06
+},
+{
+"w": "Then",
+"start": 19.58,
+"end": 19.76
+},
+{
+"w": "your",
+"start": 19.76,
+"end": 20.06
+},
+{
+"w": "lungs",
+"start": 20.06,
+"end": 20.32
+},
+{
+"w": "start",
+"start": 20.32,
+"end": 20.64
+},
+{
+"w": "working",
+"start": 20.64,
+"end": 20.94
+},
+{
+"w": "backwards:",
+"start": 20.94,
+"end": 21.32
+},
+{
+"w": "instead",
+"start": 21.98,
+"end": 22.18
+},
+{
+"w": "of",
+"start": 22.18,
+"end": 22.32
+},
+{
+"w": "taking",
+"start": 22.32,
+"end": 22.6
+},
+{
+"w": "oxygen",
+"start": 22.6,
+"end": 22.98
+},
+{
+"w": "in,",
+"start": 22.98,
+"end": 23.4
+},
+{
+"w": "they",
+"start": 23.82,
+"end": 23.92
+},
+{
+"w": "pull",
+"start": 23.92,
+"end": 24.16
+},
+{
+"w": "it",
+"start": 24.16,
+"end": 24.34
+},
+{
+"w": "out",
+"start": 24.34,
+"end": 24.58
+},
+{
+"w": "of",
+"start": 24.58,
+"end": 24.72
+},
+{
+"w": "your",
+"start": 24.72,
+"end": 24.84
+},
+{
+"w": "blood.",
+"start": 24.84,
+"end": 25.06
+},
+{
+"w": "You",
+"start": 25.36,
+"end": 25.52
+},
+{
+"w": "don't",
+"start": 25.52,
+"end": 25.68
+},
+{
+"w": "explode",
+"start": 25.68,
+"end": 26.04
+},
+{
+"w": "like",
+"start": 26.04,
+"end": 26.42
+},
+{
+"w": "in",
+"start": 26.42,
+"end": 26.56
+},
+{
+"w": "the",
+"start": 26.56,
+"end": 26.66
+},
+{
+"w": "movies,",
+"start": 26.66,
+"end": 26.94
+},
+{
+"w": "but",
+"start": 27.02,
+"end": 27.48
+},
+{
+"w": "your",
+"start": 27.48,
+"end": 27.68
+},
+{
+"w": "skin",
+"start": 27.68,
+"end": 28.1
+},
+{
+"w": "puffs",
+"start": 28.1,
+"end": 28.5
 },
 {
 "w": "up",
-"start": 58.98,
-"end": 59.22
+"start": 28.5,
+"end": 28.72
 },
 {
-"w": "as",
-"start": 59.22,
-"end": 59.4
+"w": "like",
+"start": 28.72,
+"end": 28.92
 },
 {
-"w": "soon",
-"start": 59.4,
-"end": 59.7
+"w": "a",
+"start": 28.92,
+"end": 29.02
 },
 {
-"w": "as",
-"start": 59.7,
-"end": 59.86
+"w": "balloon.",
+"start": 29.02,
+"end": 29.24
 },
 {
-"w": "the",
-"start": 59.86,
-"end": 59.98
+"w": "It's",
+"start": 29.24,
+"end": 29.88
 },
 {
-"w": "air",
-"start": 59.98,
-"end": 60.14
+"w": "strong",
+"start": 29.88,
+"end": 30.1
 },
 {
-"w": "came",
-"start": 60.14,
-"end": 60.36
-},
-{
-"w": "back,",
-"start": 60.36,
-"end": 60.68
-},
-{
-"w": "and",
-"start": 61.1,
-"end": 61.12
-},
-{
-"w": "the",
-"start": 61.12,
-"end": 61.22
-},
-{
-"w": "last",
-"start": 61.22,
-"end": 61.44
-},
-{
-"w": "thing",
-"start": 61.44,
-"end": 61.68
-},
-{
-"w": "he",
-"start": 61.68,
-"end": 61.8
-},
-{
-"w": "remembered...",
-"start": 61.8,
-"end": 62.1
-},
-{
-"w": "was",
-"start": 62.1,
-"end": 62.68
-},
-{
-"w": "his",
-"start": 62.68,
-"end": 62.86
-},
-{
-"w": "spit",
-"start": 62.86,
-"end": 63.2
-},
-{
-"w": "starting",
-"start": 63.2,
-"end": 63.64
+"w": "enough",
+"start": 30.1,
+"end": 30.3
 },
 {
 "w": "to",
-"start": 63.64,
-"end": 63.82
+"start": 30.3,
+"end": 30.52
+},
+{
+"w": "hold",
+"start": 30.52,
+"end": 30.72
+},
+{
+"w": "you",
+"start": 30.72,
+"end": 30.86
+},
+{
+"w": "together.",
+"start": 30.86,
+"end": 31.14
+},
+{
+"w": "Your",
+"start": 31.62,
+"end": 31.68
+},
+{
+"w": "spit",
+"start": 31.68,
+"end": 32.0
+},
+{
+"w": "starts",
+"start": 32.0,
+"end": 32.4
+},
+{
+"w": "bubbling,",
+"start": 32.4,
+"end": 32.94
+},
+{
+"w": "like",
+"start": 33.2,
+"end": 33.3
+},
+{
+"w": "it's",
+"start": 33.3,
+"end": 33.46
+},
+{
+"w": "boiling,",
+"start": 33.46,
+"end": 33.72
+},
+{
+"w": "and",
+"start": 34.1,
+"end": 34.24
+},
+{
+"w": "so",
+"start": 34.24,
+"end": 34.46
+},
+{
+"w": "do",
+"start": 34.46,
+"end": 34.62
+},
+{
+"w": "the",
+"start": 34.62,
+"end": 34.74
+},
+{
+"w": "tears",
+"start": 34.74,
+"end": 35.04
+},
+{
+"w": "on",
+"start": 35.04,
+"end": 35.28
+},
+{
+"w": "your",
+"start": 35.28,
+"end": 35.38
+},
+{
+"w": "eyes,",
+"start": 35.38,
+"end": 35.7
+},
+{
+"w": "because",
+"start": 36.06,
+"end": 36.3
+},
+{
+"w": "with",
+"start": 36.3,
+"end": 36.5
+},
+{
+"w": "no",
+"start": 36.5,
+"end": 36.7
+},
+{
+"w": "air",
+"start": 36.7,
+"end": 36.96
+},
+{
+"w": "pressing",
+"start": 36.96,
+"end": 37.26
+},
+{
+"w": "on",
+"start": 37.26,
+"end": 37.54
+},
+{
+"w": "them,",
+"start": 37.54,
+"end": 37.7
+},
+{
+"w": "water",
+"start": 37.88,
+"end": 38.2
+},
+{
+"w": "boils",
+"start": 38.2,
+"end": 38.48
+},
+{
+"w": "even",
+"start": 38.48,
+"end": 39.02
+},
+{
+"w": "at",
+"start": 39.02,
+"end": 39.22
+},
+{
+"w": "body",
+"start": 39.22,
+"end": 39.4
+},
+{
+"w": "temperature.",
+"start": 39.4,
+"end": 39.88
+},
+{
+"w": "But",
+"start": 40.24,
+"end": 40.4
+},
+{
+"w": "your",
+"start": 40.4,
+"end": 40.58
+},
+{
+"w": "blood",
+"start": 40.58,
+"end": 40.9
+},
+{
+"w": "doesn't",
+"start": 40.9,
+"end": 41.28
+},
+{
+"w": "boil,",
+"start": 41.28,
+"end": 41.44
+},
+{
+"w": "because",
+"start": 41.74,
+"end": 41.98
+},
+{
+"w": "your",
+"start": 41.98,
+"end": 42.12
+},
+{
+"w": "heart",
+"start": 42.12,
+"end": 42.42
+},
+{
+"w": "keeps",
+"start": 42.42,
+"end": 42.64
+},
+{
+"w": "it",
+"start": 42.64,
+"end": 42.84
+},
+{
+"w": "squeezed.",
+"start": 42.84,
+"end": 43.04
+},
+{
+"w": "You",
+"start": 43.66,
+"end": 43.76
+},
+{
+"w": "don't",
+"start": 43.76,
+"end": 43.94
+},
+{
+"w": "freeze,",
+"start": 43.94,
+"end": 44.16
+},
+{
+"w": "because",
+"start": 44.16,
+"end": 44.68
+},
+{
+"w": "space",
+"start": 44.68,
+"end": 45.04
+},
+{
+"w": "works",
+"start": 45.04,
+"end": 45.38
+},
+{
+"w": "like",
+"start": 45.38,
+"end": 45.68
+},
+{
+"w": "a",
+"start": 45.68,
+"end": 45.76
+},
+{
+"w": "thermos.",
+"start": 45.76,
+"end": 46.18
+},
+{
+"w": "But",
+"start": 46.48,
+"end": 46.72
+},
+{
+"w": "in",
+"start": 46.72,
+"end": 46.92
+},
+{
+"w": "the",
+"start": 46.92,
+"end": 47.02
+},
+{
+"w": "sun,",
+"start": 47.02,
+"end": 47.3
+},
+{
+"w": "with",
+"start": 47.3,
+"end": 47.68
+},
+{
+"w": "no",
+"start": 47.68,
+"end": 47.88
+},
+{
+"w": "air",
+"start": 47.88,
+"end": 48.12
+},
+{
+"w": "to",
+"start": 48.12,
+"end": 48.24
+},
+{
+"w": "block",
+"start": 48.24,
+"end": 48.42
+},
+{
+"w": "it,",
+"start": 48.42,
+"end": 48.62
+},
+{
+"w": "you'd",
+"start": 48.8,
+"end": 49.06
+},
+{
+"w": "get",
+"start": 49.06,
+"end": 49.18
+},
+{
+"w": "a",
+"start": 49.18,
+"end": 49.3
+},
+{
+"w": "nasty",
+"start": 49.3,
+"end": 49.6
+},
+{
+"w": "sunburn.",
+"start": 49.6,
+"end": 50.24
+},
+{
+"w": "You",
+"start": 50.52,
+"end": 50.64
+},
+{
+"w": "shout",
+"start": 50.64,
+"end": 50.88
+},
+{
+"w": "for",
+"start": 50.88,
+"end": 51.18
+},
+{
+"w": "help,",
+"start": 51.18,
+"end": 51.4
+},
+{
+"w": "but",
+"start": 51.62,
+"end": 51.84
+},
+{
+"w": "nobody",
+"start": 51.84,
+"end": 52.1
+},
+{
+"w": "hears",
+"start": 52.1,
+"end": 52.54
+},
+{
+"w": "a",
+"start": 52.54,
+"end": 52.74
+},
+{
+"w": "thing.",
+"start": 52.74,
+"end": 53.02
+},
+{
+"w": "Sound",
+"start": 53.34,
+"end": 53.6
+},
+{
+"w": "can't",
+"start": 53.6,
+"end": 54.0
+},
+{
+"w": "travel",
+"start": 54.0,
+"end": 54.34
+},
+{
+"w": "without",
+"start": 54.34,
+"end": 54.52
+},
+{
+"w": "air.",
+"start": 54.52,
+"end": 54.92
+},
+{
+"w": "After",
+"start": 54.92,
+"end": 55.36
+},
+{
+"w": "about",
+"start": 55.36,
+"end": 55.62
+},
+{
+"w": "ten",
+"start": 55.62,
+"end": 55.98
+},
+{
+"w": "seconds,",
+"start": 55.98,
+"end": 56.36
+},
+{
+"w": "your",
+"start": 56.84,
+"end": 56.88
+},
+{
+"w": "brain",
+"start": 56.88,
+"end": 57.22
+},
+{
+"w": "runs",
+"start": 57.22,
+"end": 57.58
+},
+{
+"w": "out",
+"start": 57.58,
+"end": 57.82
+},
+{
+"w": "of",
+"start": 57.82,
+"end": 57.88
+},
+{
+"w": "oxygen.",
+"start": 57.88,
+"end": 58.26
+},
+{
+"w": "Everything",
+"start": 58.66,
+"end": 58.9
+},
+{
+"w": "goes",
+"start": 58.9,
+"end": 59.28
+},
+{
+"w": "grey...",
+"start": 59.28,
+"end": 59.74
+},
+{
+"w": "and",
+"start": 60.12,
+"end": 60.22
+},
+{
+"w": "then",
+"start": 60.22,
+"end": 60.4
+},
+{
+"w": "dark.",
+"start": 60.4,
+"end": 60.9
+},
+{
+"w": "But",
+"start": 61.44,
+"end": 61.54
+},
+{
+"w": "your",
+"start": 61.54,
+"end": 61.76
+},
+{
+"w": "heart",
+"start": 61.76,
+"end": 62.06
+},
+{
+"w": "keeps",
+"start": 62.06,
+"end": 62.32
+},
+{
+"w": "beating,",
+"start": 62.32,
+"end": 62.64
+},
+{
+"w": "and",
+"start": 63.04,
+"end": 63.1
+},
+{
+"w": "if",
+"start": 63.1,
+"end": 63.18
+},
+{
+"w": "someone",
+"start": 63.18,
+"end": 63.34
+},
+{
+"w": "pulls",
+"start": 63.34,
+"end": 63.68
+},
+{
+"w": "you",
+"start": 63.68,
+"end": 63.94
+},
+{
+"w": "in",
+"start": 63.94,
+"end": 64.1
+},
+{
+"w": "before",
+"start": 64.1,
+"end": 64.3
+},
+{
+"w": "those",
+"start": 64.3,
+"end": 64.66
+},
+{
+"w": "ninety",
+"start": 64.66,
+"end": 64.94
+},
+{
+"w": "seconds",
+"start": 64.94,
+"end": 65.3
+},
+{
+"w": "are",
+"start": 65.3,
+"end": 65.5
+},
+{
+"w": "up,",
+"start": 65.5,
+"end": 65.64
+},
+{
+"w": "you'll",
+"start": 65.94,
+"end": 66.08
+},
+{
+"w": "most",
+"start": 66.08,
+"end": 66.26
+},
+{
+"w": "likely",
+"start": 66.26,
+"end": 66.5
+},
+{
+"w": "wake",
+"start": 66.5,
+"end": 66.8
+},
+{
+"w": "up.",
+"start": 66.8,
+"end": 67.08
+},
+{
+"w": "Your",
+"start": 67.42,
+"end": 67.5
+},
+{
+"w": "friend",
+"start": 67.5,
+"end": 67.8
+},
+{
+"w": "reels",
+"start": 67.8,
+"end": 68.2
+},
+{
+"w": "you",
+"start": 68.2,
+"end": 68.38
+},
+{
+"w": "in",
+"start": 68.38,
+"end": 68.54
+},
+{
+"w": "by",
+"start": 68.54,
+"end": 68.68
+},
+{
+"w": "your",
+"start": 68.68,
+"end": 68.82
+},
+{
+"w": "safety",
+"start": 68.82,
+"end": 69.06
+},
+{
+"w": "cord,",
+"start": 69.06,
+"end": 69.44
+},
+{
+"w": "shuts",
+"start": 69.7,
+"end": 69.9
+},
+{
+"w": "the",
+"start": 69.9,
+"end": 70.14
+},
+{
+"w": "hatch,",
+"start": 70.14,
+"end": 70.32
+},
+{
+"w": "and",
+"start": 70.72,
+"end": 70.8
+},
+{
+"w": "the",
+"start": 70.8,
+"end": 70.9
+},
+{
+"w": "air",
+"start": 70.9,
+"end": 71.12
+},
+{
+"w": "rushes",
+"start": 71.12,
+"end": 71.54
+},
+{
+"w": "back.",
+"start": 71.54,
+"end": 71.94
+},
+{
+"w": "And",
+"start": 72.38,
+"end": 72.44
+},
+{
+"w": "this",
+"start": 72.44,
+"end": 72.58
+},
+{
+"w": "really",
+"start": 72.58,
+"end": 72.9
+},
+{
+"w": "happened",
+"start": 72.9,
+"end": 73.36
+},
+{
+"w": "to",
+"start": 73.36,
+"end": 73.58
+},
+{
+"w": "a",
+"start": 73.58,
+"end": 73.68
+},
+{
+"w": "NASA",
+"start": 73.68,
+"end": 73.9
+},
+{
+"w": "volunteer",
+"start": 73.9,
+"end": 74.26
+},
+{
+"w": "in",
+"start": 74.26,
+"end": 74.64
+},
+{
+"w": "the",
+"start": 74.64,
+"end": 74.74
+},
+{
+"w": "sixties,",
+"start": 74.74,
+"end": 75.26
+},
+{
+"w": "when",
+"start": 75.42,
+"end": 75.5
+},
+{
+"w": "his",
+"start": 75.5,
+"end": 75.6
+},
+{
+"w": "test",
+"start": 75.6,
+"end": 75.78
+},
+{
+"w": "suit",
+"start": 75.78,
+"end": 76.12
+},
+{
+"w": "lost",
+"start": 76.12,
+"end": 76.32
+},
+{
+"w": "its",
+"start": 76.32,
+"end": 76.56
+},
+{
+"w": "air.",
+"start": 76.56,
+"end": 76.78
+},
+{
+"w": "He",
+"start": 77.14,
+"end": 77.22
+},
+{
+"w": "woke",
+"start": 77.22,
+"end": 77.38
+},
+{
+"w": "up",
+"start": 77.38,
+"end": 77.64
+},
+{
+"w": "as",
+"start": 77.64,
+"end": 77.86
+},
+{
+"w": "soon",
+"start": 77.86,
+"end": 78.16
+},
+{
+"w": "as",
+"start": 78.16,
+"end": 78.32
+},
+{
+"w": "the",
+"start": 78.32,
+"end": 78.44
+},
+{
+"w": "air",
+"start": 78.44,
+"end": 78.6
+},
+{
+"w": "came",
+"start": 78.6,
+"end": 78.84
+},
+{
+"w": "back,",
+"start": 78.84,
+"end": 79.12
+},
+{
+"w": "and",
+"start": 79.36,
+"end": 79.56
+},
+{
+"w": "the",
+"start": 79.56,
+"end": 79.66
+},
+{
+"w": "last",
+"start": 79.66,
+"end": 79.84
+},
+{
+"w": "thing",
+"start": 79.84,
+"end": 80.06
+},
+{
+"w": "he",
+"start": 80.06,
+"end": 80.2
+},
+{
+"w": "remembered...",
+"start": 80.2,
+"end": 80.44
+},
+{
+"w": "was",
+"start": 80.44,
+"end": 81.02
+},
+{
+"w": "his",
+"start": 81.02,
+"end": 81.2
+},
+{
+"w": "spit",
+"start": 81.2,
+"end": 81.54
+},
+{
+"w": "starting",
+"start": 81.54,
+"end": 81.96
+},
+{
+"w": "to",
+"start": 81.96,
+"end": 82.2
 },
 {
 "w": "bubble.",
-"start": 63.82,
-"end": 64.06
+"start": 82.2,
+"end": 82.38
 }
 ]
 }

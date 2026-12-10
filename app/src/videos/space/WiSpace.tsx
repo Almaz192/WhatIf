@@ -66,7 +66,7 @@ export const WiSpaceCaptions: React.FC = () => {
 // quick roll + bump. Here a stopwatch of your time in space: 0:00 when the hatch opens, 0:05 at "hold your breath",
 // 0:10 at "after about ten seconds", 0:15 at "dark" (turns red), rolls to 0:45 at "ninety seconds" (you're out cold,
 // time keeps going), stops at 1:20 when the hatch shuts (turns green). Gone in the NASA 1960s part.
-const CLOCK: [number, number][] = [[W.hatchOpen, 0], [W.hold, 5], [W.after, 10], [W.dark, 15], [W.ninety2, 45], [W.shuts, 80]];
+const CLOCK: [number, number][] = [[W.hatchOpen, 0], [W.hold, 2], [W.lungs2, 4], [W.spit, 6], [W.freeze, 8], [W.after, 10], [W.dark, 15], [W.ninety2, 45], [W.shuts, 80]];
 const ROLL = 8;
 const ROLL_LONG = 22;                 // 0:15 -> 0:45 and 0:45 -> 1:20 tick through the seconds
 const rollLen = (i: number) => (CLOCK[i][1] - CLOCK[i - 1][1] > 10 ? ROLL_LONG : ROLL);
