@@ -112,7 +112,7 @@ const B2s = ({ f }: { f: number }) => {
 // ================================================================ B3: turn back -> it is ahead again
 const B3s = ({ f }: { f: number }) => {
   const t = f / 30;
-  const turn = gl5(B3 + 4, B3 + 24, f), swing = even(B3 + 12, B3 + 76, f), stop = ss(B3 + 60, B3 + 74, f), quit = ss(W.yesterday - 4, W.yesterday + 13, f);
+  const turn = gl5(B3 + 4, B3 + 24, f), swing = even(B3 + 8, B3 + 90, f), stop = ss(B3 + 60, B3 + 74, f), quit = ss(W.yesterday - 4, W.yesterday + 13, f);
   const go = ss(B3 + 16, B3 + 26, f) * (1 - stop);
   const side = lerp(1, -1, swing);
   const x = lerp(lerp(-0.42, -0.2, turn), 0.44, even(B3 + 6, B3 + 64, f));     // he swims, yet the point keeps in front of him
@@ -120,7 +120,7 @@ const B3s = ({ f }: { f: number }) => {
   const pose: PoseInput = ["float", { pose: swim((f - B3 - 18) / 30), w: go }, { pose: SLUMP, w: quit }];
   return (
     <>
-      <InsideSky dir={dirFrom(5.4 * side, 3.6 + 4.6 * Math.sin(Math.PI * swing))} size={1.7} order={0.85} twist={0.05 + 0.16 * Math.sin(Math.PI * swing)} t={t} />
+      <InsideSky dir={dirFrom(4.2 * side, 3.6 + 2.2 * Math.sin(Math.PI * swing))} size={1.7} order={0.85} twist={0.08 + 0.05 * Math.sin(Math.PI * swing)} t={t} />
       <HoleLights target={[x, 0, 0]} keyI={2.9} keyColor="#fff0e2" key_={[0.7 * side, 0.5, 0.65]} />
       <Body at={[x, -0.12 + 0.05 * go - 0.06 * quit, 0]} rot={[pitch, lerp(lerp(52, -54, turn), -32, quit), 4 * side]} t={t} pose={pose} jet={go}
         {...exprs(f, [[0, "scared"], [B3 + 8, "determined"], [B3 + 57, "alarm"], [W.yesterday - 4, "sad"]])} look={[0, lerp(lerp(0, 10, go), 3, quit)]} lamp={0.7} />

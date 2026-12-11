@@ -220,7 +220,7 @@ const A4Scene: React.FC<{ f: number }> = ({ f }) => {
   const reach: IK = { hand: toPerson(vec(b.P).add(vec([0.95, 0.42 + 0.02 * Math.sin(t * 3), -0.3])), b), pole: [0.9, 0.9, 0.2], rot: [-10, 0, 0] };
   const suit: HeroSuitProps = {
     pose: [{ pose: READY, t }, { pose: { hipL: [4, 0, 6], knL: 22, ftL: 34, hipR: [12, 0, -6], knR: 34, ftR: 34 }, mask: "legs", t }], t, jet: 1,
-    look: [-30, lerp(38, 30, back), 0], reachL: reach, reachR: { hand: [-0.3, 0.74, 0.12], pole: [-0.9, 0.9, -0.4], rot: [-20, 0, 0] }, ...exprSeq(f, [[0, "strain"], [A3_END + 10, "smile"], [W.still + 4, "worried"], [W.backward, "scream"]]),
+    look: [-30, lerp(38, 30, back), 0], reachL: reach, reachR: { hand: [-0.3, 0.74, 0.12], pole: [-0.9, 0.9, -0.4], rot: [-20, 0, 0] }, ...exprSeq(f, [[0, "strain"], [A3_END + 10, "tense"], [W.still + 4, "worried"], [W.backward, "scream"]]),
   };
   const z = lerp(lerp(-11.8, -11.0, hope), -33, back * back * 0.55 + back * 0.45);
   const s = solve(b, suit);
@@ -257,7 +257,7 @@ const A5Scene: React.FC<{ f: number; ctx: ShotCtx }> = ({ f }) => {
   const suit: HeroSuitProps = {
     ...idle, reachL: { hand: toPerson(h, b), pole: [0.8, 0.7, -0.2], rot: [-10, 0, 0] },
     look: [lerp(lerp(-4, 8, down), 4, up), lerp(lerp(10, -22, ss(W_YOUD - 2, W.fly, f)), 8, up), 0],
-    ...exprSeq(f, [[0, "wonder"], [W.escape + 6, "worried"], [W_YOUD - 2, "curious"], [GRAB + 10, "worried"]], [SEG.s3 + 16]),
+    ...exprSeq(f, [[0, "wonder"], [W.escape + 6, "worried"], [W_YOUD - 2, "wary"], [GRAB + 10, "worried"]], [SEG.s3 + 16]),
   };
   const s = solve(b, suit), aim = vec([-1, 0.1, 0.08]).normalize();
   const held = flashAt(s.pt("haL", [0, -0.1, 0.045]).addScaledVector(aim, 0.07), aim), m = mixM(belt, held, ss(GRAB - 1, GRAB + 12, f));

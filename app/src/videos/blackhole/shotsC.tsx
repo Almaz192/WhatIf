@@ -47,11 +47,11 @@ const WAKE = W.wake;
 // C1 / C2: he lies, sits and stands on the lawn FACING THE CAMERA (+z, never his back). C3: a hard cut, he is already turned to
 // the house and walks the last two metres to the window (rotationY 180 = facing -z), the camera at his side. C4 inside.
 const HERO_X = -0.55, HERO_Z = 3.9;                       // where he lies / sits / stands up (pelvis)
-const W3_X = -1.35, W3_Z = 2.3;                          // C3: where the walk is at frame C3 (pelvis), mid-step
+const W3_X = -1.03, W3_Z = 1.7;                          // C3: where the walk is at frame C3 (pelvis), mid-step
 const ARR = C3 + 30;                                     // reaches the wall (1995)
 const WIN_X = -0.46, STOP_Z = 0.62;                      // where he stands at the window (pelvis)
 const HERO_K = 1.1;                                      // at the window he is a little larger (closer to the glass in the picture)
-const WALK_V = 1.3;                                      // cycle speed factor
+const WALK_V = 0.95;                                      // cycle speed factor
 const GLASS: V3 = [-0.02, 1.2, -0.01];                   // the point of the glass his right glove touches (world)
 const SILL_Y = YARD.win.y[0] + 0.06;
 
@@ -78,7 +78,7 @@ const heroLook = (f: number): [number, number] => {
     const a = ss(C2 + 16, C2 + 26, f), b = ss(C2 + 28, C2 + 40, f), c = ss(C2 + 40, C2 + 50, f), d = ss(C2 + 50, C2 + 58, f);
     return [26 * a - 56 * b + 30 * c, 4 * a + 8 * b - 12 * d];
   }
-  return [-22 * ss(ARR - 14, ARR, f), -6 * ss(ARR - 14, ARR, f)];
+  return [-22 * ss(ARR - 14, ARR, f), f >= C4 ? 12 : -6 * ss(ARR - 14, ARR, f)];
 };
 const heroState = (f: number) => {
   const t = f / 30;
@@ -106,7 +106,7 @@ const heroState = (f: number) => {
 
 const Hero: React.FC<{ f: number }> = ({ f }) => {
   const h = heroState(f);
-  const e = exprSeq(f, [[SEG.s10, "asleep"], [WAKE, "gasp"], [C2 + 6, "worried"], [C3 + 14, "wonder"], [C4 + 16, "gasp"]]);
+  const e = exprSeq(f, [[SEG.s10, "limp"], [WAKE, "gasp"], [C2 + 6, "worried"], [C3 + 14, "wonder"], [C4 + 16, "gasp"]]);
   return <HeroSuit spec={HERO07} pose={h.pose} t={h.t} position={h.pos} rotationY={h.rot} scale={h.scale} look={heroLook(f)} reachL={h.reachL} reachR={h.reachR} {...e} />;
 };
 
@@ -189,8 +189,8 @@ const shotC2 = (): Shot => dayShot({
 const shotC3 = (): Shot => dayShot({
   id: "C3-step", from: C3, to: C4,
   cam: [
-    { f: C3, cut: true, pos: [3.3, 1.3, 0.55], look: [-0.5, 1.15, 1.85], fov: 40, push: 0.05 },
-    { f: C3 + 2, dur: 28, pos: [3.3, 1.3, 0.55], look: [-0.45, 1.15, 0.7], fov: 40, push: 0.05 },
+    { f: C3, cut: true, pos: [3.3, 1.3, 0.55], look: [-0.5, 1.15, 1.1], fov: 40, push: 0.05 },
+    { f: C3 + 1, dur: 42, pos: [3.3, 1.3, 0.55], look: [-0.48, 1.15, 0.78], fov: 40, push: 0.05 },
   ],
   dof: { blur: 2, focus: [-0.5, 1.2, 1.6] },
   scene: ({ f }) => (

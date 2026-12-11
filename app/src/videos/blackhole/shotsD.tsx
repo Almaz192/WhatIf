@@ -121,7 +121,7 @@ const shotD3: Shot = {
   scene: ({ f }) => {
     const t = f / 30, v = d3V(f), dir = skyAt(v, 610, 610), size = 6.0;
     const k = clamp01((f - D3 + 8) / (W.ring + 2 - D3 + 8)), full = ss(W.glowing - 10, W.ring + 5, f), glow = 0.25 * ss(W.bends, W.glowing, f) + 0.75 * full;
-    const ex = exprSeq(f, [[0, "worried"], [W.starlight, "curious"], [W.glowing - 1, "wonder"]]);
+    const ex = exprSeq(f, [[0, "worried"], [W.starlight, "wary"], [W.glowing - 1, "wonder"]]);
     return (
       <>
         <HoleSky dir={dir} size={size} ring={0.015 + 1.1 * full} stars={0.95} band={0.6} glow={0.6 + 0.6 * full} />
@@ -264,7 +264,7 @@ const shotD7: Shot = {
     const pose: PoseFn = (tt) => ({ ...upright(0.5)(tt), spine: [3 + 17 * look, 0, 0], neck: [-9 * look, 0, 0], hipL: [lerp(-14, -44, sit), 0, 8], knL: lerp(22, 58, sit), ftL: 16, hipR: [lerp(-10, -40, sit), 0, -8], knR: lerp(26, 62, sit), ftR: 18 });
     const patPose: PoseFn = (tt) => ({ ...(pose(tt)), ikL: hand(1), ikR: hand(-1) });
     const leg = (s: number): NoodlePath => through([1, 2, 3, 4].map((i) => { const u = i / 4; return [s * (0.1 + 0.06 * S(Math.PI * u)) + 0.16 * rc * S(u * 8), 0.81 - (0.74 + Math.max(-0.18, rc)) * u, 0.05 + 0.16 * S(Math.PI * u)] as V3; }));
-    const ex = exprSeq(f, [[0, "embarrassed"], [W.one3 + 1, "ohno"], [W.head2, "curious"], [W.same, "relieved"]]);
+    const ex = exprSeq(f, [[0, "embarrassed"], [W.one3 + 1, "ohno"], [W.head2, "worried"], [W.same, "relieved"]]);
     return (
       <>
         <HoleSky dir={skyAt(d7View, 540, 1560)} size={lerp(20.5, 22.5, (f - D7) / (D8 - D7))} ring={1} />
@@ -291,7 +291,7 @@ const shotD8: Shot = {
   id: "D8-edge", from: D8, to: END, grade: HOLE_GRADE, ink: false, cam: keys(D8, d8Cam, d8View.fov),
   scene: ({ f }) => {
     const t = f / 30, r = Math.exp(lerp(Math.log(30), Math.log(1.9), gl01(D8 - 14, W.feel + 18, f))) * lerp(1, 0.82, ss(W.feel, END, f));
-    const ex = exprSeq(f, [[0, "panic"], [W.cross + 2, "braceShut"], [W.nothing2 - 4, "panic"], [W.at2 + 2, "deadpan"]]);
+    const ex = exprSeq(f, [[0, "panic"], [W.cross + 2, "braceShut"], [W.nothing2 - 4, "panic"], [W.at2 + 2, "worried"]]);
     const open = ss(W.nothing2 - 2, W.at2 + 6, f), lookY = 16 * S(Math.PI * ss(W.nothing2 - 2, W.all, f));
     return (
       <>
