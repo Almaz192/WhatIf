@@ -125,10 +125,10 @@ const sE1: Shot = {
 // ================================================================ E2: the last tenth of a second
 const FREEZE = W.tenth;
 /** stream time: races, then at "tenth" drops to 4 % within 7 frames */
-const rate2 = (f: number) => (1 / 30) * (f < FREEZE - 3 ? lerp(1.2, 2.1, ss(E2, FREEZE - 4, f)) : lerp(2.1, 0.04, ss(FREEZE - 3, FREEZE + 4, f)));
+const rate2 = (f: number) => (1 / 30) * (f < FREEZE - 3 ? lerp(1.0, 1.25, ss(E2, FREEZE - 4, f)) : lerp(1.25, 0.04, ss(FREEZE - 3, FREEZE + 4, f)));
 const tau2 = (f: number) => { let s = E2 / 30; for (let x = E2; x < f; x += 0.25) s += 0.25 * rate2(x + 0.125); return f < E2 ? E2 / 30 + (f - E2) * rate2(E2) : s; };
 const orbit2 = (f: number) => gl(FREEZE - 6, E3 + 8, f);
-const V2 = (f: number): View => ({ yaw: lerp(9, -9, orbit2(f)), pitch: lerp(-3, 2, orbit2(f)), fov: 45 });
+const V2 = (f: number): View => ({ yaw: lerp(5.5, -5.5, orbit2(f)), pitch: lerp(-2, 1, orbit2(f)), fov: 45 });
 /** the body's own turn runs on stream time too */
 const r2 = [curve([[-0.4, 12], [0, 18], [1.0, 34], [1.6, 38]]), curve([[-0.4, -34], [0, -26], [1.0, 8], [1.6, 12]]), curve([[-0.4, 16], [0, 13], [1.0, -9], [1.6, -12]])];
 const rot2 = (f: number): V3 => { const s = tau2(f) - E2 / 30; return [r2[0](s), r2[1](s), r2[2](s)]; };
@@ -137,7 +137,7 @@ const sE2: Shot = {
   ...base, id: "E2-tenth", from: E2, to: E3, cam: keys(E2, cam2, 45),
   scene: ({ f }) => {
     const tau = tau2(f), o = orbit2(f), v = V2(f), t = f / 30, x = f - FREEZE;
-    const size = lerp(9.5, 16.5, ss(E2 - 4, FREEZE + 4, f)) + lerp(0, 3.2, (f - E2) / (E3 - E2));
+    const size = lerp(10.5, 16, ss(E2 - 14, FREEZE + 10, f)) + lerp(0, 2.6, (f - E2) / (E3 - E2));
     const dir = skyAt({ yaw: v.yaw * 0.8, pitch: v.pitch * 0.8, fov: 45 }, 600, 930);      // the sky turns with the camera for the most part (a calm background)
     const hit = x >= 0 ? Math.exp(-x / 9) * (1 - Math.exp(-(x + 0.5) / 1.5)) : 0;
     return (
@@ -340,10 +340,10 @@ const sE5: Shot = {
 
 // ================================================================ E6: the gentle centre
 const R6 = 1.62, BUT = T.at("but#2");
-const z6 = curve([[E6 - 10, -2.5], [E6 + 12, -1.35], [W.center2, 0.9], [W.enough, 5.6], [E7 + 10, 7.2]]);
+const z6 = curve([[E6 - 10, -2.5], [E6 + 12, -1.35], [W.center2, 0.9], [W.enough, 4.6], [E7 + 10, 5.7]]);
 const x6 = curve([[E6, -0.2], [W.center2, 0.0], [E7, -0.2]]), yy6 = curve([[E6, -0.12], [W.center2, -0.02], [E7, -0.22]]);
 const at6 = (f: number): V3 => [x6(f), yy6(f), z6(f)];
-const cz6 = curve([[E6 - 10, 5.2], [E6 + 12, 5.0], [W.center2, 5.1], [W.enough, 8.75], [E7 + 10, 10.0]]);
+const cz6 = curve([[E6 - 10, 5.2], [E6 + 12, 5.0], [W.center2, 5.1], [W.enough, 7.75], [E7 + 10, 8.5]]);
 const cam6 = (f: number): CamP => { const z = cz6(f), x = lerp(0.75, -0.35, gl(E6 - 15, E7 + 5, f)); return { pos: [x, 0.42, z], look: [x * 0.35, 0.28, z - 5] }; };
 const r6 = [curve([[E6 - 12, 34], [W.center2, -20], [W.enough - 8, 24], [E7 + 10, 40]]), curve([[E6 - 12, -52], [W.center2, 26], [W.enough - 10, -14], [E7 + 10, -32]]), curve([[E6 - 12, 26], [W.center2, -20], [W.enough, 12], [E7 + 10, 24]])];
 const rot6 = (f: number): V3 => [r6[0](f), r6[1](f), r6[2](f)];

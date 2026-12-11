@@ -432,7 +432,7 @@ void main() {
   float r = length(vP), q = atan(vP.y, vP.x) - uA, a = abs(atan(sin(q), cos(q))) / 3.14159265;
   float x1 = (a - uH) / uW, lobe = exp(-x1 * x1) + 0.35 * exp(-max(uH - a, 0.0) * 5.0) * (1.0 - smoothstep(uH - 1.6 * uW, uH + 1.2 * uW, a));
   float x = r - 1.0;
-  float prof = exp(-x * x / 0.0011) * 1.5 + exp(-abs(x) / 0.055) * 0.55 + step(0.0, x) * exp(-x / 0.3) * 0.42;
+  float prof = exp(-x * x / 0.0011) * 1.5 + exp(-abs(x) / 0.055) * 0.55 + step(0.0, x) * exp(-x / 0.3) * 0.28;
   float cut = 1.0 - smoothstep(1.7, 2.2, r);
   gl_FragColor = vec4(mix(vec3(1.0, 0.62, 0.26), vec3(1.0, 0.95, 0.85), clamp(prof, 0.0, 1.0)) * lobe * prof * cut * uK, 1.0);
 ${OUT}`;
