@@ -61,4 +61,10 @@
 13 Your friend reels you in by your safety cord, shuts the hatch, and the air rushes back.
 14 And this really happened to a NASA volunteer in the sixties, when his test suit lost its air. He woke up as soon as the air came back, and the last thing he remembered... was his spit starting to bubble.
 
-Проверка новых фактов: газ из желудка и кишечника выходит при декомпрессии (опыты на животных — Wikipedia «Uncontrolled decompression»/Ebullism); газообмен в лёгких идёт наоборот — кислород уходит из крови (Sky at Night, «An astronaut takes off their helmet in space»; Wikipedia «Time of useful consciousness»); кровь не кипит — её держит давление кровообращения (space.com, P. Sutter); слеза и слюна вскипают — ebullism при < 47 мм рт. ст. (Wikipedia Ebullism; aerospaceweb q0291); сильный солнечный ожог от нефильтрованного УФ (NASA Imagine the Universe «Ask an Astrophysicist»). Уши «щёлкают» — перепад давления (баротравма уха).
+Проверка новых фактов (страницы открыты и прочитаны 2026-12-11):
+- лёгкие наоборот: en.wikipedia.org/wiki/Space_exposure — «gas exchange in the lungs continues but results in the removal of all gases, including oxygen, from the bloodstream», кровь без кислорода доходит до мозга за 9–12 с;
+- кровь не кипит, кожа держит тело: NASA imagine.gsfc.nasa.gov/ask_astro/space_travel.html — «because of the containing effect of your skin and circulatory system». Оговорка: при долгом вакууме пузырьки в крови всё же появляются (Wikipedia Ebullism), на 90 с фраза остаётся верной по NASA;
+- слёзы и слюна: en.wikipedia.org/wiki/Ebullism — симптомы «bubbling in the eyes and mouth»; слюна — рассказ LeBlanc;
+- солнечный ожог: NASA, та же страница — «you can get a very bad sunburn»;
+- газ «в обе стороны»: FAA faa.gov (Trapped Gas) — газ в желудке и кишечнике расширяется, выходит отрыжкой и газами (источник про подъём на высоту, не про вакуум);
+- уши: боль/«щелчок» от перепада давления — StatPearls, Aerospace Pressure Effects.
