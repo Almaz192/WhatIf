@@ -1,5 +1,5 @@
 // What If 07 "Black Hole" - the whole video: shotsA (hook, jetpack, the light beam), shotsD (the giant, the noodle, across
-// the edge), shotsB (inside, the door, the crew's window), shotsC (Earth, ten years ago), merged in time order, + the voice
+// the edge), shotsB (inside the hole), shotsE (the last thirty seconds, Interstellar, the empty end), merged in time order, + the voice
 // (previews only; the final mix is done outside) + captions + motion titles + a 0:30 countdown + a fade to black at the end.
 // Hard cuts only. Coordinator file: agents do not edit it.
 import React, { useEffect, useState } from "react";
@@ -9,8 +9,8 @@ import { Shots, Shot } from "../../engine/Stage";
 import { useSceneState } from "../../engine/assets";
 import { shotsA } from "./shotsA";
 import { shotsB } from "./shotsB";
-import { shotsC } from "./shotsC";
 import { shotsD } from "./shotsD";
+import { shotsE } from "./shotsE";
 import { TOTAL, W, SEG } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
 import CAPS from "../../../../videos/07-black-hole/captions/captions.json";
@@ -22,7 +22,7 @@ const SceneReset: React.FC = () => {
   useSceneState(scene, "reset", () => ({ environment: null, environmentIntensity: 1, fog: null, background: null }));
   return null;
 };
-export const WI_HOLE_SHOTS: Shot[] = [...shotsA(), ...shotsB(), ...shotsC(), ...shotsD()]
+export const WI_HOLE_SHOTS: Shot[] = [...shotsA(), ...shotsB(), ...shotsD(), ...shotsE()]
   .map((s) => ({ ...s, xfade: undefined, scene: (c: Parameters<Shot["scene"]>[0]) => <><SceneReset />{s.scene(c)}</> }))
   .sort((a, b) => a.from - b.from);
 WI_HOLE_SHOTS.forEach((s, i) => {
@@ -37,7 +37,7 @@ let loaded: Promise<void> | null = null;
 const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/Montserrat-Variable.ttf")})`, { weight: "100 900" })
   .load().then((f) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(f); });
 /** no captions where a title shows the same words */
-const HIDE: [number, number][] = [[W.four - 2, W.squeezed - 2], [W.spaghetti - 6, SEG.s6 + 3], [W.ten - 2, W.through - 3]];
+const HIDE: [number, number][] = [[W.four - 2, W.squeezed - 2], [W.spaghetti - 6, SEG.s6 + 3], [W.gets + 8, SEG.s10 - 2]];
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
 export const WiHoleCaptions: React.FC = () => {
@@ -60,24 +60,26 @@ export const WiHoleCaptions: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- the countdown: 0:30 at "thirty", one tick per real second
+// ---------------------------------------------------------------- the countdown: 0:30 at "thirty", real seconds, then it races down while you fall and stops at 0:00.1 ("the last tenth of a second")
 const TFONT = "WiTitle";   // loaded by useTitleFont (tenmil/titles.tsx)
 const extrude = (c: string, n: number) => Array.from({ length: n }, (_, i) => `${i * 0.5 + 0.5}px ${i + 1}px 0 ${c}`).join(", ") + ", 4px 12px 14px rgba(0,0,0,0.55)";
 const Countdown: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
-  if (!ready || f < W.thirty || f >= SEG.s9) return null;
-  const t0 = f - W.thirty, s = 30 - Math.floor(t0 / 30), k = t0 % 30;
+  if (!ready || f < W.thirty || f >= W.apart) return null;
+  const t0 = f - W.thirty, R0 = W.fall + 4, R1 = W.tenth;
+  const at0 = 30 - Math.floor((R0 - W.thirty) / 30), race = Math.min(1, Math.max(0, (f - R0) / (R1 - R0)));
+  const s = f < R0 ? 30 - Math.floor(t0 / 30) : Math.ceil(at0 * (1 - race * race * (3 - 2 * race))), k = f < R0 ? t0 % 30 : 9, last = f >= R1;
   const big = t0 < 44;                                   // lands big, then shrinks up into the header place
   const u = interpolate(t0, [44, 58], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), e = u * u * (3 - 2 * u);
-  const pop = t0 < 6 ? [1.7, 1.4, 1.12, 0.96, 1.02, 1][t0] : k < 4 && t0 >= 30 ? [1.07, 1.05, 1.03, 1.01][k] : 1;
+  const pop = last && f - R1 < 5 ? [1.5, 1.3, 1.1, 0.97, 1][f - R1] : t0 < 6 ? [1.7, 1.4, 1.12, 0.96, 1.02, 1][t0] : k < 4 && t0 >= 30 ? [1.07, 1.05, 1.03, 1.01][k] : 1;
   const size = 190 - 86 * e, P = PAL.red;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ position: "absolute", top: (big ? 290 : 290 - 170 * e), left: 0, right: 0, display: "flex", justifyContent: "center", transform: `rotate(-2deg) scale(${pop})` }}>
-        {`0:${String(s).padStart(2, "0")}`.split("").map((ch, i) => (
+        {(last ? "0:00.1" : `0:${String(s).padStart(2, "0")}`).split("").map((ch, i) => (
           <span key={i} style={{ fontFamily: TFONT, fontSize: size, lineHeight: 1, color: P.fill, WebkitTextStroke: `${Math.round(size / 19)}px ${P.stroke}`, paintOrder: "stroke fill",
-            textShadow: extrude(P.ext, Math.round(size / 12.5)), display: "inline-block", width: ch === ":" ? size * 0.3 : size * 0.6, textAlign: "center" }}>{ch}</span>
+            textShadow: extrude(P.ext, Math.round(size / 12.5)), display: "inline-block", width: ch === ":" || ch === "." ? size * 0.3 : size * 0.6, textAlign: "center" }}>{ch}</span>
         ))}
       </div>
     </AbsoluteFill>
@@ -96,8 +98,8 @@ const Titles: React.FC = () => {
       <Slam at={W.four} until={W.squeezed + 26} y={270} size={172} pal={PAL.yellow} rot={-3} text="4,000,000" />
       <Slam at={W.suns} until={W.squeezed + 26} y={445} size={172} pal={PAL.yellow} rot={-3} text="SUNS" />
       <Slam at={W.spaghetti} until={SEG.s6 - 8} y={238} size={112} pal={PAL.yellow} rot={-3} text="SPAGHETTIFICATION" />
-      <Slam at={W.ten} until={SEG.s10 + 96} y={290} size={136} pal={PAL.yellow} rot={-3} text="10 YEARS AGO" />
-      <Slam at={W.yourself + 22} until={TOTAL + 10} y={300} size={190} pal={PAL.red} rot={-3} text="PART 2" />
+      <Slam at={W.gets + 8} until={SEG.s10 - 8} y={262} size={118} pal={PAL.white} rot={-3} text="4,000,000 SUNS" />
+      <Slam at={W.astronaut} until={SEG.s10 - 8} y={400} size={150} pal={PAL.yellow} rot={-3} text="+ 1 ASTRONAUT" />
     </>
   );
 };

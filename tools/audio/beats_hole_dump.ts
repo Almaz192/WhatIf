@@ -16,7 +16,7 @@ const call = (m: string): ShotT[] => {
   if (typeof f !== "function") { errors.push(`${m}.${m} missing`); return []; }
   try { return (f as () => ShotT[])(); } catch (e) { errors.push(`${m}.${m}(): ${String(e).slice(0, 200)}`); return []; }
 };
-const SHOTS: ShotT[] = [...call("shotsA"), ...call("shotsB"), ...call("shotsC"), ...call("shotsD")].sort((a, b) => a.from - b.from);
+const SHOTS: ShotT[] = [...call("shotsA"), ...call("shotsB"), ...call("shotsD"), ...call("shotsE")].sort((a, b) => a.from - b.from);
 console.log(JSON.stringify({
   FPS, SEG, W, TOTAL, VOICE_END, TAIL, errors, EVC: {},
   mods: Object.entries(MODS).filter(([, m]) => m).map(([k]) => k),

@@ -25,7 +25,7 @@ DUMP_TS = os.path.join(HERE, "beats_hole_dump.ts")
 CACHE = os.path.join(AUD, "beats.json")
 IDIR = os.path.join(APP, "src", "videos", "blackhole")
 SRC_DIRS = [IDIR, os.path.join(APP, "src", "engine")]
-MODS = ["shotsA", "shotsB", "shotsC", "shotsD"]
+MODS = ["shotsA", "shotsB", "shotsD", "shotsE"]
 FPS = 30
 
 # the event frames of the picture (absolute; read from shots*.tsx / the agents' reports); sfx_hole.py reads them as BT.EV

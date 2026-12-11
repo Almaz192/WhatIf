@@ -762,353 +762,348 @@
 },
 {
 "w": "You",
-"start": 47.28,
-"end": 47.38
+"start": 47.14,
+"end": 47.24
 },
 {
 "w": "have",
-"start": 47.38,
-"end": 47.54
+"start": 47.24,
+"end": 47.42
 },
 {
 "w": "about",
-"start": 47.54,
-"end": 47.7
+"start": 47.42,
+"end": 47.62
 },
 {
 "w": "thirty",
-"start": 47.7,
-"end": 48.12
+"start": 47.62,
+"end": 48.08
 },
 {
 "w": "seconds",
-"start": 48.12,
-"end": 48.5
+"start": 48.08,
+"end": 48.46
 },
 {
 "w": "left.",
-"start": 48.5,
-"end": 48.82
-},
-{
-"w": "Nobody",
-"start": 49.18,
-"end": 49.36
-},
-{
-"w": "knows",
-"start": 49.36,
-"end": 49.7
-},
-{
-"w": "what's",
-"start": 49.7,
-"end": 50.12
-},
-{
-"w": "at",
-"start": 50.12,
-"end": 50.2
-},
-{
-"w": "the",
-"start": 50.2,
-"end": 50.3
-},
-{
-"w": "center,",
-"start": 50.3,
-"end": 50.6
-},
-{
-"w": "but",
-"start": 50.84,
-"end": 50.98
-},
-{
-"w": "some",
-"start": 50.98,
-"end": 51.2
-},
-{
-"w": "scientists",
-"start": 51.2,
-"end": 51.62
-},
-{
-"w": "think",
-"start": 51.62,
-"end": 52.06
-},
-{
-"w": "a",
-"start": 52.06,
-"end": 52.28
-},
-{
-"w": "spinning",
-"start": 52.28,
-"end": 52.58
-},
-{
-"w": "black",
-"start": 52.58,
-"end": 52.92
-},
-{
-"w": "hole",
-"start": 52.92,
-"end": 53.22
-},
-{
-"w": "could",
-"start": 53.22,
-"end": 53.54
-},
-{
-"w": "be",
-"start": 53.54,
-"end": 53.74
-},
-{
-"w": "a",
-"start": 53.74,
-"end": 53.84
-},
-{
-"w": "door",
-"start": 53.84,
-"end": 54.08
-},
-{
-"w": "to",
-"start": 54.08,
-"end": 54.34
-},
-{
-"w": "another",
-"start": 54.34,
-"end": 54.5
-},
-{
-"w": "time.",
-"start": 54.5,
-"end": 55.0
-},
-{
-"w": "Back",
-"start": 55.24,
-"end": 55.42
-},
-{
-"w": "on",
-"start": 55.42,
-"end": 55.56
-},
-{
-"w": "the",
-"start": 55.56,
-"end": 55.66
-},
-{
-"w": "ship,",
-"start": 55.66,
-"end": 55.88
-},
-{
-"w": "your",
-"start": 56.24,
-"end": 56.32
-},
-{
-"w": "crew",
-"start": 56.32,
-"end": 56.6
-},
-{
-"w": "never",
-"start": 56.6,
-"end": 57.02
-},
-{
-"w": "sees",
-"start": 57.02,
-"end": 57.34
-},
-{
-"w": "you",
-"start": 57.34,
-"end": 57.52
-},
-{
-"w": "fall",
-"start": 57.52,
-"end": 57.72
-},
-{
-"w": "in.",
-"start": 57.72,
-"end": 57.94
-},
-{
-"w": "To",
-"start": 57.94,
-"end": 58.28
-},
-{
-"w": "them,",
-"start": 58.28,
-"end": 58.46
-},
-{
-"w": "you",
-"start": 58.7,
-"end": 58.86
-},
-{
-"w": "slow",
-"start": 58.86,
-"end": 59.12
-},
-{
-"w": "down",
-"start": 59.12,
-"end": 59.44
-},
-{
-"w": "at",
-"start": 59.44,
-"end": 59.54
-},
-{
-"w": "the",
-"start": 59.54,
-"end": 59.64
-},
-{
-"w": "edge,",
-"start": 59.64,
-"end": 59.92
-},
-{
-"w": "turn",
-"start": 60.24,
-"end": 60.46
-},
-{
-"w": "red,",
-"start": 60.46,
-"end": 60.72
-},
-{
-"w": "and",
-"start": 60.72,
-"end": 61.14
-},
-{
-"w": "fade",
-"start": 61.14,
-"end": 61.38
-},
-{
-"w": "away.",
-"start": 61.38,
-"end": 61.66
-},
-{
-"w": "And",
-"start": 62.18,
-"end": 62.22
-},
-{
-"w": "you?",
-"start": 62.22,
-"end": 62.42
+"start": 48.46,
+"end": 48.78
 },
 {
 "w": "You",
-"start": 62.6,
-"end": 62.86
+"start": 49.18,
+"end": 49.3
 },
 {
-"w": "wake",
-"start": 62.86,
-"end": 63.04
+"w": "just",
+"start": 49.3,
+"end": 49.58
 },
 {
-"w": "up",
-"start": 63.04,
-"end": 63.22
+"w": "fall...",
+"start": 49.58,
+"end": 50.0
 },
 {
-"w": "on",
-"start": 63.22,
-"end": 63.36
-},
-{
-"w": "Earth,",
-"start": 63.36,
-"end": 63.6
-},
-{
-"w": "ten",
-"start": 64.12,
-"end": 64.22
-},
-{
-"w": "years",
-"start": 64.22,
-"end": 64.5
-},
-{
-"w": "in",
-"start": 64.5,
-"end": 64.74
+"w": "until",
+"start": 50.72,
+"end": 50.82
 },
 {
 "w": "the",
-"start": 64.74,
-"end": 64.82
+"start": 50.82,
+"end": 51.0
 },
 {
-"w": "past...",
-"start": 64.82,
-"end": 65.08
+"w": "last",
+"start": 51.0,
+"end": 51.26
 },
 {
-"w": "and",
-"start": 65.4,
-"end": 65.58
+"w": "tenth",
+"start": 51.26,
+"end": 51.7
 },
 {
-"w": "through",
-"start": 65.58,
-"end": 65.76
+"w": "of",
+"start": 51.7,
+"end": 51.92
 },
 {
-"w": "the",
-"start": 65.76,
-"end": 65.9
+"w": "a",
+"start": 51.92,
+"end": 51.98
 },
 {
-"w": "window,",
-"start": 65.9,
-"end": 66.12
+"w": "second.",
+"start": 51.98,
+"end": 52.28
+},
+{
+"w": "Then",
+"start": 52.82,
+"end": 53.06
+},
+{
+"w": "gravity",
+"start": 53.34,
+"end": 53.5
+},
+{
+"w": "pulls",
+"start": 53.5,
+"end": 53.96
 },
 {
 "w": "you",
-"start": 66.78,
-"end": 66.86
+"start": 53.96,
+"end": 54.18
 },
 {
-"w": "see",
-"start": 66.86,
-"end": 67.08
+"w": "apart",
+"start": 54.18,
+"end": 54.5
 },
 {
-"w": "yourself.",
-"start": 67.08,
-"end": 67.32
+"w": "into",
+"start": 54.5,
+"end": 54.82
+},
+{
+"w": "a",
+"start": 54.82,
+"end": 54.94
+},
+{
+"w": "stream",
+"start": 54.94,
+"end": 55.28
+},
+{
+"w": "of",
+"start": 55.28,
+"end": 55.5
+},
+{
+"w": "atoms,",
+"start": 55.5,
+"end": 55.72
+},
+{
+"w": "and",
+"start": 56.38,
+"end": 56.38
+},
+{
+"w": "the",
+"start": 56.38,
+"end": 56.48
+},
+{
+"w": "black",
+"start": 56.48,
+"end": 56.68
+},
+{
+"w": "hole",
+"start": 56.68,
+"end": 56.92
+},
+{
+"w": "gets",
+"start": 56.92,
+"end": 57.24
+},
+{
+"w": "one",
+"start": 57.24,
+"end": 57.54
+},
+{
+"w": "astronaut",
+"start": 57.54,
+"end": 57.98
+},
+{
+"w": "heavier.",
+"start": 57.98,
+"end": 58.46
+},
+{
+"w": "So",
+"start": 59.2,
+"end": 59.32
+},
+{
+"w": "how",
+"start": 59.58,
+"end": 59.78
+},
+{
+"w": "did",
+"start": 59.78,
+"end": 59.9
+},
+{
+"w": "Cooper",
+"start": 59.9,
+"end": 60.14
+},
+{
+"w": "survive",
+"start": 60.14,
+"end": 60.74
+},
+{
+"w": "in",
+"start": 60.74,
+"end": 60.94
+},
+{
+"w": "Interstellar?",
+"start": 60.94,
+"end": 61.16
+},
+{
+"w": "His",
+"start": 61.9,
+"end": 62.02
+},
+{
+"w": "black",
+"start": 62.02,
+"end": 62.22
+},
+{
+"w": "hole",
+"start": 62.22,
+"end": 62.58
+},
+{
+"w": "had",
+"start": 62.58,
+"end": 62.84
+},
+{
+"w": "a",
+"start": 62.84,
+"end": 62.92
+},
+{
+"w": "gentler",
+"start": 62.92,
+"end": 63.34
+},
+{
+"w": "center.",
+"start": 63.34,
+"end": 63.64
+},
+{
+"w": "But",
+"start": 64.08,
+"end": 64.1
+},
+{
+"w": "that",
+"start": 64.1,
+"end": 64.22
+},
+{
+"w": "still",
+"start": 64.22,
+"end": 64.48
+},
+{
+"w": "wasn't",
+"start": 64.48,
+"end": 64.9
+},
+{
+"w": "enough:",
+"start": 64.9,
+"end": 65.1
+},
+{
+"w": "people",
+"start": 65.58,
+"end": 65.68
+},
+{
+"w": "from",
+"start": 65.68,
+"end": 65.96
+},
+{
+"w": "the",
+"start": 65.96,
+"end": 66.1
+},
+{
+"w": "future",
+"start": 66.1,
+"end": 66.46
+},
+{
+"w": "had",
+"start": 66.46,
+"end": 66.8
+},
+{
+"w": "to",
+"start": 66.8,
+"end": 66.94
+},
+{
+"w": "catch",
+"start": 66.94,
+"end": 67.18
+},
+{
+"w": "him.",
+"start": 67.18,
+"end": 67.42
+},
+{
+"w": "In",
+"start": 67.88,
+"end": 67.94
+},
+{
+"w": "real",
+"start": 67.94,
+"end": 68.12
+},
+{
+"w": "life...",
+"start": 68.12,
+"end": 68.42
+},
+{
+"w": "nobody's",
+"start": 68.8,
+"end": 69.38
+},
+{
+"w": "there",
+"start": 69.38,
+"end": 69.5
+},
+{
+"w": "to",
+"start": 69.5,
+"end": 69.62
+},
+{
+"w": "catch",
+"start": 69.62,
+"end": 69.82
+},
+{
+"w": "you.",
+"start": 69.82,
+"end": 70.04
 }
 ]
 }

@@ -296,142 +296,142 @@
   {
    "text": "back to yesterday",
    "f0": 1380,
-   "f1": 1403
+   "f1": 1413
   },
   {
    "text": "You have about",
-   "f0": 1417,
-   "f1": 1430
+   "f0": 1413,
+   "f1": 1428
   },
   {
    "text": "thirty seconds left",
-   "f0": 1430,
+   "f0": 1428,
    "f1": 1474
   },
   {
-   "text": "Nobody knows what's",
+   "text": "You just fall",
    "f0": 1474,
-   "f1": 1503
+   "f1": 1501
   },
   {
-   "text": "at the center,",
-   "f0": 1503,
-   "f1": 1524
+   "text": "until the last",
+   "f0": 1521,
+   "f1": 1537
   },
   {
-   "text": "but some scientists",
-   "f0": 1524,
-   "f1": 1548
+   "text": "tenth of",
+   "f0": 1537,
+   "f1": 1557
   },
   {
-   "text": "think a spinning",
-   "f0": 1548,
-   "f1": 1576
+   "text": "a second",
+   "f0": 1557,
+   "f1": 1569
   },
   {
-   "text": "black hole could",
-   "f0": 1576,
-   "f1": 1605
+   "text": "Then gravity pulls",
+   "f0": 1584,
+   "f1": 1618
   },
   {
-   "text": "be a door",
-   "f0": 1605,
-   "f1": 1621
+   "text": "you apart",
+   "f0": 1618,
+   "f1": 1634
   },
   {
-   "text": "to another time",
-   "f0": 1621,
-   "f1": 1656
+   "text": "into a stream",
+   "f0": 1634,
+   "f1": 1657
   },
   {
-   "text": "Back on",
-   "f0": 1656,
-   "f1": 1666
+   "text": "of atoms,",
+   "f0": 1657,
+   "f1": 1673
   },
   {
-   "text": "the ship,",
-   "f0": 1666,
-   "f1": 1686
+   "text": "and the black",
+   "f0": 1690,
+   "f1": 1699
   },
   {
-   "text": "your crew never",
-   "f0": 1686,
-   "f1": 1710
+   "text": "hole gets",
+   "f0": 1699,
+   "f1": 1716
   },
   {
-   "text": "sees you",
-   "f0": 1710,
-   "f1": 1725
+   "text": "one astronaut heavier",
+   "f0": 1716,
+   "f1": 1755
   },
   {
-   "text": "fall in",
-   "f0": 1725,
-   "f1": 1737
+   "text": "So how did",
+   "f0": 1775,
+   "f1": 1796
   },
   {
-   "text": "To them,",
-   "f0": 1737,
-   "f1": 1760
-  },
-  {
-   "text": "you slow down",
-   "f0": 1760,
-   "f1": 1782
-  },
-  {
-   "text": "at the edge,",
-   "f0": 1782,
-   "f1": 1806
-  },
-  {
-   "text": "turn red,",
-   "f0": 1806,
+   "text": "Cooper survive",
+   "f0": 1796,
    "f1": 1821
   },
   {
-   "text": "and fade away",
+   "text": "in Interstellar?",
    "f0": 1821,
-   "f1": 1851
+   "f1": 1836
   },
   {
-   "text": "And you?",
-   "f0": 1864,
-   "f1": 1877
+   "text": "His black",
+   "f0": 1856,
+   "f1": 1866
   },
   {
-   "text": "You wake up",
-   "f0": 1877,
-   "f1": 1896
+   "text": "hole had",
+   "f0": 1866,
+   "f1": 1884
   },
   {
-   "text": "on Earth,",
-   "f0": 1896,
-   "f1": 1909
+   "text": "a gentler center",
+   "f0": 1884,
+   "f1": 1921
   },
   {
-   "text": "ten years",
-   "f0": 1923,
-   "f1": 1934
+   "text": "But that still",
+   "f0": 1921,
+   "f1": 1933
   },
   {
-   "text": "in the past",
-   "f0": 1934,
-   "f1": 1961
+   "text": "wasn't enough:",
+   "f0": 1933,
+   "f1": 1954
   },
   {
-   "text": "and through",
-   "f0": 1961,
-   "f1": 1972
+   "text": "people from",
+   "f0": 1966,
+   "f1": 1978
   },
   {
-   "text": "the window,",
-   "f0": 1972,
-   "f1": 1985
+   "text": "the future had",
+   "f0": 1978,
+   "f1": 2003
   },
   {
-   "text": "you see yourself",
-   "f0": 2002,
-   "f1": 2021
+   "text": "to catch him",
+   "f0": 2003,
+   "f1": 2035
+  },
+  {
+   "text": "In real life",
+   "f0": 2035,
+   "f1": 2063
+  },
+  {
+   "text": "nobody's there",
+   "f0": 2063,
+   "f1": 2084
+  },
+  {
+   "text": "to catch you",
+   "f0": 2084,
+   "f1": 2102
   }
  ]
 }

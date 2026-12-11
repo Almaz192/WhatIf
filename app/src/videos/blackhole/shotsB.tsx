@@ -1,13 +1,8 @@
-// What If 07 "Black Hole": agent B's shots, s7 + s8 + s9 (frames 1207-1861, hard cuts only).
+// What If 07 "Black Hole": s7 + the first half of s8, inside the hole (frames 1207-1471, hard cuts only); shotsE takes over at SEG.fall.
 //  B1 [s7, B2)        "Now the center isn't just a place anymore"  you float inside: every thread of light runs to one dark point
 //  B2 [B2, B3)        "It's your future"  wide side view: you tiny, the threads straighten and all aim at the point, a wave of light runs in
 //  B3 [B3, s8)        "turning back is as impossible as going back to yesterday"  you turn round, swim away: the point swings round and is ahead again
 //  B4 [s8, B5)        "You have about thirty seconds left"  close on the face, the funnel mirrored in the visor, the lamps breathe
-//  B5 [B5, B6)        "Nobody knows what's at the center"  your profile, the dark point big ahead, the darkness in it swirls
-//  B6 [B6, s9)        "a spinning black hole could be a door to another time"  the funnel winds up and turns, the point opens, light floods you
-//  B7 [s9, B8)        "Back on the ship, your crew never sees you fall in"  through the round window from outside: two faces, hands on the glass
-//  B8 [B8, B9)        "To them, you slow down at the edge"  their view: you at the edge of the ball, slower and slower, frozen
-//  B9 [B9, s10)       "turn red, and fade away"  the captain's face beside the window: you go red and fade to nothing
 import React from "react";
 import * as THREE from "three";
 import { AbsoluteFill } from "remotion";
@@ -42,9 +37,8 @@ const exprs = (f: number, list: [number, ExprName][], blinks: number[] = []): { 
 };
 
 // ---------------------------------------------------------------- the beats
-const S7 = SEG.s7, S8 = SEG.s8, S9 = SEG.s9, S10 = SEG.s10;
-const B8 = W.fallIn + 12, B9 = W.edge2 + 17;
-const B2 = W.future - 12, B3 = W.turning + 1, B5 = W.nobody - 2, B6 = W.scientists2 - 1;
+const S7 = SEG.s7, S8 = SEG.s8;
+const B2 = W.future - 12, B3 = W.turning + 1, B5 = SEG.fall;
 
 // ---------------------------------------------------------------- the body in zero-g: pivots about the pelvis
 const PELVIS = 0.86;
@@ -142,123 +136,7 @@ const B4s = ({ f }: { f: number }) => {
   );
 };
 
-// ================================================================ B5: nobody knows
-const B5s = ({ f }: { f: number }) => {
-  const t = f / 30, u = (f - B5) / (B6 - B5);
-  return (
-    <>
-      <InsideSky dir={dirFrom(-4.2, 3.0)} size={lerp(3.4, 4.1, u)} order={0.75} twist={0.2} rot={0.04 * u} t={t} />
-      <HoleLights target={[0.3, 0.5, 0]} keyI={2.8} keyColor="#ffe8cf" key_={[-0.85, 0.35, 0.5]} />
-      <Body at={[0.36, -0.02 + 0.01 * Math.sin(t), 0]} rot={[2, -58, -2]} t={t} pose="float" {...exprs(f, [[0, "scared"]], [B5 + 16, B5 + 47])} look={[lerp(2, -4, u), lerp(2, 5, u)]} lamp={0.6}
-        stream={{ amount: 0.5, at: [0.12, 0.62], rot: 0.05 * u }} />
-    </>
-  );
-};
-
-// ================================================================ B6: the door
-const B6s = ({ f }: { f: number }) => {
-  const t = f / 30;
-  const spinV = (x: number) => { const a = W.spinning - 4, b = W.spinning + 40, r = 0.014; if (x <= a) return 0; if (x >= b) return r * ((b - a) / 2 + (x - b)); const q = (x - a) / (b - a); return r * (b - a) * (q * q * q - q * q * q * q / 2); };
-  const rot = spinV(f), wind = gl5(W.spinning - 8, S9 - 4, f);
-  const open = gl5(W.door - 14, W.door + 14, f), grow = gl5(W.door - 14, S9 + 6, f);
-  const lit = open, arm = gl5(W.door - 2, W.door + 24, f);
-  const REACH: PoseDef = { ikL: { hand: [0.46, 1.02, 0.3], pole: [0.9, 0.7, -0.1], rot: [-60, 0, 10] }, ikR: { hand: [-0.4, 1.46, 0.42], pole: [-0.9, 0.9, 0], rot: [-70, 0, -10] } };
-  return (
-    <>
-      <InsideSky dir={dirFrom(-1.6, 4.6)} size={lerp(2.0, 2.4, ss(B6, W.spinning, f))} order={0.8} twist={lerp(0.1, 0.66, wind)} rot={-rot} t={t + 0.6 * wind} door={open} doorR={lerp(2.2, 10.5, grow)} gain={1 + 0.25 * lit} />
-      <HoleLights target={[0.3, 0, 0]} keyI={lerp(2.8, 4.2, lit)} keyColor={lit > 0 ? `#${new THREE.Color("#ffe8cf").lerp(new THREE.Color("#ffeccb"), lit).getHexString()}` : "#ffe8cf"} key_={[-0.7, 0.5, 0.55]} fill={lerp(0.35, 1.2, lit)} />
-      <Body at={[0.34 - 0.06 * wind, -0.62 + 0.04 * wind, 0]} rot={[lerp(4, -4, open), lerp(-52, -44, open), lerp(-2, 5, wind)]} t={t} pose={["float", { pose: REACH, w: arm, mask: "arms" }]}
-        {...exprs(f, [[0, "scared"], [W.spinning + 4, "alarm"], [W.door + 2, "wonder"]], [B6 + 18])} look={[4, lerp(4, 14, wind)]} lamp={0.6 * (1 - lit)} light={{ tint: lerp(0.25, 0.5, lit) }} />
-    </>
-  );
-};
-/** the light of the door fills the picture (a warm radial flood, DOM on top of the shot; smooth) */
-const Flood: React.FC<{ f: number }> = ({ f }) => {
-  const a = gl5(W.time - 3, S9 + 1, f);
-  if (a <= 0) return null;
-  const r = 20 + 130 * a;
-  return <AbsoluteFill style={{ background: `radial-gradient(circle at 43% 32%, rgba(255,247,226,${Math.min(1, a * 1.25)}) 0%, rgba(255,240,205,${Math.min(0.97, a * 1.05)}) ${r * 0.45}%, rgba(255,226,170,${a * a * 0.95}) ${r}%)` }} />;
-};
-
-// ================================================================ B7-B9: the ship (everything in SHIP SPACE: the window faces +z)
-const WC = SHIP.window.center, GZ = SHIP.window.glassZ;
-const GLASS = 0.62;                                         // person space: the glass in front of a crew member at the window
-/** both palms on the glass (the captain), one palm + one hand at the chest (the engineer) */
-const PALMS: PoseDef = {
-  pelvis: [6, 0, 0], spine: [8, 0, 0], neck: [-2, 0, 0], head: [-4, 0, 0], hipL: [-8, 0, 4], knL: 16, hipR: [-6, 0, -4], knR: 14,
-  ikL: { hand: [0.22, 1.24, GLASS - 0.07], pole: [0.5, 0.1, 0.1], rot: [-85, -90, 0] }, ikR: { hand: [-0.21, 1.28, GLASS - 0.07], pole: [-0.5, 0.1, 0.1], rot: [-85, 90, 0] },
-};
-const ONEPALM: PoseDef = {
-  pelvis: [6, 0, 0], spine: [7, 0, 0], neck: [-2, 0, 0], head: [-4, 0, 0], hipL: [-8, 0, 4], knL: 14, hipR: [-6, 0, -4], knR: 16,
-  ikL: { hand: [0.2, 1.24, GLASS - 0.07], pole: [0.5, 0.1, 0.1], rot: [-85, -90, 0] }, ikR: { hand: [-0.1, 1.04, 0.26], pole: [-0.7, 0.8, 0.0], rot: [-30, 40, 0] },
-};
-const B7s = ({ f }: { f: number }) => {
-  const t = f / 30;
-  const h1 = ss(W.crew - 12, W.crew, f), h2 = ss(W.never - 6, W.never + 8, f);
-  return (
-    <>
-      <HoleSky dir={[0.1, 0.15, 1]} size={10} stars={0.7} env={false} />
-      <HoleLights key_={[-0.8, 0.45, 0.5]} keyColor="#ffe6c8" keyI={1.5} fill={0.25} rimI={0.6} rim={[0.8, 0.1, 1]} target={[0, 0, 1]} shadows={false} />
-      <Ship glow={0.5} cabin={0.5} crew={<>
-        <You spec={CREW1} seed={CREW1_SEED} position={[-0.27, -1.36, 0.84]} rotationY={5} t={t} pose={["stand", { pose: PALMS, w: h1 }]} {...exprs(f, [[0, "worried"], [W.crew - 4, "gasp"], [W.fallIn - 2, "scared"]], [S9 + 12, W.never + 6])} look={[4, 0]} />
-        <You spec={CREW2} seed={CREW2_SEED} position={[0.33, -1.42, 0.8]} rotationY={-9} t={t + 1.3} pose={["stand", { pose: ONEPALM, w: h2 }]} {...exprs(f, [[0, "curious"], [W.never - 2, "panic"]], [S9 + 20, W.fallIn + 4])} look={[lerp(-16, -2, ss(W.crew - 8, W.crew + 8, f)), 2]} />
-      </>} />
-    </>
-  );
-};
-
-/** your fall toward the ball as the crew sees it: slower and slower, frozen at "edge" (0 = start, 1 = the edge) */
-const FREEZE = W.edge2 + 2;
-const fallU = (f: number) => { const q = Math.min(1, Math.max(0, (f - (B8 - 6)) / (FREEZE - B8 + 6))); return 1 - Math.pow(1 - q, 2.3); };
-/** his own clock also slows to a stop (seconds) */
-const slowT = (f: number) => 46 + 1.55 * fallU(f);
-const HOLE_DIR: V3 = dirTo(3.2, -1.2);
-/** direction out of the window (+z): yaw + = screen right for a camera that looks out (+z), pitch + = up */
-function dirTo(yaw: number, pitch: number): V3 { return [-Math.sin(yaw * D2R) * Math.cos(pitch * D2R), Math.sin(pitch * D2R), Math.cos(yaw * D2R) * Math.cos(pitch * D2R)]; }
-const YouOut: React.FC<{ f: number; at: V3; scale?: number; yaw?: number }> = ({ f, at, scale = 1, yaw = 180 }) => {
-  const u = fallU(f), red = gl5(W.turnRed - 2, W.red + 10, f), fade = gl5(W.fade - 4, W.away + 12, f);
-  if (fade >= 1) return null;
-  const who = { position: [0, -PELVIS * scale, 0] as V3, scale, pose: ["float", { pose: OUTREACH, w: 0.85 }] as PoseInput, t: slowT(f), look: [0, 6] as [number, number], ...exprs(f, [[0, "scared"]]) };
-  return (
-    <group scale={1} position={at} rotation={new THREE.Euler(lerp(-10, 8, u) * D2R, (yaw + lerp(-24, 10, u)) * D2R, lerp(-18, 10, u) * D2R, "YXZ")}>
-      <HeroSuit {...who} redden={red} dim={fade} light={{ gain: 1 - fade, tint: 0.25 }} shadows={false} />
-      <VisorShade {...who} red={red} fade={fade} />
-    </group>
-  );
-};
-/** one arm stretched out toward the ship */
-const OUTREACH: PoseDef = {
-  pelvis: [4, 0, 0], spine: [4, 0, 0], neck: [-2, 0, 0], head: [-2, 0, 0], 
-  ikL: { hand: [0.46, 1.02, 0.26], pole: [0.9, 0.8, -0.2], rot: [-30, 0, 10] }, ikR: { hand: [-0.36, 1.72, 0.3], pole: [-0.9, 1.1, -0.1], rot: [-40, 0, 0] },
-  hipL: [-30, 0, 12], knL: 46, ftL: 18, hipR: [-8, 0, -10], knR: 50, ftR: 22,
-};
-const B8s = ({ f }: { f: number }) => {
-  const u = fallU(f);
-  return (
-    <>
-      <HoleSky dir={HOLE_DIR} size={6.6} stars={0.8} />
-      <CabinLights ring={0.9} cabin={0.55} />
-      <Cabin />
-      <YouOut f={f} at={lerp3([1.25, 1.25, 6.4], [0.27, 0.76, 10.0], u)} />
-    </>
-  );
-};
-const B9s = ({ f }: { f: number }) => {
-  const t = f / 30;
-  return (
-    <>
-      <HoleSky dir={[0.498, 0.078, 0.863]} size={5.3} stars={0.8} />
-      <CabinLights dir={[-0.75, 0.3, 0.1]} ring={1} cabin={0.5} />
-      <Cabin />
-      <YouOut f={f} at={[5.45, 1.2, 10.6]} yaw={208} />
-      <You spec={CREW1} seed={CREW1_SEED} position={[0.16, -1.46, 0.6]} rotationY={-80} t={t} pose="stand" {...exprs(f, [[0, "worried"], [W.fade + 2, "sad"]], [B9 + 12])} look={[-2, lerp(5, -3, ss(W.away, S10, f))]} />
-    </>
-  );
-};
-
-// ================================================================ the shots
 type CamKeys = Shot["cam"];
-/** one slow continuous move over the whole shot */
 const slow = (a: number, b: number, p0: V3, l0: V3, p1: V3, l1: V3, fov0 = 40, fov1 = fov0): CamKeys => [
   { f: a, pos: p0, look: l0, fov: fov0 },
   { f: a, dur: b - a, pos: p1, look: l1, fov: fov1 },
@@ -270,9 +148,4 @@ export const shotsB = (): Shot[] => [
   { ...base, id: "B2-future", from: B2, to: B3, cam: slow(B2, B3, [0, 0.1, 8.2], [0, 0.1, 0], [0.0, 0.12, 7.7], [0, 0.12, 0]), scene: ({ f }) => <B2s f={f} /> },
   { ...base, id: "B3-turnback", from: B3, to: S8, cam: slow(B3, S8, [0, 0.1, 5.5], [0, 0.1, 0], [0, 0.12, 5.1], [0, 0.12, 0]), scene: ({ f }) => <B3s f={f} /> },
   { ...base, id: "B4-thirty", from: S8, to: B5, cam: slow(S8, B5, [-0.14, 0.72, 1.95], [-0.015, 0.68, 0], [-0.12, 0.71, 1.68], [-0.02, 0.68, 0]), scene: ({ f }) => <B4s f={f} /> },
-  { ...base, id: "B5-nobody", from: B5, to: B6, cam: slow(B5, B6, [0, 0.6, 2.0], [0, 0.6, 0], [0.02, 0.6, 1.85], [0.02, 0.6, 0]), scene: ({ f }) => <B5s f={f} /> },
-  { ...base, id: "B6-door", from: B6, to: S9, bloom: (f) => 0.15 + 0.3 * gl5(W.door - 14, W.door + 14, f), cam: slow(B6, S9, [0, 0.0, 4.2], [0, 0.0, 0], [0.02, 0.1, 3.5], [0.02, 0.1, 0]), scene: ({ f }) => <B6s f={f} />, overlay: ({ f }) => <Flood f={f} /> },
-  { ...base, id: "B7-crew", from: S9, to: B8, cam: slow(S9, B8, [0.12, 0.14, 4.75], [0.02, 0.08, 1.4], [0.06, 0.1, 4.3], [0.02, 0.08, 1.4], 36), dof: { blur: 3, focus: [0, 0.1, 1.3] }, scene: ({ f }) => <B7s f={f} /> },
-  { ...base, id: "B8-slow", from: B8, to: B9, cam: slow(B8, B9, [0, 0.12, -1.3], [0, 0.12, 1.5], [0, 0.11, -1.05], [0, 0.11, 1.5], 52), dof: { blur: 0 }, scene: ({ f }) => <B8s f={f} /> },
-  { ...base, id: "B9-fade", from: B9, to: S10, cam: slow(B9, S10, [-1.2, 0.14, -0.72], [0.12, 0.17, 1.1], [-1.13, 0.14, -0.62], [0.12, 0.17, 1.1], 52), dof: { blur: 0 }, scene: ({ f }) => <B9s f={f} /> },
 ];
