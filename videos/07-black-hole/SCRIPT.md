@@ -52,3 +52,14 @@
 - Факт 8 — гипотеза (вращающаяся дыра Керра, теоретические петли времени), в тексте помечено «some scientists think».
 - Серия 2 «вернулся в прошлое, есть второй ты» — отдельный ролик позже; «убить и закопать» не подходит по правилам канала
   (никто не страдает в кадре, без жестокости) — конфликт придумать без насилия.
+
+## Сценарий v3 (2026-12-11) — утверждён («Да, делай»)
+Предложения 1–7 без изменений. Дальше: команда корабля, «дверь в другое время», прошлое и PART 2 убраны.
+8. You have about thirty seconds left. You just fall... until the last tenth of a second.
+9. Then gravity pulls you apart into a stream of atoms, and the black hole gets one astronaut heavier.
+10. So how did Cooper survive in Interstellar? His black hole had a gentler center. But that still wasn't enough: people from the future had to catch him.
+11. In real life... nobody's there to catch you.
+- «Последняя десятая секунды»: растяжение на длине тела a = (4/9)·L/τ² (τ — время до центра при свободном падении); 10 g при
+  L = 2 м — за τ ≈ 0,1 с до центра, от массы дыры не зависит (свой расчёт).
+- «Мягкий центр» и люди из будущего — сюжет фильма (в фильме: «gentle singularity», тессеракт). Без кадров, лиц, музыки и логотипа фильма.
+- Голос: `voice/voice_v3.wav` (70,3 с) = старая озвучка до «yesterday.» + новый дубль конца (392 кредита), `voice/words_v3.json`.
