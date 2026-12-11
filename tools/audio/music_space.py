@@ -1,14 +1,13 @@
 # What If 06 "No Spacesuit" music (helpers copied from music_sleep.py, which stays untouched; instruments_ant2 imported read-only).
 # ALL ORIGINAL, synthesized here, no real songs. A VERY quiet, tense-curious D-minor world: glass pads, a low drone, a few sparse
-# vibes / music-box / piano notes. The idea (owner): music is the one thing that "plays" in the silence of vacuum, so it stays small:
-#   inside 0-65 (a low rising drone, cut by the hatch) | scale shot 100-262 (wide suspended pad + lone notes, the loudest part) |
-#   breath hold 262-398 (tremolo pad + rising glass, a cut at the blow-out, an ice shimmer) | ears/belly/burp 443-583 (light pizzicato) |
-#   X-ray 583-757 (eerie glass + music-box arpeggio, goes cold at "pull") | balloon skin 757-945 (playful puffs, a warm relief) |
-#   bubbles 945-1203 (tiny glock sparkles) | blood 1203-1306 (thin drone, warm resolve on "squeezed") | thermos 1306-1390 (calm wonder) |
-#   sun 1390-1512 (a warm swell, then a dissonant burn) | window 1512-1644 (hushed; muffled and gone at "Sound can't travel") |
-#   blackout 1644-1853 (a sad slow descent, OUT from ~1790 to the heartbeat) | rescue 1853-2167 (hope grows, a winch pulse, cut at the
-#   hatch slam, a warm resolve on the air) | 1960s lab 2167-2386 (understated tension, relief on the air) | end 2386-TOTAL (warm,
-#   curious, fades with the picture).
+# vibes / music-box / piano notes. The idea (owner): music is the one thing that "plays" in the silence of vacuum, so it stays small.
+# v3 (2026-12-11): the parts that were authored for v2 keep their v2 frames and are moved with `off` (127-1203 +198, 1306-2019 +95);
+# NEW: myths 126-246 (a light pizzicato / vibes ragtime tiptoe for the black-and-white gags, a hard stop at the cut), nasa 246-335 (a clean
+# silence, then a small warm Dmaj pad), lab 2114-end (the 1960s chamber: drone, tension, then a warm resolve when the air comes back);
+# GONE: blood (sB), the rescue's winch + air resolve (s10), the final loop.
+#   inside 0-70 (a low rising drone, cut by the hatch) | [A1b blow-out 70-126: no music, the heart] | myths 126-246 | nasa 246-335 |
+#   scale (v2 100-275) | breath hold (v2 262-445) | ears/belly/burp | X-ray | balloon skin | bubbles | thermos | sun | window |
+#   blackout (out from ~1790 v2) | hope (v2 rescue 1888-2019, cut at the 1960s) | the 1960s chamber with the warm resolve on the air.
 #   python tools/audio/music_space.py   -> videos/06-no-spacesuit/audio/music.wav (before ducking)
 import hashlib
 import os
@@ -205,9 +204,9 @@ def note(P, f, nt, kind="vibes", vel=0.3, dur=1.6, p=0.0, gain=1.0):
     P.put(y, f, gain, p)
 
 
-def mk(name, f0, f1, level, desc, seed, mode="int", verb=0.4, tail=3.0):
+def mk(name, f0, f1, level, desc, seed, mode="int", verb=0.4, tail=3.0, off=0):
     P_R[0] = rng(seed)
-    return Part(name, f0, f1, level, mode=mode, tail=tail, desc=desc, verb=verb)
+    return Part(name, f0, f1, level, mode=mode, tail=tail, desc=desc, verb=verb, off=off)
 
 
 # ================================================================ parts (frames absolute, 30 fps)
@@ -220,7 +219,7 @@ def inside():
 
 
 def scale():
-    P = mk("scale", 100, 275, -21, "THE scale shot (silence + heartbeat + this): a wide suspended D pad, a glass shimmer, lone slow notes (A4, F5, E5, D5) as the camera pulls back", 12, verb=0.7)
+    P = mk("scale", 100, 275, -21, "THE scale shot (silence + heartbeat + this): a wide suspended D pad, a glass shimmer, lone slow notes (A4, F5, E5, D5) as the camera pulls back", 12, verb=0.7, off=198)
     padp(P, ["D2", "A2", "E3", "A3"], 100, 270, 1.0, att=3.0, rel=2.5, warm=650)
     padp(P, ["D4", "A4", "E5"], 126, 270, 0.45, att=3.5, rel=2.5, warm=1200)
     P.put(glass([hz("A5"), hz("E6")], 5.0, P_R[0], att=3.5, rel=2.0), 135, 0.35)
@@ -232,7 +231,7 @@ def scale():
 
 def hold():
     P = mk("hold", 262, 445, -25, "breath hold: a D-minor tremolo pad + a low drone that tighten as the chest swells (335) and the lungs tear (359), "
-           "a cut at the blow-out (398) and a falling ice shimmer after it", 13, verb=0.5)
+           "a cut at the blow-out (398) and a falling ice shimmer after it", 13, verb=0.5, off=198)
     padp(P, ["D2", "A2", "D3", "F3"], 262, 396, 0.9, att=1.8, rel=0.4, warm=500, trem=0.35, trem_hz=4.2)
     P.put(glass([hz("A5"), hz("Bb5"), hz("E6")], 4.4, P_R[0], att=3.6, rel=0.3), 262, 0.4)
     P.put(glass([hz("C#6"), hz("Eb6")], 2.2, P_R[0], att=1.6, rel=0.2), 345, 0.35)
@@ -246,7 +245,7 @@ def hold():
 
 def comic():
     P = mk("comic", 443, 585, -27, "ears pop / belly / burp: a light curious D-minor pizzicato tiptoe over a soft pad (a descending plink on the ear pop 458, "
-           "a low comic bwomp on the burp 557, a tiny plink on the puff 563)", 14, verb=0.4)
+           "a low comic bwomp on the burp 557, a tiny plink on the puff 563)", 14, verb=0.4, off=198)
     padp(P, ["D3", "F3", "A3", "C4"], 443, 583, 0.6, att=1.5, rel=1.2, warm=700)
     steps = ["D4", "F4", "A4", "G4", "F4", "E4", "D4", "A3"]
     for k, f in enumerate(range(456, 556, 12)):
@@ -260,7 +259,7 @@ def comic():
 
 
 def xray():
-    P = mk("xray", 583, 760, -25, "X-ray: eerie curious glass pad (Dm9) + a slow music-box arpeggio D5-F5-A5-C6; at 'pull' (717) the blood goes blue: Gb/Bb colours, the pad darkens", 15, verb=0.6)
+    P = mk("xray", 583, 760, -25, "X-ray: eerie curious glass pad (Dm9) + a slow music-box arpeggio D5-F5-A5-C6; at 'pull' (717) the blood goes blue: Gb/Bb colours, the pad darkens", 15, verb=0.6, off=198)
     padp(P, ["D3", "F3", "A3", "C4", "E4"], 583, 720, 0.9, att=2.5, rel=1.5, warm=800)
     padp(P, ["Bb2", "F3", "Gb3", "Db4"], 716, 760, 0.9, att=1.2, rel=2.0, warm=600)
     arp = ["D5", "F5", "A5", "C6", "A5", "F5"]
@@ -273,7 +272,7 @@ def xray():
 
 
 def balloon():
-    P = mk("balloon", 757, 947, -26, "bracing + balloon skin: a held low D (bracing), playful rising vibes bloops as the skin puffs (830-880), then a warm Bb pad on the relieved nod (900-934)", 16, verb=0.4)
+    P = mk("balloon", 757, 947, -26, "bracing + balloon skin: a held low D (bracing), playful rising vibes bloops as the skin puffs (830-880), then a warm Bb pad on the relieved nod (900-934)", 16, verb=0.4, off=198)
     P.put(drone(hz("D2"), 1.2, P_R[0], att=0.5, rel=0.5), 757, 0.8)
     padp(P, ["D3", "A3", "F4"], 757, 830, 0.5, att=1.0, rel=0.6, warm=600)
     for k, nt in enumerate(("D4", "E4", "F4", "A4", "Bb4", "D5", "F5")):
@@ -286,7 +285,7 @@ def balloon():
 
 
 def bubbles():
-    P = mk("bubbles", 945, 1205, -27, "spit / tears / water boil: a quiet Am-Dm pad with tiny random glock sparkles (pentatonic D) that thicken toward the boil (1138), vapour thinning out to 1203", 17, verb=0.5)
+    P = mk("bubbles", 945, 1205, -27, "spit / tears / water boil: a quiet Am-Dm pad with tiny random glock sparkles (pentatonic D) that thicken toward the boil (1138), vapour thinning out to 1203", 17, verb=0.5, off=198)
     padp(P, ["A2", "E3", "A3", "C4"], 945, 1060, 0.7, att=2.0, rel=1.5, warm=700)
     padp(P, ["G2", "D3", "G3", "Bb3", "D4"], 1060, 1205, 0.8, att=2.0, rel=3.0, warm=700)
     r = P_R[0]
@@ -298,17 +297,8 @@ def bubbles():
     return [P]
 
 
-def blood():
-    P = mk("blood", 1203, 1310, -28, "blood does not boil: almost nothing (a low D drone) so the three heart beats carry it; on 'squeezed' (1285) a warm Dmaj7 chord resolves", 18, verb=0.5)
-    P.put(drone(hz("D2"), 3.0, P_R[0], att=1.0, rel=1.0), 1203, 0.8)
-    padp(P, ["D3", "A3", "F#4", "C#5"], 1284, 1310, 0.9, att=0.5, rel=2.5, warm=1000)
-    note(P, 1286, "A4", "vibes", 0.2, 2.0)
-    P.gain_curve([(1203, 0.0), (1215, 0.6), (1275, 0.6), (1284, 1.0), (1310, 1.0)])
-    return [P]
-
-
 def thermos():
-    P = mk("thermos", 1306, 1392, -26, "no freeze, the thermos: a calm wondering Gadd9 pad + three soft vibes notes (A4 1330, D5 1352, E5 1373 on the catch)", 19, verb=0.6)
+    P = mk("thermos", 1306, 1392, -26, "no freeze, the thermos: a calm wondering Gadd9 pad + three soft vibes notes (A4 1330, D5 1352, E5 1373 on the catch)", 19, verb=0.6, off=95)
     padp(P, ["G2", "D3", "A3", "B3"], 1306, 1392, 0.9, att=1.5, rel=2.0, warm=800)
     for f, nt in ((1330, "A4"), (1352, "D5"), (1373, "E5")):
         note(P, f, nt, "vibes", 0.2, 2.0, p=0.25)
@@ -317,7 +307,7 @@ def thermos():
 
 
 def sun():
-    P = mk("sun", 1388, 1515, -23, "sunlight: a warm bright swell (Dmaj9, 1390-1420) as the shadow edge sweeps off him, then the burn (1448-1512): a tight D/Eb cluster tremolo that rises and stops at 1512", 20, verb=0.7)
+    P = mk("sun", 1388, 1515, -23, "sunlight: a warm bright swell (Dmaj9, 1390-1420) as the shadow edge sweeps off him, then the burn (1448-1512): a tight D/Eb cluster tremolo that rises and stops at 1512", 20, verb=0.7, off=95)
     padp(P, ["D3", "A3", "E4", "F#4", "A4"], 1389, 1450, 1.0, att=1.0, rel=2.0, warm=1400)
     P.put(glass([hz("A5"), hz("E6"), hz("F#6")], 2.8, P_R[0], att=0.9, rel=1.4), 1396, 0.4)
     padp(P, ["D3", "Eb3", "A3", "D4", "Eb4"], 1448, 1512, 0.8, att=1.4, rel=0.15, warm=900, trem=0.5, trem_hz=6.5)
@@ -326,7 +316,7 @@ def sun():
 
 
 def window():
-    P = mk("window", 1512, 1646, -30, "the window: hushed inside (a low pad), nearly nothing outside (1560-1600, a muffled drone), a lone piano A3 / E4 on the thumps in the glass room", 21, verb=0.5)
+    P = mk("window", 1512, 1646, -30, "the window: hushed inside (a low pad), nearly nothing outside (1560-1600, a muffled drone), a lone piano A3 / E4 on the thumps in the glass room", 21, verb=0.5, off=95)
     padp(P, ["D3", "A3", "C4"], 1512, 1562, 0.6, att=1.2, rel=1.0, warm=600)
     P.put(drone(hz("D2"), 1.5, P_R[0], att=0.4, rel=0.4), 1560, 0.5)
     note(P, 1612, "A3", "piano", 0.2, 3.0)
@@ -336,7 +326,7 @@ def window():
 
 
 def blackout():
-    P = mk("blackout", 1644, 1860, -26, "blackout: a sad slow descent: sparse piano D4-C4-Bb3-A3-G3 (one per ~35 frames), a thinning Dm pad; the music is OUT from ~1790 (the blackout 1812-1853 is silence + the ringing)", 22, verb=0.8)
+    P = mk("blackout", 1644, 1860, -26, "blackout: a sad slow descent: sparse piano D4-C4-Bb3-A3-G3 (one per ~35 frames), a thinning Dm pad; the music is OUT from ~1790 (the blackout 1812-1853 is silence + the ringing)", 22, verb=0.8, off=95)
     padp(P, ["D2", "A2", "D3", "F3"], 1644, 1800, 0.8, att=2.0, rel=1.5, warm=500)
     for k, (f, nt) in enumerate(((1660, "D4"), (1695, "C4"), (1730, "Bb3"), (1765, "A3"), (1792, "G3"))):
         note(P, f, nt, "piano", 0.24 - 0.02 * k, 3.0, p=0.1)
@@ -344,51 +334,84 @@ def blackout():
     return [P]
 
 
-def rescue():
-    P = mk("rescue", 1888, 2175, -25, "rescue: from the 3rd heart beat (1891) a soft F-major pad that slowly rises; a low winch pulse (2031-2107) growing every 15 frames; cut at the hatch slam (2109); "
-           "a warm Dmaj/Bb resolve on the air (2127-2175)", 23, verb=0.7)
-    padp(P, ["F2", "C3", "F3", "A3"], 1888, 2030, 0.7, att=3.0, rel=1.5, warm=650)
-    padp(P, ["F2", "C3", "A3", "C4", "E4"], 1990, 2107, 0.9, att=3.0, rel=0.2, warm=800)
-    r = P_R[0]
-    for k, f in enumerate(range(2033, 2108, 15)):
-        t = tt(0.25)
-        y = np.sin(TAU * 55 * t * (1 + 0.4 * np.exp(-t / 0.05))) * np.exp(-t / 0.09)
-        P.put(st(y * (0.4 + 0.12 * k)), f, 0.8)
-    for f, nt in ((1925, "C5"), (1985, "A4"), (2045, "F5")):
+def hope():
+    P = mk("hope", 1888, 2019, -25, "the friend sees him (C9b, v2 rescue 1888-2019): from the 3rd heart beat a soft F-major pad that slowly rises with two music-box notes; it stops with the cut to the 1960s "
+          "(the winch pulse and the air resolve of v2 are gone with the rescue)", 23, verb=0.7, off=95)
+    padp(P, ["F2", "C3", "F3", "A3"], 1888, 2019, 0.7, att=3.0, rel=1.0, warm=650)
+    padp(P, ["F2", "C3", "A3", "C4", "E4"], 1990, 2019, 0.9, att=0.8, rel=0.2, warm=800)
+    for f, nt in ((1925, "C5"), (1985, "A4")):
         note(P, f, nt, "box", 0.15, 2.5, p=0.3)
-    padp(P, ["Bb2", "F3", "D4", "F4", "A4"], 2125, 2175, 1.2, att=0.35, rel=2.5, warm=1300)
-    note(P, 2130, "D5", "vibes", 0.25, 2.5)
-    note(P, 2142, "A5", "glock", 0.15, 2.5, p=-0.3)
-    P.gain_curve([(1888, 0.0), (1905, 1.0), (2105, 1.2), (2109, 0.0), (2121, 0.0), (2125, 1.0), (2160, 1.0), (2175, 0.0)])
+    P.gain_curve([(1888, 0.0), (1905, 1.0), (2012, 1.1), (2019, 0.0)])
+    return [P]
+
+
+def myths():
+    a, b = int(B["m_start"]), int(B["m_cut"])
+    P = mk("myths", a, b, -23, "the three black-and-white myths (126-246): a light pizzicato / vibes ragtime tiptoe (Dm - A7, oom-pah), a plink on the eye pop, a rising run to the "
+           "balloon bang, a major sparkle with the confetti, a HARD STOP at the cut to silence", 31, verb=0.15, tail=0.5)
+    beat = 30 * 60.0 / 126
+    pop, bang = int(B["m_pop"]), int(B["m_bang"])
+    for k in range(0, 20):
+        fb = int(a + k * beat)
+        if fb >= bang - 14:
+            break
+        dm = (k // 4) % 2 == 0
+        if k % 2 == 0:
+            note(P, fb, ("D2" if dm else "A2") if k % 4 in (0, 1) else ("A2" if dm else "D2"), "pluck", 0.42, 0.5)
+            note(P, fb, ("A4", "D5", "F5", "E5")[(k // 2) % 4] if dm else ("C#5", "E5", "A4", "G4")[(k // 2) % 4], "vibes", 0.2, 0.5, p=0.25 * (-1) ** (k // 2))
+        else:
+            for nt in (("D4", "F4", "A4") if dm else ("E4", "G4", "C#5")):
+                note(P, fb, nt, "pluck", 0.2, 0.35, p=0.1)
+    note(P, pop, "A5", "glock", 0.2, 1.0, p=-0.3)
+    note(P, pop + 2, "E6", "glock", 0.16, 1.0, p=0.3)
+    kon = int(B["m_kettle_on"])
+    for k, nt in enumerate(("A4", "Bb4", "B4", "C5", "Db5", "D5", "Eb5", "E5", "F5", "Gb5", "G5")):          # the kettle's rising run into the bang
+        f = bang - 14 + k * 1.2
+        if f < bang - 1:
+            note(P, int(f), nt, "pluck", 0.2 + 0.02 * k, 0.3)
+    for nt in ("D4", "F#4", "A4", "D5", "F#5"):                                                      # the bang's major 'ta-da' (a hair after it)
+        note(P, bang + 1, nt, "vibes", 0.22, 1.6, p=0.2)
+    for k, nt in enumerate(("A6", "F#6", "D6", "A5", "F#5", "D5", "A4")):                          # confetti sparkle falling
+        note(P, bang + 5 + k * 3, nt, "glock", 0.1, 1.0, p=(-0.4, 0.0, 0.4)[k % 3])
+    P.gain_curve([(a, 0.0), (a + 2, 1.0), (b - 3, 1.0), (b - 1, 0.0), (b, 0.0)])
+    return [P]
+
+
+def nasa():
+    a = int(B["m_cut"])
+    P = mk("nasa", a, a + 100, -30, "NASA says no (246-335): clean silence first, then a small warm Dmaj pad as he checks himself, two soft vibes notes; it melts into the scale shot's pad", 32, verb=0.9, tail=3.0)
+    padp(P, ["D3", "A3", "D4", "F#4"], a + 14, a + 100, 0.8, att=1.8, rel=2.5, warm=900)
+    note(P, a + 22, "F#5", "vibes", 0.16, 2.5, p=-0.2)
+    note(P, a + 56, "A5", "vibes", 0.14, 2.5, p=0.2)
+    P.gain_curve([(a, 0.0), (a + 12, 0.0), (a + 36, 1.0), (a + 80, 1.0), (a + 100, 0.0)])
     return [P]
 
 
 def lab():
-    P = mk("lab", 2167, 2390, -28, "the 1960s lab: understated: a low D drone + a slow Dm pad (tension rises at the alarm 2286, a cluster at the lever 2316), a warm Bbmaj7 -> Dmaj resolve with the relieved breath (2344)", 24, verb=0.6)
-    P.put(drone(hz("D2"), 7.0, P_R[0], att=1.5, rel=1.5), 2167, 0.7)
-    padp(P, ["D3", "A3", "D4", "F4"], 2168, 2286, 0.6, att=2.5, rel=1.0, warm=600)
-    padp(P, ["D3", "Eb3", "A3", "Bb3", "D4"], 2284, 2342, 0.8, att=1.4, rel=0.3, warm=800, trem=0.35, trem_hz=5.5)
-    padp(P, ["Bb2", "F3", "D4", "A4"], 2343, 2392, 1.0, att=0.6, rel=2.0, warm=1100)
-    note(P, 2347, "F5", "vibes", 0.22, 2.5, p=0.2)
-    note(P, 2362, "D5", "vibes", 0.2, 2.5, p=-0.2)
-    P.gain_curve([(2167, 0.0), (2185, 1.0), (2380, 1.0), (2392, 0.0)])
+    a, la, ca = int(SEG["s11"]), int(W["lost"]), int(B["c_air"])
+    lv = int(B["c_lever"])
+    P = mk("lab", a, TOTAL, -28, "the 1960s chamber (2114-end): a low D drone + a slow Dm pad, tension from the hose pop (W.lost) to the lever, a warm Bbmaj7 -> Dmaj resolve with the air coming back "
+           "(c_air), two vibes notes + a glock, holds and fades with the picture", 24, verb=0.6, tail=3.0)
+    P.put(drone(hz("D2"), 7.0, P_R[0], att=1.5, rel=1.5), a, 0.7)
+    padp(P, ["D3", "A3", "D4", "F4"], a + 1, la, 0.6, att=2.5, rel=1.0, warm=600)
+    padp(P, ["D3", "Eb3", "A3", "Bb3", "D4"], la - 2, ca, 0.8, att=1.4, rel=0.3, warm=800, trem=0.35, trem_hz=5.5)
+    P.put(thump_note(), lv, 0.6)
+    padp(P, ["Bb2", "F3", "D4", "A4"], ca + 1, ca + 34, 1.0, att=0.6, rel=2.0, warm=1100)
+    padp(P, ["D3", "A3", "D4", "F#4", "A4"], ca + 30, FADE1, 0.95, att=1.8, rel=2.5, warm=1200)
+    note(P, ca + 5, "F5", "vibes", 0.22, 2.5, p=0.2)
+    note(P, ca + 20, "D5", "vibes", 0.2, 2.5, p=-0.2)
+    note(P, ca + 36, "A5", "glock", 0.12, 2.0, p=0.3)
+    P.gain_curve([(a, 0.0), (a + 18, 1.0), (FADE0, 1.0), (FADE1, 0.0)])
     return [P]
 
 
-def final():
-    P = mk("final", 2384, TOTAL, -26, "back in the airlock: warm and curious: a D-major-sus pad, a lone piano (A4 2420, F#5 2446, D5 2466 on 'bubble') and a last tiny glock fizz; fades with the picture", 25, verb=0.8)
-    padp(P, ["D2", "A2", "D3", "E3", "A3"], 2384, 2500, 0.9, att=2.0, rel=2.5, warm=900)
-    padp(P, ["D3", "F#3", "A3", "E4"], 2440, 2510, 0.8, att=1.5, rel=2.5, warm=1000)
-    for f, nt, v in ((2420, "A4", 0.2), (2446, "F#5", 0.16), (2466, "D5", 0.2)):
-        note(P, f, nt, "piano", v, 3.0, p=0.1)
-    for k, nt in enumerate(("A5", "D6", "F#6")):
-        note(P, 2470 + 4 * k, nt, "glock", 0.1, 1.5, p=(-0.4, 0.0, 0.4)[k])
-    P.gain_curve([(2384, 0.0), (2398, 1.0), (FADE0, 1.0), (FADE1, 0.0)])
-    return [P]
+def thump_note():
+    t = tt(0.5)
+    return st(np.sin(TAU * 50 * t * (1 + 0.3 * np.exp(-t / 0.05))) * np.exp(-t / 0.15) * 0.5)
 
 
-PARTS = [inside, scale, hold, comic, xray, balloon, bubbles, blood, thermos, sun, window, blackout, rescue, lab, final]
-MUFFLE = (1560, 1604, 450.0)       # B7b: the bed is muffled (the pane of glass / a body-conducted world): low-passed blend
+PARTS = [inside, myths, nasa, scale, hold, comic, xray, balloon, bubbles, thermos, sun, window, blackout, hope, lab]
+MUFFLE = (1560 + 95, 1604 + 95, 450.0)       # B7b: the bed is muffled (the pane of glass / a body-conducted world): low-passed blend
 
 
 def source_hash():

@@ -26,6 +26,8 @@ export type StationProps = {
   detail?: boolean;           // small hull boxes etc. (default true)
   pulse?: number;             // the airlock lamp's brightness 0..1 (passed to the airlock interior; default 1)
   thermos?: boolean;          // the thermos in its clip inside the airlock (default true; false once it has flown out)
+  far?: boolean;              // the truss, solar wings, radiators and dish (default true; false = only the modules, so a close shot
+                              // has open black sky behind the hero)
 };
 const D2R = Math.PI / 180;
 
@@ -66,7 +68,7 @@ export const Rail: React.FC<{ a: V3; b: V3; n?: V3; r?: number; mat: THREE.Mater
   );
 };
 
-export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, airlockInterior, lamp = "red", lamps = true, detail = true, pulse = 1, thermos = true }) => {
+export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, airlockInterior, lamp = "red", lamps = true, detail = true, pulse = 1, thermos = true, far = true }) => {
   const st = useContext(StageCtx);
   const f = st?.f ?? 0;
   const M = useMemo(() => {
@@ -224,15 +226,15 @@ export const Station: React.FC<StationProps> = ({ hatch = 0, interior = false, a
       <mesh geometry={geo("win:shaft", () => { const g = new THREE.CylinderGeometry(WINDOW.r + 0.06, WINDOW.r + 0.06, LAB.r - LAB.half, 48, 1, true); g.rotateX(Math.PI / 2); return g; })} material={M.hatchIn} position={[WINDOW.center[0], WINDOW.center[1], (LAB.r + LAB.half) / 2]} />
       <mesh geometry={geo("win:glass", () => new THREE.CircleGeometry(WINDOW.r + 0.05, 48))} material={M.glass} position={[WINDOW.center[0], WINDOW.center[1], LAB.r - 0.06]} renderOrder={2} />
       {/* pylons, boxes, dish */}
-      {[2.0, -4.5].map((x) => <mesh key={`py${x}`} geometry={geo("pylon", () => new THREE.BoxGeometry(0.7, TRUSS.y - TRUSS.size / 2 - 1.9, 0.7))} material={M.metal} position={[x, (TRUSS.y - TRUSS.size / 2 + 1.9) / 2, 0]} castShadow receiveShadow />)}
+      {far && [2.0, -4.5].map((x) => <mesh key={`py${x}`} geometry={geo("pylon", () => new THREE.BoxGeometry(0.7, TRUSS.y - TRUSS.size / 2 - 1.9, 0.7))} material={M.metal} position={[x, (TRUSS.y - TRUSS.size / 2 + 1.9) / 2, 0]} castShadow receiveShadow />)}
       {hullBoxes.map(([p, s, m], i) => <mesh key={`hb${i}`} geometry={geo(`hb${i}`, () => new THREE.BoxGeometry(...s))} material={m} position={p} castShadow receiveShadow />)}
-      {detail ? <group position={[-5.0, 2.25, 0.0]}>
+      {detail && far ? <group position={[-5.0, 2.25, 0.0]}>
         <mesh geometry={geo("dish:boom", () => new THREE.CylinderGeometry(0.06, 0.06, 1.6, 10))} material={M.metal} position={[0, 0.8, 0]} castShadow />
         <mesh geometry={geo("dish", () => new THREE.SphereGeometry(0.75, 32, 12, 0, Math.PI * 2, 0, 0.9))} material={M.white} position={[0, 2.1, 0]} rotation={[0.9, 0, 0.3]} castShadow receiveShadow />
       </group> : null}
-      <primitive object={truss} />
-      {wings}
-      {radiators}
+      {far ? <primitive object={truss} /> : null}
+      {far ? wings : null}
+      {far ? radiators : null}
       {rails.map(([a, b, n], i) => <Rail key={`rl${i}`} a={a} b={b} n={n} mat={M.yellow} post={M.metalDark} />)}
       {interior ? <Module /> : null}
       {(airlockInterior ?? hatch > 0) ? <Airlock hatch={hatch} lamp={lamp} pulse={pulse} thermos={thermos} /> : null}

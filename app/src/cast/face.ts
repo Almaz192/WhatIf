@@ -18,7 +18,9 @@ export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "r
   "asleep", "snore", "cry", "deadpan", "eyebrow", "smile", "tender", "tired", "wistful", "talk", "yawn", "munch", "chew", "shock",
   // What If 06 "No Spacesuit" (additive): panic (wide eyes, lips clamped), holding the breath, blowing out, a scream, the
   // tongue out with crossed eyes, limp / unconscious, eyes squeezed shut bracing, one eye peeking, alarmed, groggy
-  "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain", "embarrassed"] as const;
+  "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain", "embarrassed",
+  // What If 06 v3 (additive): the cartoon "eyes pop out" gag: flat dark sockets, no eyes (pair with <SpringEyes>, world/space/fxMgags.tsx)
+  "noEyes", "blowOpen"] as const;
 export type ExprName = (typeof EXPR_NAMES)[number];
 /** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
  *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
@@ -32,7 +34,7 @@ const U = (FACE_R / DIM.headR[0]) * A;          // canvas half-size in sheet px
 const OFF: Pt = [2.8, 2.3];                     // print misregistration of every colour plate
 const HEAVY = Math.PI * 0.7;                    // outlines heavier on the lower-left
 
-type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze";
+type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze" | "socket";
 type Brow = "neutral" | "shock" | "worried" | "angry" | "curious" | "raise";
 type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile" | "wail"
   | "press" | "blow" | "tongue" | "slack";
@@ -86,6 +88,8 @@ export const EXPRS: Record<ExprName, Spec> = {
   holdPanic: { eye: "shock", brow: "worried", mouth: "press", blush: 1.4 },             // still holding the breath, eyes wide in alarm
   embarrassed: { eye: "shock", brow: "worried", mouth: "small", blush: 1.8 },            // caught out: wide eyes, tiny mouth, red cheeks
   holdStrain: { eye: "squeeze", brow: "worried", mouth: "press", blush: 1.6 },               // straining: eyes squeezed shut, lips pressed (it hurts)
+  blowOpen: { eye: "kid", brow: "worried", mouth: "blow", blush: 0.6, look: [0.8, 0.8] },   // v3: blowing the air out with the eyes open
+  noEyes: { eye: "socket", brow: "shock", mouth: "scream", blush: 0 },                  // v3: the eyes have sprung out on springs
 };
 
 // layout (sheet px, origin = head centre, y down); the two eyes are never identical
@@ -116,6 +120,10 @@ function shape(g: CanvasRenderingContext2D, pts: Pt[], col: string, w: number, s
 }
 
 function eye(g: CanvasRenderingContext2D, x: number, y: number, s: number, kind: Eye, side: number, blink: number, skin: string, sd: () => number, look: Pt = [1.2, 1.5]) {
+  if (kind === "socket") { // v3: a flat dark oval (the spring starts here)
+    fill(g, blob(x, y - 5 * s, 12 * s, 15 * s, { nTop: 1.8, nBot: 2.2, wob: 0.05, seed: sd(), n: 60 }), INK);
+    return;
+  }
   if (blink >= 0.75 && kind !== "closed") kind = "closed";
   if (kind === "happy") { // laughing: squeezed into upturned arcs
     line(g, arcPts(x, y + 3 * s, 8.5 * s, 7 * s, Math.PI * 1.12, Math.PI * 1.88, 14), 3.2, sd(), [0.3, 0.3]);

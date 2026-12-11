@@ -120,11 +120,11 @@ const Titles: React.FC = () => {
   if (!ready) return null;
   return (
     <>
-      <Slam at={0} until={SEG.sM - 1} y={236} size={92} pal={PAL.white} rot={-3} slam={false}
+      <Slam at={0} until={SEG.sM - 6} y={236} size={92} pal={PAL.white} rot={-3} slam={false}
         words={[{ text: "WHAT", at: 0 }, { text: "IF", at: W.space - 16 }, { text: "YOU", at: W.space - 10 }]} />
-      <Slam at={W.space} until={SEG.sM - 1} y={336} size={88} pal={PAL.yellow} rot={-3} text="WERE IN SPACE" />
-      <Slam at={W.without} until={SEG.sM - 1} y={434} size={82} pal={PAL.white} rot={-3} text="WITHOUT A SPACESUIT" />
-      <Slam at={W.ninety} until={SEG.sM - 1} y={536} size={100} pal={PAL.red} rot={-3} text="FOR 90 SECONDS?" />
+      <Slam at={W.space} until={SEG.sM - 6} y={336} size={88} pal={PAL.yellow} rot={-3} text="WERE IN SPACE" />
+      <Slam at={W.without} until={SEG.sM - 6} y={434} size={82} pal={PAL.white} rot={-3} text="WITHOUT A SPACESUIT" />
+      <Slam at={W.ninety} until={SEG.sM - 6} y={536} size={100} pal={PAL.red} rot={-3} text="FOR 90 SECONDS?" />
       <Slam at={W.fifteen} until={W.pass + 4} y={300} size={128} pal={PAL.red} rot={-3} text="15 SECONDS" />
       <Slam at={W.sixties} until={W.testSuit + 18} y={300} size={150} pal={PAL.yellow} rot={-3} text="1960s" />
     </>
