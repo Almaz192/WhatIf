@@ -435,3 +435,6 @@
 - План сборки утверждён («Да, план ок»): голос → «ок» человека → агенты A/B (Opus), C/D (Sonnet) → звук → рендер.
 - Mike Mills `OjjbeZ9fYwwQS6wNbJCJ`, eleven_v4, 1 дубль, 1 189 кредитов (осталось ~5 800) → паузы 0.24 с, atempo 1.05 →
   `videos/07-black-hole/voice/voice.wav` 67,8 с, 222 слова, тайминги `voice/words.json` (распознавание = текст). Ждёт отзыва.
+
+**Ролик 07, голос v2 утверждён, сборка началась (2026-12-11, друг владельца: «Да, собирай»).** Дубль 67,8 с (Mike Mills).
+Дыра — `app/src/world/hole/sky.tsx` (линза, кольцо света), скафандр — `world/hole/suit.tsx`, бриф — `videos/07-black-hole/BUILD_BRIEF.md`.

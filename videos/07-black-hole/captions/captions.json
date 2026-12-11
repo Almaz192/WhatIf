@@ -1,0 +1,437 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "got sucked into",
+   "f0": 13,
+   "f1": 39
+  },
+  {
+   "text": "a black hole?",
+   "f0": 39,
+   "f1": 74
+  },
+  {
+   "text": "You fire",
+   "f0": 88,
+   "f1": 98
+  },
+  {
+   "text": "your jetpack at",
+   "f0": 98,
+   "f1": 124
+  },
+  {
+   "text": "full power",
+   "f0": 124,
+   "f1": 153
+  },
+  {
+   "text": "and you still",
+   "f0": 153,
+   "f1": 171
+  },
+  {
+   "text": "slide backward",
+   "f0": 171,
+   "f1": 197
+  },
+  {
+   "text": "To escape",
+   "f0": 209,
+   "f1": 218
+  },
+  {
+   "text": "a black hole,",
+   "f0": 218,
+   "f1": 246
+  },
+  {
+   "text": "you'd have",
+   "f0": 246,
+   "f1": 255
+  },
+  {
+   "text": "to fly faster",
+   "f0": 255,
+   "f1": 279
+  },
+  {
+   "text": "than light,",
+   "f0": 279,
+   "f1": 305
+  },
+  {
+   "text": "and nothing can",
+   "f0": 305,
+   "f1": 328
+  },
+  {
+   "text": "do that,",
+   "f0": 328,
+   "f1": 345
+  },
+  {
+   "text": "not even",
+   "f0": 345,
+   "f1": 355
+  },
+  {
+   "text": "light itself",
+   "f0": 355,
+   "f1": 374
+  },
+  {
+   "text": "That's why it",
+   "f0": 388,
+   "f1": 409
+  },
+  {
+   "text": "looks black",
+   "f0": 409,
+   "f1": 439
+  },
+  {
+   "text": "And this one",
+   "f0": 439,
+   "f1": 456
+  },
+  {
+   "text": "is a giant:",
+   "f0": 456,
+   "f1": 479
+  },
+  {
+   "text": "four million suns",
+   "f0": 496,
+   "f1": 539
+  },
+  {
+   "text": "squeezed into one",
+   "f0": 539,
+   "f1": 569
+  },
+  {
+   "text": "dark ball,",
+   "f0": 569,
+   "f1": 600
+  },
+  {
+   "text": "so heavy it",
+   "f0": 600,
+   "f1": 626
+  },
+  {
+   "text": "bends the starlight",
+   "f0": 626,
+   "f1": 656
+  },
+  {
+   "text": "behind it into",
+   "f0": 656,
+   "f1": 682
+  },
+  {
+   "text": "a glowing ring",
+   "f0": 682,
+   "f1": 715
+  },
+  {
+   "text": "If it were",
+   "f0": 715,
+   "f1": 727
+  },
+  {
+   "text": "a small",
+   "f0": 727,
+   "f1": 738
+  },
+  {
+   "text": "black hole,",
+   "f0": 738,
+   "f1": 763
+  },
+  {
+   "text": "your feet,",
+   "f0": 763,
+   "f1": 784
+  },
+  {
+   "text": "being closer,",
+   "f0": 784,
+   "f1": 810
+  },
+  {
+   "text": "would get pulled",
+   "f0": 810,
+   "f1": 825
+  },
+  {
+   "text": "much harder",
+   "f0": 825,
+   "f1": 846
+  },
+  {
+   "text": "than your head,",
+   "f0": 846,
+   "f1": 865
+  },
+  {
+   "text": "and you'd stretch",
+   "f0": 865,
+   "f1": 891
+  },
+  {
+   "text": "out like",
+   "f0": 891,
+   "f1": 906
+  },
+  {
+   "text": "a noodle",
+   "f0": 906,
+   "f1": 928
+  },
+  {
+   "text": "Scientists really call",
+   "f0": 928,
+   "f1": 958
+  },
+  {
+   "text": "it spaghettification",
+   "f0": 958,
+   "f1": 1000
+  },
+  {
+   "text": "But this one",
+   "f0": 1000,
+   "f1": 1015
+  },
+  {
+   "text": "is so huge",
+   "f0": 1015,
+   "f1": 1041
+  },
+  {
+   "text": "that your head",
+   "f0": 1041,
+   "f1": 1064
+  },
+  {
+   "text": "and feet are",
+   "f0": 1064,
+   "f1": 1084
+  },
+  {
+   "text": "pulled almost",
+   "f0": 1084,
+   "f1": 1105
+  },
+  {
+   "text": "the same",
+   "f0": 1105,
+   "f1": 1128
+  },
+  {
+   "text": "So you cross",
+   "f0": 1128,
+   "f1": 1140
+  },
+  {
+   "text": "the edge",
+   "f0": 1140,
+   "f1": 1156
+  },
+  {
+   "text": "and feel nothing",
+   "f0": 1156,
+   "f1": 1188
+  },
+  {
+   "text": "at all",
+   "f0": 1188,
+   "f1": 1210
+  },
+  {
+   "text": "Now the center",
+   "f0": 1210,
+   "f1": 1234
+  },
+  {
+   "text": "isn't just",
+   "f0": 1234,
+   "f1": 1250
+  },
+  {
+   "text": "a place anymore",
+   "f0": 1250,
+   "f1": 1274
+  },
+  {
+   "text": "It's your future,",
+   "f0": 1287,
+   "f1": 1318
+  },
+  {
+   "text": "and turning back",
+   "f0": 1318,
+   "f1": 1335
+  },
+  {
+   "text": "is as",
+   "f0": 1335,
+   "f1": 1348
+  },
+  {
+   "text": "impossible as going",
+   "f0": 1348,
+   "f1": 1380
+  },
+  {
+   "text": "back to yesterday",
+   "f0": 1380,
+   "f1": 1403
+  },
+  {
+   "text": "You have about",
+   "f0": 1417,
+   "f1": 1430
+  },
+  {
+   "text": "thirty seconds left",
+   "f0": 1430,
+   "f1": 1474
+  },
+  {
+   "text": "Nobody knows what's",
+   "f0": 1474,
+   "f1": 1503
+  },
+  {
+   "text": "at the center,",
+   "f0": 1503,
+   "f1": 1524
+  },
+  {
+   "text": "but some scientists",
+   "f0": 1524,
+   "f1": 1548
+  },
+  {
+   "text": "think a spinning",
+   "f0": 1548,
+   "f1": 1576
+  },
+  {
+   "text": "black hole could",
+   "f0": 1576,
+   "f1": 1605
+  },
+  {
+   "text": "be a door",
+   "f0": 1605,
+   "f1": 1621
+  },
+  {
+   "text": "to another time",
+   "f0": 1621,
+   "f1": 1656
+  },
+  {
+   "text": "Back on",
+   "f0": 1656,
+   "f1": 1666
+  },
+  {
+   "text": "the ship,",
+   "f0": 1666,
+   "f1": 1686
+  },
+  {
+   "text": "your crew never",
+   "f0": 1686,
+   "f1": 1710
+  },
+  {
+   "text": "sees you",
+   "f0": 1710,
+   "f1": 1725
+  },
+  {
+   "text": "fall in",
+   "f0": 1725,
+   "f1": 1737
+  },
+  {
+   "text": "To them,",
+   "f0": 1737,
+   "f1": 1760
+  },
+  {
+   "text": "you slow down",
+   "f0": 1760,
+   "f1": 1782
+  },
+  {
+   "text": "at the edge,",
+   "f0": 1782,
+   "f1": 1806
+  },
+  {
+   "text": "turn red,",
+   "f0": 1806,
+   "f1": 1821
+  },
+  {
+   "text": "and fade away",
+   "f0": 1821,
+   "f1": 1851
+  },
+  {
+   "text": "And you?",
+   "f0": 1864,
+   "f1": 1877
+  },
+  {
+   "text": "You wake up",
+   "f0": 1877,
+   "f1": 1896
+  },
+  {
+   "text": "on Earth,",
+   "f0": 1896,
+   "f1": 1909
+  },
+  {
+   "text": "ten years",
+   "f0": 1923,
+   "f1": 1934
+  },
+  {
+   "text": "in the past",
+   "f0": 1934,
+   "f1": 1961
+  },
+  {
+   "text": "and through",
+   "f0": 1961,
+   "f1": 1972
+  },
+  {
+   "text": "the window,",
+   "f0": 1972,
+   "f1": 1985
+  },
+  {
+   "text": "you see yourself",
+   "f0": 2002,
+   "f1": 2021
+  }
+ ]
+}
