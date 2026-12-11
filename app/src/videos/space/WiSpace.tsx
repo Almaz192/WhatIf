@@ -1,5 +1,5 @@
 // What If 06 "No Spacesuit" - the whole video: shotsA (hook, the scale shot, the breath), shotsB (puff, spit, thermos,
-// the window), shotsC (blackout, ninety seconds, the rescue), shotsD (the NASA 1960s chamber + the loop back to you),
+// the window), shotsC (blackout, ninety seconds, the friend at the window), shotsD (the NASA 1960s chamber, the end),
 // merged in time order, + the voice (for previews; the final mix is done outside) + captions (What If style, burned in
 // with captions: true) + header (opening question, then the "0:00" clock) + motion titles + a fade to black at the end.
 // Hard cuts only (What If rule since 04: no crossfades). Coordinator file: agents do not edit it.
@@ -37,8 +37,6 @@ const FAMILY = "WiCaption";
 let loaded: Promise<void> | null = null;
 const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/Montserrat-Variable.ttf")})`, { weight: "100 900" })
   .load().then((f) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(f); });
-// the loop (D11d, back at the porthole): the face sits low in frame, so the captions move up into the black sky
-const LOOP_CAPS_UP = W.last - 4;
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
 export const WiSpaceCaptions: React.FC = () => {
@@ -48,14 +46,14 @@ export const WiSpaceCaptions: React.FC = () => {
   useEffect(() => { loadFont().then(() => { setReady(true); continueRender(handle); }); }, [handle]);
   if (!ready) return null;
   // no captions under the opening question (the same words are on screen at the top)
-  if (f < SEG.s2) return null;
+  if (f < SEG.sM) return null;
   const g = (CAPS as Groups).groups.find((x) => f >= x.f0 && f < x.f1);
   if (!g) return null;
   const t = f - g.f0, pop = [0.9, 0.98, 1.04, 1.015][t] ?? 1, rise = [5, 2, 0, 0][t] ?? 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{
-        position: "absolute", left: 0, right: 0, top: (f >= LOOP_CAPS_UP ? 560 : 1470) - 72 * 0.62 + rise, textAlign: "center", whiteSpace: "nowrap",
+        position: "absolute", left: 0, right: 0, top: 1470 - 72 * 0.62 + rise, textAlign: "center", whiteSpace: "nowrap",
         transform: `scale(${pop})`, fontFamily: FAMILY, fontWeight: 900, fontSize: 72, lineHeight: 1.2, color: "#ffffff",
         WebkitTextStroke: "10px #000000", paintOrder: "stroke fill", textShadow: SHADOW,
       }}>{g.text}</div>
@@ -67,10 +65,10 @@ export const WiSpaceCaptions: React.FC = () => {
 // Owner rule (What If 05): a header on top in the channel title style; the counter changes only on story beats with a
 // quick roll + bump. Here a stopwatch of your time in space: 0:00 when the hatch opens, 0:05 at "hold your breath",
 // 0:10 at "after about ten seconds", 0:15 at "dark" (turns red), rolls to 0:45 at "ninety seconds" (you're out cold,
-// time keeps going), stops at 1:20 when the hatch shuts (turns green). Gone in the NASA 1960s part.
-const CLOCK: [number, number][] = [[W.hatchOpen, 0], [W.hold, 2], [W.lungs2, 4], [W.spit, 6], [W.freeze, 8], [W.after, 10], [W.dark, 15], [W.ninety2, 45], [W.shuts, 80]];
+// time keeps going), hidden during the myths (sM, sN), gone in the NASA 1960s part.
+const CLOCK: [number, number][] = [[W.hatchOpen, 0], [W.hold, 2], [W.lungs2, 4], [W.spit, 6], [W.freeze, 8], [W.after, 10], [W.dark, 15], [W.ninety2, 45]];
 const ROLL = 8;
-const ROLL_LONG = 22;                 // 0:15 -> 0:45 and 0:45 -> 1:20 tick through the seconds
+const ROLL_LONG = 22;                 // 0:15 -> 0:45 ticks through the seconds
 const rollLen = (i: number) => (CLOCK[i][1] - CLOCK[i - 1][1] > 10 ? ROLL_LONG : ROLL);
 export const clockAt = (f: number) => {
   let s = CLOCK[0][1];
@@ -95,7 +93,7 @@ const Digits: React.FC<{ text: string; size: number; pal: { fill: string; stroke
 const Header: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
-  if (!ready || f < W.hatchOpen || f >= SEG.s11) return null;
+  if (!ready || f < W.hatchOpen || (f >= SEG.sM && f < SEG.s2) || f >= SEG.s11) return null;
   const s = clockAt(f), t0 = f - W.hatchOpen;
   const pop = [0.35, 0.8, 1.14, 1.08, 0.98, 1.0][t0] ?? 1;
   const bump = (() => {
@@ -104,7 +102,7 @@ const Header: React.FC = () => {
     const t = f - CLOCK[i][0], n = rollLen(i);
     return t < n ? 1.06 : [1.2, 1.12, 1.06, 1.03, 1.01, 1][t - n];
   })();
-  const pal = f >= W.shuts ? PAL.money : f >= W.dark ? PAL.red : PAL.white;
+  const pal = f >= W.dark ? PAL.red : PAL.white;
   const S = 96;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -122,11 +120,11 @@ const Titles: React.FC = () => {
   if (!ready) return null;
   return (
     <>
-      <Slam at={0} until={SEG.s2 - 2} y={250} size={104} pal={PAL.white} rot={-3} slam={false}
+      <Slam at={0} until={SEG.sM - 1} y={236} size={92} pal={PAL.white} rot={-3} slam={false}
         words={[{ text: "WHAT", at: 0 }, { text: "IF", at: W.space - 16 }, { text: "YOU", at: W.space - 10 }]} />
-      <Slam at={W.space} until={SEG.s2 - 2} y={370} size={100} pal={PAL.yellow} rot={-3} text="WERE IN SPACE" />
-      <Slam at={W.without} until={SEG.s2 - 2} y={488} size={92} pal={PAL.white} rot={-3} text="WITHOUT A SPACESUIT" />
-      <Slam at={W.ninety} until={SEG.s2 - 2} y={600} size={112} pal={PAL.red} rot={-3} text="FOR 90 SECONDS?" />
+      <Slam at={W.space} until={SEG.sM - 1} y={336} size={88} pal={PAL.yellow} rot={-3} text="WERE IN SPACE" />
+      <Slam at={W.without} until={SEG.sM - 1} y={434} size={82} pal={PAL.white} rot={-3} text="WITHOUT A SPACESUIT" />
+      <Slam at={W.ninety} until={SEG.sM - 1} y={536} size={100} pal={PAL.red} rot={-3} text="FOR 90 SECONDS?" />
       <Slam at={W.fifteen} until={W.pass + 4} y={300} size={128} pal={PAL.red} rot={-3} text="15 SECONDS" />
       <Slam at={W.sixties} until={W.testSuit + 18} y={300} size={150} pal={PAL.yellow} rot={-3} text="1960s" />
     </>

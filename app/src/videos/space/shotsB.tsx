@@ -19,7 +19,7 @@ import { You, YouProps, YouSpec, youPoint, youHand, youMats } from "../../cast/Y
 import type { PoseDef, PoseInput } from "../../cast/rig";
 import { POUND } from "../../cast/rig";
 import type { ExprName } from "../../cast/face";
-import { SEG, W } from "./timeline";
+import { SEG, W, T } from "./timeline";
 import { HERO, HERO_SEED, FRIEND, FRIEND_SEED, X } from "./shotsBcast";
 import { TongueBubbles, WaterBall, WarmAura, ToonKey, ss, V3 } from "../../world/space/fxBkit";
 import { SunSweep, BurnPatch, HeatShimmer, TearLine } from "../../world/space/fxBsun";
@@ -46,9 +46,9 @@ const exprs = (f: number, list: [number, ExprName][], natural = true): { expr: E
 };
 
 // ---------------------------------------------------------------- the beats (frames)
-const S4 = SEG.s4, S5 = SEG.s5, ST = SEG.sT, S5B = SEG.s5b, SB = SEG.sB, S6 = SEG.s6, SS = SEG.sS, S7 = SEG.s7, S8 = SEG.s8;
+const S4 = SEG.s4, S5 = SEG.s5, ST = SEG.sT, S5B = SEG.s5b, SB = SEG.s6, S6 = SEG.s6, SS = SEG.sS, S7 = SEG.s7, S8 = SEG.s8;
 const B7B = SEG.s7 + 48, B7C = SEG.s7 + 92;
-const B4B = 811, B4C = W.strong - 16, B5C = W.body - 17, B6B = W.thermos - 23, SSB = W.nasty - 31;   // "but" (811); the others are word-relative
+const B4B = T.at("but#2"), B4C = W.strong - 16, B5C = W.body - 17, B6B = W.thermos - 23, SSB = W.nasty - 31;   // all are word-relative
 
 /** extra explicit blinks (both eyes, 5 frames each) at these frames */
 const withBlinks = (e: { expr: ExprName; blink?: number }, f: number, list: number[]) => {

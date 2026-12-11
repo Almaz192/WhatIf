@@ -60,6 +60,7 @@ const toPerson = (w: V3, pos: V3, rotY: number): V3 => {
 /** QA only: --props='{"noFx":true}' hides the frost cloud (to check the hero against the hatch rim) */
 const NOFX = !!(getInputProps() as { noFx?: boolean }).noFx;
 const A1_SPLIT = W.hatchOpen;
+const A1_END = SEG.sM;   // v3: the myths follow the blow-out
 /** A1a camera: out in front of the porthole, swung `beta` deg below its normal (around the airlock axis), `d` m away;
  *  the look point is lifted `lift` m (screen-up), so the porthole sits low in the frame and black space fills the top */
 const PH_VIEW = (d: number, beta: number, lift: number, side = 0) => {
@@ -282,10 +283,10 @@ export const shotsA = (): Shot[] => [
   }),
   // ---------------- A1b out of the hatch (side view)
   spaceShot({
-    id: "A1b-blowout", from: A1_SPLIT, to: SEG.s2, fov: 46,
+    id: "A1b-blowout", from: A1_SPLIT, to: A1_END, fov: 46,
     cam: [
       { f: A1_SPLIT, pos: [AIR.x + 3.1, 1.0, 12.4], look: [AIR.x + 1.0, -0.3, 5.4] },
-      { f: A1_SPLIT, dur: SEG.s2 - A1_SPLIT, pos: [AIR.x + 3.0, 0.9, 12.0], look: [AIR.x + 1.05, -0.3, 5.4] },
+      { f: A1_SPLIT, dur: A1_END - A1_SPLIT, pos: [AIR.x + 3.0, 0.9, 12.0], look: [AIR.x + 1.05, -0.3, 5.4] },
     ],
     dof: { blur: 2, focus: [AIR.x + 1.3, 0, 5.6] },
     scene: ({ f }) => {
@@ -302,7 +303,9 @@ export const shotsA = (): Shot[] => [
       );
     },
   }),
-  // ---------------- A2 the scale shot
+    // ---------------- v3 myths: STUB [SEG.sM, SEG.s2)
+  spaceShot({ id: "M-stub", from: SEG.sM, to: SEG.s2, cam: [{ f: SEG.sM, pos: [0, 0, 10], look: [0, 0, 0] }], scene: () => <SpaceBackdrop /> }),
+// ---------------- A2 the scale shot
   spaceShot({
     id: "A2-scale", from: A2.a, to: A2.b, fov: 44,
     cam: [{ f: A2.a, pos: (f: number) => a2cam(f).pos, look: (f: number) => a2cam(f).look }],

@@ -10,8 +10,7 @@
 //                       the red repress lever, the needle swings back up; he breathes out.
 //  D11c2 [C_END, S12)   "the air came back,"  outside at the viewport: air mist pours into the chamber, the volunteer
 //                       lifts his head and waves at the window.
-//  D11d  [S12, end)     "and the last thing he remembered... was his spit starting to bubble."  back in OUR airlock
-//                       (shotsD_loop.tsx).
+//  (v3: the loop back to our airlock was cut, the video ends here; it is in git: shotsD_loop.tsx, commit 4671334)
 import React from "react";
 import type { Shot } from "../../engine/Stage";
 import type { ExprName } from "../../cast/face";
@@ -20,7 +19,6 @@ import { You } from "../../cast/You";
 import { CH, CON, CON_L, conWorld, leverKnob, ChamberSet, Console, ChamberMist, ChamberInLights, HallLights, HallLampTubes, Cable } from "../../world/space/chamber";
 import { Suit60, ENGINEERS, ENG_SEEDS } from "../../world/space/suit60";
 import { SEG, W } from "./timeline";
-import { D11d } from "./shotsD_loop";
 
 type V3 = [number, number, number];
 const D2R = Math.PI / 180;
@@ -46,7 +44,7 @@ const A_END = W.sixties + 8;                // 2250: the push ends just after "s
 const POP = W.lost;                         // 2284: the hose pops off
 const B_END = W.woke - 7;                   // 2310
 const C_END = W.cameBack - 10;              // 2348: inside the chamber, the air comes back
-export const S12 = W.last - 4;              // 2386: back to our airlock
+const S12 = SEG.end;                        // v3: the video ends on him waving
 const LEVER = B_END + 6;                    // the engineer yanks the repress lever
 const MIST0 = C_END - 4;
 
@@ -216,5 +214,4 @@ export const shotsD = (): Shot[] => [
     dof: { blur: 2, focus: [-0.4, 1.1, 0.6] },
     scene: ({ f }) => <World f={f} inside={false} mist />,
   },
-  ...D11d(S12, SEG.end),
 ];
