@@ -10,15 +10,17 @@
 //  D6 [880, 997)   the noodle: both legs wind round the little hole, behind it and in front of it; the body turns and sways.
 //  D7 [997, 1125)  sproing - the legs are back; low over the giant's disk, its far side arching over you; pats, relief at "same".
 //  D8 [1125, 1207) across the edge: the whole universe behind you shrinks to one bright bent circle; eyes shut... open: nothing.
+//                  In the last second the first violet threads of B1 fade in round it; it ends on the spot where B1 has its dark point.
 import React from "react";
 import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { glide } from "../../engine/camera";
 import type { ExprName } from "../../cast/face";
 import type { IK, Noodle, NoodlePath, PoseDef, PoseFn } from "../../cast/rig";
-import { Gargantua, GargSky, GargLights, FarStar, HOLE2_GRADE } from "../../world/hole/gargantua";
+import { Gargantua, GargLights, FarStar, HOLE2_GRADE } from "../../world/hole/gargantua";
 import { Asteroid, Asteroids, RockLayer } from "../../world/hole/asteroids";
 import { HeroSuit, HeroSuitProps } from "../../world/hole/suit";
+import { InsideSky } from "../../world/hole/inside";
 import { SunSwarm, SunCore, HoleMask, Climb, EdgeSky, RingArcs, holeWorld, SUN_R } from "../../world/hole/suns";
 import { SEG, T, W as W0 } from "./timeline";
 
@@ -84,15 +86,16 @@ const TILT = 11, ROLL = 24;                                  // the giant's atti
 
 // ================================================================ D1: a giant
 const d1View: View = { yaw: 0, pitch: 0, fov: 40 };
-const d1e = (f: number) => ss(D1 - 6, D2 + 5, f);
+/** even for most of the way, soft at the end: the rocks slide past at a steady, readable speed */
+const d1e = (f: number) => { const u = (f - D1 + 4) / (D2 + 8 - D1 + 4); return 0.3 * u * u + 0.7 * ss(0, 1, u); };
 const d1Cam: Cam = (f) => {
-  const e = d1e(f), d = Math.exp(lerp(Math.log(2.9), Math.log(54), e));
+  const e = d1e(f), d = lerp(3.0 ** 0.2, 27 ** 0.2, e) ** 5;
   return camFor(d1View, [0, 0, 0], lerp(470, 610, e), lerp(1150, 800, e), d);
 };
 const D1_HOLE: V3 = [-5, 3.1, -190];
 const D1_LAYERS: RockLayer[] = [
-  { n: 34, min: [-17, -20, -34], max: [17, 20, 30], size: [0.12, 0.9], pow: 2.2, flow: [0.5, 0.12, 0], spin: 16, detail: "mid" },
-  { n: 150, min: [-46, -34, -104], max: [46, 30, -20], size: [0.16, 2.2], pow: 2.3, flow: [0.7, 0.15, 0], spin: 10, detail: "mid", roll: 24, core: 0.4 },
+  { n: 12, min: [-17, -20, -34], max: [17, 20, 12], size: [0.12, 0.7], pow: 2.2, flow: [0.3, 0.08, 0], spin: 12, detail: "mid" },
+  { n: 150, min: [-56, -42, -130], max: [56, 38, -40], size: [0.2, 2.6], pow: 2.3, flow: [0.5, 0.1, 0], spin: 8, detail: "mid", roll: 24, core: 0.4 },
 ];
 const shotD1: Shot = {
   ...base, id: "D1-giant", from: D1, to: D2, cam: keys(D1, d1Cam, d1View.fov),
@@ -118,7 +121,7 @@ const d2Cam: Cam = (f) => {
   const e = gl01(D2 - 24, D3 + 24, f), v: View = { yaw: lerp(5, -3.5, e), pitch: lerp(-3, 0, e), fov: 40 };
   return camFor(v, D2_AT, 540, lerp(1010, 985, e), lerp(26, 22.2, e));
 };
-const qAt = (f: number) => { const a = clamp01((f - D2 + 4) / (W.dark - 2 - D2 + 4)); return 0.5 * a + 0.5 * ss(W.squeezed - 26, W.dark + 2, f); };
+const qAt = (f: number) => clamp01((f - D2 + 4) / (W.dark + 2 - D2));
 /** the one Sun that stays: it passes the lens, then settles beside the hole (world, hole radii) */
 const sunPath = new THREE.CatmullRomCurve3([[-2.9, -3.6, 14.5], [-1.2, -3.7, 10.5], [1.0, -3.6, 6], [2.35, -3.35, 2], [2.7, -3.25, 0]].map((p) => vec(p as V3)), false, "centripetal");
 const shotD2: Shot = {
@@ -131,7 +134,7 @@ const shotD2: Shot = {
     return (
       <>
         <Gargantua at={D2_AT} r={r} face={D2_FACE} tilt={TILT} roll={ROLL} t={t} outer={D2_OUT} heat={3.2} disk={ss(W.squeezed - 4, W.dark + 4, f)} stars={0.9} band={0.5} />
-        <SunSwarm q={q} dq={qAt(f + 0.5) - qAt(f - 0.5)} hole={hw} swallow={core * 0.8 + 0.2} gain={lerp(0.8, 0.3, ss(W.suns, W.squeezed + 12, f))} />
+        <SunSwarm q={q} dq={qAt(f + 0.5) - qAt(f - 0.5)} hole={hw} swallow={core * 0.8 + 0.2} gain={lerp(0.8, 0.34, ss(W.suns, W.squeezed + 12, f)) * (1 - ss(W.squeezed + 4, W.dark - 2, f))} />
         <SunCore at={D2_AT} r={core} gain={lerp(0.75, 1.0, grow) * (1 + 0.5 * ss(0.2, 0.8, fallIn)) * (1 - ss(0.93, 1, fallIn))} t={t} />
         <FarStar at={s} r={SUN_R} glow={12} gain={1.5} />
       </>
@@ -189,6 +192,18 @@ const Pebbles: React.FC<{ hole: V3; face: V3; t: number; list: [number, number, 
     return <Asteroid key={i} seed={31 + i} size={size * k} position={p.toArray() as V3} rotation={[i * 50, i * 80, 0]} spin={50 - i * 22} t={t} detail="mid" />;
   })}</>;
 };
+/** one pebble that gets caught: from f0 it spirals in, faster and faster, pulled long like a first small noodle, and is gone behind the black at f1 */
+const Caught: React.FC<{ hole: V3; face: V3; f: number; f0: number; f1: number; R0: number; end: number; size: number }> = ({ hole, face, f, f0, f1, R0, end, size }) => {
+  if (f >= f1) return null;
+  const m = holeWorld(hole, 1, face, SM.tilt + 6, SM.roll).m, Rf = (x: number) => { const e = clamp01((x - f0) / (f1 - f0)); return lerp(R0, 0.27, 0.25 * e + 0.75 * e * e * e); };
+  let a = end * D2R;                                          // counted back from where it ends
+  for (let x = f1; x > f; x -= 0.5) a -= ((0.95 + 1.1 * ss(f0, f1, x)) / Rf(x) ** 1.5 / 30) * 0.5;
+  const R = Rf(f), hot = 1 - ss(0.35, 0.85, R), p = new THREE.Vector3(C(a) * R, 0.02, S(a) * R).applyMatrix4(m), q = new THREE.Vector3(C(a + 0.05) * R, 0.02, S(a + 0.05) * R).applyMatrix4(m);
+  const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), q.sub(p).normalize()), k = 1 - ss(f1 - 6, f1, f);
+  return <group position={p} quaternion={turn} scale={[size * k * (1 + 1.6 * hot), size * k * (1 - 0.4 * hot), size * k * (1 - 0.4 * hot)]}>
+    <Asteroid seed={37} size={1} rotation={[20, 60, 0]} spin={0} t={0} detail="mid" tone={`#${new THREE.Color("#8d8377").lerp(new THREE.Color("#ffd9a8"), hot).getHexString()}`} />
+  </group>;
+};
 /** hanging upright, feet down; tread 0..1 = the legs pedal away from what is below */
 const upright = (worry = 0, tread = 0) => (t: number): PoseDef => {
   const a = S(TAU * 0.35 * t), b = S(TAU * 0.3 * t + 1.4), p = TAU * 1.05 * t;
@@ -199,16 +214,19 @@ const upright = (worry = 0, tread = 0) => (t: number): PoseDef => {
   };
 };
 const H4: V3 = [0.03, -1.34, 0.05];
-const d4Cam: Cam = (f) => { const e = gl01(D4 - 16, D5 + 16, f); return camFor({ yaw: lerp(-4.5, 4.5, e), pitch: lerp(-6, -8.5, e), fov: 40 }, [0, 0, 0], 540, lerp(820, 790, e), lerp(6.5, 6.0, e)); };
+const d4View = (f: number): View => { const e = gl01(D4 - 16, D5 + 16, f); return { yaw: lerp(-4.5, 4.5, e), pitch: lerp(-6, -8.5, e), fov: 40 }; };
+/** full speed at the cut, even to the middle, then a soft landing: 0..1 */
+const land = (x: number) => { const u = clamp01(x), v = 4 / 3; return u < 0.5 ? v * u : 1 - v * (1 - u) ** 2; };
+const d4Cam: Cam = (f) => { const e = gl01(D4 - 16, D5 + 16, f); return camFor(d4View(f), [0, 0, 0], 540, lerp(820, 790, e), lerp(6.5, 6.0, e)); };
 const D4_FACE = d4Cam(D4 + 36).pos;
 const D4_PEB: [number, number, number, number][] = [[1.02, 40, 0.02, 0.05], [1.14, 170, -0.04, 0.035], [1.08, 255, 0.05, 0.06], [1.25, 320, 0, 0.04]];
 const shotD4: Shot = {
   ...base, id: "D4-small", from: D4, to: D5, cam: keys(D4, d4Cam, 40),
   scene: ({ f }) => {
-    const t = f / 30, e = 0.5 * (gl01(D4 - 2, W.smallBlack + 4, f) + ss(D4 - 2, W.smallBlack + 4, f)), big: V3 = [10, 16, -230];
-    // the giant shrinks and slides under the boots: its size in the picture and its distance both shrink on log scales
-    const c = d4Cam(f).pos, b = vec(big).sub(vec(c)), h = vec(H4).sub(vec(c)), Lb = b.length(), Lh = h.length(), L = Math.exp(lerp(Math.log(Lb), Math.log(Lh), e));
-    const r = L * Math.exp(lerp(Math.log(26 / Lb), Math.log(SM.r / Lh), e)), P = vec(c).addScaledVector(b.normalize().lerp(h.normalize(), e).normalize(), L).toArray() as V3;
+    const t = f / 30, e = land((f - D4 + 1) / 41), c = d4Cam(f).pos, big = vec(c).addScaledVector(rayAt(d4View(f), 600, 780), 230);
+    // the giant of D3 shrinks and slides under the boots: evenly in the picture (px), its distance on a log scale
+    const b = big.sub(vec(c)), h = vec(H4).sub(vec(c)), Lb = b.length(), Lh = h.length(), L = Math.exp(lerp(Math.log(Lb), Math.log(Lh), e));
+    const r = L * lerp(13.0 / Lb, SM.r / Lh, e), P = vec(c).addScaledVector(b.normalize().lerp(h.normalize(), e).normalize(), L).toArray() as V3;
     const ex = exprSeq(f, [[0, "worried"], [W.small + 2, "alarm"], [W.feet1 - 2, "ohno"]]), dn = ss(W.small - 10, W.small + 10, f);
     return (
       <>
@@ -235,7 +253,7 @@ const H5: V3 = [0.12, -1.80, 0.9];
 const d5Cam: Cam = (f) => { const e = gl01(D5 - 12, D6 + 14, f), v: View = { yaw: lerp(-20, -9, e), pitch: 13, fov: 50 }; return camFor(v, [0, 0, 0], lerp(500, 530, e), 715, lerp(5.4, 5.05, e)); };
 const D5_FACE = d5Cam(D5 + 48).pos;
 /** how far the feet are pulled out, 0..1: a first tug at "closer", a hard pull at "harder" */
-const pull5 = (f: number) => 0.07 * ss(W.closer, W.closer + 8, f) + 0.14 * ss(W.pulled1 - 4, W.pulled1 + 8, f) + 0.6 * gl01(W.much - 2, W.head1 + 4, f) + 0.19 * ss(W.head1, D6, f);
+const pull5 = (f: number) => 0.07 * ss(W.closer, W.closer + 8, f) + 0.07 * ss(W.closer + 9, W.pulled1 - 2, f) + 0.1 * ss(W.pulled1 - 4, W.pulled1 + 8, f) + 0.57 * gl01(W.much - 2, W.head1 + 4, f) + 0.19 * ss(W.head1, D6, f);
 const shotD5: Shot = {
   ...base, id: "D5-feet", from: D5, to: D6, cam: keys(D5, d5Cam, 50),
   scene: ({ f }) => {
@@ -255,6 +273,7 @@ const shotD5: Shot = {
         <Body {...b} suit={{ pose: upright(0.9), t, ...ex, look: [lerp(-4, 6, p), -14], light: LIT, lamp: 0.2,
           noodle: { L: leg(1), R: leg(-1), k: 1, thin: lerp(1, 0.74, p), bands: BANDS, footL: [lerp(12, 4, p), 0, 6 * S(t * 5)], footR: [lerp(14, 4, p), 0, 6 * S(t * 5 + 1)] } }} />
         <Pebbles hole={H5} face={D5_FACE} t={t} list={D4_PEB} />
+        <Caught hole={H5} face={D5_FACE} f={f} f0={D5 + 6} f1={W.much + 8} R0={0.98} end={150} size={0.085} />
       </>
     );
   },
@@ -369,7 +388,9 @@ const shotD7: Shot = {
 
 // ================================================================ D8: across the edge, looking back out
 const d8View: View = { yaw: 0, pitch: 0, fov: 40 };
-const d8Cam: Cam = (f) => camFor(d8View, [0, 0.19, 0], 540, 1165, lerp(3.6, 3.2, gl01(D8 - 10, END + 20, f)));
+/** 0..1 on the way to the first picture of B1: same place of the body and of the point, same light, so the cut only turns the point dark */
+const toB1 = (f: number) => gl01(D8 + 10, END - 2, f);
+const d8Cam: Cam = (f) => camFor(d8View, [0, 0.19, 0], lerp(540, 428, toB1(f)), lerp(1165, 1014, toB1(f)), 3.52);
 /** braced for the worst: fists together in front of the chest pack (clear of the visor), knees up, chin down a little */
 const BRACE8: PoseFn = (t) => {
   const a = S(TAU * 0.2 * t);
@@ -386,18 +407,18 @@ const shotD8: Shot = {
     const t = f / 30, ex = exprSeq(f, [[0, "panic"], [W.cross + 2, "braceShut"], [W.nothing2 - 4, "panic"], [W.at2 + 2, "worried"]]);
     const open = ss(W.nothing2 - 2, W.at2 + 6, f), lookY = 16 * S(Math.PI * ss(W.nothing2 - 2, W.all, f));
     // what is left of the sky: a cone of `out` degrees behind you
-    const out = Math.exp(lerp(Math.log(58), Math.log(3.1), gl01(D8 - 14, W.feel + 18, f))) * lerp(1, 0.9, ss(W.feel, END + 10, f));
-    const dir = rayAt(d8View, lerp(540, 572, gl01(D8, W.feel + 10, f)), lerp(800, 352, gl01(D8, W.feel + 10, f))).normalize().toArray() as V3;
-    const fall = (f - D8) / 30;                                          // the rocks stay behind: they sink toward the sky
+    const out = Math.exp(lerp(Math.log(58), Math.log(2.5), 0.45 * gl01(D8 - 14, W.feel + 20, f) + 0.55 * ss(D8 - 14, W.feel + 20, f))) * lerp(1, 0.75, ss(W.feel, END + 10, f));
+    const dir = rayAt(d8View, lerp(540, 735, gl01(D8, W.at2 + 4, f)), lerp(800, 522, gl01(D8, W.at2 + 4, f))).normalize().toArray() as V3;
+    const inB = ss(W.feel - 6, END - 4, f), fall = (f - D8) / 30;                                          // the rocks stay behind: they sink toward the sky
     return (
       <>
-        <GargSky stars={0} band={0} />
+        <InsideSky dir={dir} size={out * 1.02} order={0.15} twist={0.14} t={t} gain={0.8 * ss(W.feel - 4, END + 4, f)} />
         <EdgeSky dir={dir} r={out} t={t} roll={-20} band={lerp(0.028, 0.085, ss(D8, W.feel, f))} fill={0.44 * ss(W.cross, W.feel + 10, f)} />
-        <GargLights target={[0, 0.1, 0]} shadowSize={2.2} />
-        <Body P={[0, 0.02 * S(t * 1.1), 0]} rot={[lerp(-10, 4, ss(D8, END, f)), lerp(-22, 10, ss(D8, END, f)), lerp(8, -4, ss(D8, END, f))]}
-          suit={{ pose: [BRACE8, { pose: "float", w: open }], t, ...ex, look: [lookY, lerp(0, 2, open)], lamp: 0.5, light: { gain: lerp(1, 0.9, ss(D8, W.feel, f)), tint: 0.25 } }} />
+        <GargLights target={[0, 0.1, 0]} shadowSize={2.2} key_={lerp3([-0.75, 0.42, 0.35], [0.35, 0.6, 0.75], inB)} keyColor={`#${new THREE.Color("#ffeeda").lerp(new THREE.Color("#f3ecff"), inB).getHexString()}`} fill={lerp(0.1, 0.35, inB)} />
+        <Body P={[0, 0.02 * S(t * 1.1), 0]} rot={[lerp(-10, 2, ss(D8, END, f)), lerp(-22, -6, ss(D8, END, f)), lerp(-6, 5, ss(D8, END, f))]}
+          suit={{ pose: [BRACE8, { pose: "float", w: open }], t, ...ex, look: [lookY, lerp(0, 2, open)], lamp: 0.5, light: { gain: lerp(1, 0.9, ss(D8, W.feel, f)), tint: lerp(0.25, 0.05, inB) } }} />
         {D8_ROCKS.map(([x, y, z, size, v], i) => { const k = 1 / (1 + 0.5 * v * fall), q = vec(dir).multiplyScalar((-z + 3.5) / -dir[2] + v * 14 * fall); const p = vec([x, y, 0]).multiplyScalar(k).add(vec([q.x * (1 - k), q.y * (1 - k), q.z + 3.5]));
-          return <Asteroid key={i} seed={41 + i} size={size} position={p.toArray() as V3} rotation={[i * 60, i * 35, 0]} spin={18 - i * 7} t={t} detail="mid" />; })}
+          return <Asteroid key={i} seed={41 + i} size={size * (1 - ss(W.feel - 14, W.feel + 2, f))} position={p.toArray() as V3} rotation={[i * 60, i * 35, 0]} spin={18 - i * 7} t={t} detail="mid" />; })}
       </>
     );
   },

@@ -1,6 +1,6 @@
 // What If 07 "Black Hole" (agent D, v2): four million suns squeezed into one hole, and the light that climbs round it. Everything
 // here lives in the world of one <Gargantua at r tilt roll face>: give the same `frame` = holeWorld(at, r, face, tilt, roll).
-//   <SunSwarm q dq hole swallow gain? />  thousands of real-sized suns (a Sun is 1/45 of the black ball) at every depth, some behind the
+//   <SunSwarm q dq hole swallow gain? />  the outer ones end as part of the disk: fade gain to 0 there; thousands of real-sized suns (a Sun is 1/45 of the black ball) at every depth, some behind the
 //       camera: they swirl in, pass the lens, flatten into the disk's plane and melt into the middle. q 0..1 = the whole fall, dq =
 //       change of q per frame. Every sun is a pure function of q and its index (no per-frame random), drawn as a glowing ball with
 //       a corona (near) or a soft dot >= 6 px (far), a short streak along its own motion, so nothing sparkles or strobes.
@@ -10,7 +10,7 @@
 //       measured both ways (over the top and under) from `angle` (deg, 0 = right, + = up); a brighter crest runs ahead; center, ball = px
 //   <RingArcs dir radius k fade? />    stars behind the ball smear into arcs on a circle of `radius` degrees and close into a ring at k = 1
 //   <EdgeSky dir r t roll band fill />    the view back out from inside the edge: the whole universe in a cone of r degrees round
-//       `dir`: stars crowd together as it shrinks, the disk's light crosses it as one bent band and lies along its rim; black outside
+//       `dir`: stars crowd together as it shrinks, the disk's light crosses it as one bent band and lies along its rim; adds nothing outside (put it over black or <InsideSky>)
 // The light layers blend but are flagged transparent: false on purpose: three draws them in the opaque list, in renderOrder (after
 // the sky, before everybody), so the light never lands on top of a helmet or a suit.
 import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
@@ -45,10 +45,11 @@ void main() {
   vec2 pa = va.xy / za * k, pb = vb.xy / zb * k;
   float body = aS.x * k.y / zb, want = body * uGlow, r = max(want, uMin);   /* glow radius in px, never below uMin */
   vec2 d = pb - pa; float L = length(d); vec2 t = L > 0.01 ? d / L : vec2(1.0, 0.0), n = vec2(-t.y, t.x);
-  float L2 = min(L, r * 2.2) * (1.0 - smoothstep(9.0, 26.0, body));
+  float L2 = min(L, r * 5.0) * (1.0 - smoothstep(9.0, 26.0, body));
+  float calm = (1.0 / (1.0 + 0.5 * max(L / r - 0.6, 0.0))) * (1.0 - 0.9 * smoothstep(16.0, 46.0, L));   /* like a real shutter: the faster, the fainter */
   vP = vec2(position.x * (L2 * 0.5 + r), position.y * r);
   vL = L2 * 0.5; vR = r; vC = aC; vB = body;
-  vI = aS.y * (1.0 - 0.35 * L2 / (L2 + 2.0 * r)) * clamp(pow(max(want, 0.01) / uMin, 1.3), 0.18, 1.0) * mix(1.0, 0.5, smoothstep(10.0, 60.0, body));
+  vI = aS.y * calm * clamp(pow(max(want, 0.01) / uMin, 1.3), 0.18, 1.0) * mix(1.0, 0.5, smoothstep(10.0, 60.0, body));
   vec2 c = pb + t * vP.x + n * vP.y;
   gl_Position = vb.z > -0.2 || aS.y <= 0.0 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(c / (uRes * 0.5), 0.0, 1.0);
 }`;
@@ -75,15 +76,15 @@ const suns = () => SUNS ??= Array.from({ length: N }, (_, i) => {
   const k = hash(i, 5), u = hash(i, 1), g = hash(i, 6);
   const c: V3 = k < 0.55 ? [1, 0.66, 0.28] : k < 0.80 ? [1, 0.82, 0.5] : k < 0.93 ? [1, 0.44, 0.16] : [0.62, 0.78, 1];
   return {
-    r0: 3.5 + 33 * Math.pow(u, 1.15), a0: hash(i, 2) * Math.PI * 2, h: (hash(i, 3) + hash(i, 7) - 1) * (3.5 + 22 * u), d: hash(i, 4),
+    r0: 3.5 + 15.5 * Math.pow(u, 0.95), a0: hash(i, 2) * Math.PI * 2, h: (hash(i, 3) + hash(i, 7) - 1) * (3.5 + 14 * u), d: hash(i, 4),
     s: SUN_R * (i % 29 === 0 ? 1.7 + 1.1 * g : 0.65 + 0.7 * g), c, w: 0.8 + 0.5 * hash(i, 8), b: 0.55 + 0.6 * hash(i, 9),
   };
 });
 /** where a sun is at progress q (hole axes, unit = horizon radius); returns its distance to the middle */
 const sunAt = (s: Sun, q: number, out: THREE.Vector3) => {
-  const w = clamp01(q * 1.25 - 0.25 * s.d), fall = 0.22 * w + 0.78 * w * w * w, k = 1 - fall, R = s.r0 * k;
-  const a = s.a0 + s.w * (1.0 / (0.24 + k) - 0.806) + q * 0.3;
-  out.set(Math.cos(a) * R, s.h * k * (0.12 + 0.88 * k * k), Math.sin(a) * R);      // falls into the disk's plane on the way
+  const w = clamp01(q * 1.25 - 0.25 * s.d), fall = 0.62 * (0.75 * w + 0.25 * w * w), k = 1 - fall, R = s.r0 * k;
+  const a = s.a0 + s.w * 0.4 * (1.0 / (0.24 + k) - 0.806) + q * 0.2;
+  out.set(Math.cos(a) * R, s.h * k * (0.08 + 0.92 * k * k), Math.sin(a) * R);      // falls into the disk's plane on the way
   return R;
 };
 export type SunSwarmProps = { q: number; dq: number; hole: HoleWorld; gain?: number; res?: [number, number]; swallow?: number };
@@ -297,7 +298,7 @@ void main() {
 export const EdgeSky: React.FC<{ dir: V3; r: number; t?: number; roll?: number; band?: number; fill?: number; fov?: number }> = ({ dir, r, t = 0, roll = -24, band = 0.05, fill = 0, fov = 40 }) => {
   const m = useMemo(() => new THREE.ShaderMaterial({
     uniforms: { uH: { value: new THREE.Vector3(0, 0, -1) }, uR: { value: 1 }, uPx: { value: 0.0004 }, uT: { value: 0 }, uRoll: { value: 0 }, uBand: { value: 0.05 }, uFill: { value: 0 } },
-    vertexShader: SKY_V, fragmentShader: EDGE_F, depthWrite: false, depthTest: false, transparent: false,
+    vertexShader: SKY_V, fragmentShader: EDGE_F, depthWrite: false, depthTest: false, transparent: false, blending: THREE.AdditiveBlending,
   }), []);
   useEffect(() => () => m.dispose(), [m]);
   quad ??= new THREE.PlaneGeometry(2, 2);
