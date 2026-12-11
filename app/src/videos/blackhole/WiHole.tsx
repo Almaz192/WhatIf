@@ -37,7 +37,7 @@ let loaded: Promise<void> | null = null;
 const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/Montserrat-Variable.ttf")})`, { weight: "100 900" })
   .load().then((f) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(f); });
 /** no captions where a title shows the same words */
-const HIDE: [number, number][] = [[W.four - 2, W.squeezed - 2], [W.spaghetti - 6, SEG.s6 + 2], [W.ten - 2, W.through - 3]];
+const HIDE: [number, number][] = [[W.four - 2, W.squeezed - 2], [W.spaghetti - 6, SEG.s6 + 3], [W.ten - 2, W.through - 3]];
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
 export const WiHoleCaptions: React.FC = () => {
