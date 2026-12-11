@@ -1,31 +1,32 @@
-// What If 07 "Black Hole": agent D's shots (s4, s5, s6), tiling [SEG.s4, SEG.s7); hard cuts.
-//  D1 [s4, 494)    THE scale shot: you turn and see it; one smooth pull-back until you are a white speck on the black ball
-//                  whose glowing edge arches across the whole frame.
-//  D2 [494, 593)   "four million suns": thousands of suns swirl in from all sides, squeeze into one blazing ball, and
-//                  blackness eats it from the middle out at "dark ball".
-//  D3 [593, 712)   you (3/4 side) before the black ball: stars behind it smear into arcs that close into the ring at "ring";
-//                  the warm light of the ring comes up on you.
-//  D4 [712, 785)   imagined: at "small" the giant shrinks to a little ball right under your boots; you look down, worried.
-//  D5 [785, 880)   from below: boots near, head far; the legs start to stretch down, the head stays where it is.
-//  D6 [880, 997)   the noodle: both legs one long rubbery S-wave winding to the little ball; goggle eyes.
-//  D7 [997, 1125)  sproing - the legs are back; the giant's edge arches over you; you pat your legs, relief at "same".
-//  D8 [1125, 1207) across the edge: the sky closes to one small round patch behind you; eyes shut... open: nothing.
+// What If 07 "Black Hole": agent D's shots (s4, s5, s6), tiling [SEG.s4, SEG.s7); hard cuts. v2: the volumetric hole.
+// Every shot has ONE hole in world space (position, radius, attitude) and a camera that travels, so the disk opens, the rocks
+// and the suns slide past each other and the bent starlight moves by itself. The body turns round its pelvis (Body).
+//  D1 [s4, 494)    "a giant": a pull-back from you through drifting rocks until you are a white speck before the black ball.
+//  D2 [494, 599)   "four million suns": real-sized suns from every depth swirl in, some past the lens; the hot ball they make falls
+//                  into itself at "dark ball"; one Sun comes to rest beside the hole (the ball is 45 Suns wide).
+//  D3 [599, 712)   the dark ball bends the stars; from "bends" the light climbs over and under it and closes at "ring"; you watch.
+//  D4 [712, 785)   imagined: the giant shrinks to a hole of a few metres, spinning right under your boots; pebbles circle it.
+//  D5 [785, 880)   low, close to the little hole: the legs stretch down toward the lens, the head stays where it is.
+//  D6 [880, 997)   the noodle: both legs wind round the little hole, behind it and in front of it; the body turns and sways.
+//  D7 [997, 1125)  sproing - the legs are back; low over the giant's disk, its far side arching over you; pats, relief at "same".
+//  D8 [1125, 1207) across the edge: the whole universe behind you shrinks to one bright bent circle; eyes shut... open: nothing.
 import React from "react";
 import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { glide } from "../../engine/camera";
 import type { ExprName } from "../../cast/face";
-import type { IK, Noodle, NoodlePath, PoseFn } from "../../cast/rig";
-import { HoleSky, HoleLights, HOLE_GRADE, dirFrom } from "../../world/hole/sky";
-import { HeroSuit } from "../../world/hole/suit";
-import { SunSwarm, SunBall, RingArcs, SkyPatch } from "../../world/hole/suns";
+import type { IK, Noodle, NoodlePath, PoseDef, PoseFn } from "../../cast/rig";
+import { Gargantua, GargSky, GargLights, FarStar, HOLE2_GRADE } from "../../world/hole/gargantua";
+import { Asteroid, Asteroids, RockLayer } from "../../world/hole/asteroids";
+import { HeroSuit, HeroSuitProps } from "../../world/hole/suit";
+import { SunSwarm, SunCore, HoleMask, Climb, EdgeSky, RingArcs, holeWorld, SUN_R } from "../../world/hole/suns";
 import { SEG, T, W as W0 } from "./timeline";
 
 /** the coordinator's word beats + the few more this file needs */
 const at = T.at;
 const W = {
   ...W0, this1: at("this#1"), one1: at("one#1"), dark: at("dark"), smallBlack: at("black#4"), smallHole: at("hole#3"), being: at("being"),
-  pulled1: at("pulled#1"), much: at("much"), call: at("call"), one3: at("one#3"), almost: at("almost"), so3: at("so#3"), at2: at("at#2"),
+  pulled1: at("pulled#1"), much: at("much"), call: at("call"), one3: at("one#3"), almost: at("almost"), so2: at("so#1"), so3: at("so#3"), at2: at("at#2"),
 };
 
 type V3 = [number, number, number];
@@ -34,129 +35,188 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const ss = (a: number, b: number, x: number) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const gl01 = (a: number, b: number, x: number) => glide((x - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const mixHex = (a: string, b: string, k: number) => "#" + [1, 3, 5].map((i) => Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, "0")).join("");
+const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const vec = (p: V3) => new THREE.Vector3(...p);
 /** switch expressions on a blink, both eyes (5 frames, 3 closed); the first entry's frame is ignored */
-const exprSeq = (f: number, seq: [number, ExprName][]): { expr: ExprName; blink?: number } => {
+const exprSeq = (f: number, seq: [number, ExprName][], blinks: number[] = []): { expr: ExprName; blink?: number } => {
   let cur = seq[0][1], blink = 0;
-  for (let i = 1; i < seq.length; i++) {
-    if (f >= seq[i][0]) cur = seq[i][1];
-    const d = Math.abs(f - seq[i][0]);
-    if (d <= 2) blink = d <= 1 ? 1 : 0.5;
-  }
+  const b = (c: number) => { const d = Math.abs(f - c); if (d <= 2) blink = Math.max(blink, d <= 1 ? 1 : 0.5); };
+  for (let i = 1; i < seq.length; i++) { if (f >= seq[i][0]) cur = seq[i][1]; b(seq[i][0]); }
+  blinks.forEach(b);
   return { expr: cur, blink };
 };
-const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
 // ---------------------------------------------------------------- framing by screen pixels (1080 x 1920)
 type View = { yaw: number; pitch: number; fov: number };
+const dirFrom = (yaw: number, pitch = 0): V3 => [S(yaw * D2R) * C(pitch * D2R), S(pitch * D2R), -C(yaw * D2R) * C(pitch * D2R)];
 /** world direction through screen pixel (x, y); its depth along the view axis is 1 */
 const rayAt = (v: View, x: number, y: number): THREE.Vector3 => {
-  const fw = new THREE.Vector3(...dirFrom(v.yaw, v.pitch)), r = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, fw);
+  const fw = vec(dirFrom(v.yaw, v.pitch)), r = new THREE.Vector3().crossVectors(fw, new THREE.Vector3(0, 1, 0)).normalize(), u = new THREE.Vector3().crossVectors(r, fw);
   const th = Math.tan((v.fov * D2R) / 2);
   return fw.addScaledVector(r, ((x - 540) / 960) * th).addScaledVector(u, (-(y - 960) / 960) * th);
 };
-const skyAt = (v: View, x: number, y: number): V3 => rayAt(v, x, y).normalize().toArray() as V3;
 /** a camera that shows the world point `a` at pixel (x, y), `d` metres deep */
 const camFor = (v: View, a: V3, x: number, y: number, d: number) => {
-  const p = new THREE.Vector3(...a).addScaledVector(rayAt(v, x, y), -d).toArray() as V3;
+  const p = vec(a).addScaledVector(rayAt(v, x, y), -d).toArray() as V3;
   return { pos: p, look: add(p, dirFrom(v.yaw, v.pitch), 5) };
 };
-/** a small ball in the world, drawn by the sky (bends the stars, sits behind every object) */
-const ballSky = (cam: V3, p: V3, r: number) => {
-  const d = new THREE.Vector3(...p).sub(new THREE.Vector3(...cam)), L = d.length();
-  return { dir: d.normalize().toArray() as V3, size: Math.asin(Math.min(0.99, r / L)) / D2R };
+/** pixel of a world point */
+const pxOf = (v: View, cam: V3, p: V3): [number, number] => {
+  const c = new THREE.PerspectiveCamera(v.fov, 1080 / 1920, 0.1, 1000); c.position.set(...cam); c.lookAt(...add(cam, dirFrom(v.yaw, v.pitch), 5)); c.updateMatrixWorld();
+  const q = vec(p).project(c); return [(q.x + 1) * 540, (1 - q.y) * 960];
 };
 type Cam = (f: number) => { pos: V3; look: V3 };
 const keys = (from: number, cam: Cam, fov: number): Shot["cam"] => [{ f: from, pos: (f: number) => cam(f).pos, look: (f: number) => cam(f).look, fov }];
+const base = { grade: HOLE2_GRADE, ink: false as const, bloom: 0.55 };
 
-const D1 = SEG.s4, D2 = W.four - 3, D3 = W.ball + 12, D4 = SEG.s5, D5 = W.being, D6 = W.stretch - 3, D7 = SEG.s6, D8 = W.so3 - 4, END = SEG.s7;
+// ---------------------------------------------------------------- a body that turns round its pelvis (P = pelvis, rot = degrees, YXZ)
+type BodyArgs = { P: V3; rot: V3 };
+const SUIT_AT: V3 = [0, -0.86, 0];
+const bodyM = ({ P, rot }: BodyArgs) => new THREE.Matrix4().compose(vec(P), new THREE.Quaternion().setFromEuler(new THREE.Euler(rot[0] * D2R, rot[1] * D2R, rot[2] * D2R, "YXZ")), new THREE.Vector3(1, 1, 1));
+/** world -> the person's space (feet origin) */
+const personOf = (b: BodyArgs) => { const inv = bodyM(b).invert(); return (w: V3): V3 => { const v = vec(w).applyMatrix4(inv); return [v.x, v.y + 0.86, v.z]; }; };
+const Body: React.FC<BodyArgs & { suit: HeroSuitProps }> = ({ P, rot, suit }) => <group position={P} rotation={[rot[0] * D2R, rot[1] * D2R, rot[2] * D2R, "YXZ"]}><HeroSuit {...suit} position={SUIT_AT} /></group>;
+const LIT = { gain: 1.0, tint: 0.3 };
 
-// ================================================================ D1
+const D1 = SEG.s4, D2 = W.four - 3, D3 = W.so2 - 2, D4 = SEG.s5, D5 = W.being, D6 = W.stretch - 3, D7 = SEG.s6, D8 = W.so3 - 4, END = SEG.s7;
+const TILT = 11, ROLL = 24;                                  // the giant's attitude in D1 - D3
+
+// ================================================================ D1: a giant
 const d1View: View = { yaw: 0, pitch: 0, fov: 40 };
+const d1e = (f: number) => ss(D1 - 6, D2 + 5, f);
 const d1Cam: Cam = (f) => {
-  const e = gl01(D1 - 6, D2 + 8, f), d = Math.exp(lerp(Math.log(2.75), Math.log(30), e));
-  return camFor(d1View, [0, 1.25, 0], lerp(500, 540, e), lerp(760, 1010, e), d);
+  const e = d1e(f), d = Math.exp(lerp(Math.log(2.9), Math.log(54), e));
+  return camFor(d1View, [0, 0, 0], lerp(470, 610, e), lerp(1150, 800, e), d);
 };
+const D1_HOLE: V3 = [-5, 3.1, -190];
+const D1_LAYERS: RockLayer[] = [
+  { n: 34, min: [-17, -20, -34], max: [17, 20, 30], size: [0.12, 0.9], pow: 2.2, flow: [0.5, 0.12, 0], spin: 16, detail: "mid" },
+  { n: 150, min: [-46, -34, -104], max: [46, 30, -20], size: [0.16, 2.2], pow: 2.3, flow: [0.7, 0.15, 0], spin: 10, detail: "mid", roll: 24, core: 0.4 },
+];
 const shotD1: Shot = {
-  id: "D1-giant", from: D1, to: D2, grade: HOLE_GRADE, ink: false, cam: keys(D1, d1Cam, d1View.fov),
+  ...base, id: "D1-giant", from: D1, to: D2, cam: keys(D1, d1Cam, d1View.fov),
   scene: ({ f }) => {
-    const t = f / 30, ex = exprSeq(f, [[0, "worried"], [W.one1 + 1, "wonder"]]);
+    const t = f / 30, ex = exprSeq(f, [[0, "worried"], [W.one1 + 1, "wonder"]]), u = (f - D1) / (D2 - D1);
     return (
       <>
-        <HoleSky dir={skyAt(d1View, 540, 1330)} size={lerp(13.4, 15.2, (f - D1) / (D2 - D1))} ring={1} />
-        <HoleLights target={[0, 1, 0]} />
-        <HeroSuit pose="float" t={t} {...ex} position={[0, 0, 0]} rotationY={lerp(24, 28, ss(D1, D2, f))} look={[lerp(-8, 8, ss(W.this1, W.one1 + 8, f)), 5]} lamp={0.4} />
+        <Gargantua at={D1_HOLE} r={17.4} face={[0, 2, 60]} tilt={TILT} roll={ROLL} t={t} />
+        <GargLights target={[0, 0, 0]} shadowSize={9} />
+        <Body P={[0, 0, 0]} rot={[lerp(-4, 10, u), lerp(30, 8, u), lerp(6, -14, u)]} suit={{ pose: "float", t: t * 1.6, ...ex, look: [lerp(-14, 6, ss(W.this1, W.one1 + 8, f)), 6], light: LIT, lamp: 0.4 }} />
+        <Asteroids t={t} seed={11} layers={D1_LAYERS} keep={[[0, 0, 0, 2.6], [0, 0, 3, 2], [0, 0, 8, 2.6], [0, 0, 15, 3.4], [-1, 0, 25, 4.5], [0, 2, -30, 9], [0, 4, -60, 16]]} />
+        <Asteroid seed={3} size={0.62} position={[-2.3, -1.5, -3.2]} rotation={[20, 40, 0]} spin={14} t={t} />
+        <Asteroid seed={6} size={2.6} position={[6.2, -6.6, 5]} rotation={[10, 120, 30]} spin={6} t={t} />
+        <Asteroid seed={4} size={1.15} position={[-5.0, 5.2, 6]} rotation={[40, 20, 0]} spin={-9} t={t} />
       </>
     );
   },
 };
 
-// ================================================================ D2
-const d2View: View = { yaw: 0, pitch: 0, fov: 40 };
-const D2_C: V3 = [0, 0, 0];
-const d2Cam: Cam = (f) => camFor(d2View, D2_C, 540, 985, lerp(15.5, 13, gl01(D2 - 20, D3 + 20, f)));
-const qAt = (f: number) => { const a = (f - D2 + 6) / (W.dark - D2 + 6); return clamp01(0.55 * a + 0.45 * ss(W.squeezed - 22, W.dark + 8, f)); };
+// ================================================================ D2: four million suns. The hole's radius is the unit; it sits at the origin
+const D2_AT: V3 = [0, 0, 0], D2_FACE: V3 = [0, 0, 23], D2_OUT = 8;
+const d2Cam: Cam = (f) => {
+  const e = gl01(D2 - 24, D3 + 24, f), v: View = { yaw: lerp(5, -3.5, e), pitch: lerp(-3, 0, e), fov: 40 };
+  return camFor(v, D2_AT, 540, lerp(1010, 985, e), lerp(26, 22.2, e));
+};
+const qAt = (f: number) => { const a = clamp01((f - D2 + 4) / (W.dark - 2 - D2 + 4)); return 0.5 * a + 0.5 * ss(W.squeezed - 26, W.dark + 2, f); };
+/** the one Sun that stays: it passes the lens, then settles beside the hole (world, hole radii) */
+const sunPath = new THREE.CatmullRomCurve3([[-2.9, -3.6, 14.5], [-1.2, -3.7, 10.5], [1.0, -3.6, 6], [2.35, -3.35, 2], [2.7, -3.25, 0]].map((p) => vec(p as V3)), false, "centripetal");
 const shotD2: Shot = {
-  id: "D2-suns", from: D2, to: D3, grade: HOLE_GRADE, ink: false, cam: keys(D2, d2Cam, d2View.fov), bloom: 0.6,
-  scene: ({ f, cam }) => {
-    const q = qAt(f), grow = ss(D2 - 6, W.dark, f), black = ss(W.dark - 1, W.ball + 3, f);
-    const r = lerp(0.42, 1.28, grow) * (1 + 0.1 * Math.exp(-(((f - W.dark) / 7) ** 2)));
-    const sk = ballSky(cam.pos, D2_C, r);
-    return (
-      <>
-        <HoleSky dir={sk.dir} size={black > 0 ? sk.size * ss(0, 0.5, black) : 0} ring={0.32 * ss(0.35, 1, black)} stars={0.55} band={0.35} />
-        <SunSwarm q={q} dq={qAt(f + 0.5) - qAt(f - 0.5)} center={D2_C} swallow={r * 0.9} gain={lerp(1.15, 0.4, ss(W.squeezed - 12, W.dark - 8, f))} core={lerp(1, 0.2, ss(W.squeezed - 12, W.dark - 12, f))} />
-        {black < 1 ? <SunBall center={D2_C} r={r} hot={lerp(0.9, 1.1, grow)} black={black} t={f / 30} /> : null}
-      </>
-    );
-  },
-};
-
-// ================================================================ D3
-const d3V = (f: number): View => ({ yaw: lerp(-4, 5, (f - D3) / (D4 - D3)), pitch: 4, fov: 40 });
-const D3_H: V3 = [0, 1.45, 0];
-const d3Cam: Cam = (f) => camFor(d3V(f), D3_H, 330, 1130, lerp(4.3, 3.95, gl01(D3 - 10, D4 + 20, f)));
-const shotD3: Shot = {
-  id: "D3-ring", from: D3, to: D4, grade: HOLE_GRADE, ink: false, cam: keys(D3, d3Cam, 40),
+  ...base, id: "D2-suns", from: D2, to: D3, cam: keys(D2, d2Cam, 40), bloom: 0.6,
   scene: ({ f }) => {
-    const t = f / 30, v = d3V(f), dir = skyAt(v, 610, 610), size = 6.0;
-    const k = clamp01((f - D3 + 8) / (W.ring + 2 - D3 + 8)), full = ss(W.glowing - 10, W.ring + 5, f), glow = 0.25 * ss(W.bends, W.glowing, f) + 0.75 * full;
-    const ex = exprSeq(f, [[0, "worried"], [W.starlight, "wary"], [W.glowing - 1, "wonder"]]);
+    const t = f / 30, q = qAt(f), grow = ss(D2 - 4, W.dark - 8, f), r = lerp(0.3, 1, grow);
+    const hw = holeWorld(D2_AT, 1, D2_FACE, TILT, ROLL);
+    const fallIn = ss(W.dark - 4, W.ball, f), core = lerp(0.95, 3.0, grow) * (1 + 0.07 * Math.exp(-(((f - W.dark + 3) / 5) ** 2))) * (1 - fallIn);
+    const s = sunPath.getPoint(1 - (1 - clamp01((f - D2) / (W.dark + 6 - D2))) ** 2.2).toArray() as V3;
     return (
       <>
-        <HoleSky dir={dir} size={size} ring={0.015 + 1.1 * full} stars={0.95} band={0.6} glow={0.6 + 0.6 * full} />
-        <RingArcs dir={dir} radius={size * 1.42} k={k} fade={1 - 0.75 * full} fov={40} />
-        <HoleLights target={D3_H} key_={[lerp(-0.2, 0.75, glow), 0.5, lerp(0.8, 0.45, glow)]} keyColor={mixHex("#e6eeff", "#ffc58a", glow)} keyI={3} />
-        <HeroSuit pose="float" t={t} {...ex} position={[0, 0, 0]} rotationY={33} look={[10, 9 + 5 * glow]} light={{ gain: lerp(0.74, 1.04, glow), tint: lerp(0.25, 0.5, glow) }} lamp={0.3} />
+        <Gargantua at={D2_AT} r={r} face={D2_FACE} tilt={TILT} roll={ROLL} t={t} outer={D2_OUT} heat={3.2} disk={ss(W.squeezed - 4, W.dark + 4, f)} stars={0.9} band={0.5} />
+        <SunSwarm q={q} dq={qAt(f + 0.5) - qAt(f - 0.5)} hole={hw} swallow={core * 0.8 + 0.2} gain={lerp(0.8, 0.3, ss(W.suns, W.squeezed + 12, f))} />
+        <SunCore at={D2_AT} r={core} gain={lerp(0.75, 1.0, grow) * (1 + 0.5 * ss(0.2, 0.8, fallIn)) * (1 - ss(0.93, 1, fallIn))} t={t} />
+        <FarStar at={s} r={SUN_R} glow={12} gain={1.5} />
       </>
     );
   },
 };
 
-// ================================================================ the imagined small ball (D4 - D6)
-/** hanging upright, feet down, arms out for balance */
-const upright = (worry = 0) => (t: number) => {
-  const a = S(TAU * 0.16 * t), b = S(TAU * 0.13 * t + 1.4);
+// ================================================================ D3: the light climbs round it
+const D3_R = 13.6;
+const d3V = (f: number): View => ({ yaw: lerp(-4.5, 4, (f - D3) / (D4 - D3)), pitch: 3, fov: 40 });
+const d3Cam: Cam = (f) => camFor(d3V(f), [0, 0.52, 0], lerp(322, 310, gl01(D3, D4, f)), 1110, lerp(4.1, 3.6, gl01(D3 - 10, D4 + 20, f)));
+/** the hole stays by the same pixel while the stars slide past behind it */
+const d3Hole = (f: number): V3 => { const c = d3Cam(f); return vec(c.pos).addScaledVector(rayAt(d3V(f), lerp(640, 620, gl01(D3, D4, f)), 620), 300).toArray() as V3; };
+const D3_LAYERS: RockLayer[] = [
+  { n: 70, min: [-60, -46, -190], max: [60, 30, -40], size: [0.25, 2.6], pow: 2.2, flow: [1.2, 0.3, 0], spin: 10, detail: "mid", roll: 24, core: 0.35 },
+];
+const shotD3: Shot = {
+  ...base, id: "D3-ring", from: D3, to: D4, cam: keys(D3, d3Cam, 40),
+  scene: ({ f }) => {
+    const t = f / 30, v = d3V(f), c = d3Cam(f), H = d3Hole(f), face = c.pos;
+    const front = lerp(-6, 232, 0.35 * clamp01((f - W.bends) / (W.ring + 2 - W.bends)) + 0.65 * ss(W.bends - 4, W.ring + 6, f)), glow = ss(W.starlight, W.ring, f);
+    const ex = exprSeq(f, [[0, "worried"], [W.starlight, "wary"], [W.glowing - 1, "wonder"]], [D3 + 16]);
+    const hole = { at: H, r: D3_R, face, tilt: TILT, roll: ROLL, t, outer: 9, heat: 3.6, stars: lerp(2.4, 1.5, glow), band: lerp(1.9, 1.1, glow), bandAxis: [0.86, 0.47, 0.16] as V3 };
+    return (
+      <>
+        {front < 231 ? <Gargantua {...hole} disk={0} einstein={lerp(0.04, 0.3, ss(W.bends, W.behind, f))} /> : null}
+        {front < 231 ? <RingArcs dir={vec(H).sub(vec(c.pos)).normalize().toArray() as V3} radius={8.15} k={0.64 * clamp01((f - D3 + 10) / (W.behind - D3 + 10))} fade={0.85} fov={40} /> : null}
+        {front > 0 ? <Climb center={pxOf(v, c.pos, H)} front={front} ball={312} soft={52} angle={ROLL - 8}><Gargantua {...hole} /></Climb> : null}
+        <GargLights target={[0, 0.4, 0]} key_={[lerp(-0.75, 0.2, glow), 0.5, lerp(0.35, 0.42, glow)]} shadowSize={2.4} />
+        <Body P={[0, 0, 0]} rot={[lerp(2, -6, ss(D3, D4, f)), lerp(36, 42, ss(D3, W.ring, f)), lerp(8, -3, ss(D3, D4, f))]}
+          suit={{ pose: { ...FLOAT_D3(t) }, t, ...ex, look: [lerp(2, 8, glow), 6 + 5 * glow], light: { gain: lerp(0.74, 1.04, glow), tint: lerp(0.2, 0.45, glow) }, lamp: 0.3 }} />
+        <Asteroids t={t} seed={21} layers={D3_LAYERS} keep={[[6, 8, -60, 12], [12, 16, -110, 24], [18, 28, -180, 38]]} />
+      </>
+    );
+  },
+};
+function FLOAT_D3(t: number): PoseDef {
+  const a = S(TAU * 0.2 * t), b = S(TAU * 0.16 * t + 1.1);
   return {
-    pelvis: [2, 0, 1.5 * a] as V3, spine: [3 + 6 * worry, 0, 0] as V3, neck: [0, 0, 0] as V3, head: [-2, 0, 0] as V3,
-    shL: [-12 + 4 * a, 0, 34 + 5 * b] as V3, elL: -34 - 5 * a, haL: [0, 0, 14] as V3, shR: [-10 - 4 * b, 0, -36 - 5 * a] as V3, elR: -38 + 5 * b, haR: [0, 0, -14] as V3,
-    hipL: [-5 + 3 * b, 0, 6] as V3, knL: 10 + 4 * a, ftL: 12, hipR: [-2 - 3 * a, 0, -6] as V3, knR: 13 - 4 * b, ftR: 14,
+    pelvis: [4, 0, 0], spine: [2 + 3 * a, 0, 0], neck: [-4, 0, 0], head: [-8 + 2 * b, 0, 0],
+    shL: [-34 + 8 * a, 0, 40 + 6 * b], elL: -42 - 8 * b, haL: [10, 0, 8], shR: [-6 - 8 * b, 0, -40 - 6 * a], elR: -46 + 8 * a, haR: [10, 0, -8],
+    hipL: [-34 + 6 * b, 0, 7], knL: 48 + 8 * a, ftL: 18, hipR: [-10 - 6 * a, 0, -6], knR: 60 - 8 * b, ftR: 24,
+  };
+}
+
+// ================================================================ the imagined small hole (D4 - D6): the ball is 60 cm wide
+const SM = { r: 0.115, tilt: 17, roll: 20, spin: 1.5, outer: 6.2, heat: 3.4 };
+const Small: React.FC<{ at: V3; r?: number; t: number; face?: V3; outer?: number; spin?: number }> = ({ at: p, r = SM.r, t, face, outer = SM.outer, spin = SM.spin }) =>
+  <><Gargantua at={p} r={r} face={face} tilt={SM.tilt} roll={SM.roll} t={t} spin={spin} outer={outer} heat={SM.heat} band={0.4} /><HoleMask at={p} r={r} /></>;
+/** pebbles caught by the little hole: they circle it (behind and in front) */
+const Pebbles: React.FC<{ hole: V3; face: V3; t: number; list: [number, number, number, number][]; k?: number }> = ({ hole, face, t, list, k = 1 }) => {
+  const m = holeWorld(hole, 1, face, SM.tilt + 6, SM.roll).m;
+  return <>{list.map(([R, a0, h, size], i) => {
+    const a = a0 * D2R + (0.95 / R ** 1.5) * t, p = new THREE.Vector3(C(a) * R, h, S(a) * R).applyMatrix4(m);
+    return <Asteroid key={i} seed={31 + i} size={size * k} position={p.toArray() as V3} rotation={[i * 50, i * 80, 0]} spin={50 - i * 22} t={t} detail="mid" />;
+  })}</>;
+};
+/** hanging upright, feet down; tread 0..1 = the legs pedal away from what is below */
+const upright = (worry = 0, tread = 0) => (t: number): PoseDef => {
+  const a = S(TAU * 0.35 * t), b = S(TAU * 0.3 * t + 1.4), p = TAU * 1.05 * t;
+  return {
+    pelvis: [2, 0, 2 * a], spine: [3 + 10 * worry, 0, 2 * b], neck: [0, 0, 0], head: [-2, 0, 0],
+    shL: [-16 + 10 * a, 0, 44 + 10 * b], elL: -34 - 10 * a, haL: [0, 0, 14], shR: [-14 - 10 * b, 0, -46 - 10 * a], elR: -38 + 10 * b, haR: [0, 0, -14],
+    hipL: [-12 - tread * (26 + 24 * S(p)), 0, 8], knL: 18 + tread * (40 + 26 * S(p - 0.7)), ftL: 12, hipR: [-8 - tread * (26 - 24 * S(p)), 0, -8], knR: 20 + tread * (40 - 26 * S(p - 0.7)), ftR: 14,
   };
 };
-const d4View: View = { yaw: 0, pitch: -3, fov: 40 };
-const BALL4: V3 = [0, -0.4, 0.05];
-const d4Cam: Cam = (f) => camFor(d4View, [0, 0.62, 0], 540, 850, lerp(5.35, 5.0, gl01(D4 - 10, D5 + 20, f)));
+const H4: V3 = [0.03, -1.34, 0.05];
+const d4Cam: Cam = (f) => { const e = gl01(D4 - 16, D5 + 16, f); return camFor({ yaw: lerp(-4.5, 4.5, e), pitch: lerp(-6, -8.5, e), fov: 40 }, [0, 0, 0], 540, lerp(820, 790, e), lerp(6.5, 6.0, e)); };
+const D4_FACE = d4Cam(D4 + 36).pos;
+const D4_PEB: [number, number, number, number][] = [[1.02, 40, 0.02, 0.05], [1.14, 170, -0.04, 0.035], [1.08, 255, 0.05, 0.06], [1.25, 320, 0, 0.04]];
 const shotD4: Shot = {
-  id: "D4-small", from: D4, to: D5, grade: HOLE_GRADE, ink: false, cam: keys(D4, d4Cam, d4View.fov),
-  scene: ({ f, cam }) => {
-    const t = f / 30, e = gl01(D4 - 4, W.smallBlack + 3, f), b = ballSky(cam.pos, BALL4, 0.27);
-    const dir = new THREE.Vector3(...skyAt(d4View, 540, 1120)).lerp(new THREE.Vector3(...b.dir), e).normalize().toArray() as V3;
-    const ex = exprSeq(f, [[0, "worried"], [W.small + 3, "alarm"], [W.feet1 + 2, "ohno"]]), dn = ss(W.small - 10, W.small + 12, f);
+  ...base, id: "D4-small", from: D4, to: D5, cam: keys(D4, d4Cam, 40),
+  scene: ({ f }) => {
+    const t = f / 30, e = 0.5 * (gl01(D4 - 2, W.smallBlack + 4, f) + ss(D4 - 2, W.smallBlack + 4, f)), big: V3 = [10, 16, -230];
+    // the giant shrinks and slides under the boots: its size in the picture and its distance both shrink on log scales
+    const c = d4Cam(f).pos, b = vec(big).sub(vec(c)), h = vec(H4).sub(vec(c)), Lb = b.length(), Lh = h.length(), L = Math.exp(lerp(Math.log(Lb), Math.log(Lh), e));
+    const r = L * Math.exp(lerp(Math.log(26 / Lb), Math.log(SM.r / Lh), e)), P = vec(c).addScaledVector(b.normalize().lerp(h.normalize(), e).normalize(), L).toArray() as V3;
+    const ex = exprSeq(f, [[0, "worried"], [W.small + 2, "alarm"], [W.feet1 - 2, "ohno"]]), dn = ss(W.small - 10, W.small + 10, f);
     return (
       <>
-        <HoleSky dir={dir} size={Math.exp(lerp(Math.log(12), Math.log(b.size), e))} ring={1.05} />
-        <HoleLights target={[0, 0.9, 0]} />
-        <HeroSuit pose={upright(dn)} t={t} {...ex} position={[0, 0.02 * S(t * 1.1), 0]} rotationY={14} look={[-4 * dn, lerp(4, -12, dn)]} lamp={0.2} />
+        <Small at={P} r={r} t={t} face={D4_FACE} outer={lerp(12, SM.outer, e)} />
+        <GargLights target={[0, -0.2, 0]} shadowSize={2.2} />
+        <Body P={[0, 0.03 * S(t * 1.7) + 0.05 * dn, 0]} rot={[lerp(-6, 1, dn), lerp(-18, 16, ss(D4 - 10, D5 + 10, f)), 5 * S(t * 1.3)]}
+          suit={{ pose: upright(dn, dn), t, ...ex, look: [-6 * dn, lerp(6, -8, dn)], light: LIT, lamp: 0.2 }} />
+        <Pebbles hole={H4} face={D4_FACE} t={t} list={D4_PEB} k={ss(0.9, 1, e)} />
       </>
     );
   },
@@ -167,93 +227,123 @@ const BANDS: Noodle["bands"] = [{ u: 0.27, color: "#f07a2b" }, { u: 0.76, color:
 /** smooth curve through points (person space), starting at the hip */
 const through = (pts: V3[]): NoodlePath => {
   let c: THREE.CatmullRomCurve3 | null = null;
-  return (u, hip) => (c ??= new THREE.CatmullRomCurve3([hip.clone(), ...pts.map((p) => new THREE.Vector3(...p))], false, "centripetal")).getPoint(clamp01(u));
+  return (u, hip) => (c ??= new THREE.CatmullRomCurve3([hip.clone(), ...pts.map(vec)], false, "centripetal")).getPoint(clamp01(u));
 };
 
-// ================================================================ D5: from below
-const d5View: View = { yaw: -11, pitch: 23, fov: 54 };
-const d5Cam: Cam = (f) => { const b = 0.12 * gl01(D5 - 10, D6 + 20, f); return { pos: [0.5, -0.9 - 0.4 * b, 2.6 + b], look: add([0.5, -0.9 - 0.4 * b, 2.6 + b], dirFrom(d5View.yaw, d5View.pitch), 5) }; };
-/** how far the feet are pulled out, metres: a first tug at "closer", a hard pull at "harder" */
-const pull5 = (f: number) => 0.04 * ss(W.closer, W.closer + 10, f) + 0.09 * ss(W.pulled1 - 4, W.pulled1 + 8, f) + 0.4 * gl01(W.much - 2, W.head1 + 6, f) + 0.14 * ss(W.head1, D6, f);
+// ================================================================ D5: low, by the little hole
+const H5: V3 = [0.12, -1.80, 0.9];
+const d5Cam: Cam = (f) => { const e = gl01(D5 - 12, D6 + 14, f), v: View = { yaw: lerp(-20, -9, e), pitch: 13, fov: 50 }; return camFor(v, [0, 0, 0], lerp(500, 530, e), 715, lerp(5.4, 5.05, e)); };
+const D5_FACE = d5Cam(D5 + 48).pos;
+/** how far the feet are pulled out, 0..1: a first tug at "closer", a hard pull at "harder" */
+const pull5 = (f: number) => 0.07 * ss(W.closer, W.closer + 8, f) + 0.14 * ss(W.pulled1 - 4, W.pulled1 + 8, f) + 0.6 * gl01(W.much - 2, W.head1 + 4, f) + 0.19 * ss(W.head1, D6, f);
 const shotD5: Shot = {
-  id: "D5-feet", from: D5, to: D6, grade: HOLE_GRADE, ink: false, cam: keys(D5, d5Cam, d5View.fov),
-  scene: ({ f, cam }) => {
-    const t = f / 30, p = pull5(f), b = ballSky(cam.pos, [0.02, -1.15, 0.1], 0.34);
-    const leg = (s: number): NoodlePath => {
-      const w = (0.03 + 0.1 * p) * ss(0, 0.3, p), ph = t * 5.2 + (s > 0 ? 0 : 1.1);
-      return through([1, 2, 3, 4, 5, 6].map((i) => {
-        const u = i / 6, y = 0.81 - (0.73 + p) * u;
-        return [s * (0.09 + 0.05 * S(Math.PI * u)) + w * S(u * 7 - ph) * u, y, 0.02 + 0.06 * S(Math.PI * u) + 0.5 * w * C(u * 6 - ph) * u] as V3;
-      }));
-    };
+  ...base, id: "D5-feet", from: D5, to: D6, cam: keys(D5, d5Cam, 50),
+  scene: ({ f }) => {
+    const t = f / 30, p = pull5(f), b: BodyArgs = { P: [0.02 * S(t * 1.6), 0.02 * S(t * 2.1), 0], rot: [-7 - 6 * p, -6 + 7 * S(t * 1.4), 3 * S(t * 1.9)] }, toP = personOf(b);
+    const leg = (s: number): NoodlePath => through([1, 2, 3, 4, 5, 6, 7].map((i) => {
+      // from a hanging leg to one long rubber band toward the hole, a lazy corkscrew running down it
+      const u = i / 7, w = 0.11 * p * S(Math.PI * Math.min(1, u * 1.05)), ph = u * 8 - t * 5 + (s > 0 ? 0 : 0.8);
+      const hang: V3 = [s * (0.1 + 0.04 * S(Math.PI * u)), -0.05 - 0.74 * u, 0.02 + 0.1 * S(Math.PI * u)];
+      const end: V3 = [H5[0] + s * 0.15, H5[1] + 0.47 + (s > 0 ? 0 : 0.07), H5[2] - 0.1], far = lerp3([s * 0.1, -0.05, 0], end, u);
+      return toP([lerp(hang[0], far[0], p) + w * C(ph), lerp(hang[1], far[1] + 0.1 * S(Math.PI * u), p), lerp(hang[2], far[2], p) + w * S(ph)]);
+    }));
     const ex = exprSeq(f, [[0, "ohno"], [W.pulled1 + 3, "alarm"], [W.head1 - 2, "embarrassed"]]);
     return (
       <>
-        <HoleSky dir={b.dir} size={b.size} ring={1.1} />
-        <HoleLights target={[0, 0.7, 0]} key_={[-0.5, 0.35, 0.75]} />
-        <HeroSuit pose={(tt: number) => ({ ...upright(1)(tt), spine: [14, 0, 0], neck: [4, 0, 0], head: [2, 0, 0] })} t={t} {...ex} position={[0, 0, 0]} rotationY={11} look={[0, -19]} lamp={0.2}
-          noodle={{ L: leg(1), R: leg(-1), k: 1, thin: lerp(1, 0.78, clamp01(p)), bands: BANDS, footL: [lerp(12, 22, p), 0, 4 * S(t * 5)], footR: [lerp(14, 24, p), 0, 4 * S(t * 5 + 1)] }} />
+        <Small at={H5} t={t} face={D5_FACE} />
+        <GargLights target={[0, -0.5, 0.3]} shadowSize={2.4} />
+        <Body {...b} suit={{ pose: upright(0.9), t, ...ex, look: [lerp(-4, 6, p), -14], light: LIT, lamp: 0.2,
+          noodle: { L: leg(1), R: leg(-1), k: 1, thin: lerp(1, 0.74, p), bands: BANDS, footL: [lerp(12, 4, p), 0, 6 * S(t * 5)], footR: [lerp(14, 4, p), 0, 6 * S(t * 5 + 1)] } }} />
+        <Pebbles hole={H5} face={D5_FACE} t={t} list={D4_PEB} />
       </>
     );
   },
 };
 
-// ================================================================ D6: the noodle
-const D6_ROT = 8, D6_POS: V3 = [-0.42, 0.1, 0];
-const BALL6: V3 = [0.5, 0.02, -0.1];
-const d6View: View = { yaw: 0, pitch: -2, fov: 40 };
+// ================================================================ D6: the noodle, wound round the hole
+const H6: V3 = [-0.14, -0.98, -0.1];
 const d6Cam: Cam = (f) => {
-  const e = gl01(D6 - 8, W.noodle + 26, f);
-  return camFor(d6View, [lerp(-0.36, -0.03, e), lerp(0.95, 0.6, e), 0], 540, lerp(900, 950, e), lerp(4.15, 6.05, e) - 0.25 * ss(W.scientists1, D7, f));
+  const e = gl01(D6 - 24, W.noodle + 22, f), g = ss(W.scientists1, D7 + 10, f);
+  return camFor({ yaw: lerp(-4, 0, e) + 6 * g, pitch: lerp(-6, -8, e), fov: 40 }, [lerp(0.08, -0.06, e), lerp(0.1, -0.34, e), 0], 540, lerp(840, 960, e) + 75 * ss(W.scientists1, W.spaghetti, f), lerp(5.4, 6.5, e));
 };
-const pull6 = (f: number) => lerp(0.3, 1, gl01(D6 - 14, W.noodle + 18, f));
+const D6_FACE = d6Cam(W.noodle + 30).pos;
+const wind6 = (f: number) => 24 + 300 * gl01(D6 - 12, W.noodle + 20, f) + 110 * ss(W.noodle + 4, D7 + 14, f);       // degrees the feet have gone round
+const pull6 = (f: number) => lerp(0.55, 1, gl01(D6 - 14, W.noodle + 10, f));
 const d6Pose: PoseFn = (t) => {
-  const a = S(TAU * 0.45 * t), b = S(TAU * 0.4 * t + 1.2);
+  const a = S(TAU * 0.5 * t), b = S(TAU * 0.42 * t + 1.2);
   return {
-    pelvis: [2, 0, 9 + 2 * a], spine: [8, 0, 4], neck: [2, 0, -4], head: [0, 0, -5 + 2 * b],
-    shL: [-30 + 9 * a, 0, 62 + 8 * b], elL: -50 - 8 * a, haL: [0, 0, 20], shR: [-26 - 8 * b, 0, -66 - 8 * a], elR: -54 + 8 * b, haR: [0, 0, -20],
+    pelvis: [2, 0, 4 * a], spine: [6, 0, 5 * b], neck: [2, 0, 4], head: [0, 0, 5 + 3 * b],
+    shL: [-30 + 14 * a, 0, 70 + 12 * b], elL: -50 - 12 * a, haL: [0, 0, 20], shR: [-26 - 14 * b, 0, -66 - 12 * a], elR: -46 + 12 * b, haR: [0, 0, -20],
     hipL: [-4, 0, 6], knL: 10, ftL: 12, hipR: [-4, 0, -6], knR: 10, ftR: 12,
   };
 };
-const d6Leg = (s: number, t: number, g: number): NoodlePath => {
-  // world points of the full S-wave; each sways on a slow travelling wave; g pulls them out of the straight hanging leg
-  const toP = (w: V3): V3 => { const v = new THREE.Vector3(w[0] - D6_POS[0], w[1] - D6_POS[1], w[2] - D6_POS[2]).applyAxisAngle(new THREE.Vector3(0, 1, 0), -D6_ROT * D2R); return [v.x, v.y, v.z]; };
-  const orb = 0.5 * S(t * 2.1) + (s > 0 ? 0 : 0.75), z = s > 0 ? 0.2 : -0.02, [bx, by] = BALL6;
-  const full: V3[] = [
-    [-0.52 + s * 0.06, 0.52, z], [-0.78 + s * 0.05, 0.2, z * 1.1], [-0.66 + s * 0.02, -0.18, z * 1.2], [-0.28, -0.24 - s * 0.05, z * 1.3], [-0.04 + s * 0.02, 0.12, z * 1.3],
-    [0.12 + s * 0.04, 0.5 + s * 0.04, z * 1.3], [0.42, 0.64 + s * 0.05, z * 1.3], [bx + 0.48 * C(0.75 - orb), by + 0.5 * S(0.75 - orb), z * 1.4], [bx + 0.42 * C(-0.15 - orb), by + 0.42 * S(-0.15 - orb), 0.12 + z * 1.4],
-  ];
-  const n = full.length, ph = t * 4.6 + (s > 0 ? 0 : 0.9);
-  return through(full.map((p, i) => {
-    const u = (i + 1) / n, w = 0.075 * g * S(Math.PI * Math.min(1, u * 1.1));
-    const q = toP([p[0] + w * S(u * 11 - ph), p[1] + w * C(u * 11 - ph), p[2]]);
-    const h: V3 = [s * 0.1 + 0.03 * S(u * 6 - ph), 0.81 - 0.95 * u, 0.04];        // hanging straight
-    return [lerp(h[0], q[0], g), lerp(h[1], q[1], g), lerp(h[2], q[2], g)] as V3;
-  }));
+const d6Body = (f: number): BodyArgs => {
+  const t = f / 30, g = pull6(f);
+  return { P: [0.3 + 0.05 * S(t * 1.5), 0.06 + 0.04 * S(t * 2.1 + 1), 0], rot: [-4 + 5 * S(t * 1.7), -6 + 20 * g * S(t * 1.25 + 0.6), -9 + 7 * S(t * 1.5 + 0.4)] };
+};
+const M6 = holeWorld(H6, 1, D6_FACE, 19, SM.roll).m;
+/** from the hip out to the right, then round the hole with its gas: in front of it to the left, back behind it, in front again, closer and closer */
+const d6Leg = (s: number, f: number, b: BodyArgs): NoodlePath => {
+  const t = f / 30, toP = personOf(b), wd = wind6(f), A0 = 14;
+  // both legs run beside one middle line: sep = half the gap between them
+  const mid = (u: number) => {                               // u = degrees along the winding
+    const a = (A0 + u) * D2R, w = lerp(1.0, 0.5, clamp01(u / 440)) + 0.035 * S(u * 0.045 - t * 6);
+    return { a, w, h: 0.04 + 0.10 * (1 - clamp01(u / 160)) + 0.035 * S(u * 0.035 - t * 5) };
+  };
+  const ring = (u: number, o = 0) => { const q = mid(u); return new THREE.Vector3(C(q.a) * (q.w + o), q.h, S(q.a) * (q.w + o)).applyMatrix4(M6); };
+  const hip = vec([0, -0.05, 0]).applyMatrix4(bodyM(b)), hipX = vec([1, 0, 0]).transformDirection(bodyM(b));
+  const a0 = ring(0), tan = ring(5).sub(a0).normalize(), rad = ring(0, 1).sub(a0).normalize();
+  // the drop from the hips to the winding: leaves them downward, swings out and joins the circle along its tangent; a wave runs down it
+  const c1 = hip.clone().add(new THREE.Vector3(0.02, -0.5, 0.0)), c2 = a0.clone().addScaledVector(tan, -0.55);
+  const drop = (x: number) => {
+    const y = 1 - x, w = 0.05 * S(Math.PI * x);
+    return hip.clone().multiplyScalar(y * y * y).addScaledVector(c1, 3 * x * y * y).addScaledVector(c2, 3 * x * x * y).addScaledVector(a0, x * x * x).add(new THREE.Vector3(w * S(x * 7 - t * 6), 0, w * C(x * 7 - t * 6)));
+  };
+  const pts: THREE.Vector3[] = [];
+  for (let i = 1; i <= 11; i++) {
+    const x = i / 12, p = drop(x), T = drop(x + 0.02).sub(drop(x - 0.02)).normalize(), side = new THREE.Vector3(-T.y, T.x, 0);
+    const N = hipX.clone().multiplyScalar(1 - ss(0, 0.3, x)).addScaledVector(side, ss(0, 0.3, x) * (1 - ss(0.6, 1, x))).addScaledVector(rad, ss(0.6, 1, x));
+    N.addScaledVector(T, -N.dot(T)).normalize();
+    pts.push(p.addScaledVector(N, s * lerp(0.1, 0.082, x)));
+  }
+  const end = Math.max(8, wd - (s > 0 ? 0 : 38)), n = Math.max(1, Math.ceil(end / 22));
+  for (let i = 0; i <= n; i++) pts.push(ring((end * i) / n, s * 0.082));
+  return through(pts.map((p) => toP(p.toArray() as V3)));
+};
+/** how far to turn the boot round its leg (deg) so that the toes point along the hole's pole: never into the other leg */
+const toeTurn = (path: NoodlePath, s: number, b: BodyArgs) => {
+  const hip = new THREE.Vector3(s * 0.1, 0.81, 0), N = new THREE.Vector3().setFromMatrixColumn(M6, 1).normalize().transformDirection(bodyM(b).invert());
+  const P = Array.from({ length: 121 }, (_, i) => path(i / 120, hip).clone()), z = new THREE.Vector3(0, 0, 1), y = new THREE.Vector3();
+  for (let i = 0; i <= 120; i++) { y.copy(P[Math.max(0, i - 1)]).sub(P[Math.min(120, i + 1)]).normalize(); z.addScaledVector(y, -z.dot(y)).normalize(); }
+  return Math.atan2(N.dot(new THREE.Vector3().crossVectors(y, z)), N.dot(z)) / D2R;
 };
 const shotD6: Shot = {
-  id: "D6-noodle", from: D6, to: D7, grade: HOLE_GRADE, ink: false, cam: keys(D6, d6Cam, d6View.fov),
-  scene: ({ f, cam }) => {
-    const t = f / 30, g = pull6(f), b = ballSky(cam.pos, BALL6, 0.27);
+  ...base, id: "D6-noodle", from: D6, to: D7, cam: keys(D6, d6Cam, 40),
+  scene: ({ f }) => {
+    const t = f / 30, b = d6Body(f), L = d6Leg(1, f, b), R = d6Leg(-1, f, b);
     const ex = exprSeq(f, [[0, "alarm"], [W.noodle + 6, "embarrassed"], [W.call, "ohno"], [W.spaghetti + 8, "shock"]]);
     return (
       <>
-        <HoleSky dir={b.dir} size={b.size} ring={1.05} />
-        <HoleLights target={[0, 0.6, 0]} shadowSize={2.6} />
-        <HeroSuit pose={d6Pose} t={t} {...ex} position={D6_POS} rotationY={D6_ROT} look={[lerp(2, 6, g), -9 - 3 * S(t * 2)]} lamp={0.2}
-          noodle={{ L: d6Leg(1, t, g), R: d6Leg(-1, t, g), k: 1, thin: lerp(0.85, 0.68, g), bands: BANDS, footL: [10, 0, 8 * S(t * 4)], footR: [10, 0, 8 * S(t * 4 + 1.3)] }} />
+        <Small at={H6} t={t} face={D6_FACE} />
+        <GargLights target={[0, -0.4, 0]} shadowSize={2.6} />
+        <Body {...b} suit={{ pose: d6Pose, t, ...ex, look: [6 + 6 * S(t * 1.6), -10 - 4 * S(t * 2)], light: LIT, lamp: 0.2,
+          noodle: { L, R, k: 1, thin: 0.66, bands: BANDS, footL: [6, toeTurn(L, 1, b), 5 * S(t * 4)], footR: [6, toeTurn(R, -1, b), 5 * S(t * 4 + 1.3)] } }} />
       </>
     );
   },
 };
 
-// ================================================================ D7: the legs snap back
-const d7View: View = { yaw: 0, pitch: 0, fov: 40 };
-const d7Cam: Cam = (f) => camFor(d7View, [0, 0.95, 0], 540, 930, lerp(3.55, 3.1, gl01(D7 - 10, D8 + 20, f)));
+// ================================================================ D7: the legs snap back, low over the giant's disk
+const d7V = (f: number): View => ({ yaw: lerp(4, -3, (f - D7) / (D8 - D7)), pitch: 0, fov: 40 });
+const d7Cam: Cam = (f) => camFor(d7V(f), [0, 0.1, 0], lerp(560, 530, gl01(D7, D8, f)), 900, lerp(4.0, 3.3, gl01(D7 - 10, D8 + 20, f)));
+const D7_HOLE: V3 = [0, 11, -300], D7_FACE: V3 = [0, 0, 4];
 /** extra leg length after the snap: long, overshoots short, settles */
 const recoil = (f: number) => { const x = Math.max(0, f - D7 + 1); return Math.exp(-x / 6.5) * C(x * 0.55) * 1.5; };
+const D7_LAYERS: RockLayer[] = [
+  { n: 80, min: [-60, -30, -220], max: [60, 22, -30], size: [0.2, 2.4], pow: 2.2, flow: [1.4, 0.2, 0], spin: 12, detail: "mid", roll: 12, core: 0.4 },
+];
 const shotD7: Shot = {
-  id: "D7-same", from: D7, to: D8, grade: HOLE_GRADE, ink: false, cam: keys(D7, d7Cam, d7View.fov),
+  ...base, id: "D7-same", from: D7, to: D8, cam: keys(D7, d7Cam, 40),
   scene: ({ f }) => {
     const t = f / 30, rc = recoil(f), pat = ss(W.huge - 8, W.huge + 4, f) * (1 - ss(W.same - 14, W.same + 8, f));
     // palms pat the thighs, one after the other, ~2.3 pats a second
@@ -261,24 +351,25 @@ const shotD7: Shot = {
     const hand = (s: number): IK => { const up = hit(s > 0 ? 0 : Math.PI); return { hand: [s * (0.17 + 0.03 * up), 0.765 + 0.1 * up, 0.25 + 0.05 * up], pole: [s * 0.95, 0.95, -0.1], rot: [-14, 0, 0] }; };
     const sit = ss(D7 + 12, D7 + 34, f) * (1 - ss(W.same - 12, D8, f));
     const look = ss(D7 + 10, D7 + 22, f) * (1 - ss(W.almost, W.same, f));
-    const pose: PoseFn = (tt) => ({ ...upright(0.5)(tt), spine: [3 + 17 * look, 0, 0], neck: [-9 * look, 0, 0], hipL: [lerp(-14, -44, sit), 0, 8], knL: lerp(22, 58, sit), ftL: 16, hipR: [lerp(-10, -40, sit), 0, -8], knR: lerp(26, 62, sit), ftR: 18 });
+    const pose: PoseFn = (tt) => ({ ...upright(0.4)(tt), spine: [3 + 17 * look, 0, 0], neck: [-9 * look, 0, 0], hipL: [lerp(-14, -44, sit), 0, 8], knL: lerp(22, 58, sit), ftL: 16, hipR: [lerp(-10, -40, sit), 0, -8], knR: lerp(26, 62, sit), ftR: 18 });
     const patPose: PoseFn = (tt) => ({ ...(pose(tt)), ikL: hand(1), ikR: hand(-1) });
     const leg = (s: number): NoodlePath => through([1, 2, 3, 4].map((i) => { const u = i / 4; return [s * (0.1 + 0.06 * S(Math.PI * u)) + 0.16 * rc * S(u * 8), 0.81 - (0.74 + Math.max(-0.18, rc)) * u, 0.05 + 0.16 * S(Math.PI * u)] as V3; }));
     const ex = exprSeq(f, [[0, "embarrassed"], [W.one3 + 1, "ohno"], [W.head2, "worried"], [W.same, "relieved"]]);
     return (
       <>
-        <HoleSky dir={skyAt(d7View, 540, 1560)} size={lerp(20.5, 22.5, (f - D7) / (D8 - D7))} ring={1} />
-        <HoleLights target={[0, 0.9, 0]} />
-        <HeroSuit pose={[pose, { pose: patPose, w: pat }]} t={t} {...ex} position={[0, 0.015 * S(t * 1.2), 0]} rotationY={-10} look={[0, lerp(2, -5, look)]} lamp={0.2}
-          noodle={{ L: leg(1), R: leg(-1), k: 1 - ss(D7 + 6, D7 + 26, f) }} />
+        <Gargantua at={D7_HOLE} r={lerp(19.5, 22.5, (f - D7) / (D8 - D7))} face={D7_FACE} tilt={4.2} roll={13} t={t} outer={22} spin={0.2} density={7} heat={4.8} />
+        <GargLights target={[0, 0, 0]} shadowSize={2.2} />
+        <Body P={[0, 0.02 * S(t * 1.2), 0]} rot={[2 * S(t * 0.9), lerp(-26, 14, ss(D7, D8, f)), lerp(-9, 5, ss(D7, D8, f)) + 8 * Math.exp(-(f - D7) / 9) * S((f - D7) * 0.5)]}
+          suit={{ pose: [pose, { pose: patPose, w: pat }], t, ...ex, look: [0, lerp(2, -5, look)], light: LIT, lamp: 0.2, noodle: { L: leg(1), R: leg(-1), k: 1 - ss(D7 + 6, D7 + 26, f) } }} />
+        <Asteroids t={t} seed={33} layers={D7_LAYERS} keep={[[0, 2, -60, 12], [0, 6, -120, 24], [0, 10, -190, 34]]} />
       </>
     );
   },
 };
 
-// ================================================================ D8: across the edge
+// ================================================================ D8: across the edge, looking back out
 const d8View: View = { yaw: 0, pitch: 0, fov: 40 };
-const d8Cam: Cam = (f) => camFor(d8View, [0, 1.05, 0], 540, 1165, lerp(3.4, 3.15, gl01(D8 - 10, END + 20, f)));
+const d8Cam: Cam = (f) => camFor(d8View, [0, 0.19, 0], 540, 1165, lerp(3.6, 3.2, gl01(D8 - 10, END + 20, f)));
 /** braced for the worst: fists together in front of the chest pack (clear of the visor), knees up, chin down a little */
 const BRACE8: PoseFn = (t) => {
   const a = S(TAU * 0.2 * t);
@@ -287,18 +378,26 @@ const BRACE8: PoseFn = (t) => {
     ikL: { hand: [0.175, 0.13, 0.32], pole: [0.75, -0.3, 0.0], space: "chest", rot: [-18, 0, 0] }, ikR: { hand: [-0.175, 0.13, 0.32], pole: [-0.75, -0.3, 0.0], space: "chest", rot: [-18, 0, 0] },
   };
 };
+/** rocks that fell in with you: x, y, z, size, how fast they stay behind */
+const D8_ROCKS: [number, number, number, number, number][] = [[-1.5, 1.0, -2.5, 0.14, 0.5], [1.7, -0.6, -3.5, 0.22, 0.6], [-2.2, -1.6, -5, 0.3, 0.8], [2.6, 2.4, -7, 0.35, 0.8], [-2.8, 3.2, -9, 0.4, 1.1], [0.9, -3.4, -8, 0.3, 1.0]];
 const shotD8: Shot = {
-  id: "D8-edge", from: D8, to: END, grade: HOLE_GRADE, ink: false, cam: keys(D8, d8Cam, d8View.fov),
+  ...base, id: "D8-edge", from: D8, to: END, cam: keys(D8, d8Cam, d8View.fov),
   scene: ({ f }) => {
-    const t = f / 30, r = Math.exp(lerp(Math.log(30), Math.log(1.9), gl01(D8 - 14, W.feel + 18, f))) * lerp(1, 0.82, ss(W.feel, END, f));
-    const ex = exprSeq(f, [[0, "panic"], [W.cross + 2, "braceShut"], [W.nothing2 - 4, "panic"], [W.at2 + 2, "worried"]]);
+    const t = f / 30, ex = exprSeq(f, [[0, "panic"], [W.cross + 2, "braceShut"], [W.nothing2 - 4, "panic"], [W.at2 + 2, "worried"]]);
     const open = ss(W.nothing2 - 2, W.at2 + 6, f), lookY = 16 * S(Math.PI * ss(W.nothing2 - 2, W.all, f));
+    // what is left of the sky: a cone of `out` degrees behind you
+    const out = Math.exp(lerp(Math.log(58), Math.log(3.1), gl01(D8 - 14, W.feel + 18, f))) * lerp(1, 0.9, ss(W.feel, END + 10, f));
+    const dir = rayAt(d8View, lerp(540, 572, gl01(D8, W.feel + 10, f)), lerp(800, 352, gl01(D8, W.feel + 10, f))).normalize().toArray() as V3;
+    const fall = (f - D8) / 30;                                          // the rocks stay behind: they sink toward the sky
     return (
       <>
-        <HoleSky dir={[0, 0, -1]} size={0} stars={1.1 * (1 - ss(D8 + 4, W.edge1 - 4, f))} band={0.9 * (1 - ss(D8 + 4, W.edge1, f))} />
-        <SkyPatch dir={skyAt(d8View, 560, lerp(760, 345, gl01(D8, W.feel + 10, f)))} r={r} rim={0.7} stars={ss(D8 - 2, W.cross + 4, f) * (1 - 0.35 * ss(W.edge1, W.feel, f))} fill={0.8 * ss(W.edge1 - 12, W.feel, f)} fov={d8View.fov} />
-        <HoleLights target={[0, 1, 0]} />
-        <HeroSuit pose={[BRACE8, { pose: "float", w: open }]} t={t} {...ex} position={[0, 0.01 * S(t), 0]} rotationY={-8} look={[lookY, lerp(0, 2, open)]} lamp={0.5} light={{ gain: lerp(1, 0.9, ss(D8, W.feel, f)), tint: 0.25 }} />
+        <GargSky stars={0} band={0} />
+        <EdgeSky dir={dir} r={out} t={t} roll={-20} band={lerp(0.028, 0.085, ss(D8, W.feel, f))} fill={0.44 * ss(W.cross, W.feel + 10, f)} />
+        <GargLights target={[0, 0.1, 0]} shadowSize={2.2} />
+        <Body P={[0, 0.02 * S(t * 1.1), 0]} rot={[lerp(-10, 4, ss(D8, END, f)), lerp(-22, 10, ss(D8, END, f)), lerp(8, -4, ss(D8, END, f))]}
+          suit={{ pose: [BRACE8, { pose: "float", w: open }], t, ...ex, look: [lookY, lerp(0, 2, open)], lamp: 0.5, light: { gain: lerp(1, 0.9, ss(D8, W.feel, f)), tint: 0.25 } }} />
+        {D8_ROCKS.map(([x, y, z, size, v], i) => { const k = 1 / (1 + 0.5 * v * fall), q = vec(dir).multiplyScalar((-z + 3.5) / -dir[2] + v * 14 * fall); const p = vec([x, y, 0]).multiplyScalar(k).add(vec([q.x * (1 - k), q.y * (1 - k), q.z + 3.5]));
+          return <Asteroid key={i} seed={41 + i} size={size} position={p.toArray() as V3} rotation={[i * 60, i * 35, 0]} spin={18 - i * 7} t={t} detail="mid" />; })}
       </>
     );
   },
