@@ -1,9 +1,9 @@
 # What If 06 «No Spacesuit» — название и описание (2026-12-11, черновик 2 принят как финал)
 
-Формат: `Generations/docs/PUBLISH_GUIDE.md`. Название ждёт выбора человека; после выбора — в общий Claude Doc
+Формат: `Generations/docs/PUBLISH_GUIDE.md`. Название выбрано человеком 2026-12-11. Это же — в общем Claude Doc
 «Titles & descriptions — all channels».
 
-## Название (предложение)
+## Название
 **What If You Were in Space Without a Spacesuit?** (46 знаков, первая фраза ролика)
 
 Запасные:
