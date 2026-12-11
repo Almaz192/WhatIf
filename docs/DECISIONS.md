@@ -438,3 +438,8 @@
 
 **Ролик 07, голос v2 утверждён, сборка началась (2026-12-11, друг владельца: «Да, собирай»).** Дубль 67,8 с (Mike Mills).
 Дыра — `app/src/world/hole/sky.tsx` (линза, кольцо света), скафандр — `world/hole/suit.tsx`, бриф — `videos/07-black-hole/BUILD_BRIEF.md`.
+
+**Ролик 07, черновик 1 (2026-12-11):** `videos/07-black-hole/out/whatif07_draft1.mp4` (69,5 с, 2086 кадров), копия для телефона
+`whatif07_draft1_phone.mp4` — отправлен человеку. Звук −14 LUFS. QA: фон ≤ 8 px/кадр, остаток patchflip — титры и вихрь «4 млн солнц»
+(движение, не мерцание). Монтаж `app/src/videos/blackhole/` (`WiHole`), звук `tools/audio/{beats,sfx,music,mix}_hole.py`.
+В финале титр PART 2; вторая серия («есть второй ты») — отдельный ролик позже.
