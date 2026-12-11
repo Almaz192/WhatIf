@@ -327,7 +327,10 @@ def cues():
     c(E["ring"], "ring_glow", "the light closes into a ring: a warm glassy swell (REAL portal_open.mp3, the rise, slowed)", A("portal_open", 0.5, 2.6, 2.0, 0.75, 0.2, 0.6), -22)
 
     # ---------------------------------------------------------------- s5 the noodle
-    c(E["shrink"] + 24, "mini_pop", "the small black hole pops in under his boots: a soft pop (synth)", syn(lambda: G.ui_pop(sd("mp"), 1.0)), -20, bus=HIT)
+    c(E["shrink"] + 30, "shrink_whoosh", "the giant shrinks down to a toy: a wide falling sweep (synth)", syn(lambda: beam_whoosh(sd("sk"), 1.4), 0.9), -20, lpf=3000)
+    c(E["shrink"] + 40, "mini_pop", "the small black hole pops in under his boots: a soft pop (synth)", syn(lambda: G.ui_pop(sd("mp"), 1.0)), -20, bus=HIT)
+    c(830, "pebble_in", "a pebble spirals in and is gone: a tiny falling sweep and a pop (synth)", syn(lambda: beam_whoosh(sd("pb"), 0.6), 0.5), -29)
+    c(832, "pebble_pop", "...gulp", syn(lambda: G.ui_pop(sd("pp"), 1.0)), -27, bus=HIT)
     c(E["tug"], "tug", "the first tug on the boots: a tiny rubber squeak (REAL rubber_stretch.mp3)", A("rubber_stretch", 1.6, 2.1, 1.6, 1.1, 0.02, 0.1), -26)
     c(E["sigh"], "sigh", "a relieved breath out (synth)", syn(lambda: G.long_exhale(sd("si"), 0.8, 0.9)), -24, lpf=3600)
     c(E["stretch0"], "stretch_1", "the boots start to stretch: the first rubber squeak (REAL rubber_stretch.mp3)", A("rubber_stretch", 0.15, 1.35, 0.15, 0.85, 0.03, 0.15), -21)

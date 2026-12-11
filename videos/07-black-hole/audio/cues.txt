@@ -16,7 +16,7 @@ LOUDNESS
   length 3428800 samples = 71.4333 s = 2143 frames at 30 fps, 48 kHz stereo 24-bit
   stems at mix gain: voice -13.9, sfx -25.9, music -29.1 LUFS; mix gain +7.32 dB; limiter max GR 4.63 dB (27.53 % of samples); mono fold -0.06 dB
   VOICE ON TOP, all 221 words (speech band 250-5000 Hz, 400 ms windows, voice minus sfx+music): min 7.6 LU, 10th percentile 8.6 LU; 0 words under 6 LU; safety-net dips active sfx 12.1 % / music 11.7 %
-  background never empty: quietest 1 s of sfx+music before the cut -38.5 LUFS; quietest stretches: 39.6s -38.5, 25.9s -30.2, 29.4s -29.3, 21.4s -28.4, 33.3s -28.1, 47.3s -27.6, 60.4s -27.2, 21.0s -26.7, 45.0s -26.3, 23.1s -25.9
+  background never empty: quietest 1 s of sfx+music before the cut -38.5 LUFS; quietest stretches: 39.6s -38.5, 53.3s -30.2, 52.9s -29.1, 33.2s -28.4, 69.3s -27.9, 46.3s -27.5, 31.5s -27.1, 62.4s -26.7, 45.0s -26.3, 23.1s -25.9
   ducking: sfx main -3.5 dB (+5.0 in the speech band), hits -1.5 (+3.0); music -6.0 dB (+3.0 speech band) while he speaks, back up in his pauses
   the end: the voice ends at frame 2101 (70.033 s, its last word dies away at 70.220 s); the picture holds, then fades to black 2129-2141: sfx + music fade with it (equal-power) to digital silence from frame 2141 to 2143 (peak -240 dBFS)
   ffmpeg ebur128:
@@ -38,7 +38,7 @@ PER SCENE (LUFS at mix gain; margins = voice minus sfx+music on spoken-word wind
   s2                 85-206     -13.6  -21.5  -27.1    6.7    4.3       9.5       7.9
   s3                206-436     -14.4  -27.3  -29.7   10.5    8.8       9.5       8.1
   s4                436-712     -13.5  -24.1  -28.4    9.4    4.7       9.3       8.4
-  s5                712-997     -13.3  -30.2  -31.6   14.3   10.9      10.0       8.1
+  s5                712-997     -13.3  -29.8  -31.6   13.9   10.8      10.0       8.1
   s6                997-1207    -13.7  -25.0  -28.0   10.4    6.4      12.1       9.3
   s7               1207-1410    -14.3  -32.3  -30.1   13.4   10.8       9.3       8.0
   s8               1410-1471    -12.2  -28.4  -29.3   13.3    8.7       9.6       8.0
@@ -49,7 +49,7 @@ PER SCENE (LUFS at mix gain; margins = voice minus sfx+music on spoken-word wind
 
 PER SHOT
   A1-snap             0-44      -12.9  -21.5  -31.8    9.6    5.8      11.9      11.0
-  A2-torn            44-85      -16.2  -28.9  -33.1    9.5    5.7      12.7      12.3
+  A2-torn            44-85      -16.2  -29.0  -33.1    9.5    5.7      12.7      12.3
   A3-jet             85-136     -13.3  -20.8  -28.4    5.9    4.2       9.6       7.9
   A4-mountain       136-206     -13.8  -21.8  -26.5    7.7    4.8       9.3       8.0
   A5-flashlight     206-300     -13.5  -27.9  -29.7   11.5    9.2       9.6       8.6
@@ -58,8 +58,8 @@ PER SHOT
   D1-giant          436-494     -12.0  -24.0  -26.1    9.7    7.9      11.3       9.1
   D2-suns           494-599     -13.3  -21.5  -27.9    7.9    1.8       9.3       8.4
   D3-ring           599-712     -14.2  -28.8  -30.8   10.3    7.4       9.2       8.9
-  D4-small          712-785     -12.5  -32.0  -31.6   16.1   13.9      13.4      12.2
-  D5-feet           785-880     -14.5  -31.7  -32.2   14.4   11.3      10.9       8.7
+  D4-small          712-785     -12.5  -30.6  -31.6   15.6   12.5      12.7      10.0
+  D5-feet           785-880     -14.5  -31.2  -32.2   13.4   11.2      10.8       8.7
   D6-noodle         880-997     -13.0  -28.3  -31.2   13.3    9.2       9.3       8.1
   D7-same           997-1125    -13.4  -27.7  -28.2    9.9    6.8      11.8      10.5
   D8-edge          1125-1207    -14.1  -21.0  -28.2   13.6    5.8      13.1       9.3
@@ -106,7 +106,7 @@ AMBIENCE BEDS (level = integrated LU vs the voice on the bed's own span, after i
    65.167   1955  bed_net_air         -27  the lattice of light: the airy shimmer (frames 1955-2032)
    67.733   2032  bed_empty           -30  the empty end: only the far deep rumble (frames 2032-2143)
 
-SFX CUES (100; time = sync point in s, frame = 30 fps; level = max momentary LU vs voice before ducking; trim = auto cut to keep the voice on top)
+SFX CUES (103; time = sync point in s, frame = 30 fps; level = max momentary LU vs voice before ducking; trim = auto cut to keep the voice on top)
     #  time s  frame  cue              level  trim bus   what
     1   0.000    0.0  title_pop          -31       hits  "WHAT IF YOU" pops in
     2   0.067    2.0  title_pop          -31       hits  "WHAT IF YOU" pops in
@@ -146,68 +146,71 @@ SFX CUES (100; time = sync point in s, frame = 30 fps; level = max momentary LU 
    36  19.000  570.0  suns_in            -14       main  four million suns rush in, swirl and collapse (REAL suns_implode.mp3, the boom on 'dark ball')
    37  19.000  570.0  suns_thud          -11       hits  the ball turns black: a huge dull thud (synth)
    38  23.067  692.0  ring_glow          -22       main  the light closes into a ring: a warm glassy swell (REAL portal_open.mp3, the rise, slowed)
-   39  24.667  740.0  mini_pop           -20       hits  the small black hole pops in under his boots: a soft pop (synth)
-   40  26.300  789.0  tug                -26       main  the first tug on the boots: a tiny rubber squeak (REAL rubber_stretch.mp3)
-   41  27.467  824.0  stretch_1          -21       main  the boots start to stretch: the first rubber squeak (REAL rubber_stretch.mp3)
-   42  29.333  880.0  stretch_2          -18       main  the legs stretch like a noodle (REAL rubber_stretch.mp3, the long pull)
-   43  30.400  912.0  noodle_wobble      -20       main  the noodle wobbles (REAL rubber_boing.mp3, slow)
-   44  32.200  966.0  title_spag         -24       hits  "SPAGHETTIFICATION" lands with a small boing
-   45  32.300  969.0  title_spag_boing   -25       main  the boing (REAL rubber_boing.mp3)
-   46  33.233  997.0  snap_back          -13       hits  snap: normal legs again (REAL rubber_boing.mp3)
-   47  34.533 1036.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   48  34.967 1049.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   49  35.400 1062.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   50  35.833 1075.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   51  36.267 1088.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   52  36.700 1101.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
-   53  37.067 1112.0  sigh               -24       main  a relieved breath out (synth)
-   54  38.333 1150.0  edge_riser         -22       main  the dark closes round him (REAL edge_whoomp.mp3, the swell before the whoomp)
-   55  38.333 1150.0  edge_whoomp        -11       hits  THE EDGE: a soft deep whoomp, then every sound is gone (REAL edge_whoomp.mp3)
-   56  39.100 1173.0  nothing_blink      -31       main  he opens his eyes: nothing happened - a tiny dull tick (synth)
-   57  43.400 1302.0  threads_turn       -24       main  all the threads swing to one point: an airy sweep (synth)
-   58  44.567 1337.0  jet_weak           -23       main  a short puff of the jetpack (REAL jetpack_roar.mp3)
-   59  44.833 1345.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
-   60  45.833 1375.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
-   61  46.500 1395.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
-   62  47.700 1431.0  title_30           -23       hits  "0:30" lands: a dull low thump
-   63  48.633 1459.0  count_tick         -24       hits  the countdown: one tick a second
-   64  49.633 1489.0  count_tick         -24       hits  the countdown: one tick a second
-   65  49.700 1491.0  count_race         -27       hits  the countdown races down
-   66  49.867 1496.0  count_race         -27       hits  the countdown races down
-   67  50.025 1500.8  count_race         -26       hits  the countdown races down
-   68  50.175 1505.2  count_race         -26       hits  the countdown races down
-   69  50.317 1509.5  count_race         -26       hits  the countdown races down
-   70  50.450 1513.5  count_race         -26       hits  the countdown races down
-   71  50.575 1517.2  count_race         -25       hits  the countdown races down
-   72  50.692 1520.8  count_race         -25       hits  the countdown races down
-   73  50.800 1524.0  count_race         -25       hits  the countdown races down
-   74  50.900 1527.0  count_race         -24       hits  the countdown races down
-   75  50.992 1529.8  count_race         -24       hits  the countdown races down
-   76  51.075 1532.2  count_race         -24       hits  the countdown races down
-   77  51.150 1534.5  count_race         -23       hits  the countdown races down
-   78  51.267 1538.0  freeze_hit         -11       hits  0:00.1: time almost stops, one deep hit (synth)
-   79  51.267 1538.0  freeze_riser       -19       main  everything rushes in and stops (REAL edge_whoomp.mp3, the swell)
-   80  53.500 1605.0  pull_stretch       -20       main  gravity pulls: the long rubber strain, slow and deep (REAL rubber_stretch.mp3)
-   81  54.167 1625.0  dissolve           -18       main  he turns into light: a thousand tiny glassy grains (REAL ice_shimmer.mp3)
-   82  54.367 1631.0  stream             -21       main  the stream pours into the point: an airy falling sweep (synth)
-   83  57.267 1718.0  title_4m_b         -24       hits  "4,000,000 SUNS" again
-   84  57.467 1724.0  spark_drop         -22       hits  one spark drops into the giant: a tiny pop (synth)
-   85  57.533 1726.0  ring_ripple        -23       main  a ripple runs round the ring: a soft swell (REAL portal_open.mp3, slowed)
-   86  57.600 1728.0  title_plus1        -22       hits  "+ 1 ASTRONAUT" lands with a tiny bright ding
-   87  57.667 1730.0  title_plus1_ding   -25       main  the ding (REAL panel_ding.mp3)
-   88  60.000 1800.0  cooper_whoosh      -22       main  another astronaut falls past: a low suit whoosh (REAL flame_whoosh.mp3, dull)
-   89  62.400 1872.0  gentle_bloom       -22       main  the gentle centre: a warm soft bloom (REAL portal_open.mp3, the rise, slow)
-   90  64.500 1935.0  not_enough         -26       main  not enough: the light sinks away (REAL turbine_winddown.mp3, soft)
-   91  65.567 1967.0  net_strand         -27       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   92  65.767 1973.0  net_strand         -26       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   93  65.967 1979.0  net_strand         -25       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   94  66.167 1985.0  net_strand         -24       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   95  66.367 1991.0  net_strand         -23       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   96  66.567 1997.0  net_strand         -22       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
-   97  66.933 2008.0  caught             -15       hits  the net holds him: a soft deep catch (synth + REAL rubber_boing.mp3, very slow)
-   98  66.933 2008.0  caught_give        -25       main  the net gives a little
-   99  67.733 2032.0  empty_cut          -14       hits  hard cut to emptiness: one dull far hit, then almost nothing (synth)
-  100  69.133 2074.0  rope_creak_end     -33       main  the torn rope drifts: a faint dry creak (REAL rope_snap.mp3, the strain)
+   39  24.733  742.0  shrink_whoosh      -20       main  the giant shrinks down to a toy: a wide falling sweep (synth)
+   40  25.067  752.0  mini_pop           -20       hits  the small black hole pops in under his boots: a soft pop (synth)
+   41  26.300  789.0  tug                -26       main  the first tug on the boots: a tiny rubber squeak (REAL rubber_stretch.mp3)
+   42  27.467  824.0  stretch_1          -21       main  the boots start to stretch: the first rubber squeak (REAL rubber_stretch.mp3)
+   43  27.667  830.0  pebble_in          -29       main  a pebble spirals in and is gone: a tiny falling sweep and a pop (synth)
+   44  27.733  832.0  pebble_pop         -27       hits  ...gulp
+   45  29.333  880.0  stretch_2          -18       main  the legs stretch like a noodle (REAL rubber_stretch.mp3, the long pull)
+   46  30.400  912.0  noodle_wobble      -20       main  the noodle wobbles (REAL rubber_boing.mp3, slow)
+   47  32.200  966.0  title_spag         -24       hits  "SPAGHETTIFICATION" lands with a small boing
+   48  32.300  969.0  title_spag_boing   -25       main  the boing (REAL rubber_boing.mp3)
+   49  33.233  997.0  snap_back          -13       hits  snap: normal legs again (REAL rubber_boing.mp3)
+   50  34.533 1036.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   51  34.967 1049.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   52  35.400 1062.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   53  35.833 1075.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   54  36.267 1088.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   55  36.700 1101.0  leg_pat            -24       main  he pats his legs: soft glove on the suit (REAL Kenney soft impact)
+   56  37.067 1112.0  sigh               -24       main  a relieved breath out (synth)
+   57  38.333 1150.0  edge_riser         -22       main  the dark closes round him (REAL edge_whoomp.mp3, the swell before the whoomp)
+   58  38.333 1150.0  edge_whoomp        -11       hits  THE EDGE: a soft deep whoomp, then every sound is gone (REAL edge_whoomp.mp3)
+   59  39.100 1173.0  nothing_blink      -31       main  he opens his eyes: nothing happened - a tiny dull tick (synth)
+   60  43.400 1302.0  threads_turn       -24       main  all the threads swing to one point: an airy sweep (synth)
+   61  44.567 1337.0  jet_weak           -23       main  a short puff of the jetpack (REAL jetpack_roar.mp3)
+   62  44.833 1345.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
+   63  45.833 1375.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
+   64  46.500 1395.0  swim               -25       main  he swims back: suit cloth + a soft push (REAL Kenney cloth)
+   65  47.700 1431.0  title_30           -23       hits  "0:30" lands: a dull low thump
+   66  48.633 1459.0  count_tick         -24       hits  the countdown: one tick a second
+   67  49.633 1489.0  count_tick         -24       hits  the countdown: one tick a second
+   68  49.700 1491.0  count_race         -27       hits  the countdown races down
+   69  49.867 1496.0  count_race         -27       hits  the countdown races down
+   70  50.025 1500.8  count_race         -26       hits  the countdown races down
+   71  50.175 1505.2  count_race         -26       hits  the countdown races down
+   72  50.317 1509.5  count_race         -26       hits  the countdown races down
+   73  50.450 1513.5  count_race         -26       hits  the countdown races down
+   74  50.575 1517.2  count_race         -25       hits  the countdown races down
+   75  50.692 1520.8  count_race         -25       hits  the countdown races down
+   76  50.800 1524.0  count_race         -25       hits  the countdown races down
+   77  50.900 1527.0  count_race         -24       hits  the countdown races down
+   78  50.992 1529.8  count_race         -24       hits  the countdown races down
+   79  51.075 1532.2  count_race         -24       hits  the countdown races down
+   80  51.150 1534.5  count_race         -23       hits  the countdown races down
+   81  51.267 1538.0  freeze_hit         -11       hits  0:00.1: time almost stops, one deep hit (synth)
+   82  51.267 1538.0  freeze_riser       -19       main  everything rushes in and stops (REAL edge_whoomp.mp3, the swell)
+   83  53.500 1605.0  pull_stretch       -20       main  gravity pulls: the long rubber strain, slow and deep (REAL rubber_stretch.mp3)
+   84  54.167 1625.0  dissolve           -18       main  he turns into light: a thousand tiny glassy grains (REAL ice_shimmer.mp3)
+   85  54.367 1631.0  stream             -21       main  the stream pours into the point: an airy falling sweep (synth)
+   86  57.267 1718.0  title_4m_b         -24       hits  "4,000,000 SUNS" again
+   87  57.467 1724.0  spark_drop         -22       hits  one spark drops into the giant: a tiny pop (synth)
+   88  57.533 1726.0  ring_ripple        -23       main  a ripple runs round the ring: a soft swell (REAL portal_open.mp3, slowed)
+   89  57.600 1728.0  title_plus1        -22       hits  "+ 1 ASTRONAUT" lands with a tiny bright ding
+   90  57.667 1730.0  title_plus1_ding   -25       main  the ding (REAL panel_ding.mp3)
+   91  60.000 1800.0  cooper_whoosh      -22       main  another astronaut falls past: a low suit whoosh (REAL flame_whoosh.mp3, dull)
+   92  62.400 1872.0  gentle_bloom       -22       main  the gentle centre: a warm soft bloom (REAL portal_open.mp3, the rise, slow)
+   93  64.500 1935.0  not_enough         -26       main  not enough: the light sinks away (REAL turbine_winddown.mp3, soft)
+   94  65.567 1967.0  net_strand         -27       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+   95  65.767 1973.0  net_strand         -26       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+   96  65.967 1979.0  net_strand         -25       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+   97  66.167 1985.0  net_strand         -24       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+   98  66.367 1991.0  net_strand         -23       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+   99  66.567 1997.0  net_strand         -22       main  strands of light snap into place: plucked glass (REAL Kenney light glass)
+  100  66.933 2008.0  caught             -15       hits  the net holds him: a soft deep catch (synth + REAL rubber_boing.mp3, very slow)
+  101  66.933 2008.0  caught_give        -25       main  the net gives a little
+  102  67.733 2032.0  empty_cut          -14       hits  hard cut to emptiness: one dull far hit, then almost nothing (synth)
+  103  69.133 2074.0  rope_creak_end     -33       main  the torn rope drifts: a faint dry creak (REAL rope_snap.mp3, the strain)
 
 BEATS (beats_hole.py: segments, word beats)
       0    0.000  seg_s1
@@ -260,7 +263,7 @@ BEATS (beats_hole.py: segments, word beats)
     692   23.067  w_ring
     692   23.067  ring
     712   23.733  seg_s5
-    716   23.867  shrink
+    712   23.733  shrink
     732   24.400  w_small
     769   25.633  w_feet1
     789   26.300  w_closer

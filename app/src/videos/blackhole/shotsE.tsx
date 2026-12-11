@@ -340,10 +340,10 @@ const sE5: Shot = {
 
 // ================================================================ E6: the gentle centre
 const R6 = 1.62, BUT = T.at("but#2");
-const z6 = curve([[E6 - 10, -2.5], [E6 + 12, -1.35], [W.center2, 0.9], [W.enough, 4.6], [E7 + 10, 5.7]]);
+const z6 = curve([[E6 - 10, -2.5], [E6 + 12, -1.35], [W.center2, 0.9], [W.enough, 3.5], [E7 + 10, 4.3]]);
 const x6 = curve([[E6, -0.2], [W.center2, 0.0], [E7, -0.2]]), yy6 = curve([[E6, -0.12], [W.center2, -0.02], [E7, -0.22]]);
 const at6 = (f: number): V3 => [x6(f), yy6(f), z6(f)];
-const cz6 = curve([[E6 - 10, 5.2], [E6 + 12, 5.0], [W.center2, 5.1], [W.enough, 7.75], [E7 + 10, 8.5]]);
+const cz6 = curve([[E6 - 10, 5.2], [E6 + 12, 5.0], [W.center2, 5.1], [W.enough, 6.65], [E7 + 10, 7.1]]);
 const cam6 = (f: number): CamP => { const z = cz6(f), x = lerp(0.75, -0.35, gl(E6 - 15, E7 + 5, f)); return { pos: [x, 0.42, z], look: [x * 0.35, 0.28, z - 5] }; };
 const r6 = [curve([[E6 - 12, 34], [W.center2, -20], [W.enough - 8, 24], [E7 + 10, 40]]), curve([[E6 - 12, -52], [W.center2, 26], [W.enough - 10, -14], [E7 + 10, -32]]), curve([[E6 - 12, 26], [W.center2, -20], [W.enough, 12], [E7 + 10, 24]])];
 const rot6 = (f: number): V3 => [r6[0](f), r6[1](f), r6[2](f)];

@@ -92,14 +92,14 @@ const Titles: React.FC = () => {
   if (!ready) return null;
   return (
     <>
-      <Slam at={0} until={SEG.s2 - 8} y={235} size={104} pal={PAL.white} rot={-3} text="WHAT IF YOU" />
+      <Slam at={-8} until={SEG.s2 - 8} y={235} size={104} pal={PAL.white} rot={-3} text="WHAT IF YOU" />
       <Slam at={W.sucked - 3} until={SEG.s2 - 8} y={350} size={100} pal={PAL.white} rot={-3} text="GOT SUCKED INTO" />
       <Slam at={W.black1} until={SEG.s2 - 8} y={465} size={134} pal={PAL.yellow} rot={-3} text="A BLACK HOLE?" />
       <Slam at={W.four} until={W.squeezed + 26} y={270} size={172} pal={PAL.yellow} rot={-3} text="4,000,000" />
       <Slam at={W.suns} until={W.squeezed + 26} y={445} size={172} pal={PAL.yellow} rot={-3} text="SUNS" />
-      <Slam at={W.spaghetti} until={SEG.s6 - 8} y={238} size={112} pal={PAL.yellow} rot={-3} text="SPAGHETTIFICATION" />
+      <Slam at={W.spaghetti} until={SEG.s6 - 8} y={238} size={100} pal={PAL.yellow} rot={-3} text="SPAGHETTIFICATION" />
       <Slam at={W.gets + 8} until={SEG.s10 - 8} y={262} size={118} pal={PAL.white} rot={-3} text="4,000,000 SUNS" />
-      <Slam at={W.astronaut} until={SEG.s10 - 8} y={400} size={150} pal={PAL.yellow} rot={-3} text="+ 1 ASTRONAUT" />
+      <Slam at={W.astronaut} until={SEG.s10 - 8} y={400} size={132} pal={PAL.yellow} rot={-3} text="+ 1 ASTRONAUT" />
     </>
   );
 };
