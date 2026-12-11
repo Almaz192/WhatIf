@@ -1,5 +1,5 @@
 # What If 07 "Black Hole" SFX (engine copied from sfx_space.py, which stays untouched): every effect + ambience bed as a cue list.
-# THE SOUND IDEA: heard from INSIDE the helmet: his breath, the jetpack through the suit, the crew's broken radio, the deep rumble
+# THE SOUND IDEA: heard from INSIDE the helmet: his breath, the jetpack through the suit, the rocks, the deep rumble
 # of the hole. At the edge (1150) everything is sucked into a hush; inside: an airy shimmer + a heartbeat; the countdown races and time
 # almost stops (1538); he turns into light (1625); Cooper and the net (1772-2032); then emptiness.
 # REAL sounds: assets/sfx_hole (ElevenLabs, made for this video), assets/sfx_space (heart, hum, palm on glass, gasp), sfx_ten (title
@@ -295,7 +295,10 @@ def cues():
     c(sn, "rope_snap", "THE rope snaps (REAL rope_snap.mp3)", AO("rope_snap", 0.72, 1.9, 0.5, fout=0.2), -8, bus=HIT)
     c(sn, "snap_thump", "the jerk goes through the suit: a dull body thump (synth)", syn(lambda: G0.low_hit(sd("st"), 58.0, 1.0, 0.8)), -15, bus=HIT)
     c(sn + 5, "gasp", "his shocked gasp in the helmet (REAL gasp_helmet.mp3)", AO("gasp_helmet", 0.05, 0.75, 0.4, fout=0.1), -19)
-    c(sn + 12, "radio_1", "the crew on the radio, panicked, breaking up (REAL crew_radio.mp3, no words)", A("crew_radio", 0.25, 2.2, 0.3, 1.0, 0.02, 0.3), -23, hpf=350, lpf=3400)
+    c(E["rock_hit"], "rock_whoosh", "the rock rushes in (REAL flame_whoosh.mp3, dark)", AO("flame_whoosh", 0.0, 0.7, 0.45, rate=0.9, fout=0.2), -20, lpf=2600)
+    c(E["rock_hit"], "rock_hit", "THE ROCK hits the rope: a heavy stone knock (REAL Kenney plate, slowed + synth body)", K("impactPlate_light", 5, k=1, rate=0.42), -11, bus=HIT, lpf=3200)
+    c(E["rock_hit"], "rock_hit_body", "...its weight", syn(lambda: G0.low_hit(sd("rk"), 52.0, 1.0, 0.9)), -12, bus=HIT)
+    c(sn + 28, "spin_whoosh", "he is torn away, spinning: a wide airy sweep (synth)", syn(lambda: beam_whoosh(sd("sw"), 1.3), 0.6), -20, lpf=3500)
 
     # ---------------------------------------------------------------- s2 the jetpack
     c(E["button"], "button", "he slaps the chest button (REAL Kenney metal click + a soft thud)", AO("k_metalClick", 0.0, 0.2, 0.3), -19, bus=HIT)
@@ -304,7 +307,10 @@ def cues():
     c(W["power"] + 2, "jet_full", "full power: a second push (REAL flame_whoosh.mp3, low)", AO("flame_whoosh", 0.0, 1.4, 0.4, rate=0.75, fout=0.4), -17, lpf=3000)
     for k in range(3):
         c(W["slide"] + 8 * k, "warn_beep", "the suit warns: a low double beep (synth)", syn(lambda k=k: low_beep(sd("wb", k))), -27, room="helmet", send=0.2)
-    c(W["backward"] + 2, "radio_2", "the radio again, further away, dying in static (REAL crew_radio.mp3)", A("crew_radio", 1.9, 4.0, 1.9, 1.0, 0.05, 0.4), -28, hpf=400, lpf=2600)
+    for k, f in enumerate(E["rocks"]):
+        c(f, "rock_pass", "a rock tumbles past close by: a short dull whoosh (REAL flame_whoosh.mp3)", AO("flame_whoosh", 0.0, 0.8, 0.4, rate=0.7 + 0.1 * k, fout=0.3), -23, lpf=1800)
+    c(E["mountain"] + 8, "mountain", "the mountain-sized asteroid slides under him: a huge slow rumble (REAL hole_rumble.mp3 + synth)", syn(lambda: G0.low_hit(sd("mt"), 34.0, 1.0, 2.6)), -14, bus=HIT)
+    c(W["backward"] + 2, "scream", "his panicked breath (REAL gasp_helmet.mp3)", AO("gasp_helmet", 0.05, 0.7, 0.4, rate=1.05, fout=0.1), -22)
 
     # ---------------------------------------------------------------- s3 the light
     c(E["lamp_grab"], "lamp_grab", "he pulls the flashlight from the belt: cloth", K("cloth", 4, k=1, rate=0.9), -27, lpf=3000)

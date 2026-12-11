@@ -29,7 +29,7 @@ MODS = ["shotsA", "shotsB", "shotsD", "shotsE"]
 FPS = 30
 
 # the event frames of the picture (absolute; read from shots*.tsx / the agents' reports); sfx_hole.py reads them as BT.EV
-EVENTS = dict(snap=15, button=91, jet_on=105, jet_off=208, lamp_grab=264, lamp_on=290, beam=302, swallow=372, lamp_off=404, suns_thud=570, dark_ball=578, ring=692,
+EVENTS = dict(rock_hit=15, snap=17, button=91, jet_on=104, jet_off=208, lamp_grab=264, lamp_on=290, beam=302, swallow=370, rocks=[110, 115, 236], mountain=150, lamp_off=404, suns_thud=570, dark_ball=578, ring=692,
               shrink=716, tug=789, stretch0=824, stretch1=880, legs_back=997, pats=[1036, 1049, 1062, 1075, 1088, 1101], sigh=1112, edge_open=1173,
               wave=1288, swim1=1345, jet2=1337,
               pulls=1605, apart=1625, drop=1724, cooper_pass=1800, gentle=1872, net=1967, caught=2008)
