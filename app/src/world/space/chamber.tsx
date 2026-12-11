@@ -442,7 +442,7 @@ export const ChamberMist: React.FC<{ f: number; f0: number }> = ({ f, f0 }) => {
       const base = onWall(vent, 0.35, CH.Rin - 0.15);
       const p: V3 = [base[0] + Math.sin(dir) * 2.0 * out, 0.35 + (0.2 + r() * 1.5) * out + 0.004 * u, base[2] + Math.cos(dir) * 2.0 * out];
       const s = 0.4 + 1.5 * out + r() * 0.4;
-      M[i].opacity = 0.42 * ss(0, 6, u) * (1 - 0.3 * life);
+      M[i].opacity = 0.42 * ss(0, 6, u) * (1 - 0.3 * life) * (1 - 0.88 * ss(14, 42, t));   // thins out so his wave stays clear
       M[i].rotation = r() * 6 + u * 0.006 * (r() - 0.5);
       return <sprite key={i} material={M[i]} position={p} scale={[s, s, 1]} layers={NOINK} renderOrder={5} />;
     })}</>

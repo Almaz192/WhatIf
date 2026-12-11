@@ -11,7 +11,7 @@ export const T = makeTimeline(WORDS, FPS);
 const at = T.at;
 
 export const VOICE_END = at("back#1>");          // "He woke up as soon as the air came back."
-export const TAIL = 45;                            // hold the last picture ~1.5 s; the coordinator fades to black
+export const TAIL = 54;                            // hold the last picture ~1.5 s; the coordinator fades to black
 export const TOTAL = VOICE_END + TAIL;
 
 /** segments (absolute start frames); a segment runs to the next one's start. Owner in brackets. ORDER = time order. */
