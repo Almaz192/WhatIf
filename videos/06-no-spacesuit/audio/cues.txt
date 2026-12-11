@@ -13,9 +13,9 @@ the TS edit (app/src/videos/space) + the event frames the coordinator listed (sc
 Re-run:  source <ROOT>/Generations/tools/env.sh && cd tools/audio && python mix_space.py   (--fresh re-renders SFX + music; --music-db / --sfx-db trims)
 
 LOUDNESS
-  mix: integrated -14.0 LUFS, true peak -1.2 dBTP, LRA 2.7 LU, max momentary -8.4, max short-term -12.2
+  mix: integrated -14.0 LUFS, true peak -1.2 dBTP, LRA 2.8 LU, max momentary -8.4, max short-term -12.2
   length 4025600 samples = 83.8667 s = 2516 frames at 30 fps, 48 kHz stereo 24-bit
-  stems at mix gain: voice -13.6, sfx -29.6, music -31.3 LUFS; mix gain +7.46 dB; limiter max GR 4.11 dB (25.58 % of samples); mono fold -0.00 dB
+  stems at mix gain: voice -13.6, sfx -29.6, music -31.3 LUFS; mix gain +7.46 dB; limiter max GR 4.11 dB (25.49 % of samples); mono fold -0.00 dB
   VOICE ON TOP, all 270 words (speech band 250-5000 Hz, 400 ms windows, voice minus sfx+music): min 7.5 LU, 10th percentile 9.6 LU; 0 words under 6 LU; safety-net dips active sfx 10.8 % / music 10.0 %
   background never empty: quietest 1 s of sfx+music before the cut -42.8 LUFS; quietest stretches: 61.3s -42.8, 55.4s -32.7, 20.0s -31.6, 27.5s -31.1, 49.4s -30.6, 56.0s -30.2, 44.1s -29.8, 49.5s -29.4, 32.6s -29.1, 47.5s -28.6
   ducking: sfx main -3.5 dB (+5.0 in the speech band), hits -1.5 (+3.0); music -6.0 dB (+3.0 speech band) while he speaks, back up in his pauses
@@ -26,7 +26,7 @@ LOUDNESS
         I:         -14.0 LUFS
         Threshold: -24.1 LUFS
       Loudness range:
-        LRA:         2.7 LU
+        LRA:         2.8 LU
         Threshold: -34.1 LUFS
         LRA low:   -15.6 LUFS
         LRA high:  -12.9 LUFS
@@ -85,8 +85,8 @@ PER SHOT
   C10b-pullin      2051-2122    -11.5  -28.3  -31.1   14.7   11.3      11.4      10.1
   C10c-air         2122-2167    -14.4  -25.5  -28.2    9.6    7.8       8.0       7.8
   D11a-hall        2167-2250    -12.3  -31.3  -38.3   18.0   15.3      15.1      11.1
-  D11b-pop         2250-2310    -13.1  -28.6  -33.4   15.1   10.0      12.4      11.7
-  D11c1-lever      2310-2348    -11.8  -26.7  -30.2   15.4   11.1      14.6       9.7
+  D11b-pop         2250-2310    -13.1  -28.6  -33.4   15.1    9.9      12.2      11.4
+  D11c1-lever      2310-2348    -11.8  -26.9  -30.2   15.3   11.3      14.2       9.8
   D11c2-wave       2348-2386    -15.7  -32.6  -30.4   12.7   10.0      12.2      10.9
   D11d1-wake       2386-2428    -13.4  -32.6  -37.0   17.5    9.2      12.5       9.3
   D11d2-tongue     2428-2516    -14.2  -35.4  -28.1   13.2   12.0      12.9      12.3
@@ -135,7 +135,7 @@ AMBIENCE BEDS (level = integrated LU vs the voice on the bed's own span, after i
    72.233   2167  bed_lab60           -25  REAL lab60s_loop.mp3 (ElevenLabs): the 1960s vacuum-chamber hall - pumps, fans, a hum (2167-2386) (frames 2167-2390)
    79.533   2386  bed_hum_end         -29  back in our airlock (2386 to the end): the soft station hum (frames 2386-2516)
 
-SFX CUES (107; time = sync point in s, frame = 30 fps; level = max momentary LU vs voice before ducking; trim = auto cut to keep the voice on top)
+SFX CUES (108; time = sync point in s, frame = 30 fps; level = max momentary LU vs voice before ducking; trim = auto cut to keep the voice on top)
     #  time s  frame  cue              level  trim bus   what
     1   0.000    0.0  title_pop          -31       hits  "WHAT IF YOU" pops in
     2   0.200    6.0  title_pop          -31       hits  "WHAT IF YOU" pops in
@@ -228,22 +228,23 @@ SFX CUES (107; time = sync point in s, frame = 30 fps; level = max momentary LU 
    89  71.400 2142.0  friend_relief      -27       main  the friend's relieved breath out (2142)
    90  74.733 2242.0  title_1960s        -25       hits  "1960s" lands (REAL title_whoosh_hit.mp3)
    91  76.133 2284.0  hose_pop           -17       main  the test suit's hose pops (2284): REAL hose_pop_hiss.mp3, the frost hiss to ~2303
-   92  76.200 2286.0  buzzer             -24       main  the alarm buzzer burst 1 (2286-2337): REAL alarm_buzzer60s.mp3, gated
-   93  76.433 2293.0  bench_creak        -27       main  the engineer staggers against the bench (2293): REAL Kenney creak
-   94  76.533 2296.0  stagger_cloth      -31       main  his coat as he catches the bench
-   95  76.667 2300.0  buzzer             -25       main  the alarm buzzer burst 2 (2286-2337): REAL alarm_buzzer60s.mp3, gated
-   96  76.767 2303.0  bench_creak2       -29       main  ...and again (2303)
-   97  77.133 2314.0  buzzer             -26       main  the alarm buzzer burst 3 (2286-2337): REAL alarm_buzzer60s.mp3, gated
+   92  76.167 2285.0  chest_grab         -31       main  he grabs his chest (2285-2299): a soft suit-fabric rustle (REAL Kenney cloth, low-passed)
+   93  76.200 2286.0  buzzer             -24       main  the alarm buzzer burst 1 (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated
+   94  76.533 2296.0  faint_sag          -29       main  he slowly goes faint (from ~2296): a long soft suit-fabric sag / rustle (REAL Kenney cloth, slowed)
+   95  76.667 2300.0  buzzer             -25       main  the alarm buzzer burst 2 (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated
+   96  76.867 2306.0  faint_sway         -32       main  the small sway back: a second, softer fabric rustle
+   97  77.133 2314.0  buzzer             -26       main  the alarm buzzer burst 3 (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated
    98  77.200 2316.0  lever              -18       hits  the lever clunks (2316): REAL Kenney metal latch + a low thud
    99  77.200 2316.0  lever_low          -22       hits  the lever's low body
   100  77.333 2320.0  needle             -31       main  the gauge needle swings (2320-2342): a soft servo whirr
-  101  77.600 2328.0  buzzer             -27       main  the alarm buzzer burst 4 (2286-2337): REAL alarm_buzzer60s.mp3, gated
-  102  78.133 2344.0  chamber_air        -30       main  air rushing back into the vacuum chamber (2344-2380): REAL repressurize_rush.mp3, dull, in the hall
-  103  78.133 2344.0  relief             -26       main  the relieved breath / murmur in the control room (2344): REAL control_room_relief.mp3
-  104  78.967 2369.0  wave               -32       main  he waves (2369): a soft cloth swish
-  105  80.133 2404.0  wake_gasp          -27       main  eyes open (~2402): a soft gasp (REAL wake_gasp_cough.mp3, the gasp only)
-  106  81.267 2438.0  fingertip          -33       main  the fingertip touches his tongue (2435-2444): a tiny wet tick
-  107  82.200 2466.0  final_fizz         -32       main  ...and the spit starts to bubble (~2466): a small fizz swell (REAL tongue_fizz.mp3)
+  101  77.600 2328.0  buzzer             -27       main  the alarm buzzer burst 4 (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated
+  102  78.067 2342.0  buzzer             -27       main  the alarm buzzer burst 5 (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated
+  103  78.133 2344.0  chamber_air        -30       main  air rushing back into the vacuum chamber (2344-2380): REAL repressurize_rush.mp3, dull, in the hall
+  104  78.133 2344.0  relief             -26       main  the relieved breath / murmur in the control room (2344): REAL control_room_relief.mp3
+  105  78.967 2369.0  wave               -32       main  he waves (2369): a soft cloth swish
+  106  80.133 2404.0  wake_gasp          -27       main  eyes open (~2402): a soft gasp (REAL wake_gasp_cough.mp3, the gasp only)
+  107  81.267 2438.0  fingertip          -33       main  the fingertip touches his tongue (2435-2444): a tiny wet tick
+  108  82.200 2466.0  final_fizz         -32       main  ...and the spit starts to bubble (~2466): a small fizz swell (REAL tongue_fizz.mp3)
 
 BEATS (beats_space.py: segments, word beats)
       0    0.000  seg_s1

@@ -624,14 +624,14 @@ def cues():
     clipc(2142, "friend_relief", "the friend's relieved breath out (2142)", syn(lambda: G.exhale(sd("fr"), 0.7, 0.8)), -27, lpf=3200, room="airlock", send=0.12)
 
     # ---------------------------------------------------------------- D the 1960s lab
-    clipc(2284, "hose_pop", "the test suit's hose pops (2284): REAL hose_pop_hiss.mp3, the frost hiss to ~2303", A("hose_pop_hiss", 0.0, 1.25, 0.39, 1.0, 0.002, 0.3), -17, room="lab", send=0.25)
-    for k in range(4):
+    clipc(2284, "hose_pop", "the test suit's hose pops (2284): REAL hose_pop_hiss.mp3, the frost hiss to ~2303", A("hose_pop_hiss", 0.0, 1.45, 0.39, 1.0, 0.002, 0.45), -17, room="lab", send=0.25)
+    for k in range(5):
         f = 2286 + 14 * k
-        clipc(f, "buzzer", "the alarm buzzer burst %d (2286-2337): REAL alarm_buzzer60s.mp3, gated" % (k + 1),
-              A("alarm_buzzer60s", 0.55, 0.9, 0.55, 1.0, 0.006, 0.04), -24 - k, room="lab", send=0.2, lpf=6000)
-    clipc(2293, "bench_creak", "the engineer staggers against the bench (2293): REAL Kenney creak", K("creak", 3, k=0, rate=0.85), -27, lpf=1800, room="lab", send=0.2)
-    clipc(2303, "bench_creak2", "...and again (2303)", K("creak", 3, k=1, rate=0.8), -29, lpf=1800, room="lab", send=0.2)
-    clipc(2296, "stagger_cloth", "his coat as he catches the bench", K("cloth", 4, k=3, rate=0.8), -31, lpf=2500, room="lab", send=0.2)
+        clipc(f, "buzzer", "the alarm buzzer burst %d (2286-2344, follows the pulsing red lamps): REAL alarm_buzzer60s.mp3, gated" % (k + 1),
+              A("alarm_buzzer60s", 0.55, 0.9, 0.55, 1.0, 0.006, 0.04), -24 - min(k, 3), room="lab", send=0.2, lpf=6000)
+    clipc(2285, "chest_grab", "he grabs his chest (2285-2299): a soft suit-fabric rustle (REAL Kenney cloth, low-passed)", K("cloth", 4, k=1, rate=0.85), -31, lpf=2500, room="lab", send=0.2)
+    clipc(2296, "faint_sag", "he slowly goes faint (from ~2296): a long soft suit-fabric sag / rustle (REAL Kenney cloth, slowed)", K("cloth", 4, k=3, rate=0.6), -29, lpf=2200, room="lab", send=0.2)
+    clipc(2306, "faint_sway", "the small sway back: a second, softer fabric rustle", K("cloth", 4, k=2, rate=0.7), -32, lpf=2200, room="lab", send=0.2)
     clipc(2316, "lever", "the lever clunks (2316): REAL Kenney metal latch + a low thud", AO("k_metalLatch", 0.0, 0.26, 0.3, rate=0.7), -18, bus=HIT, room="lab", send=0.3)
     clipc(2316, "lever_low", "the lever's low body", syn(lambda: thump(sd("lv"), 78.0, 0.5, 1.0, 0.1)), -22, bus=HIT, room="lab", send=0.2)
     clipc(2320, "needle", "the gauge needle swings (2320-2342): a soft servo whirr", syn(lambda: G.servo_whirr(sd("nd"), 0.75, 140.0, 200.0)), -31, room="lab", send=0.15)
