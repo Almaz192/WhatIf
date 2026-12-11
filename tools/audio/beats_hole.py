@@ -31,8 +31,8 @@ FPS = 30
 # the event frames of the picture (absolute; read from shots*.tsx / the agents' reports); sfx_hole.py reads them as BT.EV
 EVENTS = dict(snap=15, button=91, jet_on=105, jet_off=208, lamp_grab=264, lamp_on=290, beam=302, swallow=372, lamp_off=404, suns_thud=570, dark_ball=578, ring=692,
               shrink=716, tug=789, stretch0=824, stretch1=880, legs_back=997, pats=[1036, 1049, 1062, 1075, 1088, 1101], sigh=1112, edge_open=1173,
-              wave=1288, swim1=1345, jet2=1337, spin=1564, door=1612, flash=1638, hands=[1690, 1706], freeze=1791, turn_red=1805,
-              wake=1886, sit=1910, steps=[1968, 1979, 1990], glass=2005, see=2010, gasp2=2022, pencil=2038)
+              wave=1288, swim1=1345, jet2=1337,
+              pulls=1605, apart=1625, drop=1724, cooper_pass=1800, gentle=1872, net=1967, caught=2008)
 
 _NORM = re.compile(r"[^\w]|_", re.UNICODE)
 _ANCHOR = re.compile(r"^(?:@(-?\d+(?:\.\d+)?)|([^#>@]+?)(?:#(\d+))?(>)?)\s*([+-]\s*\d+)?$")

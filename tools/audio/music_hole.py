@@ -1,7 +1,7 @@
 # What If 07 "Black Hole" music (voices + helpers copied from music_space.py, which stays untouched). ALL ORIGINAL, synthesized here,
 # no real songs: a quiet D-minor space world: a pulsing drone for the pull, a music box for the light, wide fifths for the giant, a
-# comic pizzicato for the noodle, silence at the edge, weightless glass inside, a rising major door, a sad piano for the crew, a warm
-# yard and one open chord on the last look.
+# comic pizzicato for the noodle, silence at the edge, weightless glass inside, a frozen last tenth of a second, a falling music box for
+# the atoms, a warm bloom for Cooper, two lonely piano notes for the empty end.
 #   python tools/audio/music_hole.py   -> videos/07-black-hole/audio/music.wav (before ducking)
 import hashlib
 import os
@@ -283,47 +283,60 @@ def inside_():
     return [P]
 
 
-def door():
-    P = mk("door", 1412, 1656, -23, "thirty seconds: a ticking low pulse, a rising line; the pad turns from minor to a bright F / C major as the door opens (1615), cut by the ship (1653)", 37, verb=0.7)
-    P.put(drone(hz("D2"), 4.5, P_R[0], att=0.8, rel=1.0), 1412, 0.8)
-    padp(P, ["D3", "F3", "A3"], 1414, 1510, 0.7, att=1.0, rel=1.0, warm=600, trem=0.3, trem_hz=4.0)
-    padp(P, ["Bb2", "F3", "Bb3", "D4"], 1505, 1570, 0.8, att=1.0, rel=1.0, warm=800)
-    padp(P, ["C3", "G3", "C4", "E4"], 1566, 1616, 0.9, att=0.8, rel=0.5, warm=1100)
-    padp(P, ["F2", "C3", "A3", "C4", "F4", "A4"], 1612, 1653, 1.2, att=0.4, rel=0.2, warm=1900)
-    for k, f in enumerate(range(1431, 1612, 15)):
-        t = tt(0.28)
-        P.put(st(np.sin(TAU * 55 * t * (1 + 0.4 * np.exp(-t / 0.05))) * np.exp(-t / 0.1) * (0.35 + 0.04 * k)), f, 0.8)
-    for f, nt in ((1509, "D5"), (1536, "F5"), (1568, "G5"), (1584, "A5"), (1600, "C6"), (1615, "F6")):
-        note(P, f, nt, "box", 0.2, 2.0, p=0.2)
-    P.gain_curve([(1412, 0.0), (1430, 0.8), (1560, 1.0), (1615, 1.4), (1648, 1.7), (1653, 0.0)])
+def thirty():
+    P = mk("thirty", 1408, 1606, -23, "thirty seconds: a low pulse that races with the countdown and stops dead at 0:00.1 (1538); one frozen glass chord hangs in the last tenth of a second", 37, verb=0.8)
+    P.put(drone(hz("D2"), 4.2, P_R[0], att=0.8, rel=0.1), 1408, 0.8)
+    padp(P, ["D3", "F3", "A3"], 1412, 1500, 0.7, att=1.0, rel=0.8, warm=600, trem=0.3, trem_hz=4.0)
+    padp(P, ["Bb2", "F3", "Bb3", "D4"], 1488, 1536, 0.9, att=0.8, rel=0.1, warm=1000, trem=0.4, trem_hz=7.0)
+    f, k = 1429.0, 0
+    while f < 1534:
+        t = tt(0.26)
+        P.put(st(np.sin(TAU * 55 * t * (1 + 0.4 * np.exp(-t / 0.05))) * np.exp(-t / 0.1) * (0.35 + 0.03 * k)), int(f), 0.8)
+        f += 15.0 if f < 1487 else max(4.0, 12.0 - 1.1 * (k - 4)); k += 1
+    P.put(glass([hz("D5"), hz("A5"), hz("Eb6")], 2.3, P_R[0], att=0.1, rel=1.0), 1539, 0.7)
+    P.gain_curve([(1408, 0.0), (1428, 0.8), (1500, 1.0), (1534, 1.5), (1538, 0.0), (1540, 0.7), (1590, 0.6), (1606, 0.2)])
     return [P]
 
 
-def crew():
-    P = mk("crew", 1655, 1866, -24, "the crew: a sad slow piano (D4-C4-Bb3-A3) over a thin D-minor pad that holds still when he stops at the edge, and thins out as he fades", 38, verb=0.7)
-    padp(P, ["D2", "A2", "F3", "A3"], 1655, 1765, 0.7, att=1.2, rel=2.0, warm=600)
-    padp(P, ["Bb1", "F2", "D3", "A3"], 1764, 1850, 0.7, att=1.5, rel=1.0, warm=550)
-    for f, nt in ((1672, "A4"), (1698, "F4"), (1726, "D4"), (1766, "C4"), (1790, "Bb3"), (1814, "A3"), (1838, "D4")):
-        note(P, f, nt, "piano", 0.26, 3.0, p=0.1)
-    P.gain_curve([(1655, 0.0), (1672, 1.0), (1830, 1.0), (1856, 0.3), (1866, 0.0)])
+def atoms():
+    P = mk("atoms", 1600, 1774, -22, "the stream of atoms: a music box that falls in endless small steps over a wide sad D-minor pad, beautiful and cold; then the giant's fifths and one tiny bright note on '+ 1'", 38, verb=0.9)
+    padp(P, ["D2", "A2", "F3", "A3", "E4"], 1602, 1690, 1.0, att=0.6, rel=1.5, warm=900)
+    padp(P, ["Bb1", "F2", "D3", "F3"], 1686, 1768, 0.9, att=0.5, rel=1.2, warm=700)
+    sc = ["D6", "C6", "A5", "F5", "E5", "D5", "C5", "A4", "F4", "E4", "D4", "C4", "A3"]
+    for k in range(24):
+        note(P, 1624 + int(k * 2.7), sc[min(12, k // 2)] if k % 2 == 0 else sc[min(12, k // 2 + 2)], "box", 0.17, 1.6, p=0.6 * (-1) ** k)
+    note(P, 1728, "D6", "glock", 0.2, 1.8, p=0.1)
+    P.gain_curve([(1600, 0.0), (1612, 1.0), (1680, 1.1), (1700, 0.9), (1762, 0.9), (1774, 0.0)])
     return [P]
 
 
-def earth():
-    P = mk("earth", 1866, TOTAL, -24, "Earth: a warm light G-major pad with two music-box notes; at 'window' (1977) it turns; on 'yourself' (2012) everything stops on one open, unresolved chord that rings under PART 2", 39, verb=0.8)
-    padp(P, ["G2", "D3", "B3", "E4"], 1872, 1968, 0.8, att=1.2, rel=1.5, warm=1000)
-    for f, nt in ((1890, "B4"), (1908, "D5"), (1926, "G5"), (1946, "E5")):
-        note(P, f, nt, "box", 0.2, 2.2, p=0.2)
-    padp(P, ["Eb2", "Bb2", "G3", "D4"], 1964, 2012, 0.9, att=1.0, rel=0.4, warm=700)
-    P.put(glass([hz("D6"), hz("Eb6")], 1.4, P_R[0], att=1.2, rel=0.2), 1972, 0.4)
-    padp(P, ["D2", "A2", "Eb3", "A3", "D4"], 2013, TOTAL - 8, 1.1, att=0.15, rel=1.0, warm=900)
-    note(P, 2013, "D3", "piano", 0.5, 3.0)
-    note(P, 2036, "Eb5", "box", 0.22, 2.0, p=-0.2)
-    P.gain_curve([(1866, 0.0), (1880, 1.0), (1975, 1.0), (2009, 1.1), (2012, 0.2), (2014, 1.3), (TOTAL, 1.1)])
+def cooper():
+    P = mk("cooper", 1770, 2033, -23, "Cooper: a curious pulse, then a soft warm F-major bloom for the gentler centre, it sinks at 'not enough', rises again in fifths while the net assembles and opens wide at 'catch' (2008); cut at 2032. Original, not a film quote", 39, verb=0.8)
+    padp(P, ["D3", "A3", "E4"], 1774, 1868, 0.8, att=0.8, rel=1.0, warm=800, trem=0.25, trem_hz=3.0)
+    for k, f in enumerate(range(1776, 1862, 12)):
+        note(P, f, ("D4", "A4", "E4", "A4")[k % 4], "pluck", 0.22, 0.8, p=0.3 * (-1) ** k)
+    padp(P, ["F2", "C3", "A3", "C4", "G4"], 1866, 1930, 1.0, att=0.6, rel=1.2, warm=1200)
+    for f, nt in ((1878, "C5"), (1890, "E5"), (1904, "G5")):
+        note(P, f, nt, "vibes", 0.22, 2.2)
+    padp(P, ["E2", "Bb2", "G3"], 1926, 1966, 0.8, att=0.6, rel=0.8, warm=500)
+    padp(P, ["Bb2", "F3", "D4"], 1962, 2010, 0.9, att=0.6, rel=0.4, warm=1000)
+    for f, nt in ((1967, "D5"), (1975, "F5"), (1983, "A5"), (1991, "C6"), (1999, "D6")):
+        note(P, f, nt, "box", 0.2, 1.6, p=0.2)
+    padp(P, ["F2", "C3", "F3", "A3", "C4", "G4"], 2006, 2031, 1.3, att=0.15, rel=0.1, warm=1700)
+    P.gain_curve([(1770, 0.0), (1780, 0.9), (1864, 0.9), (1880, 1.1), (1926, 1.0), (1955, 0.7), (2006, 1.3), (2028, 1.3), (2032, 0.0)])
     return [P]
 
 
-PARTS = [pull, light, giant, noodle, edge, inside_, door, crew, earth]
+def nobody():
+    P = mk("nobody", 2032, TOTAL, -27, "nobody: emptiness; one low D and two lonely piano notes, unresolved, then nothing", 40, verb=1.0)
+    P.put(drone(hz("D2"), 3.8, P_R[0], att=0.6, rel=1.5), 2036, 0.7)
+    note(P, 2064, "A3", "piano", 0.3, 3.0)
+    note(P, 2100, "E4", "piano", 0.26, 3.0, p=0.1)
+    P.gain_curve([(2032, 0.0), (2046, 1.0), (TOTAL, 1.0)])
+    return [P]
+
+
+PARTS = [pull, light, giant, noodle, edge, inside_, thirty, atoms, cooper, nobody]
 MUFFLE = (-100, -90, 450.0)       # (no muffled shot in this video)
 
 

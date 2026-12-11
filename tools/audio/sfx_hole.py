@@ -1,7 +1,7 @@
 # What If 07 "Black Hole" SFX (engine copied from sfx_space.py, which stays untouched): every effect + ambience bed as a cue list.
 # THE SOUND IDEA: heard from INSIDE the helmet: his breath, the jetpack through the suit, the crew's broken radio, the deep rumble
-# of the hole. At the edge (1150) everything is sucked into a hush; inside: an airy shimmer + a heartbeat; the door opens (1615);
-# the ship's hum for the crew; then a sunny yard with birds, and a hush when he sees himself.
+# of the hole. At the edge (1150) everything is sucked into a hush; inside: an airy shimmer + a heartbeat; the countdown races and time
+# almost stops (1538); he turns into light (1625); Cooper and the net (1772-2032); then emptiness.
 # REAL sounds: assets/sfx_hole (ElevenLabs, made for this video), assets/sfx_space (heart, hum, palm on glass, gasp), sfx_ten (title
 # hit), sfx_sleep / sfx_inv / sfx_last (flame, gulp, winding turbine, Kenney CC0 foley). The rest is synthesized here.
 #   python tools/audio/sfx_hole.py   -> videos/07-black-hole/audio/sfx.wav (dry) + cue printout
@@ -182,8 +182,9 @@ def heart_beats():
     run(384, 440, 22.0, 24.0)
     run(1120, 1150, 24.0, 24.0)
     run(1162, 1414, 34.0, 30.0)
-    run(1418, 1600, 26.0, 16.0)
-    run(1976, 2050, 22.0, 24.0)
+    run(1410, 1534, 26.0, 13.0)
+    run(1548, 1606, 26.0, 26.0, 0.9)
+    run(1780, 1866, 30.0, 26.0, 0.7)
     return L
 
 
@@ -239,8 +240,8 @@ def beds():
         Bed("breath", 4, 1150, L_("helmet_breathing", 0.0, hpf=120, lpf=5200, b=11.4), -27, 8, 10, auto=autof([
             (4, 0.7), (60, 0.9), (85, 1.0), (105, 0.6), (200, 0.6), (210, 1.0), (430, 1.0), (440, 0.55), (705, 0.6), (715, 0.8), (995, 0.8), (1005, 0.9), (1146, 1.0), (1150, 0.0)]),
             desc="REAL helmet_breathing.mp3 (ElevenLabs): his breath inside the helmet, the constant of the whole fall until the edge"),
-        Bed("breath_in", 1178, 1650, L_("helmet_breathing", 3.0, hpf=120, lpf=4200, b=11.4), -29, 12, 8, auto=autof([
-            (1178, 0.4), (1230, 0.8), (1414, 1.0), (1600, 1.0), (1640, 0.0)]), desc="the breath again after the edge, calmer"),
+        Bed("breath_in", 1178, 1612, L_("helmet_breathing", 3.0, hpf=120, lpf=4200, b=11.4), -29, 12, 8, auto=autof([
+            (1178, 0.4), (1230, 0.8), (1414, 1.0), (1530, 1.0), (1538, 0.6), (1606, 0.0)]), desc="the breath again after the edge, calmer"),
         Bed("hole_rumble", 0, 1152, L_("hole_rumble", 0.5, a=1.0, b=8.6, xfade=1.0), -24, 4, 6, auto=autof([
             (0, 0.45), (40, 0.7), (85, 0.75), (206, 0.85), (380, 0.9), (436, 1.15), (496, 0.9), (700, 1.0), (712, 0.35), (990, 0.35), (1000, 1.0), (1120, 1.25), (1149, 1.4), (1152, 0.0)]),
             desc="REAL hole_rumble.mp3 (ElevenLabs): the deep rumble of the hole, growing to the edge, small under the 'small black hole' joke"),
@@ -248,17 +249,19 @@ def beds():
             (E["jet_on"], 0.6), (W["full"], 0.8), (W["power"] + 4, 1.15), (W["backward"], 1.0), (E["jet_off"], 0.55)]), room="helmet", send=0.2,
             desc="REAL jetpack_roar.mp3 (ElevenLabs), through the suit: both thrusters, full at 'power' (134), through the slide backward"),
         Bed("beam_hum", E["lamp_on"], E["lamp_off"], light_hum, -33, 5, 8, desc="the flashlight beam: a thin airy shimmer (synth), gone when the light is swallowed"),
-        Bed("inside_air", 1160, 1653, light_hum, -31, 30, 4, auto=autof([(1160, 0.0), (1207, 0.8), (1294, 1.0), (1535, 1.0), (1568, 1.3), (1640, 1.6)]), room="void", send=0.5,
+        Bed("inside_air", 1160, 1686, light_hum, -31, 30, 4, auto=autof([(1160, 0.0), (1207, 0.8), (1294, 1.0), (1471, 1.1), (1537, 1.4), (1542, 0.5), (1600, 0.6), (1630, 1.5), (1684, 1.2)]), room="void", send=0.5,
             desc="inside: the stretched starlight, a thin airy shimmer in a huge empty space (synth)"),
-        Bed("inside_low", 1200, 1653, L_("hole_rumble", 4.0, a=1.0, b=8.6, xfade=1.0, lpf=240), -29, 40, 4, auto=autof([(1200, 0.2), (1414, 0.5), (1509, 0.8), (1568, 1.0), (1653, 1.2)]),
+        Bed("inside_low", 1200, 1686, L_("hole_rumble", 4.0, a=1.0, b=8.6, xfade=1.0, lpf=240), -29, 40, 4, auto=autof([(1200, 0.2), (1414, 0.5), (1487, 0.8), (1537, 1.4), (1542, 0.7), (1605, 0.9), (1625, 1.5), (1684, 0.9)]),
             desc="inside: the pull of the centre, a very low drone under everything"),
-        Bed("ship_hum", SEG["s9"], SEG["s10"], L_(hum, 4.0), -27, 3, 4, room="ship", send=0.12, desc="REAL station_hum_loop.mp3: the ship for the crew (1653-1861)"),
-        Bed("yard", SEG["s10"], TOTAL, L_("summer_yard_loop", 0.0, xfade=1.0), -22, 6, 4, auto=autof([(1861, 0.8), (1886, 1.0), (1990, 0.9), (2012, 0.35), (2040, 0.3), (2068, 0.2)]),
-            desc="REAL summer_yard_loop.mp3 (ElevenLabs): a sunny front yard; it sinks away when he sees himself"),
-        Bed("heart", 180, 2060, heart_gen(heart_beats()), -27, 4, 6, auto=autof([
+        Bed("outside_low", SEG["s9"] + 105, SEG["s10"], L_("hole_rumble", 2.0, a=1.0, b=8.6, xfade=1.0), -27, 3, 6, desc="outside again: the rumble of the giant"),
+        Bed("cooper_low", SEG["s10"], SEG["s11"], L_("hole_rumble", 1.0, a=1.0, b=8.6, xfade=1.0, lpf=400), -28, 6, 2, auto=autof([(1772, 0.9), (1860, 1.0), (1872, 0.35), (1930, 0.4), (1960, 1.0), (2004, 1.1), (2012, 0.2), (2031, 0.2)]),
+            desc="Cooper falls: the rumble, calm in the gentle centre, back when it is not enough, gone when the net holds him"),
+        Bed("net_air", 1955, SEG["s11"], light_hum, -27, 14, 2, room="void", send=0.5, desc="the lattice of light: the airy shimmer"),
+        Bed("empty", SEG["s11"], TOTAL, L_("hole_rumble", 0.5, a=1.0, b=8.6, xfade=1.0, lpf=300), -30, 10, 10, desc="the empty end: only the far deep rumble"),
+        Bed("heart", 180, 1870, heart_gen(heart_beats()), -27, 4, 6, auto=autof([
             (180, 0.0), (186, 1.0), (300, 0.5), (312, 0.0), (384, 0.0), (390, 0.8), (436, 0.5), (442, 0.0), (1118, 0.0), (1124, 1.0), (1148, 1.0), (1155, 0.0), (1162, 0.0), (1176, 0.9),
-            (1414, 0.7), (1431, 1.0), (1560, 1.1), (1600, 0.8), (1616, 0.0), (1974, 0.0), (1990, 0.8), (2012, 1.2), (2060, 0.8)]),
-            desc="REAL heartbeat_inside.mp3 cut into lub / dub: fear at the slide, calm inside, faster in the last thirty seconds, again at the window"),
+(1414, 0.7), (1431, 1.0), (1530, 1.2), (1606, 1.0), (1612, 0.0), (1776, 0.0), (1784, 0.6), (1862, 0.6), (1868, 0.0)]),
+            desc="REAL heartbeat_inside.mp3 cut into lub / dub: fear at the slide, calm inside, racing in the last thirty seconds, two slow beats in the last tenth, soft for Cooper"),
     ]
 
 
@@ -282,9 +285,9 @@ def cues():
     c(W["spaghetti"] + 2, "title_spag", '"SPAGHETTIFICATION" lands with a small boing', hit(1.5, 1.1), -24, bus=HIT)
     c(W["spaghetti"] + 5, "title_spag_boing", "the boing (REAL rubber_boing.mp3)", AO("rubber_boing", 0.0, 0.6, 0.3, rate=0.8), -25)
     c(W["thirty"] + 2, "title_30", '"0:30" lands: a dull low thump', hit(1.5, 0.7), -23, bus=HIT, lpf=2200)
-    c(W["ten"] + 2, "title_10y", '"10 YEARS AGO" lands, bright', hit(1.5, 1.05), -24, bus=HIT)
-    c(W["yourself"] + 24, "title_part2", '"PART 2" lands: the last hit', hit(1.8, 0.75), -15, bus=HIT)
-    c(W["yourself"] + 24, "title_part2_low", "...with a deep body", syn(lambda: G0.low_hit(sd("p2"), 43.6, 1.0, 1.6)), -15, bus=HIT)
+    c(W["gets"] + 10, "title_4m_b", '"4,000,000 SUNS" again', hit(), -24, bus=HIT)
+    c(W["astronaut"] + 2, "title_plus1", '"+ 1 ASTRONAUT" lands with a tiny bright ding', hit(1.5, 1.1), -22, bus=HIT)
+    c(W["astronaut"] + 4, "title_plus1_ding", "the ding (REAL panel_ding.mp3)", AO("panel_ding", 0.0, 1.2, 0.4, fout=0.5), -25)
 
     # ---------------------------------------------------------------- s1 the rope
     sn = E["snap"]
@@ -339,33 +342,35 @@ def cues():
         c(f, "swim", "he swims back: suit cloth + a soft push (REAL Kenney cloth)", K("cloth", 4, k=k, rate=0.75), -25, lpf=2400)
     c(E["jet2"], "jet_weak", "a short puff of the jetpack (REAL jetpack_roar.mp3)", A("jetpack_roar", 0.1, 0.9, 0.2, 0.9, 0.03, 0.5), -23, lpf=2200)
 
-    # ---------------------------------------------------------------- s8 thirty seconds, the door
-    for k in range((SEG["s9"] - W["thirty"]) // 30 + 1):
+    # ---------------------------------------------------------------- s8 thirty seconds, the race to 0:00.1
+    R0, R1 = W["fall"] + 4, W["tenth"]
+    for k in range((R0 - W["thirty"]) // 30 + 1):
         f = W["thirty"] + 30 * k
-        if k and f < E["flash"]:
-            c(f, "count_tick", "the countdown: one tick a second", syn(lambda k=k: st(G0.tick(sd("ct", k), 1500.0, 1.0, 0.04))), -24 + 0.6 * k, bus=HIT, room="void", send=0.15)
-    c(E["spin"], "spin_up", "the funnel starts to turn: a slow deep whirl (REAL portal_open.mp3, slowed)", A("portal_open", 0.3, 2.2, 0.5, 0.55, 0.4, 0.8), -23, room="void", send=0.3)
-    c(E["door"], "door_open", "THE DOOR opens: the bright whoosh (REAL portal_open.mp3)", A("portal_open", 0.4, 3.6, 1.95, 1.0, 0.1, 0.6), -13, bus=HIT, room="void", send=0.25)
-    c(E["flash"], "flash", "the light fills everything: a warm whoosh, cut by the ship (REAL flame_whoosh.mp3 reversed feel, high)", lambda: G0.riser_whoosh(sd("fl"), 0.9, 300.0, 5200.0, 0.3), -18, cut=(SEG["s9"] + 1) / FPS)
-
-    # ---------------------------------------------------------------- s9 the crew
-    for k, (f, t_on) in enumerate(zip(E["hands"], (1.33, 0.91))):
-        c(f, "palm_glass", "hands on the glass (REAL palm_on_glass_muffled.mp3)", AO("palm_on_glass_muffled", t_on - 0.03, t_on + 0.2, 0.3, 1.0, 0.003, 0.06), -20, room="ship", send=0.3, bus=HIT)
-    c(W["slow"], "slow_down", "he slows down: a whoosh that drops in pitch and stops (REAL turbine_winddown.mp3, soft)", A("turbine_winddown", 0.2, 2.4, 0.3, 1.0, 0.1, 0.8), -27, lpf=1800)
-    c(E["turn_red"] + 4, "turn_red", "he turns red: a low warm swell (synth)", syn(lambda: G0.low_hit(sd("tr"), 49.0, 1.0, 1.6)), -20)
-    c(W["fade"] + 8, "fade_shimmer", "he fades away: a last thin shimmer (REAL ice_shimmer.mp3, dull)", A("ice_shimmer", 0.35, 2.2, 0.45, 0.7, 0.05, 0.8), -28, lpf=3200)
-
-    # ---------------------------------------------------------------- s10 Earth
-    c(E["wake"], "wake_gasp", "eyes open: a breath in (REAL wake_gasp_cough.mp3, the gasp only)", A("wake_gasp_cough", 1.2, 1.95, 1.36, 1.0, 0.01, 0.2), -21, lpf=5000)
-    c(E["sit"], "grass_sit", "he gets up: suit on grass (REAL Kenney grass step + cloth)", K("footstep_grass", 5, k=1, rate=0.8), -23)
-    c(E["sit"] + 3, "sit_cloth", "suit cloth", K("cloth", 4, k=2, rate=0.8), -27, lpf=3500)
-    for k, f in enumerate(E["steps"]):
-        c(f, "grass_step", "a step on the grass (REAL Kenney)", K("footstep_grass", 5, k=k % 5, rate=0.85), -22)
-    c(E["glass"], "glove_glass", "his glove on the window (REAL palm_on_glass_muffled.mp3)", AO("palm_on_glass_muffled", 1.30, 1.55, 0.3, 1.0, 0.003, 0.06), -19, bus=HIT)
-    c(E["see"], "see_sting", "he sees himself: everything drops, one low hit (synth)", syn(lambda: G0.low_hit(sd("ss"), 41.0, 1.0, 2.0)), -14, bus=HIT)
-    c(E["gasp2"] - 6, "see_gasp", "his gasp (REAL gasp_helmet.mp3, softer)", AO("gasp_helmet", 0.05, 0.6, 0.4, rate=0.95, fout=0.1), -23)
-    for k, (f, lv) in enumerate(((E["pencil"], -19), (E["pencil"] + 4, -25))):
-        c(f, "pencil", "the kid's pencil drops on the desk (REAL Kenney light wood)", K("impactWood_light", 5, k=k, rate=1.5), lv, hpf=400)
+        if k and f < R0:
+            c(f, "count_tick", "the countdown: one tick a second", syn(lambda k=k: st(G0.tick(sd("ct", k), 1500.0, 1.0, 0.04))), -24, bus=HIT, room="void", send=0.15)
+    f, k = float(R0), 0
+    while f < R1 - 2:
+        c(f, "count_race", "the countdown races down", syn(lambda k=k: st(G0.tick(sd("cr", k), 1500.0 + 25 * k, 1.0, 0.03))), -27 + 0.3 * k, bus=HIT, room="void", send=0.15)
+        f += max(2.0, 5.0 - 0.25 * k); k += 1
+    c(R1, "freeze_riser", "everything rushes in and stops (REAL edge_whoomp.mp3, the swell)", A("edge_whoomp", 0.0, 1.25, 1.25, 1.0, 0.1, 0.02), -19)
+    c(R1, "freeze_hit", "0:00.1: time almost stops, one deep hit (synth)", syn(lambda: G0.low_hit(sd("fz"), 41.0, 1.0, 2.2)), -11, bus=HIT)
+    # ---------------------------------------------------------------- s9 the stream of atoms
+    c(E["pulls"], "pull_stretch", "gravity pulls: the long rubber strain, slow and deep (REAL rubber_stretch.mp3)", A("rubber_stretch", 0.5, 2.6, 0.6, 0.6, 0.05, 0.4), -20, lpf=3500)
+    c(E["apart"], "dissolve", "he turns into light: a thousand tiny glassy grains (REAL ice_shimmer.mp3)", A("ice_shimmer", 0.2, 2.6, 0.45, 0.9, 0.05, 0.9), -18, room="void", send=0.4)
+    c(E["apart"] + 6, "stream", "the stream pours into the point: an airy falling sweep (synth)", syn(lambda: beam_whoosh(sd("sm"), 2.0), 0.5), -21, room="void", send=0.4)
+    c(E["drop"], "spark_drop", "one spark drops into the giant: a tiny pop (synth)", syn(lambda: G.ui_pop(sd("dr"), 1.0)), -22, bus=HIT)
+    c(E["drop"] + 2, "ring_ripple", "a ripple runs round the ring: a soft swell (REAL portal_open.mp3, slowed)", A("portal_open", 1.2, 3.0, 1.95, 0.7, 0.2, 0.7), -23)
+    # ---------------------------------------------------------------- s10 Cooper
+    c(E["cooper_pass"], "cooper_whoosh", "another astronaut falls past: a low suit whoosh (REAL flame_whoosh.mp3, dull)", AO("flame_whoosh", 0.0, 1.2, 0.4, rate=0.6, fout=0.4), -22, lpf=1800)
+    c(E["gentle"], "gentle_bloom", "the gentle centre: a warm soft bloom (REAL portal_open.mp3, the rise, slow)", A("portal_open", 0.5, 2.8, 2.0, 0.6, 0.3, 0.8), -22, room="void", send=0.4)
+    c(W["enough"] - 12, "not_enough", "not enough: the light sinks away (REAL turbine_winddown.mp3, soft)", A("turbine_winddown", 0.2, 2.2, 0.3, 1.0, 0.1, 0.8), -26, lpf=1600)
+    for k in range(6):
+        c(E["net"] + 6 * k, "net_strand", "strands of light snap into place: plucked glass (REAL Kenney light glass)", K("impactGlass_light", 3, k=k % 3, rate=1.2 + 0.12 * k), -27 + k, room="void", send=0.4)
+    c(E["caught"], "caught", "the net holds him: a soft deep catch (synth + REAL rubber_boing.mp3, very slow)", syn(lambda: G0.low_hit(sd("ca"), 49.0, 1.0, 1.6)), -15, bus=HIT)
+    c(E["caught"], "caught_give", "the net gives a little", AO("rubber_boing", 0.0, 0.9, 0.3, rate=0.5), -25, lpf=2000)
+    # ---------------------------------------------------------------- s11 nobody
+    c(SEG["s11"], "empty_cut", "hard cut to emptiness: one dull far hit, then almost nothing (synth)", syn(lambda: G0.low_hit(sd("em"), 36.0, 1.0, 3.0)), -14, bus=HIT)
+    c(W["nobodys"] + 10, "rope_creak_end", "the torn rope drifts: a faint dry creak (REAL rope_snap.mp3, the strain)", A("rope_snap", 0.1, 0.65, 0.3, 0.7, 0.05, 0.2), -33, lpf=2500)
     return C
 
 
