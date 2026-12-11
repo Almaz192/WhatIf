@@ -68,3 +68,11 @@
 - солнечный ожог: NASA, та же страница — «you can get a very bad sunburn»;
 - газ «в обе стороны»: FAA faa.gov (Trapped Gas) — газ в желудке и кишечнике расширяется, выходит отрыжкой и газами (источник про подъём на высоту, не про вакуум);
 - уши: боль/«щелчок» от перепада давления — StatPearls, Aerospace Pressure Effects.
+
+## Текст v3 — ПРЕДЛОЖЕНИЕ (2026-12-11, после черновика 1; ждёт «да», не озвучено)
+Меняются только начало и конец, строки 2–12 из v2 без изменений.
+1 What if you were in space without a spacesuit... for ninety seconds?
+1b ★ You'd think your eyes pop, your blood boils, and you explode. But NASA says none of that happens. — SEE: три мультяшных гэга «в воображении», каждый перечёркнут красным крестом; на «NASA» герой снова цел и ощупывает себя
+2–12 — как в v2
+13 УБРАНО: «Your friend reels you in…» (1:07–1:12)
+14 And this really happened to a NASA volunteer in the sixties, when his test suit lost its air. He woke up as soon as the air came back. (КОНЕЦ; «and the last thing he remembered…» убрано)
