@@ -53,6 +53,8 @@ const rimGeo = () => memo("s07:rim", () => {
   smoothNormals(g);
   return g;
 });
+/** the soft neck seal between the helmet ring and the body ring (no gap when the head tips back or turns) */
+const sealGeo = () => memo("s07:seal", () => { const g = new THREE.CylinderGeometry(0.158, 0.167, 0.105, 40, 4, true); g.translate(0, 0.008, 0); smoothNormals(g); return g; });
 const glassTex = () => canvasTex("s07:glass", 512, 512, (g) => {
   g.clearRect(0, 0, 512, 512);
   const st = (cx: number, cy: number, rx: number, ry: number, a: number, o: number) => {
@@ -191,9 +193,12 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
     </group>
   ), "chest");
   const limbs: React.ReactNode[] = [];
+  if (helmet) limbs.push(onBone(B.neck, part(sealGeo(), role("seal", "#4a525b", "#2b3138"), undefined, undefined, undefined, false), "seal"));
   for (const [b, s] of [["haL", 1], ["haR", -1]] as [keyof typeof B, number][]) limbs.push(onBone(B[b], (
     <group>
-      {part(sblob(0.06, 0.105, 0.056, 2.3, 0.04, 56 + s, 18), grey, [0, -0.068, 0.014])}
+      {part(sblob(0.065, 0.11, 0.061, 2.3, 0.04, 56 + s, 18), grey, [0, -0.068, 0.014])}
+      {/* the glove's wrist: no bare skin between the glove and the cuff when the wrist bends */}
+      {part(sblob(0.061, 0.062, 0.061, 2, 0, 66 + s, 16), grey, [0, 0.004, 0.005], undefined, undefined, false)}
       {part(ring(0.064, 0.064, 0.04, 0.022, 0, 58, 2), org, [0, 0.03, 0.004], undefined, undefined, 0.5)}
     </group>
   ), b));

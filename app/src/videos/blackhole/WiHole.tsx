@@ -95,7 +95,7 @@ const Titles: React.FC = () => {
       <Slam at={W.black1} until={SEG.s2 - 2} y={465} size={134} pal={PAL.yellow} rot={-3} text="A BLACK HOLE?" />
       <Slam at={W.four} until={W.squeezed + 26} y={270} size={172} pal={PAL.yellow} rot={-3} text="4,000,000" />
       <Slam at={W.suns} until={W.squeezed + 26} y={445} size={172} pal={PAL.yellow} rot={-3} text="SUNS" />
-      <Slam at={W.spaghetti} until={SEG.s6 - 2} y={300} size={112} pal={PAL.yellow} rot={-3} text="SPAGHETTIFICATION" />
+      <Slam at={W.spaghetti} until={SEG.s6 - 2} y={238} size={112} pal={PAL.yellow} rot={-3} text="SPAGHETTIFICATION" />
       <Slam at={W.ten} until={W.through - 6} y={290} size={136} pal={PAL.yellow} rot={-3} text="10 YEARS AGO" />
       <Slam at={W.yourself + 22} until={TOTAL + 10} y={300} size={190} pal={PAL.red} rot={-3} text="PART 2" />
     </>

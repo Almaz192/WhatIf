@@ -140,3 +140,10 @@
 | Файлы | Источник | Статус / лицензия |
 |---|---|---|
 | `earth_8k.jpg` (8192×4096, Земля днём: суша, океан, лёд, облака) | NASA Visible Earth «Blue Marble» (land_ocean_ice_cloud_hires), копия на Wikimedia Commons: https://upload.wikimedia.org/wikipedia/commons/6/6b/Land_ocean_ice_cloud_hires.jpg (сайт NASA был недоступен) | общественное достояние (работа NASA, PD-USGov-NASA); указывать источник «NASA Visible Earth» желательно, не обязательно |
+
+## Ролик 07 «Black Hole», звук (2026-12-11) — папка assets/sfx_hole
+| Файлы | Источник | Статус / лицензия |
+|---|---|---|
+| `helmet_breathing.mp3` (12 с, дыхание в шлеме), `rope_snap.mp3` (2 с, трос скрипит и лопается), `jetpack_roar.mp3` (5 с, джетпак), `crew_radio.mp3` (4 с, паника экипажа по рации, без слов), `hole_rumble.mp3` (15 с, гул дыры), `light_swallowed.mp3` (4 с, свет поглощён), `suns_implode.mp3` (4 с, солнца сжимаются), `rubber_stretch.mp3` (4 с), `rubber_boing.mp3` (1 с), `edge_whoomp.mp3` (4 с, переход через край), `portal_open.mp3` (5 с, дверь открывается), `gasp_helmet.mp3` (1 с), `summer_yard_loop.mp3` (10 с, летний двор) | ElevenLabs Sound Effects v3, сгенерировано 2026-12-11 (flow `HWTN7h8fFhkdrvSv0WId`, 13 × 17 = 221 кредит) | бесплатный план ElevenLabs: не для коммерческого использования (до оплаты плана) |
+| Повторно без копирования: `assets/sfx_space` (сердце, гул станции, ладонь по стеклу, вдох, лёд), `sfx_ten/title_whoosh_hit`, `sfx_sleep/flame_whoosh`, `sfx_inv/nervous_gulp`, `sfx_last/turbine_winddown`, Kenney `k_*` | см. разделы выше | как выше |
+| Остальное (мерцание света, луч, писк скафандра, тики отсчёта, низкие удары; вся музыка) | синтез в коде `<ROOT>\WhatIf\tools\audio\sfx_hole.py`, `music_hole.py` | собственное, без ограничений |

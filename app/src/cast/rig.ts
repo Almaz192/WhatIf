@@ -620,3 +620,97 @@ export function stackRig(input: PoseInput, t: number): Rig {
   return out ?? poseRig("stand", t);
 }
 export { mixV };
+
+// ---------------------------------------------------------------- What If 07 "Black Hole": rubber "noodle" legs (off unless given)
+/** a leg's centreline in PERSON space, u = 0 (the hip, given) .. 1 (the ankle) */
+export type NoodlePath = (u: number, hip: THREE.Vector3) => THREE.Vector3;
+/** both legs drawn as one continuous tube each. k: 0 = exactly the posed leg (hip - knee - ankle, the knee rounded),
+ *  1 = the given paths. thin = tube radius factor in the middle (1 = the normal leg; < 1 = pulled thin, the hip and the
+ *  ankle stay thick). bands = suit rings along the leg (u along its length). footL / footR = extra boot rotation (deg) */
+export type Noodle = { L: NoodlePath; R: NoodlePath; k?: number; thin?: number; footL?: V3; footR?: V3; bands?: { u: number; color: string; w?: number }[] };
+export type NoodleLeg = { p: THREE.Vector3[]; x: THREE.Vector3[]; y: THREE.Vector3[]; z: THREE.Vector3[]; r: number[]; len: number };
+export const NOODLE_SEG = 96;
+const legR = (u: number) => (u < 0.5 ? 0.083 + (0.069 - 0.083) * (u / 0.5) : 0.069 - 0.003 * ((u - 0.5) / 0.5));
+/** the sampled leg (evenly spaced along its length; the tube ends 35 mm above the ankle, inside the boot's cuff) */
+export function noodleLeg(m: Mats, side: 1 | -1, n: Noodle): NoodleLeg & { end: THREE.Vector3 } {
+  const at = (b: Bone) => new THREE.Vector3().setFromMatrixPosition(m[b]);
+  const H = at(side > 0 ? "hipL" : "hipR"), K = at(side > 0 ? "knL" : "knR"), A = at(side > 0 ? "ftL" : "ftR");
+  const k = clampU(n.k ?? 1), path = side > 0 ? n.L : n.R, F = 400, fine: THREE.Vector3[] = [];
+  const bone = (u: number) => {           // hip - knee - ankle with a rounded knee
+    const q = 0.13, U = u * 2;            // q: half of the rounded part, in half-leg units
+    if (U < 1 - q) return H.clone().lerp(K, U);
+    if (U > 1 + q) return K.clone().lerp(A, U - 1);
+    const a = H.clone().lerp(K, 1 - q), b = K.clone().lerp(A, q), t = (U - 1 + q) / (2 * q);
+    return a.multiplyScalar((1 - t) * (1 - t)).addScaledVector(K, 2 * t * (1 - t)).addScaledVector(b, t * t);
+  };
+  for (let i = 0; i <= F; i++) { const u = i / F, p = k < 1 ? bone(u) : new THREE.Vector3(); if (k > 0) { const w = path(u, H); if (k < 1) p.lerp(w, k); else p.copy(w); } fine.push(p); }
+  const L = [0];
+  for (let i = 1; i <= F; i++) L.push(L[i - 1] + fine[i].distanceTo(fine[i - 1]));
+  const len = L[F], stop = Math.max(0.05, len - 0.035), out: NoodleLeg = { p: [], x: [], y: [], z: [], r: [], len };
+  let j = 0;
+  for (let i = 0; i <= NOODLE_SEG; i++) {
+    const s = (stop * i) / NOODLE_SEG;
+    while (j < F - 1 && L[j + 1] < s) j++;
+    out.p.push(fine[j].clone().lerp(fine[j + 1], (s - L[j]) / Math.max(1e-9, L[j + 1] - L[j])));
+    const u = i / NOODLE_SEG, th = n.thin ?? 1, e = Math.min(1, Math.min(u / 0.22, (1 - u) / 0.1)), mid = e * e * (3 - 2 * e);
+    out.r.push(legR(u) * (1 + (th - 1) * mid));
+  }
+  const z = new THREE.Vector3(0, 0, 1).transformDirection(m[side > 0 ? "hipL" : "hipR"]);
+  for (let i = 0; i <= NOODLE_SEG; i++) {  // a frame without twist: z carried along the curve
+    const a = out.p[Math.max(0, i - 1)], b = out.p[Math.min(NOODLE_SEG, i + 1)], y = a.clone().sub(b).normalize();
+    z.addScaledVector(y, -z.dot(y));
+    if (z.lengthSq() < 1e-8) z.set(y.y, -y.x, 0.001);
+    z.normalize();
+    out.y.push(y); out.z.push(z.clone()); out.x.push(new THREE.Vector3().crossVectors(y, z));
+  }
+  return { ...out, end: fine[F].clone() };
+}
+const clampU = (x: number) => Math.min(1, Math.max(0, x));
+/** the frame of the leg at u (0 hip .. 1 ankle) as a matrix; sc scales the section (a ring keeps hugging the tube) */
+export function noodleAt(g: NoodleLeg, u: number, r0 = 0): THREE.Matrix4 {
+  const i = Math.round(clampU(u) * NOODLE_SEG), s = r0 > 0 ? g.r[i] / r0 : 1;
+  return new THREE.Matrix4().makeBasis(g.x[i].clone().multiplyScalar(s), g.y[i].clone(), g.z[i].clone().multiplyScalar(s)).setPosition(g.p[i]);
+}
+/** replace the knee and foot matrices by the noodle's (knee rings and boots follow it); without a noodle: untouched */
+export function withNoodle(m: Mats, n?: Noodle): Mats {
+  if (!n) return m;
+  const out = { ...m };
+  for (const s of [1, -1] as const) {
+    const g = noodleLeg(m, s, n), ft = s > 0 ? "ftL" : "ftR", q0 = new THREE.Quaternion().setFromRotationMatrix(m[ft]);
+    const q1 = new THREE.Quaternion().setFromRotationMatrix(noodleAt(g, 1)).multiply(qFrom(ft, s > 0 ? n.footL : n.footR));
+    out[s > 0 ? "knL" : "knR"] = noodleAt(g, 0.5, 0.069);
+    out[ft] = new THREE.Matrix4().compose(g.end, q0.slerp(q1, clampU(n.k ?? 1)), new THREE.Vector3(1, 1, 1));
+  }
+  return out;
+}
+/** write the tube (two round end caps, squarish section) into `g`, creating its buffers on the first call */
+export function noodleGeo(g: THREE.BufferGeometry, leg: NoodleLeg) {
+  const R = 24, C = 5, rows = NOODLE_SEG + 1 + 2 * C, nv = rows * R + 2;
+  if (!g.attributes.position) {
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+    g.setAttribute("hullN", new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+    const ix: number[] = [], id = (i: number, j: number) => i * R + (j % R);
+    for (let i = 0; i < rows - 1; i++) for (let j = 0; j < R; j++) ix.push(id(i, j), id(i, j + 1), id(i + 1, j + 1), id(i, j), id(i + 1, j + 1), id(i + 1, j));
+    for (let j = 0; j < R; j++) ix.push(rows * R, id(0, j + 1), id(0, j), rows * R + 1, id(rows - 1, j), id(rows - 1, j + 1));
+    g.setIndex(ix);
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e3);
+  }
+  const P = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(), N = NOODLE_SEG, n = 2.5;
+  for (let i = 0; i < rows; i++) {
+    const top = i < C, bot = i > N + C, k = top ? 0 : bot ? N : i - C;
+    const a = top ? ((C - i) / (C + 1)) * Math.PI / 2 : bot ? ((i - N - C) / (C + 1)) * Math.PI / 2 : 0;
+    const r = leg.r[k] * Math.cos(a), dy = leg.r[k] * 0.6 * Math.sin(a) * (top ? 1 : -1);
+    for (let j = 0; j < R; j++) {
+      const f = (j / R) * Math.PI * 2, c = Math.cos(f), s = Math.sin(f), q = r / Math.pow(Math.abs(c) ** n + Math.abs(s) ** n, 1 / n);
+      v.copy(leg.p[k]).addScaledVector(leg.y[k], dy).addScaledVector(leg.x[k], c * q).addScaledVector(leg.z[k], s * q);
+      P.setXYZ(i * R + j, v.x, v.y, v.z);
+    }
+  }
+  v.copy(leg.p[0]).addScaledVector(leg.y[0], leg.r[0] * 0.6); P.setXYZ(rows * R, v.x, v.y, v.z);
+  v.copy(leg.p[N]).addScaledVector(leg.y[N], -leg.r[N] * 0.6); P.setXYZ(rows * R + 1, v.x, v.y, v.z);
+  P.needsUpdate = true;
+  g.computeVertexNormals();
+  (g.attributes.hullN as THREE.BufferAttribute).copy(g.attributes.normal as THREE.BufferAttribute).needsUpdate = true;
+  return g;
+}

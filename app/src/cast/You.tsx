@@ -13,7 +13,7 @@ import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { NOINK, CARD_LOOK, untone, applyCamera } from "../engine";
 import { StageCtx, StageInfo } from "../engine/context";
-import { DIM, Bone, Mats, PoseInput, IK, V3, Rig, stackRig, addRot, solveArm, fk, drinkWater } from "./rig";
+import { DIM, Bone, Mats, PoseInput, IK, V3, Rig, stackRig, addRot, solveArm, fk, drinkWater, Noodle, noodleLeg, noodleGeo, noodleAt, withNoodle } from "./rig";
 import { ExprName, faceTexture, autoBlink, FACE_R } from "./face";
 import { makeToon, setToon, makeHull, setHull, ToonMat, Screen, OffReg, sblob, lathe, taper, rbox, ring, tubePath, facets, geo, lumpy, hairH, INK, mixHex } from "./toon";
 import { useGlassKit } from "./invisible";
@@ -92,12 +92,14 @@ export type YouProps = {
   belly?: number;              // 0..1 What If 06: the belly bulges out a little under the shirt (gas)
   cheeks?: number;             // 0..1 puffed cheeks (holding the breath): two 3D cheek bulges (pair with expr "holdBreath")
   chest?: number;              // 0..1 the chest / torso swells (air expanding in the lungs)
+  // ---- What If 07 "Black Hole" (optional; left out = the model is unchanged)
+  noodle?: Noodle;             // rubber legs: each leg one continuous tube along a path in person space (rig.ts); trousers only
 };
 
 const D2R = Math.PI / 180;
 const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-type RigArgs = Pick<YouProps, "pose" | "t" | "look" | "shiver" | "reachL" | "reachR" | "breathe"> & { spec?: YouSpec };
+type RigArgs = Pick<YouProps, "pose" | "t" | "look" | "shiver" | "reachL" | "reachR" | "breathe" | "noodle"> & { spec?: YouSpec };
 /** the final rig of this frame (pose stack + breathing + shiver + look + reach) */
 export function youRig(p: RigArgs): Rig {
   const t = p.t ?? 0;
@@ -162,7 +164,7 @@ export const BLOB_LOCAL: V3 = [0.0, -0.115, 0.05];
 export const youHand = (p: Placed, side: 1 | -1 = -1, local: V3 = [0, -0.06, 0.02]) => youPoint(p, side > 0 ? "haL" : "haR", local);
 /** world bone matrices (cameras / props that follow the hands) */
 export const youMats = (p: Placed): Mats => {
-  const m = fk(youRig(p)), r = rootMatrix(p);
+  const m = withNoodle(fk(youRig(p)), p.noodle), r = rootMatrix(p);
   return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, r.clone().multiply(v)])) as Mats;
 };
 /** the print screen of one character this frame: fixed fine dot pitch (px), grid anchored to a world point */
@@ -452,7 +454,8 @@ export const You: React.FC<YouProps> = (props) => {
 
   // ---------------- rig
   const rig = youRig(props);
-  const M = fk(rig);
+  const M0 = fk(rig), M = withNoodle(M0, props.noodle);   // What If 07: knees and feet follow the noodle legs (off by default)
+  const noodleG = useMemo(() => [new THREE.BufferGeometry(), new THREE.BufferGeometry()], []);
   const root = rootMatrix(props);
 
   // ---------------- print screen: fixed fine dot pitch, grid anchored to the chest (moves with the person)
@@ -764,6 +767,15 @@ export const You: React.FC<YouProps> = (props) => {
       part(rbox(0.07, 0.05, 0.022, 0.008, 0, 5), accent, [0, gy + 0.075, -0.068], undefined, undefined, { hull: 0.5 }),
       ...[-1, 1].map((k) => part(rbox(0.006, 0.03, 0.11, 0.003, 0, 6), accent, [k * 0.054, gy + 0.065, 0.04], [0.14, 0, 0], undefined, { hull: false, plate: false, shadow: false })),
     ];
+    if (props.noodle) {   // What If 07: one continuous rubber tube from the hip into the boot, with suit rings riding on it
+      const g = noodleLeg(M0, s, props.noodle), on = (m: THREE.Matrix4, kids: React.ReactNode, key: string) => <group key={key} matrixAutoUpdate={false} matrix={m}>{kids}</group>;
+      return [
+        <group key={`nd${s}`}>{part(noodleGeo(noodleG[s > 0 ? 0 : 1], g), jeans)}</group>,
+        on(noodleAt(g, 1 - 0.02 / Math.max(0.1, g.len), 0.066), part(ring(0.067, 0.067, 0.032, 0.01, 0.05, 3, 2.5), jeans), `nc${s}`),
+        ...(props.noodle.bands ?? []).map((q, i) => on(noodleAt(g, q.u, 0.069), part(ring(0.071, 0.071, q.w ?? 0.036, 0.012, 0, 61, 2.5), role(`nband${q.color}`, q.color), undefined, undefined, undefined, { hull: 0.5 }), `nb${s}${i}`)),
+        bone(b[2], ft),
+      ];
+    }
     return [bone(b[0], th), bone(b[1], sn), bone(b[2], ft)];
   };
 

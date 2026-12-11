@@ -8,7 +8,7 @@ export const FPS = 30;
 export const T = makeTimeline(WORDS, FPS);
 const at = T.at;
 export const VOICE_END = T.end;
-export const TAIL = 48;                       // hold the last picture; the coordinator fades to black
+export const TAIL = 66;                       // hold the last picture; the coordinator fades to black
 export const TOTAL = VOICE_END + TAIL;
 
 /** segment starts (absolute frames); a segment runs to the next one's start. Owner in brackets. */
