@@ -2,10 +2,10 @@
 //   <Asteroid seed size position rotation? spin? t? detail? tone? />     one rock. size = mean radius in metres; rotation in
 //        degrees; spin = deg / s round its own axis (default 0); detail = mesh finishing: "hero" (close, default) | "mid" | "far"
 //   <Asteroids t seed? layers? keep? tone? />     a stream of rocks in depth layers. Each layer = { n, min, max, size, pow?,
-//        flow?, spin?, detail?, shadow?, roll?, core? }: n rocks inside the world box min..max, radii size[0]..size[1] (power law `pow`, default
+//        flow?, spin?, detail?, shadow?, roll?, core?, fade? }: n rocks inside the world box min..max, radii size[0]..size[1] (power law `pow`, default
 //        2.6: many small, few big), drifting by flow (m / s; a rock leaving the box comes back on the other side, so make the
 //        box larger than the picture), tumbling up to `spin` deg / s. roll = turns the whole box in the
-//        picture (deg), core 0..1 = crowds the rocks toward the box's middle plane (a belt). keep = [[x, y, z, radius], ...]: no rock enters these balls
+//        picture (deg), core 0..1 = crowds the rocks toward the box's middle plane (a belt). fade 0..0.5 = rocks grow / shrink over this share of the box at its near and far end (no popping when they wrap along z). keep = [[x, y, z, radius], ...]: no rock enters these balls
 //        (you, the ship, the camera's path). BELT = default near / middle / far layers for a camera at z ~ +6 looking along -z.
 // Surface: big craters, lumps and flat breaks are in the mesh; small craters and grain are in the shader as a bent normal whose
 // octaves fade out below ~2 pixels (no sparkle). Lit only by the scene's lights: use <GargLights>.
@@ -114,7 +114,7 @@ export const Asteroid: React.FC<AsteroidProps> = ({ seed = 1, size = 1, position
   return <mesh geometry={asteroidGeo(seed, detail)} material={m} position={position} quaternion={q} scale={size} castShadow={shadow} receiveShadow={shadow} />;
 };
 
-export type RockLayer = { n: number; min: V3; max: V3; size: [number, number]; pow?: number; flow?: V3; spin?: number; detail?: RockDetail; shadow?: boolean; roll?: number; core?: number };
+export type RockLayer = { n: number; min: V3; max: V3; size: [number, number]; pow?: number; flow?: V3; spin?: number; detail?: RockDetail; shadow?: boolean; roll?: number; core?: number; fade?: number };
 /** default stream for a camera near z = +6 looking along -z: near (passing rocks), middle, far */
 export const BELT: RockLayer[] = [
   { n: 14, min: [-7, -8, -10], max: [7, 8, 1], size: [0.05, 0.3], flow: [0.25, 0.06, 0.1], spin: 24, detail: "mid", shadow: true },
@@ -145,15 +145,18 @@ const Layer: React.FC<{ L: RockLayer; seed: number; t: number; keep: [number, nu
   rocks.forEach((set, k) => {
     const im = meshes[k]; im.castShadow = im.receiveShadow = !!L.shadow;
     set.forEach((r, i) => {
+      let grow = 1;
       const at = [0, 1, 2].map((j) => {
         const w = L.max[j] - L.min[j], u0 = r.p[j] * 2 - 1, u1 = j === 1 && L.core ? Math.sign(u0) * Math.abs(u0) ** (1 + 2 * L.core) : u0, u = (u1 + 1) / 2 + (fl[j] * t) / w;
-        return w * (u - Math.floor(u) - 0.5);
+        const v = u - Math.floor(u);
+        if (j === 2 && L.fade) { const e = Math.min(1, Math.min(v, 1 - v) / L.fade); grow = e * e * (3 - 2 * e); }
+        return w * (v - 0.5);
       });
       P.set(at[0], at[1], at[2]).applyAxisAngle(Z, (L.roll ?? 0) * D2R);
       P.x += (L.min[0] + L.max[0]) / 2; P.y += (L.min[1] + L.max[1]) / 2; P.z += (L.min[2] + L.max[2]) / 2;
       for (const [x, y, z, R] of keep) { c.set(x, y, z); const d = P.distanceTo(c), min = R + r.s * 1.5; if (d < min) P.sub(c).multiplyScalar(min / Math.max(d, 1e-3)).add(c); }
       Q.setFromAxisAngle(r.ax, (r.a0 + r.w * t) * D2R).multiply(r.q0);
-      im.setMatrixAt(i, M.compose(P, Q, S.setScalar(r.s)));
+      im.setMatrixAt(i, M.compose(P, Q, S.setScalar(r.s * Math.max(grow, 1e-4))));
     });
     im.instanceMatrix.needsUpdate = true;
   });

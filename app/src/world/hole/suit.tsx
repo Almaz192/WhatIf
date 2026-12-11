@@ -5,10 +5,13 @@
 //     redden  0..1 the whole figure turns red (the crew's view); dim 0..1 fades it toward black
 //     lamp    0..1 two small helmet lamps glow
 //     visor   false = no glass; helmet false = no helmet at all (hair visible); pack false = no jetpack
+//     rim     the light of the accretion disk on the toon figure: { dir: direction TOWARD the disk (world), k?: strength (1),
+//             wash?: how much the side facing it turns warm (0.4) } - a crisp warm edge. Left out = the figure as before
+//   The shirt, collar and backpack never show inside the helmet (they are cut away inside its ball).
 //   HERO07 (spec), HERO07_SEED; suitPoint(props, "nozL" | "nozR" | "tether" | "lampL" | "lampR" | "chest") -> world point
 // Anything that places the body (position, rotationY, pose, look, reachL/R, t, scale) works exactly as on <You>; to tilt
 // the whole body put it in a <group rotation> (then transform suitPoint yourself).
-import React, { useContext, useEffect, useMemo } from "react";
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { NOINK, CARD_LOOK, untone } from "../../engine";
@@ -20,7 +23,7 @@ import { memo } from "../util";
 import { canvasTex } from "../ten/motelKit";
 
 export type V3 = [number, number, number];
-const D2R = Math.PI / 180;
+const D2R = Math.PI / 180, ID4 = new THREE.Matrix4();
 const WHITE = "#eef0f1", ORANGE = "#f07a2b", GREY = "#9aa3ab", DARK = "#343a42";
 export const HERO07_SEED = 7;
 /** the channel hero's face and hair (no cowlick: it would poke the helmet) in a white suit */
@@ -55,6 +58,27 @@ const rimGeo = () => memo("s07:rim", () => {
 });
 /** the soft neck seal between the helmet ring and the body ring (no gap when the head tips back or turns) */
 const sealGeo = () => memo("s07:seal", () => { const g = new THREE.CylinderGeometry(0.158, 0.167, 0.105, 40, 4, true); g.translate(0, 0.008, 0); smoothNormals(g); return g; });
+/** the folded gaiter from the body ring to the helmet ring: follows both, so no dark gap opens however far the head tips */
+const GN = 40, GM = 10;
+const gaiterGeo = () => {
+  const g = new THREE.BufferGeometry(), idx: number[] = [];
+  for (let j = 0; j < GM; j++) for (let i = 0; i < GN; i++) { const a = j * (GN + 1) + i, b = a + GN + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array((GN + 1) * (GM + 1) * 3), 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((GN + 1) * (GM + 1) * 2), 2));
+  g.setIndex(idx); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 4);
+  return g;
+};
+const setGaiter = (g: THREE.BufferGeometry, spine: THREE.Matrix4, head: THREE.Matrix4) => {
+  const P = g.attributes.position as THREE.BufferAttribute, hi = head.clone().invert(), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i <= GN; i++) {
+    const t = (i / GN) * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t);
+    a.set(0.187 * c, 0.345, 0.16 * s).applyMatrix4(spine);
+    d.set(c, 0, s).transformDirection(spine).transformDirection(hi); d.y = 0; d.normalize();
+    b.set(0.181 * d.x, HC - 0.2, 0.005 + 0.181 * d.z).applyMatrix4(head);
+    v.set(c, 0, s).transformDirection(spine);
+    for (let j = 0; j <= GM; j++) { const u = j / GM, f = (j % 2 ? 0.009 : -0.004) * Math.sin(Math.PI * u); P.setXYZ(j * (GN + 1) + i, a.x + (b.x - a.x) * u + v.x * f, a.y + (b.y - a.y) * u + v.y * f, a.z + (b.z - a.z) * u + v.z * f); }
+  }
+  P.needsUpdate = true; g.computeVertexNormals(); smoothNormals(g);
+};
 const glassTex = () => canvasTex("s07:glass", 512, 512, (g) => {
   g.clearRect(0, 0, 512, 512);
   const st = (cx: number, cy: number, rx: number, ry: number, a: number, o: number) => {
@@ -89,8 +113,28 @@ const flameGeo = () => memo("s07:flame", () => {
   return g;
 });
 
+/** two additions to the toon and outline shaders of this figure only: (1) everything that belongs to the body is cut away
+ *  inside the helmet's ball (uHelm = its centre and radius, world), (2) a warm print-style rim from the disk */
+type Kit = { uHelm: { value: THREE.Vector4 }; uRimD: { value: THREE.Vector3 }; uRimC: { value: THREE.Color }; uRimK: { value: THREE.Vector2 } };
+const CUT_F = "  if (uCut > 0.5 && distance(vWp7, uHelm.xyz) < uHelm.w) discard;\n";
+const patch07 = (m: THREE.ShaderMaterial, kit: Kit) => {
+  if (m.userData.s07) return;
+  m.userData.s07 = true;
+  Object.assign(m.uniforms, kit, { uCut: { value: 0 } });
+  m.vertexShader = m.vertexShader.replace("void main() {", "varying vec3 vWp7;\nvoid main() {\n  vWp7 = (modelMatrix * vec4(position, 1.0)).xyz;");
+  m.fragmentShader = m.fragmentShader.replace("void main() {", "varying vec3 vWp7; uniform vec4 uHelm; uniform float uCut; uniform vec3 uRimD, uRimC; uniform vec2 uRimK;\nvoid main() {\n" + CUT_F)
+    .replace("gl_FragColor = vec4(untoneNeutral(col), 1.0);", `if (uRimK.x > 0.0) {
+    vec3 Lr = normalize((viewMatrix * vec4(uRimD, 0.0)).xyz); float nl = dot(n, Lr), nv = clamp(n.z, 0.0, 1.0);
+    col *= mix(vec3(1.0), uRimC * 1.12, uRimK.y * smoothstep(-0.15, 0.75, nl) * (1.0 - inkness));
+    float edge = smoothstep(0.46, 0.56, 1.0 - nv) * smoothstep(0.02, 0.16, nl);
+    col = mix(col, mix(uRimC, vec3(1.0, 0.86, 0.66), 0.35 * smoothstep(0.3, 0.8, nl)) * 1.22, clamp(uRimK.x, 0.0, 1.0) * edge * (1.0 - 0.85 * inkness));
+  }
+  gl_FragColor = vec4(untoneNeutral(col), 1.0);`);
+  m.needsUpdate = true;
+};
 type Role = { fill: ToonMat; plate: ToonMat };
-export type HeroSuitProps = Omit<YouProps, "spec" | "seed"> & { jet?: number; redden?: number; dim?: number; lamp?: number; helmet?: boolean; visor?: boolean; pack?: boolean; spec?: YouSpec };
+export type HeroSuitProps = Omit<YouProps, "spec" | "seed"> & { jet?: number; redden?: number; dim?: number; lamp?: number; helmet?: boolean; visor?: boolean; pack?: boolean; spec?: YouSpec; rim?: Rim };
+export type Rim = { dir: V3; k?: number; wash?: number; color?: string };
 const FRONT_Z = 0.172 * 0.66 * 1.1 * 1.11, BACK_Z = -0.172 * 0.66 * 1.1 * 1.11;
 const NOZ: V3 = [0.285, -0.16, BACK_Z - 0.1];       // thruster mouth (spine space), x mirrored
 const LAMP: V3 = [R * 0.8, HC + 0.16, 0.12];
@@ -104,7 +148,7 @@ export const suitPoint = (p: Omit<HeroSuitProps, "jet">, which: SuitAnchor) => {
   return new THREE.Vector3(...l).applyMatrix4(youMats({ ...p, spec: HERO07 })[b]);
 };
 
-export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0, lamp = 0, helmet = true, visor = true, pack = true, spec: specIn = HERO07, ...p }) => {
+export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0, lamp = 0, helmet = true, visor = true, pack = true, spec: specIn = HERO07, rim, ...p }) => {
   const st = useContext(StageCtx);
   const { gl } = useThree();
   const mats = useMemo(() => ({
@@ -115,6 +159,12 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
     flame: new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uA: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) } }, vertexShader: UV_V, fragmentShader: FLAME_F, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }),
   }), []);
   useEffect(() => () => { mats.bank.forEach((r) => { r.fill.dispose(); r.plate.dispose(); }); [mats.hull, mats.hullThin, mats.visor, mats.streak, mats.lamp, mats.flame].forEach((m) => m.dispose()); }, [mats]);
+  const kit = useMemo<Kit>(() => ({ uHelm: { value: new THREE.Vector4(0, -1e6, 0, 0) }, uRimD: { value: new THREE.Vector3(0, 0, -1) }, uRimC: { value: new THREE.Color("#ff9a48") }, uRimK: { value: new THREE.Vector2() } }), []);
+  const gaiter = useMemo(gaiterGeo, []);
+  useEffect(() => () => gaiter.dispose(), [gaiter]);
+  const you = useRef<THREE.Group>(null), gear = useRef<THREE.Group>(null);
+  kit.uRimD.value.set(...(rim?.dir ?? [0, 0, -1])).normalize(); kit.uRimC.value.set(rim?.color ?? "#ff9a48");
+  kit.uRimK.value.set(rim ? (rim.k ?? 1) * (1 - dim) * (1 - redden) : 0, rim?.wash ?? 0.4);
   const C = (c: string) => { const r = redden > 0 ? mixHex(c, mixHex("#1a0202", "#ff2a14", parseInt(c.slice(3, 5), 16) / 255), redden) : c; return dim > 0 ? mixHex(r, "#000000", dim) : r; };
   const spec = useMemo<YouSpec>(() => {
     if (!redden && !dim) return specIn;
@@ -124,6 +174,23 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
   }, [specIn, redden, dim]); // eslint-disable-line react-hooks/exhaustive-deps
   const K = p.scale ?? 1, sh = p.shadows ?? true, layer = p.layer ?? NOINK;
   const B = youMats({ ...p, spec });
+  // runs before the canvas draws this frame: patch new materials, mark the meshes that belong to the body (cut inside the helmet)
+  useLayoutEffect(() => {
+    const body = you.current?.children[0], g = gear.current;
+    if (!body || !g) return;
+    g.updateWorldMatrix(true, true); body.updateWorldMatrix(true, true);
+    const hc = helmet ? new THREE.Vector3(0, HC + 0.005, 0.005).applyMatrix4(B.head).applyMatrix4(g.matrixWorld) : new THREE.Vector3(0, -1e6, 0);
+    kit.uHelm.value.set(hc.x, hc.y, hc.z, R * 0.972 * K * new THREE.Vector3().setFromMatrixColumn(g.matrixWorld, 0).length());
+    const headAt = body.children.findIndex((c) => { let h = false; c.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (m?.defines && "HEAD" in m.defines) h = true; }); return h; });
+    const mark = (root: THREE.Object3D, cut: number) => root.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+      if (!m?.isShaderMaterial || !(m.uniforms.uInk || m.uniforms.uBase)) return;
+      patch07(m, kit);
+      o.onBeforeRender = () => { m.uniforms.uCut.value = cut; m.uniformsNeedUpdate = true; };      // materials are shared between parts
+    });
+    body.children.forEach((c, i) => mark(c, headAt >= 0 && (i === headAt || i === headAt - 1) ? 0 : 1));   // neck and head stay
+    g.children.forEach((c) => mark(c, c.name === "s07:keep" ? 0 : 1));
+  });
   const cl0 = CARD_LOOK[st?.look ?? "day"] ?? CARD_LOOK.day;
   const cl = { gain: p.light?.gain ?? cl0.gain, tint: p.light?.tint ?? cl0.tint };
   const size = gl.getDrawingBufferSize(new THREE.Vector2());
@@ -149,7 +216,7 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
       {hull !== false && <mesh geometry={g} material={hull === 0.5 ? mats.hullThin : mats.hull} layers={layer} renderOrder={2} />}
     </group>
   );
-  const onBone = (m: THREE.Matrix4, kids: React.ReactNode, key: string) => <group key={key} matrixAutoUpdate={false} matrix={m}>{kids}</group>;
+  const onBone = (m: THREE.Matrix4, kids: React.ReactNode, key: string) => <group key={key} name={key === "helm" || key.startsWith("seal") ? "s07:keep" : "s07:cut"} matrixAutoUpdate={false} matrix={m}>{kids}</group>;
   const lit = (1 - dim) * (1 - 0.5 * redden);
   mats.visor.opacity = 0.1 * lit; mats.streak.color.setScalar(0.55 * lit);
   mats.lamp.color.setRGB(0.25 + 4 * lamp, 0.25 + 4 * lamp, 0.28 + 3.6 * lamp);
@@ -193,7 +260,8 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
     </group>
   ), "chest");
   const limbs: React.ReactNode[] = [];
-  if (helmet) limbs.push(onBone(B.neck, part(sealGeo(), role("seal", "#4a525b", "#2b3138"), undefined, undefined, undefined, false), "seal"));
+  if (helmet) { setGaiter(gaiter, B.spine, B.head); limbs.push(onBone(ID4, part(gaiter, role("gaiter", "#b9c0c6", "#6f7983"), undefined, undefined, undefined, false), "seal")); }
+  if (helmet) limbs.push(onBone(B.neck, part(sealGeo(), role("seal", "#4a525b", "#2b3138"), undefined, undefined, undefined, false), "seal0"));
   for (const [b, s] of [["haL", 1], ["haR", -1]] as [keyof typeof B, number][]) limbs.push(onBone(B[b], (
     <group>
       {part(sblob(0.065, 0.11, 0.061, 2.3, 0.04, 56 + s, 18), grey, [0, -0.068, 0.014])}
@@ -205,5 +273,5 @@ export const HeroSuit: React.FC<HeroSuitProps> = ({ jet = 0, redden = 0, dim = 0
   for (const b of ["elL", "elR"] as (keyof typeof B)[]) limbs.push(onBone(B[b], part(ring(0.072, 0.072, 0.036, 0.012, 0, 59, 2), grey, [0, -0.01, 0], undefined, undefined, 0.5), b));
   for (const b of ["shL", "shR"] as (keyof typeof B)[]) limbs.push(onBone(B[b], part(ring(0.08, 0.08, 0.04, 0.012, 0, 62, 2), org, [0, -0.1, 0], undefined, undefined, 0.5), b));
   for (const b of ["knL", "knR"] as (keyof typeof B)[]) limbs.push(onBone(B[b], part(ring(0.076, 0.076, 0.04, 0.012, 0, 60, 2), grey, [0, -0.01, 0], undefined, undefined, 0.5), b));
-  return <><You {...p} spec={spec} seed={HERO07_SEED} />{helm}{chest}{limbs}</>;
+  return <><group ref={you}><You {...p} spec={spec} seed={HERO07_SEED} /></group><group ref={gear}>{helm}{chest}{limbs}</group></>;
 };

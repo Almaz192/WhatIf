@@ -9,6 +9,10 @@
 //   beamPath(lamp, C, R, right, up, side)   light path round the ball: the real photon-orbit equation (u'' + u = 3 M u^2),
 //                                           solved so the ray wraps `turn` radians and drops in; world points
 //   <Beam pts head tail? width? k? />       glowing camera-facing beam drawn along pts up to `head` (0..1 of the length)
+//     px = [near, far]: width in output pixels at the start / end instead of metres (a beam that runs far into the depth);
+//     param = your own 0..1 position of every point (default: by length)
+//   beamFall(lamp, aim, C, R, right, up, toCam)  a beam that leaves the lamp in depth, swings round the ball on a tilted orbit
+//                                           and spirals into its near side: { pts, param }
 import React, { useContext, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { StageCtx } from "../../engine/context";
@@ -153,6 +157,32 @@ export function beamPath(lamp: THREE.Vector3, C: THREE.Vector3, R: number, right
   const off = d.dot(w);                             // the lamp may sit a little off the plane of the ball: blend it out along the way
   return q.map(([ph, r]) => { const a = a0 + side * ph; return C.clone().addScaledVector(right, r * R * Math.cos(a)).addScaledVector(up, r * R * Math.sin(a)).addScaledVector(w, off * Math.max(0, 1 - ph / 0.7)); });
 }
+export function beamFall(lamp: THREE.Vector3, aim: THREE.Vector3, C: THREE.Vector3, R: number, right: THREE.Vector3, up: THREE.Vector3, toCam: THREE.Vector3, o: { tilt?: number; a0?: number; turns?: number; split?: number; eye?: THREE.Vector3 } = {}): { pts: THREE.Vector3[]; param: number[]; aim: THREE.Vector3 } {
+  const tl = ((o.tilt ?? 30) * Math.PI) / 180, v = up.clone().multiplyScalar(Math.cos(tl)).addScaledVector(toCam, -Math.sin(tl)), turn = (o.turns ?? 1.5) * 2 * Math.PI, split = o.split ?? 0.34;
+  const sm = (a: number, b: number, x: number) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let a0 = ((o.a0 ?? -70) * Math.PI) / 180;
+  // radius: grazes in, circles at the light's orbit, then drops
+  const orb = (u: number) => { const r = 1.62 - 0.30 * sm(0, 0.35, u) - 0.08 * sm(0.3, 0.62, u) - 0.92 * sm(0.60, 1, u) ** 1.2, a = a0 - turn * (u + 0.10 * u * u) / 1.1; return C.clone().addScaledVector(right, r * R * Math.cos(a)).addScaledVector(v, r * R * Math.sin(a)); };
+  // `eye` given: start where the line from the lamp just grazes the orbit as seen from there, so the picture has no kink
+  if (o.eye) {
+    const scr = (p: THREE.Vector3) => { const q = p.clone().sub(o.eye!); return [q.dot(right) / -q.dot(toCam), q.dot(up) / -q.dot(toCam)]; }, l = scr(lamp);
+    const g = (deg: number) => { a0 = (deg * Math.PI) / 180; const e = scr(orb(0)), n = scr(orb(0.003)); return (e[0] - l[0]) * (n[1] - e[1]) - (e[1] - l[1]) * (n[0] - e[0]); };
+    let lo = 170, hi = 250; const s0 = Math.sign(g(lo)); for (let d = 172; d <= 250; d += 2) if (Math.sign(g(d)) !== s0) { lo = d - 2; hi = d; break; }
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (Math.sign(g(m)) === s0) lo = m; else hi = m; }
+    a0 = (((lo + hi) / 2) * Math.PI) / 180;
+  }
+  const E = orb(0), T = orb(0.004).sub(E).normalize(), D = lamp.distanceTo(E), pts: THREE.Vector3[] = [], param: number[] = [], nA = 150, nO = 330;
+  const c2 = E.clone().addScaledVector(T, -R * (o.eye ? 0.5 : 2.2)), dir = o.eye ? c2.clone().sub(lamp).normalize() : aim.clone().normalize(), c1 = lamp.clone().addScaledVector(dir, D * 0.5);
+  // the approach is sampled by perspective: dense near the lamp
+  for (let i = 0; i < nA; i++) { const q = i / nA, u = q ** 4 * 0.86 + 0.14 * q ** 2 * q, w = 1 - u; pts.push(lamp.clone().multiplyScalar(w * w * w).addScaledVector(c1, 3 * w * w * u).addScaledVector(c2, 3 * w * u * u).addScaledVector(E, u * u * u)); param.push(split * q); }
+  if (o.eye) {   // the front of the beam travels evenly across the picture, not evenly in metres
+    const sc = (p: THREE.Vector3) => { const q = p.clone().sub(o.eye!), z = Math.max(0.1, -q.dot(toCam)); return [q.dot(right) / z, q.dot(up) / z]; }, len = [0];
+    for (let i = 1; i < nA; i++) { const a = sc(pts[i - 1]), b = sc(pts[i]); len.push(len[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const L = (len[nA - 1] || 1) * (1 + 1 / nA); for (let i = 0; i < nA; i++) param[i] = (split * len[i]) / L;
+  }
+  for (let i = 0; i <= nO; i++) { const u = i / nO; pts.push(orb(u)); param.push(split + (1 - split) * u); }
+  return { pts, param, aim: dir };
+}
 const BEAM_V = /* glsl */ `
 attribute float aS; attribute float aX; varying float vS; varying float vX;
 void main() { vS = aS; vX = aX; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`;
@@ -172,17 +202,18 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
-export const Beam: React.FC<{ pts: THREE.Vector3[]; head: number; tail?: number; width?: number; k?: number; t?: number; end?: number; soft?: number; tip?: number; warm?: V3 }> = ({ pts, head, tail = -1, width = 0.2, k = 1, t = 0, end = 0.88, soft = 0.035, tip = 1, warm = [1, 0.72, 0.4] }) => {
+export const Beam: React.FC<{ pts: THREE.Vector3[]; head: number; tail?: number; width?: number; k?: number; t?: number; end?: number; soft?: number; tip?: number; warm?: V3; px?: [number, number]; param?: number[] }> = ({ pts, head, tail = -1, width = 0.2, k = 1, t = 0, end = 0.88, soft = 0.035, tip = 1, warm = [1, 0.72, 0.4], px, param }) => {
   const st = useContext(StageCtx);
   const cam = new THREE.Vector3(...(st?.cam.pos ?? [0, 0, 5]));
-  const geo = useGeo(ptsKey(pts.filter((_, i) => i % 24 === 0)) + width + cam.toArray().map((v) => v.toFixed(3)).join(), () => {
+  const geo = useGeo(ptsKey(pts.filter((_, i) => i % 24 === 0)) + width + (px ? px.join() : "") + cam.toArray().map((v) => v.toFixed(3)).join(), () => {
     const n = pts.length, g = new THREE.BufferGeometry(), p = new Float32Array(n * 6), S = new Float32Array(n * 2), X = new Float32Array(n * 2), ix: number[] = [];
     const s = [0]; for (let i = 1; i < n; i++) s.push(s[i - 1] + pts[i].distanceTo(pts[i - 1]));
-    const L = s[n - 1] || 1;
+    const L = s[n - 1] || 1, pf = 960 / Math.tan((((st?.cam.fov ?? 40) / 2) * Math.PI) / 180), at = (i: number) => (param ? param[i] : s[i] / L);
     for (let i = 0; i < n; i++) {
-      const tan = pts[Math.min(n - 1, i + 1)].clone().sub(pts[Math.max(0, i - 1)]), side = tan.cross(pts[i].clone().sub(cam)).normalize().multiplyScalar(width / 2);
+      const wide = px ? (px[0] + (px[1] - px[0]) * Math.min(1, at(i) * 3)) * pts[i].distanceTo(cam) / pf : width;
+      const tan = pts[Math.min(n - 1, i + 1)].clone().sub(pts[Math.max(0, i - 1)]), side = tan.cross(pts[i].clone().sub(cam)).normalize().multiplyScalar(wide / 2);
       p.set([pts[i].x + side.x, pts[i].y + side.y, pts[i].z + side.z, pts[i].x - side.x, pts[i].y - side.y, pts[i].z - side.z], i * 6);
-      S.set([s[i] / L, s[i] / L], i * 2); X.set([1, -1], i * 2);
+      S.set([at(i), at(i)], i * 2); X.set([1, -1], i * 2);
       if (i < n - 1) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     }
     g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("aS", new THREE.BufferAttribute(S, 1)); g.setAttribute("aX", new THREE.BufferAttribute(X, 1)); g.setIndex(ix);
