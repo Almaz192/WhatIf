@@ -48,3 +48,26 @@ C. Голос героини в конце (одна строка; нужен в
 14. You'll never win like that again... but you got your best friend back.
 Шапка: заголовок на 1-й фразе; счётчик WINS только на битах (1 → 2 → 3 → … → в финале LOSSES: 1).
 Пасхалка: в сценах побед на заднем плане не везёт другу (двойка рядом, падает со скамейки).
+
+## Отзыв на v2 (2026-12-13, человек)
+«Отталкивайся от того текста, который я тебе скинул… слишком упрощённо». v3 — почти дословно по его наработкам, сжато ритмом.
+
+## Текст диктора v3 (~226 слов, ~70 с) — сжатая версия по наработкам человека
+1. What if you had infinite luck? Every guess. Every shot. Every time. You'd never lose again.
+2. The bus waits for you. Every light turns green. The last pair of sneakers? Your size.
+3. You guess every answer on a test you never studied for... A-plus.
+4. One shot from half court for a brand-new car. You don't even look.
+5. The girl you've liked for years sits next to you: "I've been wanting to talk to you."
+6. But every win comes with a receipt.
+7. That same week, your best friend loses his phone, fails the test, and gets cut from the team.
+8. Every time you won... he lost.
+9. Luck isn't made. It's taken. From the person closest to you.
+10. So you try to lose. You pick every wrong answer... but the answer key was wrong. A hundred.
+11. You throw the coin in the trash. Next morning, it's back in your pocket.
+12. You push everyone away. Ten thousand wins... in a giant, empty house.
+13. Then you hear: tomorrow, your friend gets one last chance to make the team.
+14. So you put the coin on the sidewalk, heads up... and walk away.
+15. It starts pouring. The bus leaves without you. A pigeon lands on your head... and you laugh.
+16. Across town, your friend hits the winning shot, and the whole gym screams his name.
+17. You'll never lose again. Or you can keep your best friend. Choose.
+Сжато (можно вернуть, +2–3 с каждое): редкая карта — только картинкой; ссора с семьёй; карта в реке; полная версия ~90 с.
