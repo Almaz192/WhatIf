@@ -147,3 +147,8 @@
 | `helmet_breathing.mp3` (12 с, дыхание в шлеме), `rope_snap.mp3` (2 с, трос скрипит и лопается), `jetpack_roar.mp3` (5 с, джетпак), `crew_radio.mp3` (4 с, паника экипажа по рации, без слов), `hole_rumble.mp3` (15 с, гул дыры), `light_swallowed.mp3` (4 с, свет поглощён), `suns_implode.mp3` (4 с, солнца сжимаются), `rubber_stretch.mp3` (4 с), `rubber_boing.mp3` (1 с), `edge_whoomp.mp3` (4 с, переход через край), `portal_open.mp3` (5 с, дверь открывается), `gasp_helmet.mp3` (1 с), `summer_yard_loop.mp3` (10 с, летний двор) | ElevenLabs Sound Effects v3, сгенерировано 2026-12-11 (flow `HWTN7h8fFhkdrvSv0WId`, 13 × 17 = 221 кредит) | бесплатный план ElevenLabs: не для коммерческого использования (до оплаты плана) |
 | Повторно без копирования: `assets/sfx_space` (сердце, гул станции, ладонь по стеклу, вдох, лёд), `sfx_ten/title_whoosh_hit`, `sfx_sleep/flame_whoosh`, `sfx_inv/nervous_gulp`, `sfx_last/turbine_winddown`, Kenney `k_*` | см. разделы выше | как выше |
 | Остальное (мерцание света, луч, писк скафандра, тики отсчёта, низкие удары; вся музыка) | синтез в коде `<ROOT>\WhatIf\tools\audio\sfx_hole.py`, `music_hole.py` | собственное, без ограничений |
+
+## Ролик 08 «Infinite Luck», звук (2026-12-13) — папка assets/sfx_luck
+| Файл | Источник | Лицензия |
+|---|---|---|
+| net_swish, rain_downpour_street, confetti_cheer, claw_machine, coin_clink, magnifier_drop, amb_wet_night_street, boys_laugh_rain, arena_hush (.mp3) | ElevenLabs Sound Effects v3, сгенерировано для ролика (17 кредитов каждый) | условия аккаунта ElevenLabs (бесплатный тариф — без коммерческих прав, см. DECISIONS) |

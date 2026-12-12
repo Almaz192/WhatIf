@@ -55,6 +55,7 @@ export type YouSpec = {
   tie?: string;                // What If 05: with top "jacket": a narrow shirt panel with a necktie of this colour (suit)
   mask?: string;               // a domino eye mask (colour), painted on the face
   hairTie?: string;            // "ponytail" / "pigtails": the hair tie colour (default: accent)
+  specsDrop?: number;          // What If 08: spectacles slid down the nose by this many metres (default 0; ~0.03 = on the nose tip)
   specs?: string;              // proper spectacles (frame colour): two rounded frames round the eyes, a bridge, temples to the ears
   noCowlick?: boolean;         // hairStyle "short" without the two crown spikes (neater / older hair)
   // ---- What If 06 "No Spacesuit": optional, nothing changes when left out
@@ -617,11 +618,11 @@ export const You: React.FC<YouProps> = (props) => {
   if (spec.specs) {   // What If 05: proper frames (eye centres from face.ts: x -15.5 / 16.5, y -1 / -2.2 sheet px)
     const gm = role("specs", spec.specs), px = HR[0] / 42;
     for (const s of [-1, 1]) {
-      const ex = (s < 0 ? -15.5 : 16.5) * px, ey = -(s < 0 ? -1 : -2.2) * px - 0.004;
+      const ex = (s < 0 ? -15.5 : 16.5) * px, ey = -(s < 0 ? -1 : -2.2) * px - 0.004 - (spec.specsDrop ?? 0);
       faceExtras.push(<React.Fragment key={`spc${s}`}>{part(ring(0.05, 0.043, 0.01, 0.007, 0, 2, 3.2), gm, [ex, ey, HR[2] + 0.018], [Math.PI / 2 - 0.04, s * 0.14, 0], undefined, { hull: 0.5, plate: false })}</React.Fragment>);
       faceExtras.push(<React.Fragment key={`spt${s}`}>{part(rbox(0.008, 0.01, 0.17, 0.003), gm, [s * (HR[0] + 0.01), ey + 0.012, 0.085], [0, s * 0.04, 0], undefined, { hull: false, plate: false, shadow: false })}</React.Fragment>);
     }
-    faceExtras.push(<React.Fragment key="spb">{part(rbox(0.03, 0.009, 0.009, 0.003), gm, [0.003, 0.012, HR[2] + 0.024], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
+    faceExtras.push(<React.Fragment key="spb">{part(rbox(0.03, 0.009, 0.009, 0.003), gm, [0.003, 0.012 - (spec.specsDrop ?? 0), HR[2] + 0.024], undefined, undefined, { hull: false, plate: false })}</React.Fragment>);
   }
   if (spec.shades) {
     const fm = role("shadesFrame", spec.shades), lm = role("shadesLens", "#1e2329", { shade: "#0d0f12" });

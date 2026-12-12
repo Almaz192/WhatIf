@@ -19,6 +19,7 @@ import { WiSleep, WiSleepCaptions, WI_SLEEP_FRAMES } from "./videos/sleep/WiSlee
 import { WiSpace, WiSpaceCaptions, WI_SPACE_FRAMES } from "./videos/space/WiSpace";
 import { WiHole, WiHoleCaptions, WI_HOLE_FRAMES } from "./videos/blackhole/WiHole";
 import { WiHoleG, WI_HOLE_G_FRAMES } from "./videos/blackhole/devGarg";
+import { WiLuck, WiLuckCaptions, WI_LUCK_FRAMES } from "./videos/luck/WiLuck";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -49,5 +50,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WiHole" component={WiHole} durationInFrames={WI_HOLE_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
     <Composition id="WiHoleCaptions" component={WiHoleCaptions} durationInFrames={WI_HOLE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WiHoleG" component={WiHoleG} durationInFrames={WI_HOLE_G_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="WiLuck" component={WiLuck} durationInFrames={WI_LUCK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
+    <Composition id="WiLuckCaptions" component={WiLuckCaptions} durationInFrames={WI_LUCK_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
