@@ -491,3 +491,7 @@
 - **Голос v1** (2026-12-13): Mike Mills `OjjbeZ9fYwwQS6wNbJCJ`, eleven_v4, 1 дубль, 1 169 кредитов (осталось ~1 490) → паузы 0.28 с
   (+ паузы на «Swish», «background…», перед финальным вопросом), atempo 1.04 → `voice/voice.wav` 71,6 с, 222 слова, `voice/words.json`
   (локальный faster-whisper, распознавание = текст). Ждёт «ок».
+- **Черновик 1 ролика 08** (2026-12-13): `videos/08-infinite-luck/out/WhatIf08_Luck_draft1.mp4` (71,9 с, 2158 кадров), копия для телефона
+  `whatif08_draft1_phone.mp4`. Монтаж `app/src/videos/luck/` (`WiLuck`), агенты A (Opus: монетка, арена, финал, петля) и B (Sonnet: класс,
+  распродажа, монтаж побед, фото, поворот), звук `tools/audio/{beats,sfx,music,mix}_luck.py` (−14 LUFS), 9 SFX ElevenLabs `assets/sfx_luck`
+  (153 кредита). Правило друга соблюдено: размыт до поворота, его неудачи без звука. Ждёт отзыва.
