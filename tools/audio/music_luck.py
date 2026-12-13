@@ -1,5 +1,8 @@
 # What If 08 "Infinite Luck" music (helpers copied from music_sleep.py / music_hole.py, which stay untouched; the instruments of
 # instruments_ant2.py are imported read-only). ALL ORIGINAL, synthesized here, no real songs or melodies. The story in sound
+# DRAFT 3 (the picture got silent windows, timeline.ts EXT: aplus 591-636, car 1041-1131, case 1307-1427, bus 1561-1636, photos 1747-1777): the frames in the section list
+# below are the OLD (v1) frames; every part is moved to the new video (Part off / explicit T); the groove is re-anchored after each window and the windows have their
+# own music: a light groove in aplus + bus, a celebration lift in car, a tension -> cash-burst lift in case, the Fm pad carried through photos. Lengths are all multiples of a beat (15 frames).
 # (C major, 120 bpm: one beat = 15 frames, one bar = 60 frames; every section starts on a picture event and re-anchors its own grid):
 #   intro     0-232    the wet night street: a barely-there warm pad + a few glints, nothing at frame 0 (the loop), a held breath before the coin
 #   groove1   232-478  the coin is picked up (232): a light playful groove (bouncy pizz bass, brushed kit, vibes stabs); thins to sneaky pizz on the
@@ -31,10 +34,12 @@ BT = beats_luck.Beats()
 B = BT.B
 FPS = beats_luck.FPS
 N = ns(BT.DUR)
-TOTAL = BT.TOTAL
-SEG = BT.SEG
-W = BT.W
+TOTAL = BT.TOTAL                  # NEW (2518 frames = 83.933 s)
+TOTAL_OLD = BT.TOTAL_OLD          # the v1 frame count (the parts after the windows are authored in v1 frames and moved by Part.off)
+SEG = BT.SEG_OLD
+W = BT.W_OLD
 E = BT.EV
+T = BT.toNew
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUD = beats_luck.AUD
 FADE0, FADE1 = BT.FADE0, BT.FADE1
@@ -343,10 +348,11 @@ def intro():
 
 def groove():
     r = rng(73)
-    Pb = Part("bass", 232, 1312, -24, desc="bouncy pizzicato bass (C - Am - F - G, later C - G - Am - F) from the coin: the groove that grows with each win", verb=0.15, tail=1.0)
-    Pk = Part("kit", 232, 1312, -28, desc="soft brushed kit: felt kick, brush swishes + snaps on 2 / 4, swung hats, snare builds before the spotlight (738) and the montage", verb=0.2, tail=2.0)
-    Pv = Part("vibes", 232, 1312, -25, desc="vibraphone stabs + the lucky motif (from the A+, 478), fanfare runs on each win (492, 908, 1134)", verb=0.45, tail=3.0)
-    Pd = Part("groove_pad", 232, 1312, -29, desc="warm pad hits under the fanfares (492 A+, 908 the bang, 1134 the painting, the montage)", verb=0.5, tail=3.0)
+    F1 = T(1312)                       # the groove parts run to 1642 (the bus window ends at 1636)
+    Pb = Part("bass", 232, F1, -24, desc="bouncy pizzicato bass (C - Am - F - G, later C - G - Am - F) from the coin: the groove that grows with each win; breathes through the windows (light in aplus + bus, a lift in car + case)", verb=0.15, tail=1.0)
+    Pk = Part("kit", 232, F1, -28, desc="soft brushed kit: felt kick, brush swishes + snaps on 2 / 4, swung hats, snare builds before the spotlight (783), the cash burst (1357) and the montage", verb=0.2, tail=2.0)
+    Pv = Part("vibes", 232, F1, -25, desc="vibraphone stabs + the lucky motif (from the A+, 478), fanfare runs on each win (492, 953, 1269) and in the windows (car 1043, case 1357)", verb=0.45, tail=3.0)
+    Pd = Part("groove_pad", 232, F1, -29, desc="warm pad hits under the fanfares (492 A+, 953 the bang, 1043 the confetti, 1269 the painting, 1357 the cash, the montage)", verb=0.5, tail=3.0)
     # ---- 232-292 the coin: the groove walks in (grid 232)
     GRID[0] = 232
     play_bars(Pb, Pk, Pv, 0, 1, r, vel=0.8, dens=0.7, stabs=False)
@@ -363,62 +369,108 @@ def groove():
     GRID[0] = 357
     play_bars(Pb, Pk, Pv, 0, 2, r, vel=0.9, dens=0.9, start=357, until=478)
     Pk.put(rim(r, 0.2, 1700), 472, p=0.3)
-    # ---- 478-698 "A+": the fanfare (492 the slap, 494 WINS 1), then the full groove with the motif (grid 478)
+    # ---- 478-591 "A+": the fanfare (492 the slap, 494 WINS 1), then the full groove with the motif (grid 478)
     GRID[0] = 478
-    for j, nt in enumerate(["C5", "E5", "G5", "C6", "E6", "G6"]):
-        Pv.put(glock(hz(nt), 0.28 + 0.02 * j, r, 2.0), 489 + 2.6 * j, p=-0.4 + 0.16 * j)
+    for j_, nt in enumerate(["C5", "E5", "G5", "C6", "E6", "G6"]):
+        Pv.put(glock(hz(nt), 0.28 + 0.02 * j_, r, 2.0), 489 + 2.6 * j_, p=-0.4 + 0.16 * j_)
     Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "C5"], 1.2, r, att=0.05, rel=1.2, warm=1700, air=0.03), 492, 1.0)
     Pk.put(cymbal(0.38, r, 1.8), 492)
     Pk.put(kick(r, 0.7), 492)
-    play_bars(Pb, Pk, Pv, 0, 4, r, vel=1.0, dens=1.0, start=496, until=698)
-    motif(Pv, 502, 2, r, vel=0.2, dur=1.0, until=696)
-    # ---- 698-738 the arena: the groove drops out, a snare build to the spotlight (738)
-    Pb.put(bass(hz("C2"), r, 0.55, 3.0), 696)
-    snare_build(Pk, r, 700, 736, 0.1, 0.5)
-    for f in (700, 715, 727):
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.0, dens=1.0, start=496, until=591)
+    motif(Pv, 502, 1, r, vel=0.2, dur=1.0)                       # the first phrase plays on into the aplus window (to 622)
+    # ---- WINDOW aplus 591-636: the A+ afterglow: the groove carries on lightly (a 3-beat Am bar), the motif's tail rings on
+    GRID[0] = 591
+    play_bars(Pb, Pk, Pv, 0, 1, r, vel=1.0, dens=1.0, prog=["Am"], start=591, until=636)
+    Pv.put(glock(hz("E6"), 0.18, r, 1.6), 607, p=0.3)
+    # ---- 636-743 the arena screen: the groove again (grid 636), F - G, the second phrase of the motif (old 622 -> 667)
+    GRID[0] = 636
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.0, dens=1.0, prog=["F", "G"], start=636, until=743)
+    motif(Pv, 667, 1, r, vel=0.2, dur=1.0, until=741)
+    # ---- 743-783 the arena: the groove drops out, a snare build to the spotlight (783)
+    Pb.put(bass(hz("C2"), r, 0.55, 3.0), 741)
+    snare_build(Pk, r, 745, 781, 0.1, 0.5)
+    for f in (745, 760, 772):
         Pk.put(kick(r, 0.45), f)
-    Pd.put(chord_pad(["C3", "G3", "C4"], 1.5, r, att=1.0, rel=0.3, warm=500), 698, 0.5)
-    # ---- 738 THE SPOTLIGHT: one big low hit; the suspense (738-858) is its own part
-    Pk.put(kick(r, 0.9), 738)
-    Pb.put(bass(hz("C1") * 2, r, 0.8, 1.4), 738)
-    # ---- 908 THE BANG: a full-band hit + a glock run, the brightest groove (grid 908)
-    GRID[0] = 908
-    Pk.put(cymbal(0.7, r, 2.4), 908)
-    Pk.put(kick(r, 0.9), 908)
-    Pb.put(bass(hz("C2"), r, 0.8, 0.8), 908)
-    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "C5", "E5"], 1.6, r, att=0.03, rel=1.4, warm=2000, air=0.04), 908, 1.3)
-    sparkle_run(Pv, r, 909, ["C5", "E5", "G5", "C6", "E6", "G6", "C7", "E7"], step=2.5, v0=0.3, dv=0.012)
-    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.08, dens=1.1, prog=PROG2, start=920, until=996)
-    motif(Pv, 920, 2, r, vel=0.22, dur=1.1, until=1160)
-    # ---- 996-1112 the garage sale: lighter, bargain-hunting pizz; the grid stays
-    play_bars(Pb, Pk, Pv, 1, 4, r, vel=0.82, dens=0.75, prog=PROG2, start=996, until=1112)
-    # ---- 1112-1172 the workshop: back to the full groove; 1134 WINS 3: a glock cascade
-    play_bars(Pb, Pk, Pv, 3, 5, r, vel=1.0, dens=1.0, prog=PROG2, start=1112, until=1172)
-    sparkle_run(Pv, r, 1134, ["G5", "B5", "D6", "G6", "B6", "D7", "G7"], step=2.2, v0=0.26, dv=0.012, p0=-0.5, dp=0.17)
-    Pd.put(chord_pad(["F3", "A3", "C4", "F4", "A4", "C5"], 1.2, r, att=0.04, rel=1.2, warm=1700, air=0.03), 1134, 1.0)
-    Pk.put(cymbal(0.35, r, 1.6), 1134)
-    # ---- 1172-1306 the montage: the groove at full speed (grid 1172), the counter spin, a snare build, a resolving run
-    GRID[0] = 1172
-    play_bars(Pb, Pk, Pv, 0, 3, r, vel=1.15, dens=1.4, prog=PROG2, start=1172, until=1304)
-    motif(Pv, 1172, 1, r, vel=0.22, dur=1.0)
-    sparkle_run(Pv, r, 1184, ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6", "C7"], step=2.3, v0=0.2, dv=0.012, p0=-0.4, dp=0.08)
-    # a build to the BUS DOORS OPENING (1266: the hero's win); nothing accents 1296-1304 (the friend's doors close: no accent there), the resolve lands on 1306
-    snare_build(Pk, r, 1232, 1264, 0.12, 0.55, 12.0, 3.2)
-    Pk.put(kick(r, 0.8), 1266)
-    Pk.put(cymbal(0.3, r, 1.4), 1266)
-    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "B4"], 0.5, r, att=0.04, rel=1.3, warm=1500), 1266, 0.9)
-    Pv.put(vib("E6", r, 0.26, 2.0), 1268, p=0.2)
-    # curves: the groove grows with each win; silent for the slow-mo 842-908; out at 1306
-    gb = [(232, 0.0), (236, 0.72), (292, 0.72), (357, 0.8), (478, 0.85), (496, 1.0), (698, 1.0), (738, 1.1), (741, 0.0), (905, 0.0), (908, 1.25), (996, 1.1), (1112, 1.1), (1172, 1.3), (1304, 1.3), (1306, 0.0)]
+    Pd.put(chord_pad(["C3", "G3", "C4"], 1.5, r, att=1.0, rel=0.3, warm=500), 743, 0.5)
+    # ---- 783 THE SPOTLIGHT: one big low hit; the suspense (783-903) is its own part
+    Pk.put(kick(r, 0.9), 783)
+    Pb.put(bass(hz("C1") * 2, r, 0.8, 1.4), 783)
+    # ---- 953 THE BANG: a full-band hit + a glock run, the brightest groove (grid 953)
+    GRID[0] = 953
+    Pk.put(cymbal(0.7, r, 2.4), 953)
+    Pk.put(kick(r, 0.9), 953)
+    Pb.put(bass(hz("C2"), r, 0.8, 0.8), 953)
+    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "C5", "E5"], 1.6, r, att=0.03, rel=1.4, warm=2000, air=0.04), 953, 1.3)
+    sparkle_run(Pv, r, 954, ["C5", "E5", "G5", "C6", "E6", "G6", "C7", "E7"], step=2.5, v0=0.3, dv=0.012)
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.08, dens=1.1, prog=PROG2, start=965, until=1041)
+    motif(Pv, 965, 1, r, vel=0.22, dur=1.1, until=1041)
+    # ---- WINDOW car 1041-1131: the celebration lift: confetti pop (1043) = a tutti hit + glock run, the full groove at its brightest (C then G), the motif up top,
+    #      a glock accent on the high five (1066) and a tutti stab at the crowd's peak (1100)
+    GRID[0] = 1041
+    Pk.put(cymbal(0.55, r, 2.2), 1043)
+    Pk.put(kick(r, 0.9), 1043)
+    Pb.put(bass(hz("C2"), r, 0.8, 0.8), 1043)
+    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "C5", "E5"], 1.8, r, att=0.03, rel=1.4, warm=2000, air=0.04), 1043, 1.2)
+    sparkle_run(Pv, r, 1044, ["C5", "E5", "G5", "C6", "E6", "G6", "C7"], step=2.6, v0=0.28, dv=0.012)
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.15, dens=1.25, prog=["C", "G"], start=1047, until=1131)
+    motif(Pv, 1050, 1, r, vel=0.24, dur=1.1, until=1131)
+    Pv.put(glock(hz("G6"), 0.26, r, 1.2), 1066, p=0.3)
+    Pk.put(cymbal(0.3, r, 1.6), 1099)
+    stab(Pv, STAB["C"], 1101, r, 0.24, damp=0.3)
+    # ---- 1131-1247 the garage sale: lighter, bargain-hunting pizz (grid 1131, re-anchored after the window)
+    GRID[0] = 1131
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=0.82, dens=0.75, prog=PROG2, start=1131, until=1247)
+    motif(Pv, 1131, 2, r, vel=0.22, dur=1.0, until=1295)
+    # ---- 1247-1307 the workshop: back to the full groove; 1269 WINS 3: a glock cascade
+    play_bars(Pb, Pk, Pv, 1, 4, r, vel=1.0, dens=1.0, prog=PROG2, start=1247, until=1307)
+    sparkle_run(Pv, r, 1269, ["G5", "B5", "D6", "G6", "B6", "D7", "G7"], step=2.2, v0=0.26, dv=0.012, p0=-0.5, dp=0.17)
+    Pd.put(chord_pad(["F3", "A3", "C4", "F4", "A4", "C5"], 1.2, r, att=0.04, rel=1.2, warm=1700, air=0.03), 1269, 1.0)
+    Pk.put(cymbal(0.35, r, 1.6), 1269)
+    # ---- WINDOW case 1307-1427: 1307-1356 sneaky pizz + rim ticks + a thin snare build (the appraiser leans in, the case is set down, the latches snap),
+    #      1357 THE CASH BURST = a full-band hit + a big glock cascade, then the bright groove (C - G) into the montage (1427)
+    for k, (f, nt) in enumerate(((1312, "C2"), (1327, "C2"), (1342, "Db2"))):
+        Pb.put(bass(hz(nt), r, 0.65, mute=True), f)
+        Pk.put(rim(r, 0.2, 1500 + 40 * k), f + 1, p=0.3)
+    Pv.put(vib("Bb5", r, 0.14, 0.8, 0.3), 1330, p=0.3)
+    Pv.put(vib("E6", r, 0.12, 1.2, 0.3), 1349, p=-0.3)
+    Pd.put(chord_pad(["C3", "Gb3", "Bb3"], 2.2, r, att=1.2, rel=0.3, warm=520, trem=0.2, trem_hz=4.0), 1316, 0.9)
+    snare_build(Pk, r, 1344, 1356, 0.08, 0.3, 6.0, 3.0)
+    GRID[0] = 1357
+    Pk.put(cymbal(0.7, r, 2.4), 1357)
+    Pk.put(kick(r, 0.95), 1357)
+    Pb.put(bass(hz("C2"), r, 0.8, 0.8), 1357)
+    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "G4", "C5", "E5"], 1.8, r, att=0.03, rel=1.4, warm=2000, air=0.04), 1357, 1.3)
+    sparkle_run(Pv, r, 1358, ["C5", "E5", "G5", "C6", "E6", "G6", "C7", "E7", "G7"], step=2.3, v0=0.3, dv=0.012, p0=-0.5, dp=0.12)
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=1.12, dens=1.2, prog=PROG2[:2], start=1365, until=1427)
+    motif(Pv, 1365, 1, r, vel=0.22, dur=1.1, until=1427)
+    # ---- 1427-1559 the montage: the groove at full speed (grid 1427), the counter spin, a snare build, a resolving run
+    GRID[0] = 1427
+    play_bars(Pb, Pk, Pv, 0, 3, r, vel=1.15, dens=1.4, prog=PROG2, start=1427, until=1559)
+    motif(Pv, 1427, 1, r, vel=0.22, dur=1.0)
+    sparkle_run(Pv, r, 1439, ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6", "G6", "A6", "C7"], step=2.3, v0=0.2, dv=0.012, p0=-0.4, dp=0.08)
+    # a build to the BUS DOORS OPENING (1521: the hero's win); the friend's doors closing (1551-1559) get no accent
+    snare_build(Pk, r, 1487, 1519, 0.12, 0.55, 12.0, 3.2)
+    Pk.put(kick(r, 0.8), 1521)
+    Pk.put(cymbal(0.3, r, 1.4), 1521)
+    Pd.put(chord_pad(["C3", "G3", "C4", "E4", "B4"], 0.5, r, att=0.04, rel=1.3, warm=1500), 1521, 0.9)
+    Pv.put(vib("E6", r, 0.26, 2.0), 1523, p=0.2)
+    # ---- WINDOW bus 1561-1636: the bus pulls away, the friend runs: the groove carries on very lightly (Am - F), no accents, thinning out into "perfect"
+    GRID[0] = 1561
+    play_bars(Pb, Pk, Pv, 0, 2, r, vel=0.95, dens=0.8, prog=["Am", "F"], start=1561, until=1636, stabs=False)
+    for f, nt, v in ((1566, "E5", 0.12), (1596, "C5", 0.1), (1618, "A4", 0.1)):
+        Pv.put(vib(nt, r, v, 1.6, 0.8), f, p=0.2)
+    # curves: the groove grows with each win; silent for the slow-mo 903-953; breathes through the windows
+    gb = [(232, 0.0), (236, 0.72), (292, 0.72), (357, 0.8), (478, 0.85), (496, 1.0), (743, 1.0), (783, 1.1), (786, 0.0), (950, 0.0), (953, 1.25),
+          (1041, 1.2), (1043, 1.3), (1100, 1.38), (1128, 1.3), (1131, 1.1), (1247, 1.1), (1307, 1.15), (1355, 1.15), (1357, 1.3), (1427, 1.3), (1559, 1.3), (1561, 1.0), (1610, 0.9), (1636, 0.0)]
     for P in (Pb, Pk, Pv):
         P.gain_curve(gb)
-    Pd.gain_curve([(232, 0.0), (236, 1.0), (1306, 1.0), (1312, 0.0)])
+    Pd.gain_curve([(232, 0.0), (236, 1.0), (1636, 1.0), (1642, 0.0)])
     return [Pb, Pk, Pv, Pd]
 
 
 def suspense():
     r = rng(75)
-    P = Part("suspense", 738, 862, -27, desc="the spotlight and the throw: a held Csus glass chord + a slow heartbeat that tightens; cut on the throw (842-858): silence for the slow-mo", verb=0.7, tail=0.0)
+    P = Part("suspense", 738, 862, -27, off=45, desc="the spotlight and the throw: a held Csus glass chord + a slow heartbeat that tightens; cut on the throw (842-858): silence for the slow-mo", verb=0.7, tail=0.0)
     P.put(chord_pad(["C3", "G3", "D4", "F4"], 4.0, r, att=0.25, rel=0.2, warm=900, trem=0.28, trem_hz=5.0), 738, 0.9)
     P.put(glass([hz("G5"), hz("D6")], 4.0, r, att=0.8, rel=0.2), 744, 0.35)
     f, k = 744.0, 0
@@ -433,25 +485,30 @@ def suspense():
 
 def perfect():
     r = rng(77)
-    P = Part("perfect", 1300, 1418, -27, desc="'Life is perfect' (1306): a warm, sweet Cmaj7 pad + a slow vibes / music-box motif; on 'photos' (1396) it slips to Fm; cut dead at 1417", verb=0.3, tail=0.0)
+    P = Part("perfect", 1300, 1452, -27, off=330, desc="'Life is perfect' (1636): a warm, sweet Cmaj7 pad + a slow vibes / music-box motif; on 'photos' (1726) it slips to Fm and the Fm pad rings on, thinning, through the photos window (1747-1777) into the tense pad", verb=0.3, tail=0.0)
     P.put(chord_pad(["C3", "G3", "B3", "E4", "G4"], 2.6, r, att=0.4, rel=0.8, warm=1100, air=0.03), 1304, 0.9)
     P.put(chord_pad(["A2", "E3", "G3", "C4", "E4"], 2.0, r, att=0.4, rel=0.8, warm=1000), 1350, 0.8)
     P.put(chord_pad(["F2", "C3", "A3", "C4", "E4"], 1.6, r, att=0.3, rel=0.6, warm=1000), 1376, 0.8)
-    P.put(chord_pad(["F2", "C3", "Ab3", "C4", "F4"], 1.3, r, att=0.2, rel=0.5, warm=800), 1394, 1.0)            # "photos": the iv minor
+    P.put(chord_pad(["F2", "C3", "Ab3", "C4", "F4"], 2.4, r, att=0.2, rel=0.8, warm=800), 1394, 1.0)            # "photos": the iv minor, held through the photos window (new 1747-1777)
     motif(P, 1316, 1, r, vel=0.2, kind="box", dur=1.2, p=0.1)
     P.put(vib("E5", r, 0.22, 1.6), 1346, p=0.1)
     P.put(vib("G5", r, 0.2, 1.6), 1361, p=-0.1)
     P.put(vib("A5", r, 0.18, 1.6), 1376, p=0.1)
     P.put(vib("Ab5", r, 0.2, 1.6), 1396, p=0.0)                                                                  # the slip
+    P.put(vib("G5", r, 0.13, 1.8), 1422, p=-0.15)                                                                # the photos window: two slow, thinning notes
+    P.put(vib("Eb5", r, 0.1, 1.8), 1436, p=0.15)
+    P.put(vib("Ab5", r, 0.17, 1.8), 1417, p=0.1)
+    P.put(vib("C6", r, 0.14, 1.8), 1427, p=-0.1)
+    P.put(chord_pad(["F2", "C3", "Ab3", "C4"], 1.6, r, att=0.4, rel=0.8, warm=700), 1420, 0.8)
     P.put(bass(hz("C2"), r, 0.5, 1.0), 1306)
     P.put(bass(hz("F1") * 2, r, 0.5, 0.9), 1376)
-    P.gain_curve([(1300, 0.0), (1306, 1.0), (1410, 1.0), (1416, 0.0)])
+    P.gain_curve([(1300, 0.0), (1306, 1.0), (1416, 1.0), (1438, 0.85), (1449, 0.0)])
     return [P]
 
 
 def tense():
     r = rng(79)
-    P = Part("tense", 1417, 1542, -27, desc="the turn (1417): the music stops, a quiet tense pad: a low C drone, a diminished Cdim7 cluster, a slow pulse like a pulse in the ears, one thin glass note", verb=0.6, tail=2.0)
+    P = Part("tense", 1417, 1542, -27, off=360, desc="the turn (1777): the music stops, a quiet tense pad: a low C drone, a diminished Cdim7 cluster, a slow pulse like a pulse in the ears, one thin glass note", verb=0.6, tail=2.0)
     P.put(drone(hz("C2"), 4.4, r, att=0.6, rel=1.0, beat=0.2), 1419, 0.9)
     P.put(chord_pad(["C3", "Eb3", "Gb3", "A3"], 4.0, r, att=0.8, rel=1.0, warm=520, trem=0.2, trem_hz=3.0), 1422, 0.8)
     P.put(glass([hz("B5"), hz("Gb6")], 3.6, r, att=1.0, rel=0.6), 1436, 0.3)
@@ -467,8 +524,8 @@ def tense():
 
 def sad():
     r = rng(81)
-    Ps = Part("sad_piano", 1540, 1700, -26, desc="sad A-minor piano: Am - Fmaj7 - Dm - E, single notes with wide gaps, a low A on 'free' (1566)", verb=0.55, tail=2.5)
-    Pd = Part("sad_pad", 1536, 1700, -31, desc="a thin low A-minor pad under the piano", verb=0.6, tail=2.5)
+    Ps = Part("sad_piano", 1540, 1700, -26, off=360, desc="sad A-minor piano: Am - Fmaj7 - Dm - E, single notes with wide gaps, a low A on 'free' (1566)", verb=0.55, tail=2.5)
+    Pd = Part("sad_pad", 1536, 1700, -31, off=360, desc="a thin low A-minor pad under the piano", verb=0.6, tail=2.5)
     for f, nt, v in ((1542, "A2", 0.3), (1546, "E4", 0.2), (1558, "A4", 0.22), (1566, "A2", 0.34), (1572, "C5", 0.2), (1586, "F2", 0.28), (1590, "C4", 0.17),
                      (1598, "A4", 0.19), (1610, "F4", 0.16), (1628, "D3", 0.26), (1634, "A3", 0.16), (1642, "F4", 0.18), (1654, "D5", 0.17),
                      (1668, "E2", 0.28), (1672, "B3", 0.16), (1680, "G#4", 0.16), (1688, "E5", 0.14)):
@@ -484,7 +541,7 @@ def sad():
 
 def hush():
     r = rng(83)
-    P = Part("hush", 1690, 1806, -34, desc="the coin goes back (1715): almost nothing: a low A ghost, two lonely high notes, gone before the rain (1804)", verb=0.8, tail=1.5)
+    P = Part("hush", 1690, 1806, -34, off=360, desc="the coin goes back (1715): almost nothing: a low A ghost, two lonely high notes, gone before the rain (1804)", verb=0.8, tail=1.5)
     P.put(piano(hz("A2"), 3.0, r, vel=0.22), 1694)
     P.put(chord_pad(["A2", "E3", "A3"], 2.4, r, att=1.0, rel=1.2, warm=450), 1696, 0.6)
     P.put(piano(hz("E5"), 2.8, r, vel=0.12), 1742, p=0.2)
@@ -495,8 +552,8 @@ def hush():
 
 def lift():
     r = rng(85)
-    Pl = Part("lift", 1893, 2056, -26, desc="'...and you laugh' (1895): a warm, free, happy lift: C - G - Am - F fingerpicked plucks, vibes motif, a warm pad; softer, a music box for the split screen (1925-2053)", verb=0.5, tail=3.0)
-    Pb = Part("lift_bass", 1893, 2056, -29, desc="a round, warm bass for the lift", verb=0.2, tail=1.0)
+    Pl = Part("lift", 1893, 2056, -26, off=360, desc="'...and you laugh' (1895): a warm, free, happy lift: C - G - Am - F fingerpicked plucks, vibes motif, a warm pad; softer, a music box for the split screen (1925-2053)", verb=0.5, tail=3.0)
+    Pb = Part("lift_bass", 1893, 2056, -29, off=360, desc="a round, warm bass for the lift", verb=0.2, tail=1.0)
     GRID[0] = 1895
     pr = ["C", "G", "Am", "F"]
     ARP = {"C": ["C3", "G3", "C4", "E4", "G4", "E4", "C4", "G3"], "G": ["G2", "D3", "G3", "B3", "D4", "B3", "G3", "D3"],
@@ -525,13 +582,13 @@ def lift():
 
 def settle():
     r = rng(87)
-    P = Part("settle", 2046, TOTAL, -31, desc="the loop shot: F -> C add9 pad, two last notes; faded to nothing by the last frame (the s1 ambience carries the cut)", verb=0.8, tail=0.0)
+    P = Part("settle", 2046, TOTAL_OLD, -31, off=360, desc="the loop shot: F -> C add9 pad, two last notes; faded to nothing by the last frame (the s1 ambience carries the cut)", verb=0.8, tail=0.0)
     P.put(chord_pad(["F2", "C3", "A3", "E4"], 1.2, r, att=0.8, rel=1.0, warm=700), 2048, 0.8)
     P.put(chord_pad(["C3", "G3", "D4", "E4", "G4"], 3.6, r, att=0.9, rel=2.0, warm=800, air=0.02), 2072, 0.9)
     P.put(vib("E5", r, 0.18, 2.4), 2086, p=0.2)
     P.put(vib("G5", r, 0.14, 2.4), 2106, p=-0.2)
     P.put(vib("D5", r, 0.1, 2.4), 2128, p=0.1)
-    P.gain_curve([(2046, 0.0), (2064, 1.0), (2100, 0.9), (TOTAL - 20, 0.5), (TOTAL - 2, 0.0)])
+    P.gain_curve([(2046, 0.0), (2064, 1.0), (2100, 0.9), (TOTAL_OLD - 20, 0.5), (TOTAL_OLD - 2, 0.0)])
     return [P]
 
 

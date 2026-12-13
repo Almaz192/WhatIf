@@ -35,6 +35,9 @@ GEN_FILES = {
     "g_suburb": "07-fake-sick/audio/_el_amb_suburb_morning.wav", "g_office": "07-fake-sick/audio/_el_amb_office.wav",
     "g_bedroom": "07-fake-sick/audio/_el_amb_bedroom26.wav", "g_bus": "07-fake-sick/audio/_el_bus_stop.wav",
     "g_arcade": "10-make-friends/audio/_el_amb_arcade86.wav",
+    # draft 3 (new windows)
+    "g_shutter": "05-homework/audio/_el_phone_shutter.wav", "g_kidsrun": "03-home-before-dark/audio/_el_kids_run_sidewalk.wav",
+    "g_steps": "07-fake-sick/audio/_el_footsteps_concrete.wav", "g_chair": "07-fake-sick/audio/_el_chair_creak.wav",
 }
 
 
@@ -51,15 +54,18 @@ _reg_gen()
 
 BT = beats_luck.Beats()
 B = BT.B
-W = BT.W
+# DRAFT 3: W / SEG / E / S18 and all the draft-2 cue frames below are OLD (v1) frames, mapped to the final video by T = toNew in c(); the events of the new
+# windows are authored in NEW frames with cn(). TOTAL / DUR / N are new (2518 frames = 83.933 s).
+W = BT.W_OLD
 FPS = beats_luck.FPS
 DUR = BT.DUR
 N = ns(DUR)
 AUD = beats_luck.AUD
 TOTAL = BT.TOTAL
-SEG = BT.SEG
+SEG = BT.SEG_OLD
 E = BT.EV
-SILENCE = (862, 905)       # the slow-mo: digital silence on the main / hits buses (the net swish rides its own "solo" bus)
+T = BT.toNew
+SILENCE = (T(862), T(905))       # the slow-mo (old 862-905 = new 907-950): digital silence on the main / hits buses (the net swish rides its own "solo" bus)
 HERO_K, STRANGER_K = 0.92, 1.0
 
 
@@ -270,10 +276,29 @@ def rain_gen(n, r, t0):
     """the downpour; under the right half of the split screen (s17) the left channel is lowered (the coin side stays dry)"""
     x = G.loop("rain_downpour_street", n, r, start=2.0, xfade=1.5).copy()
     f = (t0 + np.arange(n) / SR) * FPS
-    left = np.interp(f, [SEG["s17"], SEG["s17"] + 8, SEG["s18"] - 14, SEG["s18"] - 4], [1.0, 0.42, 0.42, 1.0])
+    s17, s18 = BT.SEG["s17"], BT.SEG["s18"]
+    left = np.interp(f, [s17, s17 + 8, s18 - 14, s18 - 4], [1.0, 0.42, 0.42, 1.0])
     x[0] *= left
     x[1] *= 1.0 + 0.2 * (1 - left)
     return x
+
+
+
+def cheer_swell(r, dur=2.0, peak=1.0, a0=2.5):
+    """a crowd cheer that swells to a peak and falls again (a slice of the REAL crowd_erupts.mp3 under a bell envelope; anchor 0 = the start)"""
+    x = G.clip("crowd_erupts", a0, a0 + dur, 1.0, 0.0, 0.0)
+    n = x.shape[1]
+    t = np.arange(n) / SR
+    up = np.sin(0.5 * np.pi * np.clip(t / peak, 0, 1)) ** 1.6
+    dn = np.cos(0.5 * np.pi * np.clip((t - peak) / max(dur - peak, 1e-3), 0, 1)) ** 1.6
+    return fades(x * np.where(t < peak, up, dn)[None, :], 0.01, 0.05)
+
+
+def power_off_tick(r):
+    """the phone screen goes dark: a tiny falling tick (very quiet)"""
+    t = tt(0.12)
+    y = np.sin(phase(1500 * np.exp(-t / 0.05))) * np.exp(-t / 0.03) * np.clip(t / 0.002, 0, 1)
+    return fades(st(y * 0.6), 0.001, 0.04)
 
 
 # ================================================================ room IRs
@@ -283,36 +308,60 @@ ROOMS = {
 }
 
 
-# ================================================================ beds (absolute frames)
+# ================================================================ the coin's magic shimmer (a seamless whole-video bed, like the street)
+SHIMMER_START = 0.7
+
+
+def shimmer_gen(n, r, t0):
+    """z(S0 + t) of the ElevenLabs coin shimmer (a seamless loop of the file); in the last XW s an equal-power cross-fade to z(S0 + t - DUR), so TOTAL -> 0 is seamless"""
+    G.loop("coin_magic_shimmer", 1, r, xfade=1.0, start=0.0)
+    zz = G._L[("coin_magic_shimmer", 0.0, None, 1.0, None)]
+    Lz = zz.shape[1]
+    idx = np.arange(n)
+    s0 = ns(SHIMMER_START + t0)
+    a = zz[:, (s0 + idx) % Lz]
+    t = t0 + idx / SR
+    b = zz[:, (s0 + idx - ns(DUR)) % Lz]
+    w = np.clip((t - (DUR - XW)) / XW, 0.0, 1.0)
+    return a * np.cos(w * np.pi / 2)[None, :] + b * np.sin(w * np.pi / 2)[None, :]
+
+
+# ================================================================ beds (NEW frames; old-frame knots go through T)
 def beds():
     s = SEG
     return [
         Bed("street", 0, TOTAL, street_gen, -28, 0, 0, auto=autof([
-            (0, 1.0), (236, 1.0), (250, 0.0), (1684, 0.0), (1698, 1.0), (1804, 1.0), (1817, 0.0), (2040, 0.0), (2053, 1.0), (TOTAL, 1.0)]),
+            (0, 1.0), (236, 1.0), (250, 0.0), (T(1684), 0.0), (T(1698), 1.0), (T(1804), 1.0), (T(1817), 0.0), (T(2040), 0.0), (T(2053), 1.0), (TOTAL, 1.0)]),
             desc="REAL amb_wet_night_street.mp3 (ElevenLabs): the quiet wet night street of s1 / s2, s15 and s18: ONE bed over the whole video whose end cross-fades into frame 0 (seamless loop)"),
-        Bed("class", s["s3"], 591, L_("exam_hall_loop", 3.0), -29, 6, 10, auto=autof([(250, 0.9), (478, 1.0), (530, 0.8), (591, 0.0)]),
-            desc="REAL exam_hall_loop.mp3: the quiet test hall, pencils and breath (s3-s5)"),
-        Bed("arena_crowd", 585, 858, L_("arena_crowd_loop", 2.0, lpf=7000), -25, 6, 6, auto=autof([
-            (585, 0.0), (595, 1.0), (700, 1.0), (738, 1.3), (752, 0.55), (762, 0.16), (800, 0.1), (836, 0.05), (850, 0.0)]),
-            desc="REAL arena_crowd_loop.mp3: thousands of people (s6), swelling when the spotlight lands (738), then sinking to a hush"),
-        Bed("arena_hush", 746, 858, L_("arena_hush", 0.0, xfade=0.7), -28, 14, 8, auto=autof([(746, 0.0), (770, 1.0), (826, 1.0), (850, 0.0)]),
-            desc="REAL arena_hush.mp3 (ElevenLabs): the crowd holds its breath while he throws (s7); sucked out at 842-858"),
-        Bed("crowd_after", 908, 1002, L_("arena_crowd_loop", 9.0), -24, 3, 10, auto=autof([(908, 1.0), (950, 0.75), (985, 0.3), (1002, 0.0)]),
-            desc="REAL arena_crowd_loop.mp3: the cheering crowd for the car (s9) that thins out"),
-        Bed("suburb", s["s10"], 1114, L_("g_suburb", 4.0), -31, 10, 8, auto=autof([(996, 0.0), (1006, 1.0), (1106, 1.0), (1114, 0.0)]),
+        Bed("coin_shimmer", 0, TOTAL, shimmer_gen, -25, 0, 0, auto=autof([
+            (0, 1.0), (60, 1.0), (136, 0.95), (150, 0.5), (225, 0.5), (232, 0.8), (249, 0.55), (262, 0.0),
+            (1892, 0.0), (1908, 0.22), (2044, 0.22), (2050, 0.3), (2075, 0.4), (2102, 0.62), (2132, 0.62), (2150, 0.2), (2163, 0.05), (2395, 0.05), (2413, 0.2), (TOTAL - 30, 0.75), (TOTAL, 1.0)]),
+            desc="REAL coin_magic_shimmer.mp3 (ElevenLabs, 6 s): the coin's soft game-pickup shimmer, wherever the coin is in view: strongest in the hook (0-136), quieter in the walk and the hand (136-262), "
+                 "on the nightstand (1908-2050), loudest on the close-up of the put-back (2102-2132), almost gone in the rain, swelling back to the level of frame 0 over the loop shot (the end = the start)"),
+        Bed("class", T(s["s3"]), 644, L_("exam_hall_loop", 3.0), -29, 6, 10, auto=autof([(250, 0.9), (478, 1.0), (530, 0.8), (600, 0.75), (632, 0.6), (642, 0.0)]),
+            desc="REAL exam_hall_loop.mp3: the quiet test hall, pencils and breath (s3-s5, carried through the A+ window 591-636)"),
+        Bed("arena_crowd", 630, T(858), L_("arena_crowd_loop", 2.0, lpf=7000), -25, 6, 6, auto=autof([
+            (630, 0.0), (640, 1.0), (T(700), 1.0), (T(738), 1.3), (T(752), 0.55), (T(762), 0.16), (T(800), 0.1), (T(836), 0.05), (T(850), 0.0)]),
+            desc="REAL arena_crowd_loop.mp3: thousands of people (s6), swelling when the spotlight lands, then sinking to a hush"),
+        Bed("arena_hush", T(746), T(858), L_("arena_hush", 0.0, xfade=0.7), -28, 14, 8, auto=autof([(T(746), 0.0), (T(770), 1.0), (T(826), 1.0), (T(850), 0.0)]),
+            desc="REAL arena_hush.mp3 (ElevenLabs): the crowd holds its breath while he throws (s7); sucked out just before the slow-mo"),
+        Bed("crowd_after", T(908), 1144, L_("arena_crowd_loop", 9.0), -24, 3, 10, auto=autof([
+            (T(908), 1.0), (T(950), 0.75), (1030, 0.5), (1066, 0.55), (1100, 0.72), (1126, 0.4), (1144, 0.0)]),
+            desc="REAL arena_crowd_loop.mp3: the cheering crowd for the car (s9) that thins out, and swells again in the celebration window (1041-1131)"),
+        Bed("suburb", T(s["s10"]), T(1114), L_("g_suburb", 4.0), -31, 10, 8, auto=autof([(T(996), 0.0), (T(1006), 1.0), (T(1106), 1.0), (T(1114), 0.0)]),
             desc="REAL _el_amb_suburb_morning (Generations 07): the daytime street of the garage sale"),
-        Bed("workshop", 1110, 1176, L_("g_office", 3.0, lpf=2600), -34, 8, 6, desc="REAL _el_amb_office (Generations 07), low-passed: the appraiser's quiet workshop"),
-        Bed("traffic", s["s11"], 1236, L_("city_traffic_loop", 5.0), -29, 3, 8, auto=autof([(1172, 0.9), (1222, 0.9), (1236, 0.0)]),
+        Bed("workshop", T(1110), T(1172), L_("g_office", 3.0, lpf=2600), -32, 8, 6, desc="REAL _el_amb_office (Generations 07), low-passed: the appraiser's quiet workshop, carried through the case window (1307-1427)"),
+        Bed("traffic", T(s["s11"]), T(1236), L_("city_traffic_loop", 5.0), -29, 3, 8, auto=autof([(T(1172), 0.9), (T(1222), 0.9), (T(1236), 0.0)]),
             desc="REAL city_traffic_loop.mp3: the street of the green lights (s11a)"),
-        Bed("arcade", 1216, 1272, L_("g_arcade", 6.0), -32, 6, 8, auto=autof([(1216, 0.0), (1226, 1.0), (1262, 1.0), (1272, 0.0)]),
+        Bed("arcade", T(1216), T(1272), L_("g_arcade", 6.0), -32, 6, 8, auto=autof([(T(1216), 0.0), (T(1226), 1.0), (T(1262), 1.0), (T(1272), 0.0)]),
             desc="REAL _el_amb_arcade86 (Generations 10): the claw-machine arcade (s11b)"),
-        Bed("bus_stop", 1258, 1308, L_("g_bus", 2.5, a=2.5, b=8.0, xfade=0.8), -34, 6, 6, auto=autof([(1258, 0.0), (1272, 1.0), (1294, 0.8), (1308, 0.0)]),
-            desc="REAL _el_bus_stop (Generations 07), the idling part only (no door sounds): the bus stop (s11c)"),
-        Bed("bedroom", s["s12"], 1700, L_("g_bedroom", 5.0, lpf=5000), -34, 10, 10, auto=autof([
-            (1306, 0.0), (1320, 1.0), (1417, 1.0), (1436, 0.55), (1690, 0.45), (1700, 0.0)]),
-            desc="REAL _el_amb_bedroom26 (Generations 07): the evening bedroom (s12), thinner and colder through the photos and the turn (s13-s14)"),
-        Bed("rain", 1804, 2058, rain_gen, -23, 0, 6, auto=autof([(1804, 0.0), (1817, 1.0), (1925, 1.0), (2040, 1.0), (2056, 0.0)]),
-            desc="REAL rain_downpour_street.mp3 (ElevenLabs): the downpour from 1804 (full at 1817) through s16 and under the right half of the split screen (s17); gone at 2056 (s18 = the quiet wet street)"),
+        Bed("bus_stop", T(1258), 1640, L_("g_bus", 2.5, a=2.5, b=8.0, xfade=0.8), -34, 6, 6, auto=autof([(T(1258), 0.0), (T(1272), 1.0), (T(1294), 0.8), (1561, 0.8), (1600, 0.3), (1632, 0.0)]),
+            desc="REAL _el_bus_stop (Generations 07), the idling part only (no door sounds): the bus stop (s11c), thinning as the bus pulls away (1561-1635)"),
+        Bed("bedroom", T(s["s12"]), T(1700), L_("g_bedroom", 5.0, lpf=5000), -34, 10, 10, auto=autof([
+            (T(1306), 0.0), (T(1320), 1.0), (T(1417), 1.0), (T(1436), 0.55), (T(1690), 0.45), (T(1700), 0.0)]),
+            desc="REAL _el_amb_bedroom26 (Generations 07): the evening bedroom (s12, through the photos window), thinner and colder through the photos and the turn (s13-s14)"),
+        Bed("rain", T(1804), T(2058), rain_gen, -23, 0, 6, auto=autof([(T(1804), 0.0), (T(1817), 1.0), (T(1925), 1.0), (T(2040), 1.0), (T(2056), 0.0)]),
+            desc="REAL rain_downpour_street.mp3 (ElevenLabs): the downpour (s16) through the split screen (s17); gone before s18 (the quiet wet street)"),
     ]
 
 
@@ -322,6 +371,11 @@ def cues():
     HIT, SOLO = "hits", "solo"
 
     def c(f, name, desc, gen, lvl, **kw):
+        """a draft-2 event: f is an OLD (v1) frame, moved to the final video by T"""
+        C.append(Cue(T(f), name, desc, gen, lvl, **kw))
+
+    def cn(f, name, desc, gen, lvl, **kw):
+        """a draft-3 event: f is a NEW (final video) frame"""
         C.append(Cue(f, name, desc, gen, lvl, **kw))
     hit = lambda a=1.5, rate=1.0: A("title_whoosh_hit", 0.0, a, 0.3, rate)
     r_ = lambda *k: sd(*k)
@@ -351,7 +405,6 @@ def cues():
     # ---------------------------------------------------------------- s3-s5 the test (the friend's F at 510 stays silent)
     c(E["scribble0"], "pencil_fill", "the bubbles are filled in at speed: pencil scribbles (REAL _el_pencil_writing, Generations 05)", A("g_pencil", 1.9, 3.15, 1.9, 1.0, 0.03, 0.12), -22, lpf=6500)
     c(E["scribble0"] + 4, "pencil_fill2", "...a second layer, faster", A("g_pencil", 5.0, 6.0, 5.0, 1.12, 0.03, 0.12), -27, p=-0.2, lpf=6500)
-    c(480, "sheet_rustle", "the teacher lays the sheet down (REAL paper_rustle.mp3)", A("paper_rustle", 0.0, 1.2, 0.3, 1.0, 0.01, 0.2), -27)
     c(E["slap"], "aplus_slap", "the A+ sheet slaps down on the desk (REAL _el_paper_slap, Generations 05)", AO("g_slap", 0.3, 1.1, 0.45, fout=0.2), -11, bus=HIT)
 
     # ---------------------------------------------------------------- s6-s9 the arena (the phone slip at 944 / 958 stays silent)
@@ -391,9 +444,7 @@ def cues():
     c(E["bus0"], "bus_doors", "the bus doors fold open right in front of him: a pneumatic hiss (synth)", syn(lambda: pneumatic(r_("bd"), 0.75)), -22, bus=HIT)
     c(E["bus0"] + 2, "bus_doors_knock", "...with a soft mechanical clunk (REAL Kenney metal)", K("impactMetal_medium", 5, k=0, rate=0.8), -26, lpf=2400)
 
-    # ---------------------------------------------------------------- s12 the photos
-    for k, f in enumerate((1368, 1386, 1404)):
-        c(f, "phone_swipe", "his thumb swipes to the next photo (synth)", syn(lambda k=k: swipe(r_("sw", k))), -35, p=0.2)
+    # ---------------------------------------------------------------- s12 the photos: the swipes are in the draft-3 block below (new frames)
 
     # ---------------------------------------------------------------- s15 the coin goes back
     c(1704, "put_cloth", "he crouches to the street: cloth (REAL Kenney cloth)", K("cloth", 4, k=0, rate=0.85), -34, lpf=2800)
@@ -421,6 +472,92 @@ def cues():
         if f < S18[1] - 3:
             c(f, "stranger_step", "a stranger's sneakers on the wet street (REAL Kenney concrete footsteps)", lambda k=k: G.kstep(r_("st", k), "concrete", 0.55, 1.0 + 0.03 * (k % 3)), -34 + 0.6 * k, lpf=3200)
     c(2108, "stranger_reach", "his hand reaches down to the coin: cloth (REAL Kenney cloth)", K("cloth", 4, k=3, rate=0.95), -35, lpf=2800)
+
+    # ================================================================ DRAFT 3: the new windows + new foley (NEW frames, cn()); the friend's failures stay quiet and unaccented
+    # ---------------------------------------------------------------- s5 foley (teacher, sheet, glasses, the hero grabs the sheet, a chuckle, the fist + the chair)
+    for k, f in enumerate((478, 483, 488)):
+        cn(f, "teacher_step", "the teacher walks over to the desk (REAL Kenney wooden footsteps, soft)", lambda k=k: G.kstep(r_("tt", k), "wood", 0.7, 0.95 + 0.03 * k), -34, lpf=3000, p=-0.25)
+    cn(500, "sheet_take", "the teacher takes the sheet: paper (REAL paper_rustle.mp3)", A("paper_rustle", 0.0, 0.9, 0.15, 1.0, 0.01, 0.2), -29, p=-0.2)
+    cn(531, "glasses", "he adjusts his glasses: a tiny click (REAL glasses_fold.mp3)", AO("glasses_fold", 0.0, 0.5, 0.3, fout=0.1), -31, p=-0.2)
+    cn(550, "sheet_put", "he lays the sheet down: paper (REAL paper_rustle.mp3)", A("paper_rustle", 0.1, 0.9, 0.3, 0.95, 0.01, 0.2), -31, p=-0.2)
+    cn(555, "hero_grab", "the hero grabs the sheet: paper (REAL paper_rustle.mp3)", A("paper_rustle", 0.0, 0.9, 0.15, 1.12, 0.01, 0.2), -30, p=0.2)
+    for k, f in enumerate((560, 571, 582)):
+        cn(f, "teacher_scratch", "the teacher scratches the back of his head: a dry cloth rub (REAL Kenney cloth)", K("cloth", 4, k=k, rate=1.35), -38, lpf=3500, p=-0.3)
+    cn(605, "chuckle", "a chuckle in the A+ window (REAL man_laugh.mp3, one short ha-ha)", A("man_laugh", 0.1, 0.75, 0.25, 1.05, 0.01, 0.25), -27, lpf=5000)
+    cn(619, "fist_whoosh", "the fist swings up: a short whoosh (synth air)", syn(lambda: whoosh(r_("fw"), 0.3, 700.0, 2800.0), 0.12), -28, p=0.2)
+    cn(623, "chair_creak", "the chair creaks under him (REAL _el_chair_creak, Generations 07)", AO("g_chair", 0.0, 1.0, 0.3, fout=0.15), -28, p=0.2)
+
+    # ---------------------------------------------------------------- s9 the car (953-1041) and the celebration window (1041-1131)
+    cn(958, "car_shine", "the new car shines: a bright rising shimmer sweep (synth air)", syn(lambda: whoosh(r_("cs1"), 0.75, 1800.0, 7000.0, 1.2), 0.0), -29, p=-0.3)
+    cn(978, "car_ting", "a glint on the paint: 'ting' (synth bell)", syn(lambda: ding(2637.0, 0.7, 0.8)), -27, p=-0.2)
+    cn(993, "car_ting2", "a second glint: 'ting' (synth bell)", syn(lambda: ding(3136.0, 0.7, 0.7)), -28, p=0.25)
+    for k, f in enumerate((977, 989, 1001, 1013)):
+        cn(f, "hero_step_car", "he walks up to the car (REAL Kenney concrete footsteps)", lambda k=k: G.kstep(r_("hc", k), "concrete", 0.6, 0.95 + 0.03 * (k % 3)), -34, lpf=3200, p=-0.1)
+    for k, f in enumerate((1011, 1023, 1035, 1047)):
+        cn(f, "player2_step", "the second player walks over (REAL Kenney concrete footsteps)", lambda k=k: G.kstep(r_("p2", k), "concrete", 0.5, 1.0 + 0.03 * (k % 2)), -36, lpf=3000, p=0.4)
+    for k, f in enumerate((1021, 1034, 1047, 1057)):
+        cn(f, "back_pat", "a friendly slap on the back: a soft thump + cloth (REAL Kenney soft impact)", K("impactSoft_medium", 3, k=k % 3, rate=1.1), -27, lpf=2600, p=-0.15 + 0.1 * k)
+    PHOTOG = (1078, 1094, 1105, 1116, 1126)
+    bg = [f for f in (957, 964, 972, 983, 996, 1004, 1015, 1026, 1038, 1049, 1061, 1070, 1084, 1089, 1099, 1111, 1121) if all(abs(f - q) > 3 for q in PHOTOG)]
+    for k, f in enumerate(bg):
+        v = k % 2
+        cn(f, "phone_shutter_bg", "a phone camera clicks in the crowd, far away (REAL _el_phone_shutter, Generations 05)", A("g_shutter", 0.03 + 0.13 * v, 0.16 + 0.16 * v, 0.07 + 0.13 * v, 1.0, 0.002, 0.03), -38 + (k % 3), lpf=6500, p=0.6 * (((k * 37) % 11) / 5.0 - 1.0))
+    cn(1043, "confetti_pop", "THE CONFETTI CANNON pops over the car (REAL confetti_cheer.mp3, the pop)", AO("confetti_cheer", 0.0, 2.4, 0.3, fout=0.6), -16, bus=HIT)
+    cn(1043, "confetti_body", "...a low pop under it (synth)", syn(lambda: G0.low_hit(r_("cb"), 60.0, 1.0, 0.9)), -24, bus=HIT)
+    cn(1057, "car_glint_sweep", "the car's glint runs along the paint (synth air)", syn(lambda: whoosh(r_("cs2"), 0.7, 2200.0, 7500.0, 1.2), 0.0), -29, p=0.3)
+    cn(1066, "high_five", "the high five: a clean smack (REAL high_five.mp3)", AO("high_five", 0.0, 1.0, 0.4, fout=0.2), -17, bus=HIT)
+    cn(1069, "cheer_swell", "the fan jumps and shouts, the crowd wave peaks at ~1100 (REAL crowd_erupts.mp3 under a swell)", syn(lambda: cheer_swell(r_("ch"), 2.0, 1.0)), -21, bus=HIT)
+    cn(1075, "car_ting3", "a glint on the paint: 'ting' (synth bell)", syn(lambda: ding(3520.0, 0.8, 0.8)), -27, p=0.1)
+    cn(1092, "hand_whoosh", "the raised hand sweeps up: a whoosh (synth air)", syn(lambda: whoosh(r_("hw"), 0.5, 600.0, 2600.0), 0.0), -29, p=-0.3)
+    for k, f in enumerate(PHOTOG):
+        v = k % 2
+        cn(f, "photog_shutter", "the photographer's shutter + flash (REAL _el_phone_shutter, Generations 05)", A("g_shutter", 0.03 + 0.13 * v, 0.16 + 0.16 * v, 0.07 + 0.13 * v, 1.0, 0.002, 0.04), -30, p=0.3 * (-1) ** k)
+    cn(1122, "car_ting4", "the last glint: 'ting' (synth bell)", syn(lambda: ding(3136.0, 1.0, 0.9)), -26, p=0.2)
+
+    # ---------------------------------------------------------------- s10 the garage sale (steps, pocket, till; the bill / cash box / painting cues above are the draft-2 ones)
+    cn(1131, "sale_steps", "his sneakers on the concrete outside the garage sale (REAL _el_footsteps_concrete, Generations 07)", A("g_steps", 0.15, 2.5, 0.2, 1.0, 0.02, 0.3), -32, lpf=4500)
+    cn(1200, "pocket", "he digs in his pocket: cloth (REAL Kenney cloth)", K("cloth", 4, k=0, rate=1.0), -34, lpf=3200, p=0.15)
+    cn(1230, "bill_in_till", "the bill goes into the cash box: paper (REAL paper_rustle.mp3)", A("paper_rustle", 0.2, 0.9, 0.3, 1.05, 0.01, 0.2), -32, p=-0.1)
+    for k, f in enumerate((1238, 1250, 1262, 1274, 1286)):
+        cn(f, "sale_leave", "he walks off to the workshop (REAL Kenney concrete footsteps)", lambda k=k: G.kstep(r_("sl", k), "concrete", 0.55, 0.97), -34 - k, lpf=3000, p=0.1)
+
+    # ---------------------------------------------------------------- the case window (1307-1427): the appraiser opens a case of money
+    cn(1315, "appraiser_lean", "the appraiser leans in: a cloth rustle (REAL Kenney cloth)", K("cloth", 4, k=1, rate=0.8), -33, lpf=2800, p=0.2)
+    cn(1324, "pen_pick", "he picks up a pen: a tiny plastic tick (REAL Kenney generic impact)", K("impactGeneric_light", 3, k=0, rate=1.4), -34, lpf=6000, p=0.25)
+    cn(1338, "case_thump", "THE CASE drops on the table: a heavy thump (REAL cash_bag_thuds.mp3, the heavy hit)", A("cash_bag_thuds", 1.45, 2.2, 1.58, 0.85, 0.005, 0.25), -16, bus=HIT)
+    cn(1338, "case_thump2", "...with a wooden knock under it (REAL Kenney wood)", K("impactWood_medium", 5, k=2, rate=0.8), -24, lpf=3500, bus=HIT)
+    cn(1342, "latch1", "the first latch snaps (REAL Kenney metal latch)", AO("k_metalLatch", 0.0, 0.26, 0.3), -19, bus=HIT, p=-0.15)
+    cn(1346, "latch2", "the second latch snaps (REAL Kenney metal click)", AO("k_metalClick", 0.0, 0.2, 0.3), -21, bus=HIT, p=0.15)
+    cn(1350, "lid_creak", "the lid creaks open (REAL Kenney creak)", K("creak", 3, k=1, rate=0.9), -29, lpf=4000, cut=1363 / FPS)
+    cn(1356, "burst_whoosh", "the money bursts out: a whoosh (synth air)", syn(lambda: whoosh(r_("bw"), 0.45, 500.0, 5500.0, 0.6), 0.1), -22, bus=HIT)
+    cn(1357, "cash_burst", "THE CASH SPILLS OUT: the burst of bills (REAL case_cash_spill.mp3, ElevenLabs)", A("case_cash_spill", 2.15, 4.0, 2.3, 1.0, 0.005, 0.7), -17, bus=HIT)
+    cn(1358, "paper_flurry", "...a flurry of paper (REAL banknotes_rustle.mp3)", A("banknotes_rustle", 0.2, 2.8, 0.4, 1.0, 0.02, 0.9), -24, p=0.15)
+    for k, (f, nm_) in enumerate(((1362, "impactSoft_medium"), (1368, "impactWood_light"), (1376, "impactSoft_medium"))):
+        cn(f, "bundle_thud", "a bundle of cash lands on the table / floor (REAL Kenney impact)", K(nm_, 5 if "Wood" in nm_ else 3, k=k % 3, rate=0.9), -27, lpf=3200, p=-0.3 + 0.3 * k, bus=HIT)
+    cn(1380, "bills_fall", "the bills flutter and land (REAL banknotes_rustle.mp3, softer)", A("banknotes_rustle", 1.5, 4.0, 1.5, 0.9, 0.03, 1.2), -31, p=-0.2)
+    cn(1377, "hero_gasp", "the hero's gasp (a soft synth inhale; implied, not a voice)", syn(lambda: G.inhale(r_("hg"), 0.4, 1.0)), -30, p=0.2)
+    for k, f in enumerate((1381, 1387)):
+        cn(f, "hero_back_step", "he shuffles a step back: a soft scuff (REAL Kenney wooden footstep)", lambda k=k: G.kstep(r_("hb", k), "wood", 0.5, 0.92), -35, lpf=2600, p=0.2)
+    cn(1379, "appraiser_laugh", "the appraiser laughs (REAL man_laugh.mp3)", A("man_laugh", 0.15, 2.2, 0.3, 0.95, 0.02, 0.5), -27, lpf=5500, p=-0.15)
+
+    # ---------------------------------------------------------------- the bus window (1561-1636): the bus pulls away, the friend runs after it (quiet, no accents)
+    cn(1551, "bus_doors_brake", "the bus doors hiss shut, the brake lets go (REAL bus_pull_away.mp3, ElevenLabs: its first second)", A("bus_pull_away", 0.0, 0.9, 0.0, 1.0, 0.004, 0.3), -20, bus=HIT)
+    cn(1551, "bus_pull_away", "the engine roars and the bus pulls away, fading (REAL bus_pull_away.mp3, the engine part)", A("bus_pull_away", 0.5, 3.4, 0.5, 1.0, 0.25, 0.7), -23)
+    cn(1563, "friend_run", "the friend runs after the bus: quick steps far behind it (REAL _el_kids_run_sidewalk, Generations 03), quiet", A("g_kidsrun", 0.3, 1.9, 0.3, 1.0, 0.1, 0.25), -38, lpf=3500, p=0.2)
+    for k, f in enumerate((1600, 1607, 1615)):
+        cn(f, "friend_slow", "he slows down: the last steps (REAL Kenney concrete footsteps), quiet", lambda k=k: G.kstep(r_("fs", k), "concrete", 0.45, 0.93 - 0.02 * k), -39 - k, lpf=2800, p=0.2)
+    cn(1618, "friend_breath", "he stands, breathing hard: an inhale (synth, quiet)", syn(lambda: G.inhale(r_("fb1"), 0.4, 1.0)), -39, p=0.2)
+    cn(1626, "friend_breath2", "...and an exhale (synth, quiet)", syn(lambda: G.long_exhale(r_("fb2"), 0.6, 1.0)), -40, p=0.2)
+
+    # ---------------------------------------------------------------- s12 the photos: the swipes (the hero's phone; the photos window 1747-1777)
+    for k, f in enumerate((1644, 1664, 1682, 1724, 1738, 1749, 1757)):
+        cn(f, "phone_swipe", "his thumb swipes to the next photo (synth)", syn(lambda k=k: swipe(r_("sw", k))), -35, p=0.2)
+
+    # ---------------------------------------------------------------- s14 the turn: the phone goes down
+    for k, f in enumerate((1970, 1988)):
+        cn(f, "bed_creak", "he sits up and the bed creaks (synth wood creak)", syn(lambda k=k: G.creak(r_("bc", k), 0.55, 150.0 + 20 * k, 0.9)), -34, lpf=2600, p=-0.2)
+    cn(2006, "phone_down", "the phone is put down on the nightstand: a soft knock (REAL Kenney wood)", K("impactWood_light", 5, k=3, rate=1.05), -29, lpf=4200, p=0.3)
+    cn(2024, "screen_off", "the screen goes dark: a tiny falling tick (synth, very quiet)", syn(lambda: power_off_tick(r_("so"))), -40, p=0.3)
     return C
 
 

@@ -19,8 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 APP = os.path.join(ROOT, "app")
 VID = os.path.join(ROOT, "videos", "08-infinite-luck")
 AUD = os.path.join(VID, "audio")
-WORDS = os.path.join(VID, "voice", "words.json")
-VOICE = os.path.join(VID, "voice", "voice.wav")
+WORDS = os.path.join(VID, "voice", "words_v2.json")      # draft 3: the voice with the silent windows
+VOICE = os.path.join(VID, "voice", "voice_v2.wav")
 DUMP_TS = os.path.join(HERE, "beats_luck_dump.ts")
 CACHE = os.path.join(AUD, "beats.json")
 IDIR = os.path.join(APP, "src", "videos", "luck")
@@ -38,8 +38,8 @@ EVENTS = dict(coin_pick=232, scribble0=404, scribble1=441, slap=492, spot=738, h
 _NORM = re.compile(r"[^\w]|_", re.UNICODE)
 _ANCHOR = re.compile(r"^(?:@(-?\d+(?:\.\d+)?)|([^#>@]+?)(?:#(\d+))?(>)?)\s*([+-]\s*\d+)?$")
 CORE_TS = (
-    'import { SEG, W, TOTAL, VOICE_END, TAIL, FPS } from "../../app/src/videos/luck/timeline";\n'
-    'console.log(JSON.stringify({ FPS, SEG, W, TOTAL, VOICE_END, TAIL, errors: ["core dump only: the shot modules did not build"], EVC: {}, mods: [], shots: [] }));\n')
+    'import { SEG, W, TOTAL, VOICE_END, TAIL, FPS, EXT, TOTAL_NEW } from "../../app/src/videos/luck/timeline";\n'
+    'console.log(JSON.stringify({ FPS, SEG, W, TOTAL, VOICE_END, TAIL, EXT, TOTAL_NEW, errors: ["core dump only: the shot modules did not build"], EVC: {}, mods: [], shots: [] }));\n')
 
 
 def norm(w):
@@ -108,26 +108,40 @@ class Beats:
     def __init__(self, force=False):
         d = self.d = dump(force)
         self.mode, self.errors = d.get("mode", "full"), d.get("errors", [])
-        self.TOTAL = int(d["TOTAL"])
+        # DRAFT 3: the picture / voice got silent windows (timeline.ts EXT). SEG_OLD / W_OLD / EV (EVENTS) stay in OLD (v1) frames, SEG / W / B / shots / TOTAL
+        # are in NEW frames (toNew); the cue lists author old-frame events through toNew and the window events directly in new frames.
+        self.EXT = [(e["id"], int(e["at"]), int(e["len"])) for e in d["EXT"]]
+        self.TOTAL_OLD = int(d["TOTAL"])
+        self.TOTAL = int(d["TOTAL_NEW"])
         self.DUR = self.TOTAL / FPS
-        self.VOICE_END = int(d["VOICE_END"])
+        self.VOICE_END = self.toNew(int(d["VOICE_END"]))
         self.FADE0, self.FADE1 = self.TOTAL - 20, self.TOTAL - 1   # no picture fade (the video loops): only the music fades here
-        self.SEG = {k: int(v) for k, v in d["SEG"].items()}
-        self.W = {k: int(v) for k, v in d["W"].items()}
+        self.SEG_OLD = {k: int(v) for k, v in d["SEG"].items()}
+        self.W_OLD = {k: int(v) for k, v in d["W"].items()}
+        self.SEG = {k: (self.TOTAL if k == "end" else self.toNew(v)) for k, v in self.SEG_OLD.items()}
+        self.W = {k: self.toNew(v) for k, v in self.W_OLD.items()}
         self.words = json.load(open(WORDS, encoding="utf-8"))["words"]
         self._index = {}
         for w in self.words:
             self._index.setdefault(norm(w["w"]), []).append(w)
         B = {f"seg_{k}": v for k, v in self.SEG.items()}
         B.update({f"w_{k}": v for k, v in self.W.items()})
-        B.update({k: v for k, v in EVENTS.items() if isinstance(v, int)})
-        self.EV = EVENTS
+        B.update({k: self.toNew(v) for k, v in EVENTS.items() if isinstance(v, int)})
+        B.update({f"ext_{i}": self.toNew(a) - n for i, a, n in self.EXT})
+        self.EV = EVENTS                                          # OLD frames
         B.update({f"c_{k}": int(v) for k, v in d.get("EVC", {}).items()})
         self.B = B
-        self.shots = [(s[0], int(s[1]), int(s[2]), int(s[3])) for s in d.get("shots", [])]
+        # shots: main shots mapped (a -> toNew(a); b -> just after the mapped last frame, so a shot before a window ends where the window starts); + one pseudo-shot per window
+        sh = [(s[0], self.toNew(int(s[1])), self.toNew(int(s[2]) - 1) + 1, int(s[3])) for s in d.get("shots", [])]
+        sh += [(f"ext-{i}", self.toNew(a) - n, self.toNew(a), 0) for i, a, n in self.EXT]
+        self.shots = sorted(sh, key=lambda t: t[1])
         segs = sorted(((k, v) for k, v in self.SEG.items() if k != "end"), key=lambda kv: kv[1])
         self.scenes = [(k, a, (segs[i + 1][1] if i + 1 < len(segs) else self.TOTAL)) for i, (k, a) in enumerate(segs)]
         self.cuts = sorted({a for _s, a, _b, x in self.shots if a > 0 and not x})
+
+    def toNew(self, f):
+        """old (v1) frame -> new frame: f + the lengths of all windows with at <= f (ints and fractional frames)"""
+        return f + sum(n for _i, a, n in self.EXT if a <= f)
 
     def at(self, a):
         if isinstance(a, (int, float)):
