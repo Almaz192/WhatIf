@@ -61,8 +61,8 @@ export const heroAct = (f: number): Act => {
     const sc = Math.sin(f * 0.9) * 0.004;
     return {
       pose: seatedK(SEAT, HERO_K, leanBase + 2 * ss(300, 350, f), { neck: [8, 0, 0] }),
-      reachR: handOn([0.07 + sc, DESK.top + 0.1, PAPER_Z + 0.06], [0.5, 0.9, -0.2], -1, [-70, 0, -20]),
-      reachL: handOn([-0.24, DESK.top + 0.045, -0.46], [-0.6, 0.6, -0.5], 1, [-85, 0, 20]),
+      reachR: handOn([0.07 + sc, DESK.top + 0.1, PAPER_Z + 0.06], [-0.5, 0.9, -0.2], -1, [-70, 0, -20]),
+      reachL: handOn([0.26, DESK.top + 0.045, -0.46], [0.6, 0.6, -0.5], 1, [-85, 0, 20]),
       look: glance(f), pencil: true, ...exprs(f, [[250, "worried"], [326, "scared"]], blinkList(250, 357, 62, 14)),
     };
   }
@@ -70,8 +70,8 @@ export const heroAct = (f: number): Act => {
     const e = exprs(f, [[357, "worried"], [372, "smirk"]], [366, 390]);
     return {
       pose: seatedK(SEAT, HERO_K, 12, { neck: [8, 0, 0] }),
-      reachR: handOn([0.07, DESK.top + 0.09, PAPER_Z + 0.07], [0.5, 0.9, -0.2], -1, [-70, 0, -20]),
-      reachL: handOn([-0.24, DESK.top + 0.045, -0.46], [-0.6, 0.6, -0.5], 1, [-85, 0, 20]),
+      reachR: handOn([0.07, DESK.top + 0.09, PAPER_Z + 0.07], [-0.5, 0.9, -0.2], -1, [-70, 0, -20]),
+      reachL: handOn([0.26, DESK.top + 0.045, -0.46], [0.6, 0.6, -0.5], 1, [-85, 0, 20]),
       look: [lerp(0, 8, ss(372, 380, f)), -14, 0], pencil: true, ...e,
     };
   }
@@ -84,8 +84,8 @@ export const heroAct = (f: number): Act => {
     const lift = 0.05 * Math.sin(Math.PI * Math.min(1, u / 0.5)) * (u < 0.5 ? 1 : 0) + 0.1 * away;
     return {
       pose: seatedK(SEAT, HERO_K, 9, { neck: [3, 0, 0] }),
-      reachR: handOn([hx - 0.015, DESK.top + 0.045 + lift, hz + 0.0], [0.5, 0.9, -0.2], -1, [-85, 0, -25]),
-      reachL: handOn([-0.24, DESK.top + 0.045, -0.46], [-0.6, 0.6, -0.5], 1, [-85, 0, 20]),
+      reachR: handOn([hx - 0.015, DESK.top + 0.045 + lift, hz + 0.0], [-0.5, 0.9, -0.2], -1, [-85, 0, -25]),
+      reachL: handOn([0.26, DESK.top + 0.045, -0.46], [0.6, 0.6, -0.5], 1, [-85, 0, 20]),
       look: [0, -14, 0], pencil: true, ...exprs(f, [[T.fillA - 8, "smirk"], [T.laugh - 8, "smirk"]], [418, 436]),
     };
   }

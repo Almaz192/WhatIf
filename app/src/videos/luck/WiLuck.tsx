@@ -1,5 +1,5 @@
 // What If 08 "Infinite Luck" - the whole video: shotsA (coin, arena, the ending, the loop) + shotsB (test, garage sale,
-// montage, photos, the turn), merged in time order; s17 = split screen (split17Left | split17Right, clipped by CSS);
+// montage, photos, the turn), merged in time order; s17 = one shot of the two friends (draft 2: no split screen);
 // + the voice (previews only; the final mix is done outside) + captions + the opening title + the WINS counter.
 // Hard cuts only; no fade at the end (the last shot loops into frame 0). Coordinator file: agents do not edit it.
 import React, { useEffect, useState } from "react";
@@ -7,7 +7,7 @@ import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurren
 import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
 import { useSceneState } from "../../engine/assets";
-import { shotsA, split17Left, split17Right } from "./shotsA";
+import { shotsA, friends17 } from "./shotsA";
 import { shotsB } from "./shotsB";
 import { TOTAL, W, SEG, WINS_STEPS } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
@@ -21,34 +21,13 @@ const SceneReset: React.FC = () => {
   return null;
 };
 const clean = (s: Shot): Shot => ({ ...s, xfade: undefined, scene: (c: Parameters<Shot["scene"]>[0]) => <><SceneReset />{s.scene(c)}</> });
-const MAIN: Shot[] = [...shotsA(), ...shotsB()].map(clean).sort((a, b) => a.from - b.from);
-// coverage check: the main list covers everything except s17 (the split screen)
+const MAIN: Shot[] = [...shotsA(), friends17, ...shotsB()].map(clean).sort((a, b) => a.from - b.from);
+// coverage check: the shots tile [0, TOTAL) (draft 2: s17 is one full-frame shot, no split screen)
 MAIN.forEach((s, i) => {
   const prev = i ? MAIN[i - 1].to : 0;
-  const ok = s.from === prev || (prev === SEG.s17 && s.from === SEG.s18);
-  if (!ok || s.to <= s.from) throw new Error(`WiLuck: shot ${s.id} [${s.from}, ${s.to}) does not follow ${i ? MAIN[i - 1].id : "the start"} (${prev})`);
+  if (s.from !== prev || s.to <= s.from) throw new Error(`WiLuck: shot ${s.id} [${s.from}, ${s.to}) does not follow ${i ? MAIN[i - 1].id : "the start"} (${prev})`);
 });
 if (MAIN[MAIN.length - 1].to !== TOTAL) throw new Error(`WiLuck: last shot ends at ${MAIN[MAIN.length - 1].to}, not ${TOTAL}`);
-const LEFT = [clean(split17Left)], RIGHT = [clean(split17Right)];
-
-// the main canvas is not rendered under the split screen (layersAt would draw the last shot in the gap)
-const MainShots: React.FC = () => {
-  const f = useCurrentFrame();
-  return f >= SEG.s17 && f < SEG.s18 ? null : <Shots shots={MAIN} />;
-};
-
-// ---------------------------------------------------------------- the split screen (s17)
-const Split: React.FC = () => {
-  const f = useCurrentFrame();
-  if (f < SEG.s17 || f >= SEG.s18) return null;
-  return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ clipPath: "inset(0 50% 0 0)" }}><Shots shots={LEFT} /></AbsoluteFill>
-      <AbsoluteFill style={{ clipPath: "inset(0 0 0 50%)" }}><Shots shots={RIGHT} /></AbsoluteFill>
-      <div style={{ position: "absolute", left: 536, top: 0, width: 8, height: 1920, background: "#ffffff", boxShadow: "0 0 14px rgba(0,0,0,0.6)" }} />
-    </AbsoluteFill>
-  );
-};
 
 // ---------------------------------------------------------------- captions (What If style: Montserrat Black 72)
 const FAMILY = "WiCaption";
@@ -104,7 +83,7 @@ const WinsCounter: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
   const f0 = WINS_STEPS[0][0], OFF0 = W.away, OFF1 = W.away + 14;       // "the counter goes out" as he walks away
-  if (!ready || f < f0 || f >= OFF1 || (f >= SEG.s17 && f < SEG.s18)) return null;
+  if (!ready || f < f0 || f >= OFF1) return null;
   const v = winsAt(f);
   const t0 = f - f0, pop = [0.35, 0.8, 1.14, 1.08, 0.98, 1.0][t0] ?? 1;
   const bump = (() => {
@@ -141,8 +120,7 @@ const Titles: React.FC = () => {
 
 export const WiLuck: React.FC<{ voice?: boolean; captions?: boolean; titles?: boolean }> = ({ voice = true, captions = false, titles = true }) => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <MainShots />
-    <Split />
+    <Shots shots={MAIN} />
     {titles ? <><WinsCounter /><Titles /></> : null}
     {captions ? <WiLuckCaptions /> : null}
     {voice ? <Audio src={staticFile("audio/luck/voice.wav")} /> : null}

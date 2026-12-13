@@ -18,10 +18,10 @@ export const shotsB = (): Shot[] => [...shotsB12(), ...shotsB13()];
 const shotsB12 = (): Shot[] => [
   { id: "B3a-test", from: S.s3, to: 305, ...DAY, fov: 40,
     cam: [{ f: S.s3, pos: dolly([-0.9, 1.5, 3.2], [-0.75, 1.48, 3.05], S.s3, 305), look: [0.3, 1.0, -0.9], fov: 38 }],
-    dof: { blur: 60, focus: [0, 1.1, -0.85] }, scene: ({ f }) => <ClassScene f={f} /> },
+    scene: ({ f }) => <ClassScene f={f} /> },
   { id: "B3b-sweat", from: 305, to: S.s4, ...DAY, fov: 34,
     cam: [{ f: 305, pos: dolly([-0.55, 1.4, 2.6], [-0.5, 1.38, 2.5], 305, S.s4), look: [0.3, 1.05, -0.9], fov: 32 }],
-    dof: { blur: 40, focus: [0, 1.12, -0.85] }, scene: ({ f }) => <ClassScene f={f} /> },
+    scene: ({ f }) => <ClassScene f={f} /> },
   { id: "B4a-bubbles", from: S.s4, to: 448, ...DAY, fov: 40,
     cam: [{ f: S.s4, pos: dolly([0.0, 1.85, 0.9], [0.0, 1.8, 0.85], S.s4, 448), look: [0.0, 0.78, -0.5], fov: 30 }],
     dof: { blur: 4, focus: [0, 0.76, -0.45] }, scene: ({ f }) => <ClassScene f={f} /> },

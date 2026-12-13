@@ -650,3 +650,10 @@ const STRANGER_SEED_A = 47;
 export function shotsA(): Shot[] {
   return [s1, s2a, s2b, s6a, s6b, s6c, s7a, s7b, s8, s9, s15a, s15b, s15c, s16a, s16b, s16c, s18];
 }
+
+// What If 08 draft 2 (user): no split screen in s17 - one full-frame shot of the two friends laughing under the hoodie
+// (the same camera as split17Right, centred on them instead of shifted into the right half).
+export const friends17: Shot = {
+  ...split17Right, id: "A17-friends",
+  cam: [{ f: SEG.s17, pos: (f) => add(HP, [-0.22, 1.42, -lerp(D17, D17 - 0.25, ss(SEG.s17, SEG.s18, f))]), look: (f) => add(HP, [-0.22, 1.22, 0]), fov: 40 }],
+};
