@@ -15,7 +15,7 @@ const Z0 = -5.0, Z1 = -2.5, WALL = 0.06, FLOOR = 0.3;
 const bx = (u: number) => BUS_X + u;
 
 const mats = () => ({
-  body: std("#eef1f3", 0.5, 0.1), skirt: std("#2d8fa8", 0.5, 0.1), stripe: std("#14506a", 0.5), dark: std("#1b1e22", 0.7), tyre: std("#17181b", 0.9), hub: std("#aab2ba", 0.35, 0.7),
+  body: std("#eef1f3", 0.5, 0.1), tail: new THREE.MeshStandardMaterial({ color: "#7a1410", emissive: "#ff2a1a", emissiveIntensity: 0.8, roughness: 0.4 }), skirt: std("#2d8fa8", 0.5, 0.1), stripe: std("#14506a", 0.5), dark: std("#1b1e22", 0.7), tyre: std("#17181b", 0.9), hub: std("#aab2ba", 0.35, 0.7),
   frame: std("#2a2e33", 0.5, 0.4), floor: std("#7a8087", 0.8), seat: std("#2f6f9a", 0.85), seat2: std("#254f70", 0.85), pole: std("#e6b422", 0.4, 0.5), ceil: std("#e8ecee", 0.9),
   lamp: new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#fff6e0", emissiveIntensity: 1.6 }), amber: new THREE.MeshStandardMaterial({ color: "#000", emissive: "#ffb21a", emissiveIntensity: 3 }),
   head: new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#fff2c8", emissiveIntensity: 2.2 }), roof: std("#d7dce0", 0.6, 0.2),
@@ -61,6 +61,11 @@ const busParts = (): Parts => {
   // ---- nose and tail
   box(P, "body", [bx(U0), bx(U0 + WALL)], [Y1 - 0.05, Y3], [Z0, Z1]); box(P, "dark", [bx(U0 - 0.05), bx(U0)], [0.25, 0.55], [Z0 + 0.1, Z1 - 0.1]);   // front panel + bumper
   box(P, "body", [bx(U1 - WALL), bx(U1)], [Y0, Y3], [Z0, Z1]);
+  // the tail (draft 3, seen as it pulls away): the teal skirt + stripe wrap round, a dark rear window, red lamps, a bumper
+  box(P, "skirt", [bx(U1), bx(U1 + 0.012)], [Y0 + 0.2, Y1], [Z0, Z1]); box(P, "stripe", [bx(U1), bx(U1 + 0.016)], [Y1 - 0.06, Y1], [Z0, Z1]);
+  box(P, "dark", [bx(U1), bx(U1 + 0.014)], [1.55, Y2 + 0.2], [Z0 + 0.25, Z1 - 0.25]);
+  box(P, "dark", [bx(U1), bx(U1 + 0.06)], [0.2, 0.45], [Z0 + 0.05, Z1 - 0.05]);
+  for (const z of [Z0 + 0.22, Z1 - 0.22]) rbox(P, "tail", [bx(U1 + 0.015), 1.25, z], [0.03, 0.34, 0.16], 0.02);
   rbox(P, "head", [bx(U0 - 0.02), 0.78, Z0 + 0.3], [0.06, 0.18, 0.4], 0.02); rbox(P, "head", [bx(U0 - 0.02), 0.78, Z1 - 0.3], [0.06, 0.18, 0.4], 0.02);
   box(P, "amber", [bx(U0 - 0.012), bx(U0)], [2.62, 2.78], [Z0 + 0.5, Z1 - 0.5]);                          // the destination strip (lit, no text)
   // the windscreen: a big glass pane in the nose above the bumper

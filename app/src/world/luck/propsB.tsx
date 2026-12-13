@@ -195,3 +195,50 @@ export const Glove: React.FC<{ matrix: THREE.Matrix4; k?: number }> = ({ matrix,
   );
 };
 void saleTex;
+
+// ---------------------------------------------------------------- the appraiser's briefcase (draft 3, ext "case")
+/** a dark leather briefcase. Case space: origin = the middle of its bottom face, x along its length, +y up (the lid on top),
+ *  +z = its front (handle + two brass latches at the seam), the hinge along the back edge (z = -d/2, y = hb).
+ *  open 0..1 = the lid swung up and back (0 .. 108 deg); latch [0..1, 0..1] = each latch flipped open */
+export const CASE = { w: 0.46, d: 0.34, hb: 0.072, hl: 0.046, t: 0.012 };
+export const caseHandle = (): V3 => [0, CASE.hb + 0.004, CASE.d / 2 + 0.045];
+export const Briefcase: React.FC<{ matrix: THREE.Matrix4; open?: number; latch?: [number, number] }> = ({ matrix, open = 0, latch = [0, 0] }) => {
+  const M = useMemo(() => ({ leather: std("#4a2e1f", 0.55, 0.05), dark: std("#2e1c13", 0.6), lining: std("#6e1e26", 0.9), brass: std("#c9a24a", 0.3, 0.8) }) as Record<string, THREE.Material>, []);
+  const { w, d, hb, hl, t } = CASE;
+  const buildBase = () => {
+    const P: Parts = {};
+    rbox(P, "leather", [0, t / 2, 0], [w, t, d], 0.004);                                                  // bottom
+    rbox(P, "leather", [0, hb / 2, d / 2 - t / 2], [w, hb, t], 0.004); rbox(P, "leather", [0, hb / 2, -d / 2 + t / 2], [w, hb, t], 0.004);
+    rbox(P, "leather", [w / 2 - t / 2, hb / 2, 0], [t, hb, d - 2 * t], 0.004); rbox(P, "leather", [-w / 2 + t / 2, hb / 2, 0], [t, hb, d - 2 * t], 0.004);
+    box(P, "lining", [-w / 2 + t, w / 2 - t], [t, t + 0.002], [-d / 2 + t, d / 2 - t]);                   // lining on the floor of the tray
+    box(P, "dark", [-w / 2 + 0.005, w / 2 - 0.005], [hb - 0.006, hb - 0.001], [d / 2 + 0.0005, d / 2 + 0.004]);   // a trim band along the seam
+    // the handle: two posts + a grip, standing off the front face
+    for (const sx of [-1, 1]) rbox(P, "dark", [sx * 0.07, hb, d / 2 + 0.022], [0.022, 0.026, 0.045], 0.006);
+    rbox(P, "dark", [0, hb + 0.004, d / 2 + 0.047], [0.17, 0.026, 0.026], 0.011);
+    return P;
+  };
+  const buildLid = () => {
+    const P: Parts = {};   // lid space: the hinge line is the x axis; the lid lies along +z, its top at y = hl
+    rbox(P, "leather", [0, hl - t / 2, d / 2], [w, t, d], 0.004);
+    rbox(P, "leather", [0, (hl - t) / 2, d - t / 2], [w, hl - t, t], 0.004); rbox(P, "leather", [0, (hl - t) / 2, t / 2], [w, hl - t, t], 0.004);
+    rbox(P, "leather", [w / 2 - t / 2, (hl - t) / 2, d / 2], [t, hl - t, d - 2 * t], 0.004); rbox(P, "leather", [-w / 2 + t / 2, (hl - t) / 2, d / 2], [t, hl - t, d - 2 * t], 0.004);
+    box(P, "lining", [-w / 2 + t, w / 2 - t], [hl - t - 0.002, hl - t], [t, d - t]);
+    return P;
+  };
+  const a = Math.min(1, Math.max(0, open)) * 1.885;
+  return (
+    <group matrixAutoUpdate={false} matrix={matrix}>
+      <StaticParts id="luck-case-base" build={buildBase} mats={M} noCast={[]} />
+      <group position={[0, hb, -d / 2]} rotation={[-a, 0, 0]}>
+        <StaticParts id="luck-case-lid" build={buildLid} mats={M} noCast={[]} />
+        {/* the latch plates on the lid's front edge: they flip up when opened */}
+        {[-1, 1].map((sx, i) => (
+          <group key={sx} position={[sx * 0.13, 0.004, d + 0.004]} rotation={[-1.6 * (latch[i] ?? 0), 0, 0]}>
+            <mesh material={M.brass} position={[0, -0.012, 0.003]}><boxGeometry args={[0.04, 0.026, 0.006]} /></mesh>
+          </group>
+        ))}
+      </group>
+      {[-1, 1].map((sx) => <mesh key={sx} material={M.brass} position={[sx * 0.13, hb - 0.016, d / 2 + 0.003]}><boxGeometry args={[0.046, 0.022, 0.006]} /></mesh>)}
+    </group>
+  );
+};

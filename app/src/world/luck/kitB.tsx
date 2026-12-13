@@ -22,6 +22,30 @@ export const even = (a: number, b: number, x: number) => {
 };
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const lerp3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+/** a value from keys [[frame, value], ...]: eased (gl5 by default) between neighbouring keys, held outside */
+export const key1 = (f: number, keys: [number, number][], e: (a: number, b: number, x: number) => number = gl5) => {
+  if (f <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) { const [b, vb] = keys[i], [a, va] = keys[i - 1]; if (f < b) return lerp(va, vb, e(a, b, f)); }
+  return keys[keys.length - 1][1];
+};
+/** a point from keys [[frame, V3], ...] (eased per segment) */
+export const key3 = (f: number, keys: [number, V3][], e: (a: number, b: number, x: number) => number = gl5): V3 =>
+  [0, 1, 2].map((i) => key1(f, keys.map(([k, v]) => [k, v[i]] as [number, number]), e)) as V3;
+/** a matrix at `pos` whose local +z points at `target` and local +y leans toward `up` (props held toward a face) */
+export const aimMat = (pos: V3, target: V3, up: V3 = [0, 1, 0], s = 1) => {
+  const z = new THREE.Vector3(target[0] - pos[0], target[1] - pos[1], target[2] - pos[2]).normalize();
+  const u = new THREE.Vector3(...up), x = new THREE.Vector3().crossVectors(u, z).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize();
+  return new THREE.Matrix4().makeBasis(x.multiplyScalar(s), y.multiplyScalar(s), z.multiplyScalar(s)).setPosition(pos[0], pos[1], pos[2]);
+};
+/** blend two placement matrices (position lerp, rotation slerp; scale from a) */
+export const mixMat = (a: THREE.Matrix4, b: THREE.Matrix4, t: number) => {
+  if (t <= 0) return a.clone(); if (t >= 1) return b.clone();
+  const pa = new THREE.Vector3(), qa = new THREE.Quaternion(), sa = new THREE.Vector3(), pb = new THREE.Vector3(), qb = new THREE.Quaternion(), sb = new THREE.Vector3();
+  a.decompose(pa, qa, sa); b.decompose(pb, qb, sb);
+  return new THREE.Matrix4().compose(pa.lerp(pb, t), qa.slerp(qb, t), sa.lerp(sb, t));
+};
+/** a point given in a matrix's local space -> world */
+export const ptIn = (m: THREE.Matrix4, p: V3): V3 => { const v = new THREE.Vector3(...p).applyMatrix4(m); return [v.x, v.y, v.z]; };
 /** world point -> person space of a person standing at `pos`, turned `rotY` deg, scaled by `k` */
 export const toP = (w: V3, pos: V3, rotY: number, k = 1): V3 => {
   const a = -rotY * D2R, x = w[0] - pos[0], z = w[2] - pos[2];

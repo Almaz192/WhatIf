@@ -19,6 +19,21 @@ export const SMILEY: [number, number][] = [
 ];
 const isSmiley = (c: number, r: number) => SMILEY.some(([a, b]) => a === c && b === r);
 
+/** the back of a sheet: plain paper; the big red mark of the graded sheet shows through faintly (mirrored) */
+const backTex = (variant: SheetVariant) => memo(`luck:sheetBack:${variant}`, () => {
+  const W = 256, H = 362, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#f6f2e6"; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 600; k++) { g.fillStyle = `rgba(120,100,70,${0.03 * rnd(k + 9)})`; g.fillRect(rnd(k * 5) * W, rnd(k * 11) * H, 2, 2); }
+  if (variant === "graded" || variant === "friendF") {
+    // drawn as on the front (same uv): seen from behind it reads mirrored, like ink showing through
+    g.filter = "blur(7px)"; g.fillStyle = "rgba(200,60,50,0.09)"; g.font = "900 120px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(variant === "graded" ? "A+" : "F", W * 0.56, H * 0.26);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+});
+
 export type SheetVariant = "blank" | "smiley" | "graded" | "friendWork" | "friendF";
 const rnd = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
@@ -78,14 +93,17 @@ const sheetTex = (variant: SheetVariant) => memo(`luck:sheet:${variant}`, () => 
 });
 
 /** the sheet lying flat on a desk: position = its centre on the desk top; yaw about y (rad); readable from the +z side (top toward -z) */
-export const AnswerSheet: React.FC<{ p: V3; yaw?: number; variant?: SheetVariant; scale?: number; fill?: (i: number) => number; discs?: boolean; rot?: V3 }> = ({ p, yaw = 0, variant = "blank", scale = 1, fill, discs = false, rot }) => {
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: sheetTex(variant), roughness: 0.88, side: THREE.DoubleSide }), [variant]);
+/** `back`: the print only on the front (+z) face, the back face plain paper with a faint show-through (sheets held up to a face) */
+export const AnswerSheet: React.FC<{ p: V3; yaw?: number; variant?: SheetVariant; scale?: number; fill?: (i: number) => number; discs?: boolean; rot?: V3; back?: boolean }> = ({ p, yaw = 0, variant = "blank", scale = 1, fill, discs = false, rot, back = false }) => {
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: sheetTex(variant), roughness: 0.88, side: back ? THREE.FrontSide : THREE.DoubleSide }), [variant, back]);
+  const bm = useMemo(() => (back ? new THREE.MeshStandardMaterial({ map: backTex(variant), roughness: 0.9, side: THREE.BackSide }) : null), [variant, back]);
   const dm = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1d2230", roughness: 0.5 }), []);
   const dg = useMemo(() => memo("luck:sheet:disc", () => new THREE.CylinderGeometry(0.0042, 0.0042, 0.002, 18)), []);
   return (
     <group position={p} rotation={[0, yaw, 0]} scale={scale}>
       <group rotation={rot ?? [-Math.PI / 2, 0, 0]}>
         <mesh material={mat}><planeGeometry args={[SHEET.w, SHEET.h]} /></mesh>
+        {bm ? <mesh material={bm}><planeGeometry args={[SHEET.w, SHEET.h]} /></mesh> : null}
         {discs && fill ? SMILEY.map(([c, r], i) => {
           const k = fill(i); if (k <= 0.001) return null;
           const [lx, ly] = bubbleLocal(c, r);

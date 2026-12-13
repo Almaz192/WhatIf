@@ -10,12 +10,12 @@
 import React from "react";
 import * as THREE from "three";
 import { NightStreet, houseById, toWorld } from "../sleep/street";
-import { You, youMats, YouProps, YouSpec } from "../../cast/You";
-import { POSES } from "../../cast/rig";
-import type { IK, PoseDef } from "../../cast/rig";
+import { You, youMats, youPoint, YouProps, YouSpec } from "../../cast/You";
+import { POSES, WALK } from "../../cast/rig";
+import type { IK, PoseDef, PoseInput } from "../../cast/rig";
 import { Kid, kidPlaced, Backpack, HERO, FRIEND, EXTRAS, mute } from "../../videos/luck/cast";
 import { GarageTable, Painting, PAINTING, Bill5, SaleSign, PriceTag, CashBox, LawnChair, JunkItem } from "./propsB";
-import { V3, blinkList, exprs, gl5, ikW, lerp, lerp3, mat4, ss, FriendKid } from "./kitB";
+import { V3, blinkList, exprs, fromP, gl5, ikW, key1, lerp, lerp3, mat4, mixMat, ptIn, ss, toP, FriendKid } from "./kitB";
 import { W as WORDS, SEG } from "../../videos/luck/timeline";
 
 const H = () => houseById("family")!;
@@ -40,61 +40,98 @@ const FRIEND_AT: V3 = [3.4, 0, 1.75];
 const PAINT_ON: V3 = [4.27, 0.742, 3.05];           // painting on the table (bottom middle), face +z, leaning back a little; rests on the table's left edge side
 const PS = 0.85;                                    // painting scale
 
-export const heroPos = (f: number): { pos: V3; yaw: number; walking: boolean } => {
-  const walkEnd = GB.buy - 12;                     // arrives and stops at 1062
-  const x0 = HERO_AT[0] - 1.22 * ((walkEnd - A) / 30);
-  if (f < walkEnd) return { pos: [lerp(x0, HERO_AT[0], (f - A) / (walkEnd - A)), 0, HERO_AT[2] + 0.3 * (1 - ss(A, walkEnd, f))], yaw: 90 - 16 * (1 - ss(A, walkEnd, f)) + 0 * f, walking: true };
-  const turn = ss(GB.lift - 6, GB.lift + 8, f), away = f > GB.away ? (f - GB.away) / 30 : 0;
-  const yaw = lerp(62, 12, turn);
-  const pos: V3 = [HERO_AT[0] + 0.05 * turn, 0, HERO_AT[2] + 0.4 * turn + 1.0 * away * 1.1];
-  return { pos, yaw, walking: false };
+// ---- the hero's path: walks in at an even pace, slows over his last two steps (the cycle follows the distance, so the feet
+// never slide), settles turned toward the table; after the buy he turns to the lens and walks off with the painting.
+const WALK_IN = { f0: A, stop: GB.buy - 10, settle: GB.buy - 2 };          // 996 -> 1066 stopped, 1074 settled
+const DECEL = 14;                                                          // frames of slowing down before the stop
+const V = WALK.speed / 30;                                                 // metres per frame at full pace
+const S_TOTAL = V * (WALK_IN.stop - WALK_IN.f0 - DECEL) + V * DECEL / 2;   // the walked distance
+const START: V3 = [HERO_AT[0] - S_TOTAL * 0.985, 0, HERO_AT[2] + 0.32];
+/** distance walked by frame f (constant speed, then a linear slow-down to 0 at the stop) */
+const walkS = (f: number) => {
+  const a = WALK_IN.stop - DECEL;
+  if (f <= WALK_IN.f0) return 0;
+  if (f <= a) return V * (f - WALK_IN.f0);
+  const u = Math.min(DECEL, f - a);
+  return V * (a - WALK_IN.f0) + V * (u - (u * u) / (2 * DECEL));
 };
-export const painting = (f: number) => {
-  const k = gl5(GB.lift - 2, GB.lift + 10, f);
+/** walking off: from GB.away, toward the lens, speeding up over 10 frames */
+const offS = (f: number) => { const u = Math.max(0, f - GB.away); return V * 0.9 * (u < 10 ? (u * u) / 20 : u - 5); };
+const OFF_YAW = 14;
+export const heroPos = (f: number): { pos: V3; yaw: number; walkW: number; cycle: number } => {
+  const s = walkS(f), k = Math.min(1, s / S_TOTAL);
+  const pos: V3 = [lerp(START[0], HERO_AT[0], k), 0, lerp(START[2], HERO_AT[2], gl5(0, 1, k))];
+  const yaw = key1(f, [[A, 76], [WALK_IN.stop - 16, 86], [WALK_IN.settle, 70], [GB.lift - 4, 70], [GB.away - 2, OFF_YAW]]);
+  const o = offS(f), ya = (OFF_YAW * Math.PI) / 180;
+  if (o > 0) { pos[0] += Math.sin(ya) * o; pos[2] += Math.cos(ya) * o; }
+  const walkW = f < WALK_IN.stop + 6 ? 1 - ss(WALK_IN.stop - 6, WALK_IN.stop + 6, f) : ss(GB.away - 2, GB.away + 8, f);
+  const cycle = f < GB.away - 2 ? s / WALK.speed : (s + o) / WALK.speed;
+  return { pos, yaw, walkW, cycle };
+};
+/** the painting: on the table, then carried in front of his chest, its face to the lens (house-local matrix) */
+const PAINT_TABLE = (() => new THREE.Matrix4().compose(new THREE.Vector3(...PAINT_ON), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, 0, 0)), new THREE.Vector3(1, 1, 1)))();
+const carried = (f: number) => {
   const hp = heroPos(f);
-  const held: V3 = [hp.pos[0] + 0.08, 0.72, hp.pos[2] + 0.34];
-  const pos = lerp3(PAINT_ON, [held[0], held[1] - 0.0, held[2]], k);
-  return { pos, rot: [lerp(-0.2, -0.12, k), 0, 0] as V3, k };
+  const p = fromP([0, 0.7, 0.28], hp.pos, hp.yaw, HK);
+  return new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.1, (hp.yaw * Math.PI) / 180, 0, "YXZ")), new THREE.Vector3(1, 1, 1));
 };
+export const paintingM = (f: number) => {
+  const k = gl5(GB.lift - 2, GB.lift + 12, f);
+  if (k <= 0) return PAINT_TABLE.clone();
+  const m = mixMat(PAINT_TABLE, carried(f), k);
+  return new THREE.Matrix4().makeTranslation(0, 0.08 * Math.sin(Math.PI * k), 0).multiply(m);   // lifted clear of the table
+};
+/** painting-local grips on its side frames (scaled by PS) */
+const PGRIP = (side: 1 | -1): V3 => [side * (PAINTING.w / 2 - 0.02) * PS, PAINTING.h * 0.45 * PS, -0.02];
 
+const heroBase = (f: number): Omit<YouProps, "seed"> => {
+  const hp = heroPos(f);
+  const lean = key1(f, [[A, 4], [GB.lift - 12, 4], [GB.lift - 4, 13], [GB.lift + 6, 5], [GB.away, 3]]);
+  const stand: PoseDef = { pelvis: [lean * 0.3, 0, 0], spine: [lean, 0, 0], neck: [3, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5], shL: [3, 0, 8], shR: [3, 0, -8], elL: -12, elR: -12 };
+  const pose: PoseInput = hp.walkW > 0.01 ? [stand, { pose: POSES.walk as (t: number) => PoseDef, w: hp.walkW, t: hp.cycle, ...(f > GB.away - 4 ? { mask: "legs" as const } : {}) }] : stand;
+  const look: [number, number, number] = [
+    key1(f, [[A, -4], [A + 40, -10], [WALK_IN.stop, -14], [GB.buy - 2, -8], [GB.buy + 4, 10], [GB.pay + 4, 12], [GB.pay + 8, -14], [GB.lift + 4, -6], [GB.away, 4]]),
+    key1(f, [[A, -2], [A + 40, -8], [WALK_IN.stop, -12], [GB.buy - 2, -14], [GB.buy + 4, -2], [GB.pay + 8, -16], [GB.lift + 2, -10], [GB.lift + 10, -2]]),
+    0,
+  ];
+  return { pose, t: f / 30, look, position: hp.pos, rotationY: hp.yaw, light: GLIGHT };
+};
+/** the hero's hands: the right hand fishes the five out of his pocket and holds it out; both hands then lift the painting */
+const heroHands = (f: number): { reachL?: IK; reachR?: IK } => {
+  const b = heroBase(f), hp = heroPos(f);
+  const hw = (w: V3, pole: V3, rot: V3): IK => ikW(w, fromP(pole, hp.pos, hp.yaw, HK), hp.pos, hp.yaw, HK, rot);
+  const freeR = youPoint(kidPlaced("hero", b), "haR"), freeL = youPoint(kidPlaced("hero", b), "haL");
+  const fr: V3 = [freeR.x, freeR.y, freeR.z], fl: V3 = [freeL.x, freeL.y, freeL.z];
+  const pocket = fromP([-0.13, 0.86, 0.07], hp.pos, hp.yaw, HK), mid = fromP([-0.16, 0.98, 0.24], hp.pos, hp.yaw, HK);
+  const inPocket = ss(GB.buy - 9, GB.buy - 4, f), out = ss(GB.buy - 2, GB.pay - 2, f), back = ss(GB.pay + 3, GB.pay + 10, f);
+  let wR = lerp3(fr, pocket, inPocket * (1 - ss(GB.buy - 3, GB.buy + 1, f)));
+  if (f >= GB.buy - 3) wR = lerp3(lerp3(pocket, mid, ss(GB.buy - 3, GB.buy + 2, f)), BILL_MEET, out);
+  if (f >= GB.pay + 3) wR = lerp3(BILL_MEET, fr, back);
+  const grab = ss(GB.lift - 9, GB.lift - 2, f), pm = paintingM(f);
+  const gL = ptIn(pm, PGRIP(1)), gR = ptIn(pm, PGRIP(-1));
+  // his left = the grip on the person's +x side
+  const pl = toP(gL, hp.pos, hp.yaw, HK)[0] > toP(gR, hp.pos, hp.yaw, HK)[0] ? [gL, gR] : [gR, gL];
+  const wL = lerp3(fl, pl[0], grab);
+  if (grab > 0) wR = lerp3(wR, pl[1], grab);
+  const active = f >= GB.buy - 10;
+  return {
+    reachL: grab > 0 ? hw(wL, [0.6, 0.4, -0.3], [lerp(-20, -10, grab), lerp(0, 70, grab), lerp(0, -10, grab)]) : undefined,
+    reachR: active ? hw(wR, [-0.6, 0.4, -0.3], [lerp(-60, -10, grab), lerp(0, -70, grab), lerp(10, 10, grab)]) : undefined,
+  };
+};
+/** where the five changes hands, above the table edge between them */
+const BILL_MEET: V3 = [4.42, 1.0, 3.6];
 const Hero: React.FC<{ f: number }> = ({ f }) => {
-  const hp = heroPos(f), t = f / 30;
-  const pay = ss(GB.buy, GB.pay, f) * (1 - ss(GB.pay + 6, GB.pay + 14, f)), pa = painting(f);
-  const hw = (w: V3, pole: V3, rot: V3 = [-60, 0, 0]): IK => ikW(w, pole, hp.pos, hp.yaw, HK, rot);
-  const fwdX = Math.sin((hp.yaw * Math.PI) / 180), fwdZ = Math.cos((hp.yaw * Math.PI) / 180);
-  let pose: PoseDef | ((t: number) => PoseDef) = hp.walking ? (POSES.walk as (t: number) => PoseDef) : { pelvis: [2, 0, 0], spine: [6, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] };
-  let reachL: IK | undefined, reachR: IK | undefined;
-  const look: [number, number, number] = [0, 0, 0];
-  if (!hp.walking) {
-    const billAt: V3 = [4.47, 1.02, 3.58];
-    // right hand (the -z side when he faces +x): out with the crumpled five and back to the pocket-side after
-    const pocket: V3 = [hp.pos[0] + 0.12 * fwdX, 0.8, hp.pos[2] - 0.02 + 0.12 * fwdZ];
-    const out = pay;
-    reachR = out > 0.01 ? hw(lerp3(pocket, billAt, out), [hp.pos[0], 1.1, hp.pos[2] - 0.6], [-70, 0, 10]) : undefined;
-    // the painting: both hands on it (the left hand on its left edge, the right below) as it comes to his chest
-    const lifting = ss(GB.lift - 8, GB.lift - 1, f);
-    if (lifting > 0.01) {
-      const grabL: V3 = [pa.pos[0] - 0.25, pa.pos[1] + 0.3, pa.pos[2] - 0.07], grabR: V3 = [pa.pos[0] + 0.25, pa.pos[1] + 0.12, pa.pos[2] - 0.07];
-      const rest: V3 = [hp.pos[0], 0.85, hp.pos[2]];
-      reachL = hw(lerp3(rest, grabL, lifting), [hp.pos[0] - 0.4, 1.0, hp.pos[2] + 0.2], [-70, 0, -30]);
-      reachR = hw(lerp3(reachR ? billAt : rest, grabR, lifting), [hp.pos[0] + 0.4, 0.9, hp.pos[2] + 0.2], [-70, 0, 30]);
-    }
-    look[0] = lerp(-10, 0, ss(GB.lift - 10, GB.lift + 8, f)); look[1] = -4 + 4 * ss(GB.lift, GB.lift + 10, f);
-  } else {
-    look[0] = -8 * ss(A + 30, A + 56, f) * 0;   // (kept: head turns toward the painting below)
-    look[1] = 0;
-  }
-  // head: eyes on the painting once he is close (the head turns toward +x / the table), a glance at the seller
-  const toTable = ss(A + 40, A + 58, f);
-  if (hp.walking) { look[0] = 0; look[1] = -6 * toTable; }
-  void pose;
-  const e = exprs(f, [[A, "curious"], [A + 54, "wonder"], [GB.buy, "smirk"], [GB.pay + 8, "smile"], [GB.lift + 4, "smile"]], blinkList(A, GB.away + 14, 66, 22));
-  const placed: Omit<YouProps, "seed"> = { pose: hp.walking ? (POSES.walk as (t: number) => PoseDef) : pose as PoseDef, t: hp.walking ? (t - A / 30) : t, reachL, reachR, look, position: hp.pos, rotationY: hp.yaw, light: GLIGHT };
-  const m = youMats(kidPlaced("hero", placed));
-  // the bill sits in his right hand while he holds it out; the seller takes it at GB.pay
-  const taken = f >= GB.pay + 2;
-  void m;
+  const placed = { ...heroBase(f), ...heroHands(f) };
+  const e = exprs(f, [[A, "curious"], [A + 54, "wonder"], [GB.buy - 4, "smirk"], [GB.pay + 6, "smile"], [GB.lift + 6, "laugh"], [GB.away + 2, "smile"]], [1022, 1046]);
   return <Kid who="hero" {...placed} expr={e.expr} blink={e.blink} />;
+};
+/** the crumpled five: in his right hand (out of the pocket) -> in her left hand -> dropped in the cash box */
+const billM = (f: number): THREE.Matrix4 | null => {
+  if (f < GB.buy - 3 || f > GB.pay + 13) return null;
+  const inHand = (m: THREE.Matrix4) => m.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(0, -0.085, 0.03), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.3, 0.2, 1.2)), new THREE.Vector3(1.7, 1.7, 1.7)));
+  if (f < GB.pay) return inHand(youMats(kidPlaced("hero", { ...heroBase(f), ...heroHands(f) })).haR);
+  return inHand(youMats(sellerPlaced(f)).haL);
 };
 
 const Friend: React.FC<{ f: number }> = ({ f }) => {
@@ -108,17 +145,25 @@ const Friend: React.FC<{ f: number }> = ({ f }) => {
   return <FriendKid {...placed} expr="curious" blink={exprs(f, [[0, "curious"]], blinkList(A, A + 400, 78, 30)).blink} />;
 };
 
+const SELLER_YAW = -62;
+const sellerPlaced = (f: number): Omit<YouProps, "seed"> => {
+  const k = SELLER.height ?? 1, pos = SELLER_AT, yaw = SELLER_YAW;
+  const hw = (w: V3, pole: V3, rot: V3 = [-70, 0, 0]): IK => ikW(w, fromP(pole, pos, yaw, k), pos, yaw, k, rot);
+  const restL = fromP([0.2, 0.84, 0.12], pos, yaw, k), restR = fromP([-0.2, 0.84, 0.12], pos, yaw, k);
+  const meet: V3 = [BILL_MEET[0] + 0.05, BILL_MEET[1] + 0.01, BILL_MEET[2] - 0.01], box: V3 = [4.72, 0.93, 2.86];
+  // her left hand takes the five (meets his hand), carries it to the cash box, then back; her right hand rests on the table edge
+  const take = ss(GB.pay - 7, GB.pay - 1, f), toBox = ss(GB.pay + 2, GB.pay + 11, f), home = ss(GB.pay + 14, GB.pay + 24, f);
+  let wL = lerp3(restL, meet, take);
+  if (f >= GB.pay + 2) wL = lerp3(lerp3(meet, box, toBox), restL, home);
+  const reachL = hw(wL, [0.6, 0.4, -0.4], [-60, 0, 10]);
+  const reachR = hw([lerp(restR[0], 4.86, 0.6), lerp(restR[1], 0.78, 0.6), lerp(restR[2], 3.3, 0.6)], [-0.6, 0.4, -0.4], [-80, 0, -10]);
+  const look: [number, number, number] = [key1(f, [[A, 0], [GB.buy, -8], [GB.pay + 4, 10], [GB.pay + 12, -6], [GB.lift + 4, -12]]), key1(f, [[A, -4], [GB.pay - 4, -10], [GB.pay + 6, -18], [GB.pay + 14, -4]]), 0];
+  const lean = 2 + 6 * take * (1 - home);
+  return { spec: SELLER, pose: { pelvis: [lean * 0.3, 0, 0], spine: [lean, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: f / 30 + 8, reachL, reachR, look, position: pos, rotationY: yaw, scale: k, light: GLIGHT };
+};
 const Seller: React.FC<{ f: number }> = ({ f }) => {
-  const k = SELLER.height ?? 1, pos = SELLER_AT, yaw = -62;
-  const take = ss(GB.pay - 2, GB.pay + 3, f) * (1 - ss(GB.pay + 6, GB.pay + 16, f));
-  const box = ss(GB.pay + 4, GB.pay + 14, f) * (1 - ss(GB.pay + 14, GB.pay + 24, f));
-  const hw = (w: V3, pole: V3, rot: V3 = [-70, 0, 0]): IK => ikW(w, pole, pos, yaw, k, rot);
-  // her left hand (toward the hero: she faces -x, so her left is the -z... she is turned 3/4 to the lens) takes the bill
-  const reachL = hw(lerp3([pos[0] - 0.1, 0.85, pos[2] - 0.05], [4.52, 1.02, 3.58], take), [pos[0], 1.1, pos[2] - 0.6]);
-  const reachR = hw(lerp3([pos[0] - 0.12, 0.85, pos[2] + 0.1], [4.7, 0.9, 3.1], box), [pos[0], 1.1, pos[2] + 0.6]);
   const e = exprs(f, [[A, "smile"], [GB.pay + 6, "smile"]], blinkList(A, GB.away + 20, 72, 9));
-  const placed: Omit<YouProps, "seed"> = { spec: SELLER, pose: { pelvis: [2, 0, 0], spine: [4, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: f / 30 + 8, reachL, reachR, look: [lerp(0, -10, take), -4, 0], position: pos, rotationY: yaw, scale: k, light: GLIGHT };
-  return <You {...placed} seed={71} expr={e.expr} blink={e.blink} />;
+  return <You {...sellerPlaced(f)} seed={71} expr={e.expr} blink={e.blink} />;
 };
 
 // ---------------------------------------------------------------- the junk
@@ -131,17 +176,9 @@ const ITEMS_B: JunkItem[] = [
 ];
 
 export const GarageSale: React.FC<{ f: number }> = ({ f }) => {
-  const h = H(), pa = painting(f);
-  const held = pa.k > 0.5;
-  // a crumpled five in his hand while he holds it out, in the seller's hand after
-  const bill = (() => {
-    const pay = ss(GB.buy, GB.pay, f);
-    if (f < GB.buy || f > GB.pay + 6) return null;
-    const p: V3 = lerp3([HERO_AT[0] + 0.18, 0.85, HERO_AT[2]], [4.48, 1.03, 3.58], pay);
-    return mat4(p, [Math.PI / 2 - 0.3, 0.4, 0], 1.7);
-  })();
-  const boxBill = f > GB.pay + 6 ? mat4([5.0, 0.77, 3.0], [-Math.PI / 2, 0.3, 0], 1) : null;
-  void boxBill;
+  const h = H();
+  const bill = billM(f);
+  const pm = paintingM(f).multiply(new THREE.Matrix4().makeScale(PS, PS, PS));
   return (
     <>
       <NightStreet sky={1} target={GW([4, 0, 4])} shadow={14} moon={false} stars={0} cars={false} />
@@ -157,8 +194,9 @@ export const GarageSale: React.FC<{ f: number }> = ({ f }) => {
         <LawnChair p={[5.7, 0, 2.5]} yaw={-1.2} />
         <CashBox p={[4.72, 0.742, 2.8]} yaw={0.5} />
         <PriceTag p={[4.1, 0.76, 3.6]} yaw={0.3} />
-        <Painting p={pa.pos} rot={pa.rot} scale={PS} />
+        <Painting matrix={pm} />
         {bill ? <Bill5 matrix={bill} /> : null}
+        {f > GB.pay + 13 ? <Bill5 matrix={mat4([4.7, 0.845, 2.84], [-Math.PI / 2, 0.5, 0], 1.6)} seed={5} /> : null}
         <Friend f={f} />
         <Seller f={f} />
         <Hero f={f} />

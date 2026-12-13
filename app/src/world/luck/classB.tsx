@@ -10,14 +10,15 @@
 import React from "react";
 import * as THREE from "three";
 import { ClassroomMorning, classSeat, DESK, Pencil, SeatName } from "../sleep/classroom";
-import { You, youMats, youMouth, YouProps, YouSpec } from "../../cast/You";
+import { You, youMats, youMouth, youPoint, YouProps, YouSpec } from "../../cast/You";
 import { PEOPLE } from "../../cast/people";
 import { POSES } from "../../cast/rig";
-import type { IK, PoseDef } from "../../cast/rig";
+import type { IK, PoseDef, PoseInput } from "../../cast/rig";
+import { WALK } from "../../cast/rig";
 import type { ExprName } from "../../cast/face";
 import { mixHex } from "../../cast/toon";
 import { Kid, kidPlaced, Backpack, BACKPACK, HERO, FRIEND, FRIEND_SEED, HERO_SEED, EXTRAS, mute } from "../../videos/luck/cast";
-import { SweatDrop, V3, blinkList, exprs, gl5, ikW, lerp, lerp3, seatedK, ss, toP } from "./kitB";
+import { SweatDrop, V3, aimMat, blinkList, exprs, fromP, gl5, ikW, key1, lerp, lerp3, mixMat, ptIn, seatedK, ss, toP } from "./kitB";
 import { AnswerSheet, bubbleWorld, SMILEY } from "./sheetB";
 import { W, SEG } from "../../videos/luck/timeline";
 
@@ -94,14 +95,7 @@ export const heroAct = (f: number): Act => {
     const base = { pose: seatedK(SEAT, HERO_K, 6, { neck: [2, 0, 0], spine: [6 + sh, 0, 0] as V3 }), look: [4, 4, 0] as [number, number, number] };
     return { ...base, mouthCover: ss(T.laugh - 4, T.laugh + 4, f), pencil: false, ...exprs(f, [[0, "smirk"], [T.laugh - 2, "smile"]], []) };
   }
-  // s5: staring at the A+ sheet, mouth open
-  return {
-    pose: seatedK(SEAT, HERO_K, 4, { neck: [6, 0, 0] }),
-    reachR: handOn([0.12, DESK.top + 0.045, -0.62], [0.6, 0.6, -0.5], -1, [-85, 0, -10]),
-    reachL: handOn([-0.15, DESK.top + 0.045, -0.58], [-0.6, 0.6, -0.5], 1, [-85, 0, 10]),
-    look: [-6 * ss(T.slam - 4, T.slam + 10, f), -16 + 6 * ss(T.slam + 10, T.slam + 30, f), 0], pencil: false,
-    ...exprs(f, [[T.aplus, "wonder"], [T.slam + 4, "gasp"], [T.slam + 40, "wonder"]], [T.aplus + 24, T.slam + 62]),
-  };
+  return heroS5(f);
 };
 
 const Hero: React.FC<{ f: number }> = ({ f }) => {
@@ -116,6 +110,7 @@ const Hero: React.FC<{ f: number }> = ({ f }) => {
     if (!a.reachR) placed.reachR = handOn([0.12, DESK.top + 0.045, -0.5], [0.6, 0.6, -0.5], -1, [-85, 0, -10]);
     placed = { ...placed, reachL };
   }
+  if (f >= T.aplus) placed = { ...placed, ...heroHandsS5(f, placed) };
   const m = youMats(kidPlaced("hero", placed));
   const head = new THREE.Vector3(-0.147, 0.12, 0.05).applyMatrix4(m.head);
   const dropU = ss(312, 346, f) * (1 - ss(346, 352, f));
@@ -188,40 +183,175 @@ const Mate: React.FC<{ f: number; m: (typeof MATES)[number] }> = ({ f, m }) => {
   );
 };
 
+// ================================================================ s5 (+ ext "aplus", old frames 478-636): the A+ scene
+// One graded sheet travels: in the teacher's hand -> on the desk (the slap, 492) -> he can't believe it, picks it up again and
+// reads it close (503-540), pushes his slipped glasses up (527-537) -> puts it back (550) -> scratches his head and looks around
+// at the class -> the hero grabs it (556-582), looks from the sheet to the teacher and back, laughs, a small fist pump (~624).
+// The sheet LEADS (world matrices); every hand that holds it follows its edges. Hands on their own side, elbows out and down.
 export const TEACHER_SPEC: YouSpec = { ...EXTRAS.teacher, specsDrop: 0 };
-const TEACHER_SLID: YouSpec = { ...EXTRAS.teacher, specsDrop: 0.032 };
 const T_DESK: V3 = [-1.15, 0, -3.37];
-const T_STOP: V3 = [-0.43, 0, -0.04];        // where she stands to put the sheet down (in front of the gap left of the hero's desk)
-/** the teacher: at her desk (s3/s4); in s5 she walks along the aisle with his sheet, stops at his desk and puts it down */
+const T_STOP: V3 = [-0.36, 0, -0.04];        // where he stands in front of the gap left of the hero's desk
+export const GS = 1.25;                      // the graded sheet's scale
+export const S5 = { slam: T.slam, pick0: 500, pick1: 507, read: 517, glass0: 525, glassUp: 531, glass1: 541, putBack: 550, grab0: 554, grab1: 566, held: 582, look0: 584, look1: 600, laugh: 605, pump0: 619, pump1: 627 };
+const flatM = (p: V3, yaw: number) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, yaw, 0, "YXZ")), new THREE.Vector3(1, 1, 1));
+const DESK1 = flatM([HERO_SHEET[0] - 0.06, HERO_SHEET[1] + 0.001, HERO_SHEET[2] + 0.04], 0.08);
+const DESK2 = flatM([HERO_SHEET[0] - 0.02, HERO_SHEET[1] + 0.001, HERO_SHEET[2] + 0.03], Math.PI - 0.04);   // put back turned toward him
+/** sheet-local edge grips (metres in the sheet's matrix space; the sheet is scaled by GS inside) */
+const EDGE = (side: 1 | -1, dy = -0.04): V3 => [side * (0.105 * GS - 0.012), dy, -0.004];
+
+// ---- the teacher's body (no hand goals): walks in, turns, leans, looks
+const tKeysYaw: [number, number][] = [[478, 90], [482, 90], [490, 142], [497, 128], [501, 140], [507, 128], [517, 104], [538, 100], [545, 132], [552, 132], [566, 40], [584, 40], [598, 108], [636, 108]];
+const tKeysLean: [number, number][] = [[478, 3], [484, 4], [490, 16], [493, 15], [499, 3], [501, 3], [506, 16], [512, 7], [517, 9], [540, 8], [547, 15], [551, 14], [557, 2], [636, 2]];
+const tLook = (f: number): [number, number, number] => [
+  key1(f, [[478, 0], [486, 0], [516, 0], [520, -4], [530, 4], [538, 0], [556, 0], [566, -30], [576, 32], [586, 30], [598, 30], [606, 36], [636, 36]]) + (f > 610 ? 6 * Math.sin((f - 610) * 0.42) * ss(610, 616, f) : 0),
+  key1(f, [[478, -6], [486, -24], [499, -28], [503, -26], [512, -14], [517, -20], [538, -20], [545, -28], [552, -26], [560, 2], [598, 0], [606, -6], [636, -6]]),
+  0,
+];
+const walkX = (f: number) => lerp(-1.5, T_STOP[0], gl5(T.aplus - 4, T.aplus + 10, f));   // decelerating to a stop at 488
+const teacherSpec = (f: number): YouSpec => {
+  const drop = key1(f, [[478, 0], [492, 0], [496, 0.032], [S5.glassUp - 3, 0.032], [S5.glassUp + 2, 0.004], [598, 0.004], [622, 0.024]]);
+  return { ...EXTRAS.teacher, specsDrop: Math.round(drop * 500) / 500 };
+};
+export const teacherBase = (f: number): Omit<YouProps, "seed"> => {
+  const spec = teacherSpec(f), k = spec.height ?? 1, tt = f / 30;
+  const x = walkX(f), pos: V3 = [x, 0, T_STOP[2]];
+  const walkW = 1 - ss(T.aplus + 2, T.aplus + 9, f);
+  const lean = key1(f, tKeysLean), yaw = key1(f, tKeysYaw);
+  const stand: PoseDef = { pelvis: [lean * 0.35, 0, 0], spine: [lean, 0, 0], neck: [lean * 0.25, 0, 0], head: [0, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5], shL: [3, 0, 7], shR: [3, 0, -7], elL: -14, elR: -14 };
+  const pose: PoseInput = walkW > 0.01 ? [stand, { pose: POSES.walk as (t: number) => PoseDef, w: walkW, t: (x + 1.5) / WALK.speed }] : stand;
+  return { spec, pose, t: tt, position: pos, rotationY: yaw, scale: k, light: CLS_LIGHT, look: tLook(f) };
+};
+
+// ---- the hero's body (no hand goals)
+export const heroS5 = (f: number): Act => {
+  const lean = key1(f, [[478, 4], [492, 4], [495, -2], [501, 4], [550, 5], [558, 14], [566, 12], [580, 3], [636, 3]]);
+  const bounce = f >= S5.laugh && f < S5.pump0 + 2 ? 2.2 * Math.sin((f - S5.laugh) * 1.25) * ss(S5.laugh, S5.laugh + 3, f) : 0;
+  const pump = ss(S5.pump0 + 2, S5.pump1, f) * (1 - ss(S5.pump1 + 4, S5.pump1 + 16, f));
+  const look: [number, number, number] = [
+    key1(f, [[478, -26], [486, -26], [492, -10], [496, 0], [503, 0], [512, -30], [540, -28], [550, -4], [566, 0], [580, 0], [S5.look0, 0], [S5.look0 + 6, -32], [596, -32], [602, 0], [S5.laugh, 2], [636, 6]]),
+    key1(f, [[478, 10], [486, 6], [492, -12], [496, -18], [503, -18], [512, 18], [540, 16], [550, -20], [566, -22], [580, -9], [S5.look0, -9], [S5.look0 + 6, 16], [596, 16], [602, -7], [S5.laugh, 0], [S5.pump0, 2], [S5.pump1, 8], [636, 6]]) + bounce * 0.8,
+    0,
+  ];
+  const e = exprs(f, [[T.aplus, "worried"], [S5.slam + 1, "gasp"], [512, "wonder"], [568, "curious"], [S5.look0 + 2, "wonder"], [602, "smirk"], [S5.laugh + 2, "laugh"]], [530, 576, 596]);
+  return { pose: seatedK(SEAT, HERO_K, lean, { neck: [5, 0, 0], spine: [lean + bounce + 3 * pump, -4 * pump, 0] as V3 }), look, pencil: false, ...e };
+};
+/** spine-local spots (person units) for the sheet held up: in front of the chest, aimed at the face */
+const H_HOLD: V3 = [0.0, 0.33, 0.38], H_HOLD1: V3 = [0.06, 0.3, 0.36], H_FACE: V3 = [0, 0.62, 0.1];
+const T_READ: V3 = [0.0, 0.36, 0.34], T_FACE: V3 = [0, 0.64, 0.08];
+const heldIn = (spine: THREE.Matrix4, spot: V3, face: V3, roll = 0) => {
+  const up = new THREE.Vector3(Math.sin(roll), Math.cos(roll), 0).transformDirection(spine);
+  return aimMat(ptIn(spine, spot), ptIn(spine, face), [up.x, up.y, up.z]);
+};
+const heroSpine = (f: number) => youMats(kidPlaced("hero", { pose: heroS5(f).pose, t: f / 30, look: heroS5(f).look, position: HERO_SIT, rotationY: 0, light: CLS_LIGHT })).spine;
+/** the teacher's right hand while he carries the sheet in: the sheet hangs from it */
+const teacherHandHold = (f: number) => {
+  const base = teacherBase(f);
+  const m = youMats({ ...base, reachR: teacherReachR(f) }).haR;
+  return m.clone().multiply(new THREE.Matrix4().makeTranslation(0, -0.1, 0.02)).multiply(new THREE.Matrix4().makeRotationX(-1.2 - Math.PI / 2));
+};
+type SheetState = "hand" | "desk1" | "read" | "desk2" | "hold" | "hold1";
+const SHEET_KEYS: [number, SheetState][] = [[478, "hand"], [485, "hand"], [492, "desk1"], [S5.pick1, "desk1"], [S5.read, "read"], [S5.glass1, "read"], [S5.putBack, "desk2"], [S5.grab1, "desk2"], [S5.held, "hold"], [S5.pump0, "hold"], [S5.pump1 + 2, "hold1"]];
+const stateM = (s: SheetState, f: number): THREE.Matrix4 => {
+  switch (s) {
+    case "hand": return teacherHandHold(f);
+    case "desk1": return DESK1;
+    case "desk2": return DESK2;
+    case "read": { const b = teacherBase(f); return heldIn(youMats(b).spine, T_READ, T_FACE); }
+    case "hold": return heldIn(heroSpine(f), H_HOLD, H_FACE);
+    case "hold1": return heldIn(heroSpine(f), H_HOLD1, H_FACE, -0.12);
+  }
+};
+/** the graded sheet's world matrix (s5 + ext): held states blend with gl5, the desk lifts with a little arc */
+export const sheetAt = (f: number): THREE.Matrix4 => {
+  const K = SHEET_KEYS;
+  if (f <= K[0][0]) return stateM(K[0][1], f);
+  for (let i = 1; i < K.length; i++) {
+    const [b, sb] = K[i], [a, sa] = K[i - 1];
+    if (f < b) return sa === sb ? stateM(sa, f) : mixMat(stateM(sa, f), stateM(sb, f), gl5(a, b, f));
+  }
+  return stateM(K[K.length - 1][1], f);
+};
+const edgeW = (f: number, side: 1 | -1, dy?: number) => ptIn(sheetAt(f), EDGE(side, dy));
+
+// ---- the teacher's hands
+const tRest = (b: Omit<YouProps, "seed">, side: 1 | -1): V3 => fromP([side * 0.2, 0.82, 0.08], b.position as V3, b.rotationY ?? 0, b.scale ?? 1);
+/** his right hand (person's right = his -x): carries the sheet in, lays it down, picks it up, reads, puts it back, scratches his head */
+function teacherReachR(f: number): IK | undefined {
+  if (f < T.aplus + 4) return undefined;
+  const b = teacherBase(f), k = b.scale ?? 1, pos = b.position as V3, yaw = b.rotationY ?? 0;
+  const free = youPoint(b, "haR"), freeV: V3 = [free.x, free.y, free.z];
+  const rest = tRest(b, -1);
+  // which edge of the sheet is on his right: the one farther along his right-hand direction
+  const rightDir: V3 = [-Math.cos((yaw * Math.PI) / 180), 0, Math.sin((yaw * Math.PI) / 180)];
+  const edgeR = (ff: number) => { const e1 = edgeW(ff, 1), e2 = edgeW(ff, -1); const d = (e: V3) => (e[0] - pos[0]) * rightDir[0] + (e[2] - pos[2]) * rightDir[2]; return d(e1) > d(e2) ? e1 : e2; };
+  let w: V3;
+  if (f < 492) w = lerp3(freeV, ptIn(DESK1, EDGE(1, -0.02)), ss(T.aplus + 4, 491, f));                 // lays it down (the sheet leads only after 485)
+  else if (f < S5.pick0) w = lerp3(ptIn(DESK1, EDGE(1, -0.02)), rest, ss(492, 498, f));
+  else if (f < S5.putBack + 2) w = lerp3(rest, edgeR(f), ss(S5.pick0, S5.pick1, f));
+  else if (f < 556) w = lerp3(edgeR(S5.putBack), rest, ss(S5.putBack + 1, S5.putBack + 6, f));
+  else {
+    // scratching the back of his head (right side), then down again
+    const hp = youPoint(b, "head", [-0.12, 0.1, -0.1]), scr = 0.014 * Math.sin((f - 556) * 1.1);
+    const at: V3 = [hp.x, hp.y - 0.05 + scr, hp.z];
+    w = lerp3(rest, at, ss(556, 563, f) * (1 - ss(578, 586, f)));
+  }
+  const pole = fromP([-0.7, 0.5, -0.35], pos, yaw, k);
+  const scratching = ss(556, 563, f) * (1 - ss(578, 586, f));
+  return ikW(w, pole, pos, yaw, k, [lerp(-75, -160, scratching), 0, lerp(10, -30, scratching)]);
+}
+/** his left hand: joins on the sheet while he reads, pushes the glasses up, then hangs */
+function teacherReachL(f: number): IK | undefined {
+  if (f < 508) return undefined;
+  const b = teacherBase(f), k = b.scale ?? 1, pos = b.position as V3, yaw = b.rotationY ?? 0;
+  const rest = tRest(b, 1);
+  const leftDir: V3 = [Math.cos((yaw * Math.PI) / 180), 0, -Math.sin((yaw * Math.PI) / 180)];
+  const edgeL = () => { const e1 = edgeW(f, 1), e2 = edgeW(f, -1); const d = (e: V3) => (e[0] - pos[0]) * leftDir[0] + (e[2] - pos[2]) * leftDir[2]; return d(e1) > d(e2) ? e1 : e2; };
+  const free = youPoint(b, "haL"), freeV: V3 = [free.x, free.y, free.z];
+  const nose = youPoint(b, "head", [0.0, 0.08, 0.3]), noseV: V3 = [nose.x, nose.y, nose.z];   // the wrist just below / in front of the nose bridge
+  const onSheet = ss(508, 514, f), toNose = ss(S5.glass0, S5.glassUp - 1, f) * (1 - ss(S5.glassUp + 2, S5.glass1, f)), away = ss(S5.glassUp + 2, S5.glass1, f);
+  let w = lerp3(freeV, edgeL(), onSheet);
+  w = lerp3(w, noseV, toNose);
+  if (f >= S5.glassUp + 2) w = lerp3(noseV, rest, away);
+  const pole = fromP([0.7, 0.3, -0.3], pos, yaw, k);
+  return ikW(w, pole, pos, yaw, k, [lerp(-70, -20, toNose), 0, lerp(-10, 0, toNose)]);
+}
 const Teacher: React.FC<{ f: number }> = ({ f }) => {
-  const spec = f >= T.aplus + 12 ? TEACHER_SLID : TEACHER_SPEC, k = spec.height ?? 1, tt = f / 30;
   if (f < T.aplus) {
+    const spec = TEACHER_SPEC, k = spec.height ?? 1;
     return (
-      <You spec={spec} pose={seatedK(SEAT, k, 8, { neck: [6, 0, 0] })} t={tt} position={T_DESK} rotationY={0} scale={k} seed={63} light={CLS_LIGHT} look={[0, -12, 0]}
+      <You spec={spec} pose={seatedK(SEAT, k, 8, { neck: [6, 0, 0] })} t={f / 30} position={T_DESK} rotationY={0} scale={k} seed={63} light={CLS_LIGHT} look={[0, -12, 0]}
         reachR={ikW([-1.28, DESK.top + 0.1, -3.2], [-0.7, 0.6, -0.4], T_DESK, 0, k, [-80, 0, -20])} reachL={ikW([-1.0, DESK.top + 0.05, -3.18], [0.7, 0.6, -0.4], T_DESK, 0, k, [-85, 0, 20])}
         expr="neutral" blink={exprs(f, [[0, "neutral"]], blinkList(250, 600, 90, 5)).blink} />
     );
   }
-  const walkEnd = T.slam - 8, walking = f < walkEnd;
-  const x0 = -1.5, pos: V3 = [walking ? lerp(x0, T_STOP[0], (f - T.aplus) / (walkEnd - T.aplus)) : T_STOP[0], 0, T_STOP[2]];
-  const turn = ss(walkEnd - 3, walkEnd + 5, f), yaw = lerp(90, 148, turn) - 128 * ss(T.slam + 10, T.slam + 26, f);   // 90 faces +x (walking); 148: toward the desk and the hero; then she turns to the lens, stunned
-  const reach = ss(T.slam - 14, T.slam, f), back = ss(T.slam + 6, T.slam + 18, f);
-  const lean = 4 + 13 * reach * (1 - back);
-  const stand: PoseDef = { pelvis: [lean * 0.4, 0, 0], spine: [lean, 0, 0], neck: [lean * 0.2, 0, 0], head: [0, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5], shL: [0, 0, 6], shR: [0, 0, -6], elL: -14, elR: -14 };
-  const pose: PoseDef = walking ? (POSES.walk as (t: number) => PoseDef)(tt - (T.aplus / 30)) : stand;
-  const putAt: V3 = [HERO_SHEET[0] - 0.06, DESK.top + 0.02, PAPER_Z + 0.04];
-  const hold: V3 = [pos[0] - 0.12, 1.0, pos[2] - 0.18];
-  const reachR: IK | undefined = walking ? undefined : ikW(lerp3(hold, putAt, reach), [pos[0] + 0.2, 1.15, pos[2] - 0.1], pos, yaw, k, [-80, 0, 10]);
-  const e = exprs(f, [[T.aplus, "shock"]], [T.aplus + 40, T.slam + 40]);
-  const place: Omit<YouProps, "seed"> = { spec, pose, t: tt, position: pos, rotationY: yaw, scale: k, light: CLS_LIGHT, reachR, look: [0, lerp(-10, 6, back), 0] };
-  const m = youMats(place);
-  const held = f < T.slam + 1;
-  return (
-    <>
-      <You {...place} seed={63} expr={e.expr} blink={e.blink} />
-      {held ? <group matrixAutoUpdate={false} matrix={m.haR}><group position={[0.0, -0.1, 0.02]} rotation={[-1.2, 0, 0]}><AnswerSheet p={[0, 0, 0]} variant="graded" rot={[0, 0, 0]} scale={0.95} /></group></group> : null}
-    </>
-  );
+  const b = teacherBase(f);
+  const e = exprs(f, [[T.aplus, "neutral"], [S5.slam + 3, "shock"], [S5.read - 4, "eyebrow"], [S5.glass1, "shock"], [562, "wary"], [598, "eyebrow"]], [580, 622]);
+  return <You {...b} reachR={teacherReachR(f)} reachL={teacherReachL(f)} seed={63} expr={e.expr} blink={e.blink} />;
+};
+
+// ---- the hero's hands in s5 (world goals -> person space)
+export const heroHandsS5 = (f: number, placed: Omit<YouProps, "seed">): { reachL: IK; reachR: IK } => {
+  const hw = (w: V3, pole: V3, rot: V3): IK => ikW(w, pole, HERO_SIT, 0, HERO_K, rot);
+  const restL: V3 = [0.2, DESK.top + 0.045, -0.53], restR: V3 = [-0.2, DESK.top + 0.045, -0.53];
+  const eL = (ff: number) => { const a = edgeW(ff, 1), b = edgeW(ff, -1); return a[0] > b[0] ? a : b; };   // his left = world +x
+  const eR = (ff: number) => { const a = edgeW(ff, 1), b = edgeW(ff, -1); return a[0] > b[0] ? b : a; };
+  const on = ss(S5.grab0, S5.grab0 + 9, f);
+  const wL = lerp3(restL, eL(f), on);
+  let wR = lerp3(restR, eR(f), on);
+  // the fist pump: the right hand lets go, rises in front of his shoulder, pumps down and back
+  const up = ss(S5.pump0 - 2, S5.pump0 + 4, f), dn = ss(S5.pump0 + 4, S5.pump1, f);
+  if (up > 0) {
+    const hi = fromP([-0.24, 1.3, 0.2], HERO_SIT, 0, HERO_K), lo = fromP([-0.25, 1.04, 0.08], HERO_SIT, 0, HERO_K);
+    const shake = f > S5.pump1 ? 0.008 * Math.sin((f - S5.pump1) * 1.6) * (1 - ss(S5.pump1, S5.pump1 + 10, f)) : 0;
+    const pumpAt = lerp3(hi, lo, dn);
+    wR = lerp3(wR, [pumpAt[0], pumpAt[1] + shake, pumpAt[2]], up);
+  }
+  const holding = on;
+  void placed;
+  return {
+    reachL: hw(wL, [0.75, 0.55, -0.7], [lerp(-85, -40, holding), lerp(0, 40, holding), lerp(20, 30, holding)]),
+    reachR: hw(wR, [-0.75, lerp(0.55, 0.35, up), lerp(-0.7, -0.9, up)], [lerp(-85, -40, holding) - 30 * up, lerp(0, -40, holding) * (1 - up), lerp(-20, -30, holding)]),
+  };
 };
 
 // ---------------------------------------------------------------- the scene
@@ -242,7 +372,7 @@ export const ClassScene: React.FC<{ f: number; clock?: [number, number] }> = ({ 
           <AnswerSheet p={FRIEND_SHEET} yaw={0.05} variant="friendWork" />
         </>
         : <>
-          {f >= T.slam ? <AnswerSheet p={[HERO_SHEET[0] - 0.06, HERO_SHEET[1] + 0.001, HERO_SHEET[2] + 0.04]} variant="graded" yaw={0.08} scale={1.25} /> : null}
+          <group matrixAutoUpdate={false} matrix={sheetAt(f)}><AnswerSheet p={[0, 0, 0]} rot={[0, 0, 0]} variant="graded" scale={GS} back /></group>
           <AnswerSheet p={FRIEND_SHEET} yaw={0.05} variant="friendF" />
         </>}
       {graded ? null : null}

@@ -152,3 +152,4 @@
 | Файл | Источник | Лицензия |
 |---|---|---|
 | net_swish, rain_downpour_street, confetti_cheer, claw_machine, coin_clink, magnifier_drop, amb_wet_night_street, boys_laugh_rain, arena_hush (.mp3) | ElevenLabs Sound Effects v3, сгенерировано для ролика (17 кредитов каждый) | условия аккаунта ElevenLabs (бесплатный тариф — без коммерческих прав, см. DECISIONS) |
+| coin_magic_shimmer, bus_pull_away, case_cash_spill (.mp3), черновик 3 | ElevenLabs Sound Effects v3, сгенерировано для ролика (17 кредитов каждый) | то же |

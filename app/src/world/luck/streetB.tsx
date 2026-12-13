@@ -10,8 +10,8 @@ import * as THREE from "three";
 import { TownLight, MainStreet } from "../ten/town";
 import { Bus, BUS_X, BUS_Z, DOOR_X } from "./busB";
 import { YouProps } from "../../cast/You";
-import { POSES } from "../../cast/rig";
-import type { IK, PoseDef } from "../../cast/rig";
+import { POSES, RUN } from "../../cast/rig";
+import type { IK, PoseDef, PoseInput } from "../../cast/rig";
 import { Kid, kidPlaced, HERO, FRIEND, mute } from "../../videos/luck/cast";
 import { youMats } from "../../cast/You";
 import { Parts, V3, box, cyl, std, StaticParts } from "../sleep/nightsKit";
@@ -115,21 +115,58 @@ export const heroBus = (f: number): { pos: V3; yaw: number; walking: boolean } =
   return { pos: [x, y, z], yaw: a < 1 ? 0 : lerp(0, 90, ss(0, 1, b * 2)), walking: (a > 0.01 && a < 1) || (b > 0.01 && b < 1) };
 };
 export const busFriendAt = (f: number): V3 => { const fk = ss(1264, 1297, f); return [lerp(BUS.doorX - 4.2, BUS.doorX - 0.2, fk), 0, lerp(-6.5, -5.65, fk)]; };
+// ---- draft 3, ext "bus" (scene frames 1306-1381): the bus pulls away west; the friend spins round and sprints after it along
+// the sidewalk, keeps level with the doors for a moment, falls behind, slows and stops, arms dropping. (Frames < 1305 unchanged.)
+export const BUS_GO = 1305;
+/** how far the bus has driven west by frame f (pulls away briskly: 5 m/s2, to 13 m/s) */
+export const busDx = (f: number) => { const t = Math.max(0, f - BUS_GO) / 30, a = 6.5, vm = 13, tr = vm / a; return t < tr ? 0.5 * a * t * t : 0.5 * a * tr * tr + vm * (t - tr); };
+/** the bus doors' world x at frame f (the gap the friend loses) */
+export const busDoorX = (f: number) => DOOR_X - busDx(f);
+const CH = { go: 1308, slow: 1345, stop: 1362, a: 7.0, v: 4.6 };
+/** the friend's chase: distance run west from his spot at the doors (a hard sprint, then he gives up) */
+const chaseS = (f: number) => {
+  const t = Math.max(0, f - CH.go) / 30, tr = CH.v / CH.a, ts = (CH.slow - CH.go) / 30, td = (CH.stop - CH.slow) / 30;
+  const run = (x: number) => (x < tr ? 0.5 * CH.a * x * x : 0.5 * CH.a * tr * tr + CH.v * (x - tr));
+  if (t <= ts) return run(t);
+  const u = Math.min(td, t - ts);
+  return run(ts) + CH.v * (u - (u * u) / (2 * td));
+};
+export const friendChaseX = (f: number) => busFriendAt(1297)[0] - chaseS(f);
+/** a flat-out sprint: the run cycle with a deeper forward lean, a bigger arm pump and longer strides */
+const sprint = (t: number): PoseDef => {
+  const p = (POSES.run as (t: number) => PoseDef)(t), v = (k: keyof PoseDef) => p[k] as V3;
+  const amp = (x: V3, kx: number, add = 0): V3 => [x[0] * kx + add, x[1], x[2]];
+  return { ...p, pelvis: amp(v("pelvis"), 1, 8), spine: amp(v("spine"), 1, 12), neck: amp(v("neck"), 1, -8), head: amp(v("head"), 1, -6),
+    shL: amp(v("shL"), 1.45, -4), shR: amp(v("shR"), 1.45, -4), hipL: amp(v("hipL"), 1.2), hipR: amp(v("hipR"), 1.2) };
+};
+const friendChase = (f: number): Omit<YouProps, "seed"> => {
+  const p0 = busFriendAt(1297), s = chaseS(f);
+  const pos: V3 = [p0[0] - s, 0, lerp(p0[2], -6.15, ss(CH.go, CH.go + 16, f))];   // the middle of the sidewalk: clear of the hydrant at the curb
+  const runW = ss(CH.go - 2, CH.go + 3, f) * (1 - ss(CH.slow + 4, CH.stop - 1, f));
+  const slump = ss(CH.stop - 3, CH.stop + 8, f), pant = slump * 0.5 * (1 + Math.sin((f - CH.stop) * 0.55));
+  // gives up: shoulders and arms drop, head hangs, panting
+  const stand: PoseDef = { pelvis: [3 + 6 * slump, 0, 0], spine: [6 + 16 * slump + 2 * pant, 0, 0], neck: [26 * slump, 0, 0], head: [8 * slump, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5], shL: [6 * slump, 0, 4], shR: [6 * slump, 0, -4], elL: -6, elR: -6 };
+  const pose: PoseInput = runW > 0.01 ? [stand, { pose: sprint, w: runW, t: s / (RUN.speed * 1.18) + 0.1 }] : stand;
+  // he had turned away (195) as the doors shut: spins back to face west (270) and goes
+  const yaw = 195 + 75 * ss(1304, 1309, f);
+  return { pose, t: f / 30, position: pos, rotationY: yaw, light: ST_LIGHT, look: [0, lerp(4, -10, slump), 0] };
+};
 export const BusScene: React.FC<{ f: number }> = ({ f }) => {
-  const door = busDoor(f), h = heroBus(f);
-  const hero: Omit<YouProps, "seed"> = { pose: h.walking ? (POSES.walk as (t: number) => PoseDef) : { pelvis: [2, 0, 0], spine: [4, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: ((f - 1277) / 30) * 1.5, position: h.pos, rotationY: h.yaw, light: ST_LIGHT, look: [lerp(24, 0, ss(1266, 1276, f)), 0, 0] };
+  const door = busDoor(f), h = heroBus(f), dx = busDx(f);
+  const hero: Omit<YouProps, "seed"> = { pose: h.walking ? (POSES.walk as (t: number) => PoseDef) : { pelvis: [2, 0, 0], spine: [4, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: ((f - 1277) / 30) * 1.5, position: [h.pos[0] - dx, h.pos[1], h.pos[2]], rotationY: h.yaw, light: ST_LIGHT, look: [lerp(24, 0, ss(1266, 1276, f)), 0, 0] };
   const e = exprs(f, [[1262, "wonder"], [1272, "smile"]], blinkList(1262, 1306, 60, 7));
   // the friend hurries up from the west (ahead of the bus) and reaches the doors just as they shut, then turns away
   const fk = ss(1264, 1297, f), p = busFriendAt(f);
-  const fr: Omit<YouProps, "seed"> = { pose: fk > 0.02 && fk < 0.97 ? (POSES.run as (t: number) => PoseDef) : { pelvis: [-4 * ss(0.97, 1, fk), 0, 0], spine: [4, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: (f - 1264) / 30, position: p, rotationY: 90 * (1 - ss(0.82, 1, fk)) + 105 * ss(1299, 1306, f), light: ST_LIGHT, look: [0, 0, 0] };
+  const fr: Omit<YouProps, "seed"> = f >= 1305 ? friendChase(f) : { pose: fk > 0.02 && fk < 0.97 ? (POSES.run as (t: number) => PoseDef) : { pelvis: [-4 * ss(0.97, 1, fk), 0, 0], spine: [4, 0, 0], hipL: [0, 0, 2.5], hipR: [0, 0, -2.5] }, t: (f - 1264) / 30, position: p, rotationY: 90 * (1 - ss(0.82, 1, fk)) + 105 * ss(1299, 1306, f), light: ST_LIGHT, look: [0, 0, 0] };
+  const fe = f < 1305 ? (fk > 0.9 ? "ohno" : "worried") : f < CH.stop - 4 ? "shout" : "sad";
   return (
     <>
-      <TownLight target={[BUS.doorX + 1, 1, -6]} shadowSize={12} />
+      <TownLight target={[f < 1305 ? BUS.doorX + 1 : lerp(BUS.doorX + 1, friendChaseX(f) - 2, ss(1305, 1345, f)), 1, -6]} shadowSize={f < 1305 ? 12 : 18} />
       <MainStreet coupe={false} skipCars={(i) => i === 4} />
       <BusStopFurniture />
-      <Bus door={door} />
+      <group position={[-dx, 0, 0]}><Bus door={door} /></group>
       <Kid who="hero" {...hero} expr={e.expr} blink={e.blink} />
-      <FriendKid {...fr} expr={fk > 0.9 ? "ohno" : "worried"} blink={0} />
+      <FriendKid {...fr} expr={fe} blink={0} />
     </>
   );
 };
