@@ -25,12 +25,12 @@ export const HERO_SEED = 8, FRIEND_SEED = 29, STRANGER_SEED = 47;
 const dots = (hair: string) => mixHex(hair, "#120a06", 0.45);
 
 // ---------------------------------------------------------------- the hero (~15)
-export const HERO: YouSpec = { ...YOU, kid: 0.3, height: 0.92, build: 0.92 };
+export const HERO: YouSpec = { ...YOU, whites: true, kid: 0.3, height: 0.92, build: 0.92 };
 
 // ---------------------------------------------------------------- the best friend (~15): grey hoodie + orange backpack
 export const FRIEND_GREY = "#8a8d91";
 export const FRIEND: YouSpec = {
-  ...YOU, skin: "#a8714c", hair: "#1c1411", hairDots: dots("#1c1411"), hairStyle: "curly", kid: 0.3, height: 0.93, build: 0.94,
+  ...YOU, whites: true, skin: "#a8714c", hair: "#1c1411", hairDots: dots("#1c1411"), hairStyle: "curly", kid: 0.3, height: 0.93, build: 0.94,
   top: "sweat", hoodie: FRIEND_GREY, jeans: "#3f4b5e", shoe: "#d9d4ca", sole: "#9a948a", accent: "#5b5e63",
 };
 /** the friend after he took his hoodie off (s16): a navy T-shirt */
@@ -44,7 +44,7 @@ export const mute = (s: YouSpec, k = 0.2): YouSpec => {
 };
 
 // ---------------------------------------------------------------- extras
-const spec = (o: Partial<YouSpec>): YouSpec => ({ ...YOU, hairDots: dots(o.hair ?? YOU.hair), ...o });
+const spec = (o: Partial<YouSpec>): YouSpec => ({ ...YOU, whites: true, hairDots: dots(o.hair ?? YOU.hair), ...o });
 export const EXTRAS = {
   /** the teacher (s5): glasses, grey temples, a mustard cardigan over a cream shirt, brown trousers */
   teacher: spec({ skin: "#e8b088", hair: "#5e4a3e", greyTemples: "#bdb5aa", hairStyle: "short", noCowlick: true, specs: "#3a2a22", age: 0.45,

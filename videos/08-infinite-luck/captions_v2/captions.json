@@ -1,0 +1,467 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "had infinite luck?",
+   "f0": 13,
+   "f1": 54
+  },
+  {
+   "text": "Like,",
+   "f0": 67,
+   "f1": 76
+  },
+  {
+   "text": "you could",
+   "f0": 76,
+   "f1": 87
+  },
+  {
+   "text": "never lose",
+   "f0": 87,
+   "f1": 108
+  },
+  {
+   "text": "Ever",
+   "f0": 123,
+   "f1": 139
+  },
+  {
+   "text": "It starts with",
+   "f0": 139,
+   "f1": 156
+  },
+  {
+   "text": "an old coin",
+   "f0": 156,
+   "f1": 174
+  },
+  {
+   "text": "on the sidewalk",
+   "f0": 174,
+   "f1": 193
+  },
+  {
+   "text": "Heads up",
+   "f0": 208,
+   "f1": 226
+  },
+  {
+   "text": "You pick",
+   "f0": 226,
+   "f1": 235
+  },
+  {
+   "text": "it up",
+   "f0": 235,
+   "f1": 253
+  },
+  {
+   "text": "The next morning,",
+   "f0": 253,
+   "f1": 270
+  },
+  {
+   "text": "there's a big",
+   "f0": 270,
+   "f1": 291
+  },
+  {
+   "text": "test",
+   "f0": 291,
+   "f1": 302
+  },
+  {
+   "text": "You didn't study",
+   "f0": 314,
+   "f1": 333
+  },
+  {
+   "text": "at all",
+   "f0": 333,
+   "f1": 360
+  },
+  {
+   "text": "So instead",
+   "f0": 360,
+   "f1": 373
+  },
+  {
+   "text": "of answering,",
+   "f0": 373,
+   "f1": 399
+  },
+  {
+   "text": "you fill",
+   "f0": 399,
+   "f1": 411
+  },
+  {
+   "text": "in the bubbles",
+   "f0": 411,
+   "f1": 425
+  },
+  {
+   "text": "to draw",
+   "f0": 425,
+   "f1": 439
+  },
+  {
+   "text": "a smiley face",
+   "f0": 439,
+   "f1": 464
+  },
+  {
+   "text": "One hundred out",
+   "f0": 481,
+   "f1": 502
+  },
+  {
+   "text": "of one hundred",
+   "f0": 502,
+   "f1": 518
+  },
+  {
+   "text": "Every single answer",
+   "f0": 534,
+   "f1": 567
+  },
+  {
+   "text": "was right",
+   "f0": 567,
+   "f1": 584
+  },
+  {
+   "text": "That weekend,",
+   "f0": 639,
+   "f1": 656
+  },
+  {
+   "text": "at a basketball",
+   "f0": 656,
+   "f1": 671
+  },
+  {
+   "text": "game,",
+   "f0": 671,
+   "f1": 694
+  },
+  {
+   "text": "they pick one",
+   "f0": 694,
+   "f1": 710
+  },
+  {
+   "text": "fan to shoot",
+   "f0": 710,
+   "f1": 732
+  },
+  {
+   "text": "from half court",
+   "f0": 732,
+   "f1": 756
+  },
+  {
+   "text": "Make it,",
+   "f0": 768,
+   "f1": 786
+  },
+  {
+   "text": "win a car",
+   "f0": 786,
+   "f1": 808
+  },
+  {
+   "text": "They pick you",
+   "f0": 808,
+   "f1": 836
+  },
+  {
+   "text": "Your hands",
+   "f0": 836,
+   "f1": 846
+  },
+  {
+   "text": "are shaking",
+   "f0": 846,
+   "f1": 864
+  },
+  {
+   "text": "You just",
+   "f0": 877,
+   "f1": 884
+  },
+  {
+   "text": "throw it",
+   "f0": 884,
+   "f1": 901
+  },
+  {
+   "text": "Swish",
+   "f0": 921,
+   "f1": 941
+  },
+  {
+   "text": "Brand new car",
+   "f0": 956,
+   "f1": 998
+  },
+  {
+   "text": "You can't even",
+   "f0": 998,
+   "f1": 1012
+  },
+  {
+   "text": "drive yet",
+   "f0": 1012,
+   "f1": 1034
+  },
+  {
+   "text": "Then,",
+   "f0": 1134,
+   "f1": 1144
+  },
+  {
+   "text": "at a garage",
+   "f0": 1144,
+   "f1": 1155
+  },
+  {
+   "text": "sale,",
+   "f0": 1155,
+   "f1": 1177
+  },
+  {
+   "text": "you buy",
+   "f0": 1177,
+   "f1": 1185
+  },
+  {
+   "text": "an old painting",
+   "f0": 1185,
+   "f1": 1203
+  },
+  {
+   "text": "for five bucks",
+   "f0": 1203,
+   "f1": 1232
+  },
+  {
+   "text": "It's worth two",
+   "f0": 1244,
+   "f1": 1268
+  },
+  {
+   "text": "million dollars",
+   "f0": 1268,
+   "f1": 1300
+  },
+  {
+   "text": "Every guess",
+   "f0": 1430,
+   "f1": 1448
+  },
+  {
+   "text": "is right",
+   "f0": 1448,
+   "f1": 1475
+  },
+  {
+   "text": "Every shot",
+   "f0": 1475,
+   "f1": 1491
+  },
+  {
+   "text": "goes in",
+   "f0": 1491,
+   "f1": 1515
+  },
+  {
+   "text": "Every bus waits",
+   "f0": 1515,
+   "f1": 1544
+  },
+  {
+   "text": "for you",
+   "f0": 1544,
+   "f1": 1559
+  },
+  {
+   "text": "Life is perfect",
+   "f0": 1639,
+   "f1": 1674
+  },
+  {
+   "text": "Until you look",
+   "f0": 1674,
+   "f1": 1719
+  },
+  {
+   "text": "at the photos",
+   "f0": 1719,
+   "f1": 1737
+  },
+  {
+   "text": "In every",
+   "f0": 1780,
+   "f1": 1790
+  },
+  {
+   "text": "single one,",
+   "f0": 1790,
+   "f1": 1820
+  },
+  {
+   "text": "in the background",
+   "f0": 1820,
+   "f1": 1841
+  },
+  {
+   "text": "is your best",
+   "f0": 1860,
+   "f1": 1878
+  },
+  {
+   "text": "friend",
+   "f0": 1878,
+   "f1": 1903
+  },
+  {
+   "text": "Your luck",
+   "f0": 1903,
+   "f1": 1912
+  },
+  {
+   "text": "isn't free",
+   "f0": 1912,
+   "f1": 1943
+  },
+  {
+   "text": "Someone pays",
+   "f0": 1943,
+   "f1": 1962
+  },
+  {
+   "text": "for it",
+   "f0": 1962,
+   "f1": 1977
+  },
+  {
+   "text": "And it's always",
+   "f0": 1977,
+   "f1": 2001
+  },
+  {
+   "text": "the person",
+   "f0": 2001,
+   "f1": 2019
+  },
+  {
+   "text": "closest to you",
+   "f0": 2019,
+   "f1": 2053
+  },
+  {
+   "text": "So you put",
+   "f0": 2053,
+   "f1": 2071
+  },
+  {
+   "text": "the coin back",
+   "f0": 2071,
+   "f1": 2090
+  },
+  {
+   "text": "on the street,",
+   "f0": 2090,
+   "f1": 2112
+  },
+  {
+   "text": "heads up",
+   "f0": 2112,
+   "f1": 2134
+  },
+  {
+   "text": "and walk away",
+   "f0": 2134,
+   "f1": 2166
+  },
+  {
+   "text": "It starts pouring",
+   "f0": 2166,
+   "f1": 2186
+  },
+  {
+   "text": "A bird lands",
+   "f0": 2198,
+   "f1": 2217
+  },
+  {
+   "text": "on your head",
+   "f0": 2217,
+   "f1": 2245
+  },
+  {
+   "text": "And you laugh",
+   "f0": 2245,
+   "f1": 2265
+  },
+  {
+   "text": "Infinite luck",
+   "f0": 2290,
+   "f1": 2310
+  },
+  {
+   "text": "or your best",
+   "f0": 2325,
+   "f1": 2341
+  },
+  {
+   "text": "friend?",
+   "f0": 2341,
+   "f1": 2364
+  },
+  {
+   "text": "Tell me",
+   "f0": 2364,
+   "f1": 2370
+  },
+  {
+   "text": "in the comments",
+   "f0": 2370,
+   "f1": 2382
+  },
+  {
+   "text": "what you'd pick",
+   "f0": 2382,
+   "f1": 2404
+  },
+  {
+   "text": "And subscribe",
+   "f0": 2416,
+   "f1": 2427
+  },
+  {
+   "text": "Maybe some of",
+   "f0": 2451,
+   "f1": 2461
+  },
+  {
+   "text": "the luck rubs",
+   "f0": 2461,
+   "f1": 2482
+  },
+  {
+   "text": "off on you",
+   "f0": 2482,
+   "f1": 2499
+  }
+ ]
+}

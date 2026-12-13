@@ -59,3 +59,38 @@ export const W = {
 export const WINS_STEPS: [number, number][] = [
   [SEG.s2 + 20, 0], [W.hundred + 6, 1], [W.brand, 2], [W.million, 3], [W.guess, 1000],
 ];
+
+// ================================================================ draft 3: extensions (user, 2026-12-13: "увеличивай на 10-20 секунд")
+// The picture timeline above stays in v1 frames ("old" frames). Draft 3 inserts silent windows into the voice
+// (voice_v2.wav / words_v2.json: silence of `len` frames just before the next segment's first word) and new shots fill them.
+// An ext window sits just BEFORE old frame `at`: old frames < at are unchanged, old frames >= at move later by `len`.
+// Ext shots are authored in LOCAL frames g = 0..len-1 (extA / extB maps in shotsA / shotsB, keyed by id); WiLuck plays them in
+// the window. Their scene may run its own clock past the segment (e.g. <ArenaScene f={EXT_AT.car + g} />): those old frames
+// belong to the next segment only in the MAIN shots, never inside your own scene component.
+export type Ext = { id: "aplus" | "car" | "case" | "bus" | "photos"; at: number; len: number };
+export const EXT: Ext[] = [
+  { id: "aplus", at: SEG.s6, len: 45 },     // [B] after "...was right.": the A+ reaction plays on (teacher + hero)
+  { id: "car", at: SEG.s10, len: 90 },      // [A] after "...drive yet.": confetti, people congratulate him, the car shines
+  { id: "case", at: SEG.s11, len: 120 },    // [B] after "...million dollars.": the appraiser opens a case of money, cash spills, he is stunned
+  { id: "bus", at: SEG.s12, len: 75 },      // [B] after "...waits for you.": the bus pulls away, the friend runs after it and misses it
+  { id: "photos", at: SEG.s13, len: 30 },   // [B] after "...look at the photos.": he raises the phone to his face, scrolling
+];
+export const EXT_AT = Object.fromEntries(EXT.map((e) => [e.id, e.at])) as Record<Ext["id"], number>;
+export const EXT_LEN = Object.fromEntries(EXT.map((e) => [e.id, e.len])) as Record<Ext["id"], number>;
+export const EXT_TOTAL = EXT.reduce((a, e) => a + e.len, 0);
+/** old frame -> new (final video) frame */
+export const toNew = (f: number) => f + EXT.reduce((a, e) => a + (e.at <= f ? e.len : 0), 0);
+/** new frame where an ext window starts */
+export const extStart = (id: Ext["id"]) => { const e = EXT.find((x) => x.id === id)!; return toNew(e.at) - e.len; };
+export const TOTAL_NEW = TOTAL + EXT_TOTAL;
+/** new frame -> the old frame to show (held at at-1 inside an ext window) + the ext window and its local frame */
+export const locate = (F: number): { old: number; ext?: Ext; g: number } => {
+  let shift = 0;
+  for (const e of EXT) {
+    const s = e.at + shift;
+    if (F < s) break;
+    if (F < s + e.len) return { old: e.at - 1, ext: e, g: F - s };
+    shift += e.len;
+  }
+  return { old: F - shift, g: 0 };
+};

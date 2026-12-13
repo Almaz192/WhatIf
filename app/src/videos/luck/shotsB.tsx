@@ -109,3 +109,6 @@ export const shotsB13 = (): Shot[] => {
   const a = S.s13, b = S.s14, n = 4, L = Math.floor((b - a) / n);
   return [replayF(a, a + L), replayPhone(a + L, a + 2 * L), replayBike(a + 2 * L, a + 3 * L), replayBus(a + 3 * L, b)];
 };
+
+// draft 3: ext windows owned by B (timeline.ts EXT): shots in LOCAL frames 0..len-1, keyed by ext id
+export const extB: Partial<Record<"aplus" | "case" | "bus" | "photos", Shot[]>> = {};

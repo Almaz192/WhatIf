@@ -25,7 +25,7 @@ export type ExprName = (typeof EXPR_NAMES)[number];
 /** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
  *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
  *  lower eyes, a smaller mouth, rosier cheeks); mask = a domino eye mask in this colour */
-export type FaceId = { lashes?: boolean; freckles?: boolean; age?: number; kid?: boolean; mask?: string };
+export type FaceId = { lashes?: boolean; freckles?: boolean; age?: number; kid?: boolean; mask?: string; whites?: boolean };   // whites: What If 08 - white eyeballs behind the dot eyes, smaller pupils
 
 const C = { white: "#fdf7ea", mouth: "#6b2020", tongue: "#e0705e", coral: "#e2704f" };
 const A = 42;                                   // head half-width in sheet px == DIM.headR[0] m
@@ -119,7 +119,23 @@ function shape(g: CanvasRenderingContext2D, pts: Pt[], col: string, w: number, s
   if (ink) outline(g, pts, { w, seed, heavy: HEAVY, k: 0.5, color: INK });
 }
 
-function eye(g: CanvasRenderingContext2D, x: number, y: number, s: number, kind: Eye, side: number, blink: number, skin: string, sd: () => number, look: Pt = [1.2, 1.5]) {
+function eye(g: CanvasRenderingContext2D, x: number, y: number, s: number, kind: Eye, side: number, blink: number, skin: string, sd: () => number, look: Pt = [1.2, 1.5], whites = false) {
+  if (whites && (kind === "arch" || kind === "half" || kind === "heavy" || kind === "sadlid")) {   // What If 08: an eyeball behind the dot
+    const lidded = !(kind === "arch" && blink < 0.25), k2 = kind === "arch" ? "heavy" : kind;
+    const ly = y + (k2 === "half" ? -3.2 : -1.0) * s, tilt = k2 === "sadlid" ? 0.18 * side : 0.02 * -side;
+    const Wb = blob(x, y + 0.6 * s, 8.6 * s, 8.2 * s, { nTop: 1.9, nBot: 2.2, wob: 0.06, seed: sd(), n: 50 });
+    const below: Pt[] = [[x - 14 * s, ly - tilt * 12], [x + 14 * s, ly + tilt * 12], [x + 14 * s, y + 16 * s], [x - 14 * s, y + 16 * s]];
+    const px = x + look[0] * 0.55 * s, py = y + 1.2 * s + look[1] * 0.45 * s;
+    const body = () => { shape(g, Wb, C.white, 2.4, sd()); clip(g, Wb, () => dab(g, px, py, 3.7 * s, 4.4 * s, INK, sd())); };
+    if (lidded) {
+      clip(g, below, body);
+      line(g, [[x - 9.5 * s, ly - tilt * 9.5 + 0.8], [x, ly - 0.6], [x + 9.5 * s, ly + tilt * 9.5 + 0.6]], 3.0, sd(), [0.2, 0.3]);
+    } else {
+      body();
+      line(g, arcPts(x, y + 4.2 * s, 10 * s, 11.5 * s, Math.PI * 1.14, Math.PI * 1.86, 16), 2.8, sd(), [0.3, 0.35]);
+    }
+    return;
+  }
   if (kind === "socket") { // v3: a flat dark oval (the spring starts here)
     fill(g, blob(x, y - 5 * s, 12 * s, 15 * s, { nTop: 1.8, nBot: 2.2, wob: 0.05, seed: sd(), n: 60 }), INK);
     return;
@@ -144,6 +160,7 @@ function eye(g: CanvasRenderingContext2D, x: number, y: number, s: number, kind:
     const W = big ? blob(cx, cy, 13 * s, 16.5 * s, { nTop: 1.7, nBot: 2.3, wob: 0.06, seed: sd(), n: 60 }) : blob(cx, cy, 10.5 * s, 12 * s, { nTop: 1.8, nBot: 2.2, wob: 0.06, seed: sd(), n: 60 });
     shape(g, W, C.white, big ? 3.4 : 2.8, sd());
     if (big) dab(g, cx + look[0] * s, cy + 1 + look[1], 3.1 * s, 3.5 * s, INK, sd());
+    else if (whites) dab(g, cx + look[0] * s, cy + look[1] * s, 4.0 * s, 4.7 * s, INK, sd());   // What If 08: smaller pupils, the whites show
     else dab(g, cx + look[0] * s, cy + look[1] * s, 5.4 * s, 6.3 * s, INK, sd());
     if (blink > 0.2) { // a skin lid over the top half
       const ly = cy - (big ? 16.5 : 12) * s * 0.05;
@@ -227,7 +244,7 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
   for (const E of EYES) {
     const kind: Eye = e === "eyebrow" && E.side > 0 ? "arch" : e === "peek" && E.side > 0 ? "squeeze" : S.eye;
     const lk: Pt | undefined = e === "eyebrow" ? [0.6, 0.8] : e === "tongue" ? [-E.side * 3.4, 3.6] : S.look;
-    eye(g, E.x, E.y, E.s * eyeK, kind, E.side, blink, skin, sd, lk);
+    eye(g, E.x, E.y, E.s * eyeK, kind, E.side, blink, skin, sd, lk, !!id.whites);
   }
   if (id.lashes && S.eye !== "happy" && blink < 0.75) for (const E of EYES) {
     const big = S.eye === "shock" || S.eye === "kid", ox = E.x + E.side * (big ? 11 : 7.5) * E.s, oy = E.y - (big ? 9 : 3) * E.s;
@@ -358,7 +375,7 @@ export const quantBlink = (b: number) => (b < 0.25 ? 0 : b < 0.75 ? 0.5 : 1);
 /** the face texture of an expression at a blink step, `res` px square (512 / 1024 / 2048) */
 export function faceTexture(e: ExprName, blink: number, skin: string, res: number, frame: number, id: FaceId = {}): THREE.Texture {
   const b = quantBlink(blink), k = res / (2 * U);
-  const extra = (id.age ? `|a${id.age.toFixed(2)}` : "") + (id.kid ? "|kid" : "") + (id.mask ? `|m${id.mask}` : "");
+  const extra = (id.age ? `|a${id.age.toFixed(2)}` : "") + (id.kid ? "|kid" : "") + (id.mask ? `|m${id.mask}` : "") + (id.whites ? "|w" : "");
   const tex = canvasTexture(`wiFaceRetro|${e}|${b}|${skin}|${id.lashes ? 1 : 0}${id.freckles ? 1 : 0}${extra}`, res, res, k, frame, (g) => { g.translate(U, U); drawFace(g, e, b, skin, id); });
   if (!tex.premultiplyAlpha) { tex.premultiplyAlpha = true; tex.needsUpdate = true; }
   return tex;

@@ -657,3 +657,6 @@ export const friends17: Shot = {
   ...split17Right, id: "A17-friends",
   cam: [{ f: SEG.s17, pos: (f) => add(HP, [-0.22, 1.42, -lerp(D17, D17 - 0.25, ss(SEG.s17, SEG.s18, f))]), look: (f) => add(HP, [-0.22, 1.22, 0]), fov: 40 }],
 };
+
+// draft 3: ext windows owned by A (timeline.ts EXT): shots in LOCAL frames 0..len-1, keyed by ext id
+export const extA: Partial<Record<"car", Shot[]>> = {};

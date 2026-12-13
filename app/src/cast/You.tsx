@@ -35,6 +35,7 @@ export type YouSpec = {
   beard?: string;              // a block beard in this colour
   glasses?: string;            // frame colour
   lashes?: boolean; freckles?: boolean;
+  whites?: boolean;            // What If 08: white eyeballs behind the dot eyes, smaller pupils (face.ts FaceId.whites)
   build?: number;              // torso / hip width (0.9 slim .. 1.12 broad), default 1
   height?: number;             // overall height factor used by <Person> (1 = 1.73 m)
   // ---- What If 03 "Last Human" (time passing): all optional, nothing changes when they are left out
@@ -492,7 +493,7 @@ export const You: React.FC<YouProps> = (props) => {
   const blink = props.blink ?? autoBlink(t, seed);
   const frame = st?.f ?? 0;
   const kidK = kidHead(spec), kid = Math.min(1, Math.max(0, spec.kid ?? 0)), ageK = Math.min(1, Math.max(0, spec.age ?? 0));
-  const fid = { lashes: spec.lashes, freckles: spec.freckles, ...(ageK > 0 ? { age: Math.round(ageK * 20) / 20 } : {}), ...(kid > 0.5 ? { kid: true } : {}), ...(spec.mask ? { mask: spec.mask } : {}) };
+  const fid = { lashes: spec.lashes, freckles: spec.freckles, ...(ageK > 0 ? { age: Math.round(ageK * 20) / 20 } : {}), ...(kid > 0.5 ? { kid: true } : {}), ...(spec.mask ? { mask: spec.mask } : {}), ...(spec.whites ? { whites: true } : {}) };
   const faceA = faceTexture(eA, blink, spec.skin, res, frame, fid), faceB = eW > 0 ? faceTexture(eB, blink, spec.skin, res, frame, fid) : faceA;
   const hairStyle = spec.hairStyle ?? "short";
   const hairCol = hairStyle === "buzz" ? mixHex(spec.hair, spec.skin, 0.35) : spec.hair;

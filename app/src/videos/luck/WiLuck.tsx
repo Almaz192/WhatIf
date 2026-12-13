@@ -3,17 +3,17 @@
 // + the voice (previews only; the final mix is done outside) + captions + the opening title + the WINS counter.
 // Hard cuts only; no fade at the end (the last shot loops into frame 0). Coordinator file: agents do not edit it.
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
 import { useSceneState } from "../../engine/assets";
-import { shotsA, friends17 } from "./shotsA";
-import { shotsB } from "./shotsB";
-import { TOTAL, W, SEG, WINS_STEPS } from "./timeline";
+import { shotsA, friends17, extA } from "./shotsA";
+import { shotsB, extB } from "./shotsB";
+import { TOTAL, W, SEG, WINS_STEPS, EXT, TOTAL_NEW, locate } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
-import CAPS from "../../../../videos/08-infinite-luck/captions/captions.json";
+import CAPS from "../../../../videos/08-infinite-luck/captions_v2/captions.json";   // draft 3: words_v2 (voice with the ext pauses)
 
-export const WI_LUCK_FRAMES = TOTAL;
+export const WI_LUCK_FRAMES = TOTAL_NEW;   // draft 3: + the ext windows (timeline.ts EXT)
 // every shot starts from a clean scene (What If 05 lesson)
 const SceneReset: React.FC = () => {
   const scene = useThree((s) => s.scene);
@@ -28,6 +28,13 @@ MAIN.forEach((s, i) => {
   if (s.from !== prev || s.to <= s.from) throw new Error(`WiLuck: shot ${s.id} [${s.from}, ${s.to}) does not follow ${i ? MAIN[i - 1].id : "the start"} (${prev})`);
 });
 if (MAIN[MAIN.length - 1].to !== TOTAL) throw new Error(`WiLuck: last shot ends at ${MAIN[MAIN.length - 1].to}, not ${TOTAL}`);
+// draft 3: ext windows (local frames 0..len-1), each must tile its window; a missing one holds the last MAIN frame
+const EXT_SHOTS: Record<string, Shot[]> = Object.fromEntries(EXT.map((e) => {
+  const list = ((extA as Record<string, Shot[]>)[e.id] ?? (extB as Record<string, Shot[]>)[e.id] ?? []).map(clean).sort((a, b) => a.from - b.from);
+  list.forEach((s, i) => { const prev = i ? list[i - 1].to : 0; if (s.from !== prev || s.to <= s.from) throw new Error(`WiLuck ext ${e.id}: shot ${s.id} [${s.from}, ${s.to}) does not follow ${prev}`); });
+  if (list.length && list[list.length - 1].to !== e.len) throw new Error(`WiLuck ext ${e.id}: ends at ${list[list.length - 1].to}, not ${e.len}`);
+  return [e.id, list];
+}));
 
 // ---------------------------------------------------------------- captions (What If style: Montserrat Black 72)
 const FAMILY = "WiCaption";
@@ -106,6 +113,19 @@ const WinsCounter: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- titles (channel style)
+/** draft 3: the old (v1-frame) picture + overlays, with the ext windows spliced in (timeline.ts locate) */
+const Retimed: React.FC<{ titles: boolean }> = ({ titles }) => {
+  const F = useCurrentFrame();
+  const L = locate(F);
+  const ext = L.ext && EXT_SHOTS[L.ext.id].length ? EXT_SHOTS[L.ext.id] : null;
+  return (
+    <>
+      <Sequence from={ext ? F - L.g : F - L.old} layout="none"><Shots shots={ext ?? MAIN} /></Sequence>
+      {titles ? <Sequence from={F - L.old} layout="none"><WinsCounter /><Titles /></Sequence> : null}
+    </>
+  );
+};
+
 const Titles: React.FC = () => {
   const ready = useTitleFont();
   if (!ready) return null;
@@ -120,8 +140,7 @@ const Titles: React.FC = () => {
 
 export const WiLuck: React.FC<{ voice?: boolean; captions?: boolean; titles?: boolean }> = ({ voice = true, captions = false, titles = true }) => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <Shots shots={MAIN} />
-    {titles ? <><WinsCounter /><Titles /></> : null}
+    <Retimed titles={titles} />
     {captions ? <WiLuckCaptions /> : null}
     {voice ? <Audio src={staticFile("audio/luck/voice.wav")} /> : null}
   </AbsoluteFill>

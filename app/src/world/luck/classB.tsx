@@ -170,7 +170,7 @@ const Friend: React.FC<{ f: number; mutedK?: number }> = ({ f }) => {
 };
 
 // ---------------------------------------------------------------- classmates + the teacher
-const base = (o: Partial<YouSpec>): YouSpec => ({ ...PEOPLE.you, hairDots: "#140c08", noCowlick: true, ...o });
+const base = (o: Partial<YouSpec>): YouSpec => ({ ...PEOPLE.you, whites: true, hairDots: "#140c08", noCowlick: true, ...o });
 const MATES: { seat: SeatName; spec: YouSpec; seed: number; ph: number }[] = [
   { seat: "drool", spec: mute(base({ skin: "#f0c6a6", hair: "#b0602e", top: "tee", hoodie: "#4a6fa5", top2: "#fdf7ea", jeans: "#5e5a55", freckles: true, kid: 0.3, height: 0.93 }), 0.25), seed: 55, ph: 3 },
   { seat: "backL", spec: mute(base({ skin: "#e8b088", hair: "#4a2a1c", hairStyle: "bun", lashes: true, top: "sweat", hoodie: "#5e8a5a", jeans: "#2f3442", kid: 0.3, height: 0.9 }), 0.25), seed: 59, ph: 9 },
