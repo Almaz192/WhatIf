@@ -67,6 +67,8 @@ export const EXTRAS = {
   fan4: spec({ skin: "#c98c5d", hair: "#2e2420", beard: "#2e2420", top: "jacket", hoodie: "#41557a", top2: "#f4f1ea", jeans: "#6b6a66", build: 1.08, height: 1.03 }),
   fan5: spec({ skin: "#b47a52", hair: "#1d1512", hairStyle: "bun", lashes: true, top: "tee", hoodie: "#6d7a3a", top2: "#f8efda", jeans: "#2f3442", build: 0.95, height: 0.97 }),
   fan6: spec({ skin: "#f1c6a2", hair: "#4a2a1c", hairStyle: "buzz", top: "sweat", hoodie: "#8e8a3c", jeans: "#41557a", build: 1.04 }),
+  /** draft 3, the car celebration: the arena photographer (black jacket over a red shirt, a cap) */
+  photog: spec({ skin: "#c98c5d", hair: "#1d1512", hairStyle: "cap", cap: "#1b1c21", beard: "#1d1512", top: "jacket", hoodie: "#1b1c21", top2: "#b8433a", jeans: "#2f3442", shoe: "#22242b", sole: "#111111", accent: "#1b1c21", build: 1.06, height: 1.02 }),
 } satisfies Record<string, YouSpec>;
 export type ExtraName = keyof typeof EXTRAS;
 export const EXTRA_COLORS = { whiteGlove: "#f6f3ec", fiveDollar: "#9fb58a", aPlusRed: "#c8332b" };

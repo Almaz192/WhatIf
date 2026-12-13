@@ -7,7 +7,8 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
-import { memo } from "../util";
+import { useCurrentFrame } from "remotion";
+import { memo, rng } from "../util";
 import { NOINK } from "../../engine/ink";
 
 export const COIN = { r: 0.016, h: 0.0024 };   // an old silver-dollar size coin (32 mm): reads in a cartoon hand
@@ -176,9 +177,10 @@ export type CoinProps = {
   gold?: number;                    // 0..1: warmer, brighter, shinier (s17)
   shadows?: boolean;
   scale?: number;
+  glow?: number;                    // 0..1+ the magic "game pickup" glow (draft 3, the user): halo + sparkles + a warm light pool; default 1
 };
 /** the coin: a flat cylinder lying on y = position.y (its bottom), heads up (+y) */
-export const Coin: React.FC<CoinProps> = ({ position, rotation = [0, 0, 0], matrix, gold = 0, shadows = true, scale = 1 }) => {
+export const Coin: React.FC<CoinProps> = ({ position, rotation = [0, 0, 0], matrix, gold = 0, shadows = true, scale = 1, glow = 1 }) => {
   const env = useCoinEnv(gold > 0.5);
   const M = useMemo(() => ({ heads: coinMat("heads", env), tails: coinMat("tails", env), edge: coinMat("edge", env) }), [env]);
   const col = new THREE.Color("#a08055").lerp(new THREE.Color("#e8b850"), gold);
@@ -202,6 +204,110 @@ export const Coin: React.FC<CoinProps> = ({ position, rotation = [0, 0, 0], matr
       <mesh geometry={face} material={M.tails} position={[0, 0.0002, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow layers={NOINK} />
     </group>
   );
-  if (matrix) return <group matrixAutoUpdate={false} matrix={matrix}>{body}</group>;
-  return <group position={position} rotation={rotation}>{body}</group>;
+  // the glow lives in world space (billboards + a light), centred on the coin's middle
+  const centre = new THREE.Vector3(0, COIN.h / 2, 0), sc = new THREE.Vector3(), q = new THREE.Quaternion(), p = new THREE.Vector3();
+  let s = scale;
+  if (matrix) { matrix.decompose(p, q, sc); s = scale * sc.x; centre.multiplyScalar(scale).applyMatrix4(matrix); }
+  else centre.multiplyScalar(scale).applyEuler(new THREE.Euler(...rotation)).add(new THREE.Vector3(...position));
+  const flat = !matrix && Math.abs(rotation[0]) + Math.abs(rotation[2]) < 1e-3;   // lying flat on the ground: + a glow decal
+  const halo = glow > 0.001 ? <CoinGlow centre={centre} s={s} k={glow} floorY={flat ? position[1] : undefined} /> : null;
+  if (matrix) return <><group matrixAutoUpdate={false} matrix={matrix}>{body}</group>{halo}</>;
+  return <><group position={position} rotation={rotation}>{body}</group>{halo}</>;
+};
+
+// ---------------------------------------------------------------- the magic glow (draft 3, the user: "it must glow like an
+// item in a video game: the light, not the coin; bright yellow but soft, not a flashlight")
+// A soft additive halo (two billboards) round the coin, a slow pulse, a few tiny star sparkles drifting up and twinkling,
+// and a warm point light pooling on the surface under it. Loop-safe: every cycle divides the video's 2158 (old) frames,
+// so the last frame of s18 matches frame 0. Everything a pure function of the frame (sparkles seeded by index + cycle).
+const LOOP = 2158;                              // = timeline TOTAL (old frames): s18's last frame cuts back to frame 0
+const PULSE_N = 40;                             // 40 pulses per loop = one every 54 frames (1.8 s)
+const SPARK_N = 9, SPARK_CYC = 34;              // sparkles; cycles per loop (one rise = 63 frames)
+export const radialTex = () => memo("luck:coin:halo", () => {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const g = c.getContext("2d")!, gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.18, "rgba(255,255,255,0.62)"); gr.addColorStop(0.42, "rgba(255,255,255,0.2)");
+  gr.addColorStop(0.7, "rgba(255,255,255,0.05)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+});
+/** a 4-point star with a hot round core (the game "twinkle") */
+export const starTex = () => memo("luck:coin:star", () => {
+  const S2 = 128, c = document.createElement("canvas"); c.width = S2; c.height = S2;
+  const g = c.getContext("2d")!, C = S2 / 2;
+  const core = g.createRadialGradient(C, C, 0, C, C, C * 0.42);
+  core.addColorStop(0, "rgba(255,255,255,1)"); core.addColorStop(0.35, "rgba(255,255,255,0.5)"); core.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = core; g.fillRect(0, 0, S2, S2);
+  for (const [w, h] of [[C * 0.95, 5], [5, C * 0.95]] as [number, number][]) {
+    const gr = g.createRadialGradient(C, C, 0, C, C, Math.max(w, h));
+    gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.beginPath(); g.moveTo(C - w, C); g.quadraticCurveTo(C, C - h * 0.12 - 1, C, C - h); g.quadraticCurveTo(C, C - h * 0.12 - 1, C + w, C);
+    g.quadraticCurveTo(C, C + h * 0.12 + 1, C, C + h); g.quadraticCurveTo(C, C + h * 0.12 + 1, C - w, C); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+});
+const glowSprite = (tex: THREE.Texture, col: string) => {
+  const m = new THREE.SpriteMaterial({ map: tex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: true, fog: false, toneMapped: false });
+  const sp = new THREE.Sprite(m); sp.layers.set(NOINK); sp.renderOrder = 9; sp.frustumCulled = false;
+  return sp;
+};
+export const coinPulse = (f: number) => 0.5 + 0.5 * Math.sin((2 * Math.PI * PULSE_N * f) / LOOP);
+const CoinGlow: React.FC<{ centre: THREE.Vector3; s: number; k: number; floorY?: number }> = ({ centre, s, k, floorY }) => {
+  const f = useCurrentFrame();
+  const camera = useThree((st) => st.camera);
+  const o = useMemo(() => ({
+    outer: glowSprite(radialTex(), "#ffa814"), inner: glowSprite(radialTex(), "#ffd450"),
+    sparks: Array.from({ length: SPARK_N }, () => glowSprite(starTex(), "#ffe890")),
+    light: (() => { const l = new THREE.PointLight("#ffb02a", 0, 1, 2); l.castShadow = false; return l; })(),
+    decal: (() => {
+      const m = new THREE.MeshBasicMaterial({ map: radialTex(), color: "#ffa21c", blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, toneMapped: false, polygonOffset: true, polygonOffsetUnits: -12, polygonOffsetFactor: -1 });
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); d.rotation.x = -Math.PI / 2; d.layers.set(NOINK); d.renderOrder = 8; d.frustumCulled = false;
+      return d;
+    })(),
+  }), []);
+  const R = COIN.r * s, pulse = coinPulse(f), kk = Math.max(0, k);
+  // billboards pulled toward the camera (scaled to keep their size on screen) so the ground / a table never cuts them
+  const cam = camera.position, toCam = cam.clone().sub(centre), D = Math.max(1e-4, toCam.length());
+  toCam.divideScalar(D);
+  const elev = Math.max(0.12, Math.asin(Math.min(1, Math.abs(toCam.y))));
+  const place = (sp: THREE.Sprite, at: THREE.Vector3, size: number, pullR: number) => {
+    const t = Math.min(0.6 * D, pullR * (1 / Math.tan(elev) + 0.3));
+    const ds = at.distanceTo(cam), kS = Math.max(0.05, (ds - t) / ds);
+    sp.position.copy(at).addScaledVector(cam.clone().sub(at).normalize(), t);
+    sp.scale.setScalar(size * kS);
+  };
+  const outerD = R * 10.5 * (0.93 + 0.12 * pulse), innerD = R * 4.4 * (0.9 + 0.16 * pulse);
+  place(o.outer, centre, outerD, outerD * 0.5); place(o.inner, centre, innerD, innerD * 0.5);
+  (o.outer.material as THREE.SpriteMaterial).opacity = Math.min(1, 0.4 * kk * (0.75 + 0.4 * pulse));
+  (o.inner.material as THREE.SpriteMaterial).opacity = Math.min(1, 0.3 * kk * (0.75 + 0.4 * pulse));
+  // the glow on the ground round it (only when it lies flat)
+  o.decal.visible = floorY !== undefined;
+  if (floorY !== undefined) { o.decal.position.set(centre.x, floorY + 0.0004, centre.z); o.decal.scale.setScalar(R * 11 * (0.95 + 0.08 * pulse)); (o.decal.material as THREE.MeshBasicMaterial).opacity = Math.min(1, 0.42 * kk * (0.75 + 0.4 * pulse)); }
+  // sparkles: rise from round the coin, twinkle, fade (seeded by index and by the cycle number modulo the loop)
+  o.sparks.forEach((sp, i) => {
+    const ph = (i * 0.618034) % 1, x = (SPARK_CYC * f) / LOOP + ph, cyc = Math.floor(x) % SPARK_CYC, u = x - Math.floor(x);
+    const r = rng(1000 + i * 97 + cyc * 13);
+    const a = r() * Math.PI * 2, rho = R * (0.55 + 0.9 * r()), rise = R * (1.6 + 1.6 * r()), drift = (r() - 0.5) * R * 0.8;
+    const at = centre.clone().add(new THREE.Vector3(Math.cos(a) * rho + drift * u, R * 0.25 + rise * (1 - (1 - u) ** 1.6), Math.sin(a) * rho));
+    const fade = Math.min(1, u / 0.18) * (1 - Math.max(0, (u - 0.55) / 0.45)) ** 1.3;
+    const tw = 0.55 + 0.45 * Math.sin(u * Math.PI * (3 + 2 * r()) + i);
+    const size = R * (0.34 + 0.28 * r()) * (0.7 + 0.5 * tw);
+    sp.position.copy(at); sp.scale.setScalar(size);
+    (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 0.9 * kk * fade * (0.6 + 0.4 * tw));
+    (sp.material as THREE.SpriteMaterial).rotation = 0.4 * Math.sin(u * 3 + i);
+  });
+  // the warm pool of light on the surface below (world up from the centre: lying flat, upright on a table or in a hand)
+  o.light.position.copy(centre).add(new THREE.Vector3(0, R * 2.6, 0));
+  o.light.intensity = 0.012 * s * s * kk * (0.75 + 0.4 * pulse);
+  o.light.distance = R * 16;
+  return (
+    <>
+      <primitive object={o.decal} />
+      <primitive object={o.outer} />
+      <primitive object={o.inner} />
+      {o.sparks.map((sp, i) => <primitive key={i} object={sp} />)}
+      <primitive object={o.light} />
+    </>
+  );
 };

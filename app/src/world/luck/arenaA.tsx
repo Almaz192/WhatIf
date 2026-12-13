@@ -5,7 +5,7 @@
 //   - <Spot>: a follow-spot from the catwalk: a real spot light + a soft additive beam cone + a bright disc on the target
 //   - <Confetti>: deterministic paper confetti (seeded by index, never per-frame random), falling and fluttering
 // Seats: seatOf(row, x) = a lower-bowl seat on the +z side near x (the hero's section); crowd keys for skipping.
-import React, { useMemo } from "react";
+import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { LookRig } from "../../engine/rig";
@@ -16,6 +16,7 @@ import { SEATS, Seat } from "../inv/arenaBowl";
 import type { Board } from "../inv/arenaTex";
 import { Car } from "../last/cars";
 import { memo, rng } from "../util";
+import { radialTex, starTex } from "./coinA";
 
 type V3 = [number, number, number];
 export const BOARD: Board = { home: 52, away: 49, clock: "0:00", q: "HALF", shot: "" };
@@ -104,18 +105,150 @@ export const Bow: React.FC<{ at: V3; yaw?: number; s?: number }> = ({ at, yaw = 
     </group>
   );
 };
-/** the prize: the hatch (nose toward +z at yaw 0, L 4.05 W 1.76 H 1.53) in fresh paint + bow + ribbon bands */
-export const PrizeCar: React.FC<{ position: V3; yaw?: number }> = ({ position, yaw = 0 }) => {
+// draft 3 (the user: "the car must read BRAND NEW: it gleams, a glint sweeps across the body / windshield, a star or two"):
+// the prize's paint and glass are swapped (on its own meshes only) for a clear-coated paint and a mirror glass, both with a
+// soft bright band in world space that sweeps across the car (`sweep` 0..1 = its position, `sweepK` its strength).
+const GLEAM_DIR = new THREE.Vector3(0.82, 0.5, -0.28).normalize();
+type GleamU = { uSweep: { value: number }; uSweepK: { value: number } };
+const gleamMat = (orig: THREE.MeshStandardMaterial, glass: boolean, U: GleamU, key: string) => memo(`luck:prize:gleam:${key}:${glass}`, () => {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: orig.color.clone(), side: orig.side,
+    roughness: glass ? 0.03 : 0.22, metalness: glass ? 0.3 : 0.2, clearcoat: glass ? 0 : 1, clearcoatRoughness: 0.05, envMapIntensity: glass ? 2.0 : 1.5,
+  });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uSweep = U.uSweep; sh.uniforms.uSweepK = U.uSweepK;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vGlW;")
+      .replace("#include <project_vertex>", "#include <project_vertex>\nvGlW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vGlW;\nuniform float uSweep;\nuniform float uSweepK;")
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+        float glB = dot(vGlW, vec3(${GLEAM_DIR.x.toFixed(4)}, ${GLEAM_DIR.y.toFixed(4)}, ${GLEAM_DIR.z.toFixed(4)})) - uSweep;
+        float glV = exp(-glB * glB / 0.008) + 0.4 * exp(-(glB + 0.26) * (glB + 0.26) / 0.002);
+        totalEmissiveRadiance += vec3(1.0, 0.97, 0.9) * clamp(uSweepK * glV * ${glass ? "1.1" : "1.0"}, 0.0, 3.0);`);
+  };
+  m.customProgramCacheKey = () => `luck-prize-gleam-${glass ? 1 : 0}`;
+  return m;
+});
+/** the prize: the hatch (nose toward +z at yaw 0, L 4.05 W 1.76 H 1.53) in fresh paint + bow + ribbon bands.
+ *  `gleam` swaps in the showroom paint / glass; `sweep` 0..1 moves the glint band across it, `sweepK` its strength;
+ *  `stars` = [local point, 0..1] star twinkles on the body (local car space: +z = nose, +y up, +x = the car's left) */
+export const PrizeCar: React.FC<{ position: V3; yaw?: number; gleam?: boolean; sweep?: number; sweepK?: number; stars?: [V3, number][] }> = ({ position, yaw = 0, gleam = false, sweep = 0, sweepK = 0, stars = [] }) => {
   const m = bowMat();
+  const ref = useRef<THREE.Group>(null);
+  const U = useMemo<GleamU>(() => ({ uSweep: { value: -100 }, uSweepK: { value: 0 } }), []);
+  // the band's travel: from the car's lowest to its highest projection on GLEAM_DIR (world)
+  const c = Math.cos(yaw), sn = Math.sin(yaw);
+  let lo = 1e9, hi = -1e9;
+  for (const x of [-0.9, 0.9]) for (const y of [0, 1.55]) for (const z of [-2.05, 2.05]) {
+    const w = new THREE.Vector3(position[0] + c * x + sn * z, position[1] + y, position[2] - sn * x + c * z);
+    const d = w.dot(GLEAM_DIR); lo = Math.min(lo, d); hi = Math.max(hi, d);
+  }
+  U.uSweep.value = lo - 0.3 + (hi - lo + 0.6) * sweep; U.uSweepK.value = sweepK;
+  useLayoutEffect(() => {
+    if (!gleam || !ref.current) return;
+    ref.current.traverse((o) => {
+      const me = o as THREE.Mesh;
+      if (!me.isMesh || !(me.material instanceof THREE.MeshStandardMaterial) || me.material instanceof THREE.MeshPhysicalMaterial) return;
+      const mm = me.material, hex = mm.color.getHexString();
+      if (hex === PRIZE_COLOR.slice(1) && Math.abs(mm.roughness - 0.42) < 1e-3) me.material = gleamMat(mm, false, U, `${position.join(",")}`);
+      else if (hex === "1a1f25" && mm.roughness < 0.1) me.material = gleamMat(mm, true, U, `${position.join(",")}`);
+    });
+  });
+  const st = useMemo(() => Array.from({ length: 4 }, () => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex(), color: "#fffbe8", blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+    sp.layers.set(NOINK); sp.renderOrder = 9; sp.frustumCulled = false; return sp;
+  }), []);
+  const halo = useMemo(() => Array.from({ length: 4 }, () => {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex(), color: "#fff2c8", blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+    sp.layers.set(NOINK); sp.renderOrder = 9; sp.frustumCulled = false; return sp;
+  }), []);
+  st.forEach((sp, i) => {
+    const s0 = stars[i], k = s0 ? Math.max(0, Math.min(1, s0[1])) : 0;
+    sp.visible = halo[i].visible = k > 0.01;
+    if (!s0 || k <= 0.01) return;
+    sp.position.set(...s0[0]); sp.position.y += 0.02; sp.scale.setScalar(0.55 * k); (sp.material as THREE.SpriteMaterial).rotation = 0.3 * (1 - k) + i;
+    (sp.material as THREE.SpriteMaterial).opacity = Math.min(1, 1.2 * k);
+    halo[i].position.copy(sp.position); halo[i].scale.setScalar(0.32 * k); (halo[i].material as THREE.SpriteMaterial).opacity = 0.6 * k;
+  });
   return (
     <group position={position} rotation={[0, yaw, 0]}>
-      <Car kind="hatch" color={PRIZE_COLOR} position={[0, 0, 0]} yaw={0} lod={1} seed={3} />
+      <group ref={ref}><Car kind="hatch" color={PRIZE_COLOR} position={[0, 0, 0]} yaw={0} lod={1} seed={3} /></group>
       <Bow at={[0, 1.5, -0.45]} s={1.1} />
       {/* ribbon bands over the roof (just above the paint: never coplanar) */}
       <mesh material={m} position={[0, 1.505, -0.45]} castShadow layers={NOINK}><boxGeometry args={[1.62, 0.012, 0.12]} /></mesh>
       <mesh material={m} position={[0, 1.512, -0.6]} castShadow layers={NOINK}><boxGeometry args={[0.12, 0.012, 1.7]} /></mesh>
+      {st.map((sp, i) => <primitive key={`s${i}`} object={sp} />)}
+      {halo.map((sp, i) => <primitive key={`h${i}`} object={sp} />)}
     </group>
   );
+};
+
+// ---------------------------------------------------------------- streamers (draft 3): curly paper ribbons falling
+const STREAM_COLS = ["#ffd23a", "#e0262e", "#2f7fc0", "#ffffff", "#3fbf8a", "#f08a2a"];
+const streamerGeo = () => memo("luck:streamer:geo", () => {
+  // a narrow helical ribbon 1 m long (along -y from the origin), 2.4 cm wide, 3.2 turns
+  const N = 80, pos: number[] = [], idx: number[] = [], nrm: number[] = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, a = u * Math.PI * 2 * 3.2, r = 0.05 + 0.02 * Math.sin(u * 9);
+    const cx = Math.cos(a) * r, cz = Math.sin(a) * r, y = -u;
+    const tx = -Math.sin(a), tz = Math.cos(a);   // ribbon width along the helix tangent (horizontal) tilted
+    for (const s of [-1, 1]) { pos.push(cx + s * 0.012 * tx, y + s * 0.006, cz + s * 0.012 * tz); nrm.push(Math.cos(a), 0, Math.sin(a)); }
+    if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3)); g.setIndex(idx);
+  return g;
+});
+/** n streamers released over [f0, f0 + 20] from above `center` (spread m); pure function of the frame */
+export const Streamers: React.FC<{ f: number; f0: number; center: V3; n?: number; spread?: number; height?: number; avoid?: [number, number, number][] }> = ({ f, f0, center, n = 70, spread = 5, height = 6, avoid = [] }) => {
+  const o = useMemo(() => {
+    const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, side: THREE.DoubleSide, emissive: "#ffffff", emissiveIntensity: 0.12 });
+    const im = new THREE.InstancedMesh(streamerGeo(), m, n);
+    const r = rng(331);
+    const P = Array.from({ length: n }, (_, i) => ({ x: (r() - 0.5) * 2 * spread, z: (r() - 0.5) * 2 * spread, y: height + r() * 3, d: r() * 20, v: 0.75 + r() * 0.5, len: 0.6 + r() * 0.7, spin: (r() - 0.5) * 3, ph: r() * 6.28, tilt: (r() - 0.5) * 0.5, i, off: false }));
+    for (const p of P) p.off = avoid.some(([ax, az, ar]) => Math.hypot(center[0] + p.x - ax, center[2] + p.z - az) < ar);
+    P.forEach((p, i) => im.setColorAt(i, new THREE.Color(STREAM_COLS[i % STREAM_COLS.length])));
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.frustumCulled = false; im.layers.set(NOINK); im.castShadow = false;
+    return { im, P };
+  }, [n, spread, height, avoid, center[0], center[2]]);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sv = new THREE.Vector3();
+  o.P.forEach((c, i) => {
+    const t = (f - f0 - c.d) / 30;
+    if (t < 0 || c.off) { m4.makeScale(0, 0, 0); o.im.setMatrixAt(i, m4); return; }
+    const top = c.y - c.v * t;
+    const landed = top - c.len <= 0.01;
+    const y = landed ? c.len * 0.02 + 0.012 : top;
+    p.set(center[0] + c.x + 0.25 * Math.sin(t * 1.3 + c.ph), y, center[2] + c.z + 0.25 * Math.cos(t * 1.1 + c.ph));
+    e.set(landed ? Math.PI / 2 : c.tilt * Math.sin(t * 1.7 + c.ph), c.ph + t * c.spin, landed ? 0 : c.tilt * Math.cos(t * 1.4 + c.ph));
+    q.setFromEuler(e); sv.set(1, landed ? 1 : c.len, 1);
+    m4.compose(p, q, sv); o.im.setMatrixAt(i, m4);
+  });
+  o.im.instanceMatrix.needsUpdate = true;
+  return <primitive object={o.im} />;
+};
+
+// ---------------------------------------------------------------- phone / camera flashes in the stands (draft 3)
+/** n flashes popping in the stands (seats with x < xMax, the -x end and the corners), between frames a and b; each lasts
+ *  3 frames; seeded by index (never per-frame random) */
+export const CrowdFlashes: React.FC<{ f: number; a: number; b: number; n?: number; xMax?: number; size?: number }> = ({ f, a, b, n = 60, xMax = -12, size = 0.5 }) => {
+  const o = useMemo(() => {
+    const seats = SEATS.filter((s) => s.x < xMax);
+    const r = rng(907);
+    const ev = Array.from({ length: n }, () => ({ s: seats[Math.floor(r() * seats.length)], t: r() }));
+    const spr = ev.map(() => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex(), color: "#f4f8ff", blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+      sp.layers.set(NOINK); sp.renderOrder = 9; sp.frustumCulled = false; return sp;
+    });
+    return { ev, spr };
+  }, [n, xMax]);
+  o.ev.forEach((e, i) => {
+    const sp = o.spr[i], f0 = Math.round(a + (b - a) * e.t), k = [1, 0.55, 0.2][f - f0] ?? 0;
+    sp.visible = k > 0;
+    if (!sp.visible) return;
+    sp.position.set(e.s.pos[0], e.s.pos[1] + 1.25, e.s.pos[2]); sp.scale.setScalar(size * (0.6 + 0.4 * k));
+    (sp.material as THREE.SpriteMaterial).opacity = k;
+  });
+  return <>{o.spr.map((sp, i) => <primitive key={i} object={sp} />)}</>;
 };
 
 // ---------------------------------------------------------------- the follow-spot

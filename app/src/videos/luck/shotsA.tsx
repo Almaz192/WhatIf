@@ -6,7 +6,7 @@ import type { Shot } from "../../engine/Stage";
 import type { V3 } from "../../engine/camera";
 import { Coin } from "../../world/luck/coinA";
 import { LuckStreet, COIN_AT } from "../../world/luck/wetStreetA";
-import { SEG, W } from "./timeline";
+import { SEG, W, EXT_AT, EXT_LEN } from "./timeline";
 import * as THREE from "three";
 import type { ExprName } from "../../cast/face";
 import type { PoseInput, PoseDef } from "../../cast/rig";
@@ -18,8 +18,11 @@ import { Rain } from "../../world/luck/rainA";
 import { Flock, Pigeon } from "../../world/last/birds";
 import { rng } from "../../world/util";
 import { JOG } from "../../cast/rig";
-import { LuckArena, PrizeCar, Spot, Confetti, seatW, seatNear, seatNextW, seatKey } from "../../world/luck/arenaA";
-import { sitPose, sitCheer, sitClap, Ball } from "../../world/inv/arenaCast";
+import { LuckArena, PrizeCar, Spot, Confetti, Streamers, CrowdFlashes, seatW, seatNear, seatNextW, seatKey } from "../../world/luck/arenaA";
+import { sitPose, sitCheer, sitClap, Ball, PLAYERS } from "../../world/inv/arenaCast";
+import { starTex } from "../../world/luck/coinA";
+import { NOINK } from "../../engine/ink";
+import { youPoint } from "../../cast/You";
 import { EXTRAS } from "./cast";
 import { You } from "../../cast/You";
 import { useCamRange } from "../../world/util";
@@ -55,22 +58,35 @@ const COIN_CAM1: CoinCam = macro({ pos: add(C, [0.009, 0.06, 0.15]), look: add(C
 const NIGHT = { look: "night" as const, ink: false, bloom: 0.75 };
 
 /** the soft glint: a warm light low behind the coin (a far streetlamp), only for the coin's close-ups */
-const CoinGlint: React.FC<{ k?: number }> = ({ k = 1 }) => <pointLight position={add(C, [-0.15, 0.5, -1.2])} color="#ffc98a" intensity={0.9 * k} distance={2.2} decay={2} />;
+const CoinGlint: React.FC<{ k?: number; deg?: number }> = ({ k = 1, deg = 0 }) => {
+  // deg: turned round the coin with an orbiting camera, so the coin keeps catching the lamp like on frame 0
+  const r = (deg * Math.PI) / 180, o: V3 = [-0.15, 0.5, -1.2];
+  return <pointLight position={add(C, [Math.cos(r) * o[0] + Math.sin(r) * o[2], o[1], -Math.sin(r) * o[0] + Math.cos(r) * o[2]])} color="#ffc98a" intensity={0.9 * k} distance={2.2} decay={2} />;
+};
 /** the coin's size in the wider shots (= in the hand): reads at 2-3 m; the close-ups keep 1 */
 const COIN_FAR = 1.25;
 /** ...and a brighter metal there (more env reflection; seen from 2-3 m at 10-20 deg the old coin read black) */
 const FAR_SHINE = 0.6;
 
+/** a coin framing turned about the vertical axis through the coin by `deg` (an orbit) */
+const orbitCam = (c: CoinCam, deg: number): CoinCam => {
+  const r = deg * DEG, co = Math.cos(r), si = Math.sin(r);
+  const rot = (v: V3): V3 => { const x = v[0] - C[0], z = v[2] - C[2]; return [C[0] + co * x + si * z, v[1], C[2] - si * x + co * z]; };
+  return { pos: rot(c.pos), look: rot(c.look), fov: c.fov };
+};
+/** s1 (draft 3: the camera never stands still): the push-in plus a slow orbit round the glowing coin (frame 0 = COIN_CAM0) */
+const orbit1 = (f: number) => -20 * ss(SEG.s1, SEG.s2 + 40, f);
+const cam1 = (f: number) => orbitCam(lerpCam(COIN_CAM0, COIN_CAM1, ss(SEG.s1, SEG.s2 + 30, f)), orbit1(f));
 const s1: Shot = {
   id: "A1-coin", from: SEG.s1, to: SEG.s2, ...NIGHT,
-  cam: [{ f: SEG.s1, pos: (f) => lerpCam(COIN_CAM0, COIN_CAM1, ss(SEG.s1, SEG.s2 + 30, f)).pos, look: (f) => lerpCam(COIN_CAM0, COIN_CAM1, ss(SEG.s1, SEG.s2 + 30, f)).look, fov: (f) => lerpCam(COIN_CAM0, COIN_CAM1, ss(SEG.s1, SEG.s2 + 30, f)).fov }],
+  cam: [{ f: SEG.s1, pos: (f) => cam1(f).pos, look: (f) => cam1(f).look, fov: (f) => cam1(f).fov }],
   dof: { blur: 14, focus: add(C, [0, 0.002, 0]) },
   scene: ({ f }) => (
     <>
       <Near />
       <LuckStreet f={f} />
       <Coin position={C} />
-      <CoinGlint />
+      <CoinGlint deg={orbit1(f)} />
     </>
   ),
 };
@@ -190,7 +206,7 @@ const s2a: Shot = {
 };
 const s2b: Shot = {
   id: "A2b-pick", from: S2.cut, to: SEG.s3, ...NIGHT,
-  cam: [{ f: S2.cut, pos: (f) => lerp3(add(HERO_STOP, [-1.0, 0.45, 2.15]), add(HERO_STOP, [-0.95, 0.62, 2.0]), ss(S2.cut, SEG.s3, f)), look: (f) => lerp3(add(HERO_STOP, [-0.05, 0.5, 0.2]), add(HERO_STOP, [-0.08, 0.92, 0.2]), ss(S2.cut + 26, SEG.s3, f)), fov: 40 }],
+  cam: [{ f: S2.cut, pos: (f) => crane3(add(HERO_STOP, [-1.15, 0.42, 2.2]), add(HERO_STOP, [-0.95, 0.5, 2.0]), add(HERO_STOP, [-0.55, 0.7, 1.75]), ss(S2.cut, SEG.s3 + 6, f)), look: (f) => lerp3(add(HERO_STOP, [-0.05, 0.5, 0.2]), add(HERO_STOP, [-0.08, 0.92, 0.2]), ss(S2.cut + 26, SEG.s3, f)), fov: 40 }],
   dof: { blur: 12, focus: (f) => { const h = heroS2(f); return f < W.pick - 4 ? [C[0], 0.25, C[2] - 0.1] : [h.position[0], 0.7, h.position[2] + 0.2]; } },
   scene: ({ f, cam }) => <S2Scene f={f} cam={cam.pos} />,
 };
@@ -241,13 +257,13 @@ const friendSeat = (f: number): Actor => {
 };
 const s6a: Shot = {
   id: "A6a-screen", from: SEG.s6, to: S6.b, ...ARENA,
-  cam: [{ f: SEG.s6, pos: (f) => lerp3([0.5, 12.6, -17.0], [0.35, 13.2, -15.2], ss(SEG.s6, S6.b + 20, f)), look: (f) => lerp3([0.0, 19.6, -4.2], [0.0, 19.5, -4.2], ss(SEG.s6, S6.b, f)), fov: 52 }],
+  cam: [{ f: SEG.s6, pos: (f) => lerp3([0.8, 12.4, -17.4], [0.2, 13.5, -14.6], ss(SEG.s6, S6.b + 10, f)), look: (f) => lerp3([0.0, 19.6, -4.2], [0.0, 19.5, -4.2], ss(SEG.s6, S6.b, f)), fov: 52 }],
   dof: { blur: 3, focus: [0, 20.4, -4.2] },
   scene: ({ f }) => <LuckArena f={f} target={[0, 0, 0]} skip={SKIP} />,
 };
 const s6b: Shot = {
   id: "A6b-arena", from: S6.b, to: S6.c, ...ARENA,
-  cam: [{ f: S6.b, pos: (f) => lerp3([13.5, 7.2, 7.5], [12.4, 6.9, 6.8], ss(S6.b, S6.c, f)), look: (f) => lerp3([-14, 3.0, -1.5], [-16, 3.4, -0.8], ss(S6.b, S6.c, f)), fov: 50 }],
+  cam: [{ f: S6.b, pos: (f) => lerp3([13.6, 7.3, 8.0], [12.0, 6.7, 5.4], ss(S6.b, S6.c, f)), look: (f) => lerp3([-14, 3.0, -1.5], [-16, 3.4, -0.8], ss(S6.b, S6.c, f)), fov: 50 }],
   dof: { blur: 0 },
   scene: ({ f }) => (
     <>
@@ -261,7 +277,7 @@ const s6b: Shot = {
 };
 const s6c: Shot = {
   id: "A6c-spot", from: S6.c, to: SEG.s7, ...ARENA,
-  cam: [{ f: S6.c, pos: (f) => lerp3(add(HSEAT.pos, [2.0, 1.3, 3.0]), add(HSEAT.pos, [1.8, 1.3, 2.7]), ss(S6.c, SEG.s7, f)), look: (f) => lerp3(add(HSEAT.pos, [0.05, 0.85, -0.1]), add(HSEAT.pos, [0.0, 0.9, -0.25]), ss(S6.c, SEG.s7, f)), fov: 34 }],
+  cam: [{ f: S6.c, pos: (f) => lerp3(add(HSEAT.pos, [2.35, 1.38, 3.15]), add(HSEAT.pos, [1.45, 1.22, 2.6]), ss(S6.c, SEG.s7, f)), look: (f) => lerp3(add(HSEAT.pos, [0.05, 0.85, -0.1]), add(HSEAT.pos, [0.0, 0.9, -0.25]), ss(S6.c, SEG.s7, f)), fov: 34 }],
   dof: { blur: 40, focus: add(HSEAT.pos, [0.1, 1.05, 0]) },
   scene: ({ f }) => {
     const on = ss(S6.stop - 6, S6.stop, f);
@@ -326,13 +342,13 @@ const CourtSet: React.FC<{ f: number; spot?: number; net?: number; crowdT?: numb
 );
 const s7a: Shot = {
   id: "A7a-court", from: SEG.s7, to: S7.b, ...ARENA,
-  cam: [{ f: SEG.s7, pos: (f) => lerp3([6.2, 1.25, 1.6], [5.3, 1.22, 1.45], ss(SEG.s7, S7.b, f)), look: (f) => lerp3([-3, 1.6, 0.4], [-3, 1.5, 0.45], ss(SEG.s7, S7.b, f)), fov: 40 }],
+  cam: [{ f: SEG.s7, pos: (f) => lerp3([6.3, 1.28, 1.75], [5.2, 1.18, 0.85], ss(SEG.s7, S7.b, f)), look: (f) => lerp3([-3, 1.6, 0.4], [-3, 1.5, 0.45], ss(SEG.s7, S7.b, f)), fov: 40 }],
   dof: { blur: 6, focus: add(COURT_AT, [0, 1.2, 0]) },
   scene: ({ f }) => { const h = heroCourt(f); return (<><CourtSet f={f} /><Actor who="hero" a={h} gain={1.25} />{h.ball ? <Ball at={h.ball} spin={0} /> : null}</>); },
 };
 const s7b: Shot = {
   id: "A7b-throw", from: S7.b, to: SEG.s8, ...ARENA,
-  cam: [{ f: S7.b, pos: (f) => lerp3(add(COURT_AT, [1.85, 1.0, -0.7]), add(COURT_AT, [1.65, 1.06, -0.6]), ss(S7.b, SEG.s8, f)), look: (f) => lerp3(add(COURT_AT, [0.1, 1.12, 0.05]), add(COURT_AT, [0.1, 1.42, 0.05]), ss(S7.shut, SEG.s8, f)), fov: 42 }],
+  cam: [{ f: S7.b, pos: (f) => lerp3(add(COURT_AT, [1.9, 0.98, -0.85]), add(COURT_AT, [1.55, 1.08, -0.38]), ss(S7.b, SEG.s8, f)), look: (f) => lerp3(add(COURT_AT, [0.1, 1.12, 0.05]), add(COURT_AT, [0.1, 1.42, 0.05]), ss(S7.shut, SEG.s8, f)), fov: 42 }],
   dof: { blur: 12, focus: add(COURT_AT, [0.25, 1.15, 0]) },
   scene: ({ f }) => { const h = heroCourt(f); return (<><CourtSet f={f} /><Actor who="hero" a={h} gain={1.25} />{h.ball ? <Ball at={h.ball} spin={f > S7.rel ? (f - S7.rel) * 0.35 : 0} /> : null}</>); },
 };
@@ -352,7 +368,7 @@ const ball8 = (f: number): V3 => {
 };
 const s8: Shot = {
   id: "A8-swish", from: SEG.s8, to: SEG.s9, ...ARENA, bloom: 0.5,
-  cam: [{ f: SEG.s8, pos: (f) => lerp3([11.2, 3.2, -2.3], [11.35, 3.12, -2.15], ss(SEG.s8, SEG.s9, f)), look: (f) => lerp3(add(RIM, [-0.5, 0.35, 0]), add(RIM, [-0.15, -0.05, 0]), ss(SEG.s8, S8.swish + 6, f)), fov: 42 }],
+  cam: [{ f: SEG.s8, pos: (f) => lerp3([11.05, 3.25, -2.4], [11.55, 3.08, -1.85], ss(SEG.s8, SEG.s9, f)), look: (f) => lerp3(add(RIM, [-0.5, 0.35, 0]), add(RIM, [-0.15, -0.05, 0]), ss(SEG.s8, S8.swish + 6, f)), fov: 42 }],
   dof: { blur: 10, focus: (f) => ball8(f) },
   scene: ({ f }) => {
     const tS = SEG.s8 / 30 + ((f - SEG.s8) / 30) * SLOW;     // slow-motion crowd time
@@ -361,20 +377,217 @@ const s8: Shot = {
   },
 };
 
-// ---- s9: confetti, he hugs the car's hood laughing; in the stands behind him the friend's phone slips and breaks
+// ---- s9 (+ the draft-3 ext "car"): confetti and streamers, he hugs the car laughing; people run up and congratulate him
+// (a tall player pats his back, another high-fives him and raises his arm, fans cheer, a photographer's flash pops, phone
+// flashes in the stands), the car gleams like new. In the stands behind him the friend's phone slips and breaks (silent).
+// One continuous camera from s9 into the ext window (no cut at 996: the scene clock runs on in old frames), then a closer
+// angle for the arm raise.
 const CAR_AT: V3 = [-9.8, 0, 0.9];          // in front of the -x end stands, nose toward +x (the court)
 const CAR_YAW = Math.PI / 2;
 const S9 = { slip: 944, land: 958 };
 /** beside the hood (the car's +z side), chest down on it, arms spread over it, the face turned to us, laughing */
 const HERO9: V3 = [CAR_AT[0] + 1.45, 0, CAR_AT[2] + 1.18];
-const heroCar = (f: number): Actor => {
-  const t = f / 30, b = Math.sin(t * 2 * Math.PI * 4.2);
-  const lean: PoseDef = {
-    pelvis: [18, 0, 0], spine: [40 + 2 * b, -14, 0], neck: [-18, 0, 0], head: [-14, 0, 0], hipL: [-14, 0, 4], hipR: [-14, 0, -4], knL: 8, knR: 8,
-    ikL: { hand: [0.52, 0.95, 0.62], pole: [0.9, 0.6, -0.3], rot: [-80, 0, 20] }, ikR: { hand: [-0.38, 0.97, 0.7], pole: [-0.9, 0.6, -0.3], rot: [-80, 0, -20] },
-  };
-  return { pose: [{ pose: "stand" }, { pose: lean }], t, position: HERO9, rotationY: 180, look: [-62, 12, 4 * b], ...exprs(f, [[0, "laugh"]]) };
+const E0 = EXT_AT.car, E1 = EXT_AT.car + EXT_LEN.car;      // the ext window in old frames (996..1086): our own scene clock
+const C9 = { rise: [1000, 1016] as [number, number], turn: [1001, 1018] as [number, number], hf: [1008, 1021] as [number, number], cutB: E0 + 44, lift: [1047, 1061] as [number, number] };
+const HERO9B: V3 = [HERO9[0] + 0.15, 0, HERO9[2] + 0.12], YAW9B = 115;     // standing after the hug, turned to the court
+/** a point in a person's space (pos, yaw deg, scale k) -> world */
+const pW = (pos: V3, yaw: number, k: number, l: V3): V3 => { const r = yaw * D2R; return [pos[0] + (Math.cos(r) * l[0] + Math.sin(r) * l[2]) * k, pos[1] + l[1] * k, pos[2] + (-Math.sin(r) * l[0] + Math.cos(r) * l[2]) * k]; };
+/** world -> a person's space */
+const pL = (pos: V3, yaw: number, k: number, w: V3): V3 => { const r = -yaw * D2R, dx = (w[0] - pos[0]) / k, dy = (w[1] - pos[1]) / k, dz = (w[2] - pos[2]) / k; return [Math.cos(r) * dx + Math.sin(r) * dz, dy, -Math.sin(r) * dx + Math.cos(r) * dz]; };
+const v3 = (v: THREE.Vector3): V3 => [v.x, v.y, v.z];
+/** moving from p0 to p1 over [f0, f1] with a walk / jog cycle locked to the ground, easing into a stand */
+const moveAlong = (k: number, f: number, f0: number, f1: number, p0: V3, p1: V3, gait: "walk" | "jog", settle = 10) => {
+  const G = gait === "walk" ? WALK : JOG, L = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
+  const T = (f1 - f0) / 30, ts = settle / 30, v = L / Math.max(1e-3, T - ts / 2);
+  const t = Math.min(Math.max(0, (f - f0) / 30), T), tau = t - (T - ts);
+  const dist = tau <= 0 ? v * t : v * (T - ts) + v * (tau - (tau * tau) / (2 * ts));
+  const pos = lerp3(p0, p1, Math.min(1, dist / Math.max(1e-6, L)));
+  const w = (f < f0 ? 0 : 1) * (1 - ss(f1 - settle * 0.6, f1 + 2, f));
+  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]) / D2R;
+  return { pos, yaw, gait: { pose: gait, w, t: (dist / (G.speed * k)) * G.period } as const };
 };
+/** a standing clap (t seconds) */
+const standClap = (t: number): PoseDef => {
+  const c = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 2.4);
+  return { ikL: { hand: [0.03 + 0.09 * c, 1.18, 0.3], pole: [0.7, 0.6, -0.2], rot: [-20, -70, 0] }, ikR: { hand: [-0.03 - 0.09 * c, 1.18, 0.3], pole: [-0.7, 0.6, -0.2], rot: [-20, 70, 0] } };
+};
+/** both arms up, waving (standing; t seconds) */
+const armsUp = (t: number, ph = 0): PoseDef => {
+  const w = Math.sin(2 * Math.PI * 1.7 * t + ph);
+  return { neck: [-6, 0, 0], head: [-8, 0, 0], ikL: { hand: [0.36 + 0.06 * w, 1.72, 0.14], pole: [0.9, 1.1, -0.2], rot: [0, 0, -10 + 20 * w] }, ikR: { hand: [-0.36 + 0.06 * w, 1.72, 0.14], pole: [-0.9, 1.1, -0.2], rot: [0, 0, 10 + 20 * w] } };
+};
+
+// ---- the hero
+const LEAN9 = (b: number): PoseDef => ({
+  pelvis: [18, 0, 0], spine: [40 + 2 * b, -14, 0], neck: [-18, 0, 0], head: [-14, 0, 0], hipL: [-14, 0, 4], hipR: [-14, 0, -4], knL: 8, knR: 8,
+  ikL: { hand: [0.52, 0.95, 0.62], pole: [0.9, 0.6, -0.3], rot: [-80, 0, 20] }, ikR: { hand: [-0.38, 0.97, 0.7], pole: [-0.9, 0.6, -0.3], rot: [-80, 0, -20] },
+});
+/** the high-five point (world): between his right shoulder and the player's left hand, a little above his head */
+const HF_W: V3 = [-8.05, 1.55, 2.62];      // between him and the player (P1 at [-7.9, 3.05]), beside his head
+/** his right wrist when the player lifts his arm (straight up, a little out to the side) */
+const UP_W: V3 = pW(HERO9B, YAW9B, KH, [-0.42, 1.72, 0.0]);
+const heroBase = (f: number): Actor => {
+  const t = f / 30, b = Math.sin(t * 2 * Math.PI * 4.2);
+  const rise = ss(C9.rise[0], C9.rise[1], f), turn = ss(C9.turn[0], C9.turn[1], f);
+  const pose: PoseInput = [{ pose: "stand" }, { pose: LEAN9(b), w: 1 - rise }, { pose: "laugh", t, w: 0.35 * rise }];
+  const lookHug: Look = [-62, 12, 4 * b];
+  const lookHF: Look = [-34, 14, 0], lookUp: Look = [-12, 20, 0], lookCam: Look = [-14, 6, 0];
+  const lift = ss(C9.lift[0], C9.lift[1], f);
+  const lk = f < C9.cutB ? lerp3(lookHug as V3, lookHF as V3, ss(1002, 1014, f)) : lerp3(lerp3(lookHF as V3, lookUp as V3, ss(C9.lift[0] - 2, C9.lift[1] - 4, f)), lookCam as V3, ss(1068, 1078, f));
+  return { pose, t, position: lerp3(HERO9, HERO9B, rise), rotationY: lerp(180, YAW9B, turn), look: lk as Look, ...exprs(f, [[0, "laugh"], [1005, "smile"], [1024, "laugh"], [1056, "smile"], [1072, "laugh"]]) };
+};
+/** the right wrist goal (world) through the high five, the clasp and the lift; null = the pose's own arm */
+const heroWristR = (f: number): { w: number; at: V3 } => {
+  if (f < C9.hf[0] - 4) return { w: 0, at: HF_W };
+  const p = clamp01((f - C9.hf[0]) / (C9.hf[1] - C9.hf[0])), go = Math.sin((p * Math.PI) / 2) ** 0.9;
+  const recoil = f >= C9.hf[1] ? 0.035 * Math.exp(-(f - C9.hf[1]) / 3) * Math.sin((f - C9.hf[1]) * 0.9) : 0;
+  const shake = f >= C9.hf[1] + 4 && f < C9.lift[0] ? 0.012 * Math.sin((f - C9.hf[1]) * 0.45) : 0;
+  const lift = ss(C9.lift[0], C9.lift[1], f), pump = f > C9.lift[1] ? 0.025 * Math.sin((f - C9.lift[1]) * 0.33) : 0;
+  const at = lerp3(add(HF_W, [0, recoil + shake, 0]), add(UP_W, [0, pump, 0]), lift);
+  return { w: go, at };
+};
+const heroCar = (f: number): Actor => {
+  const a = heroBase(f);
+  const g = heroWristR(f);
+  if (g.w > 0.001) {
+    const nat = v3(youPoint(placed("hero", a), "haR"));
+    const hand = pL(a.position, a.rotationY, KH, lerp3(nat, g.at, g.w));
+    a.reachR = { hand, pole: [-0.9, 0.2, -0.4], rot: [lerp(-20, 0, g.w), lerp(0, 60, g.w), lerp(-10, 10, g.w)] };
+  }
+  return a;
+};
+
+// ---- the people who run up (arrival frames in old frames; the ext window runs their clock on)
+const P1 = { spec: PLAYERS.star, k: PLAYERS.star.height ?? 1, seed: 71, from: [-7.0, 0, 6.6] as V3, at: [-7.9, 0, 3.05] as V3, run: [966, 1002] as [number, number], yaw: 150 };
+const P2 = { spec: PLAYERS.mate, k: PLAYERS.mate.height ?? 1, seed: 73, from: [-10.9, 0, 5.4] as V3, at: [-8.92, 0, 2.18] as V3, run: [932, 972] as [number, number], yaw: 96 };
+const F3 = { spec: EXTRAS.fan3, k: EXTRAS.fan3.height ?? 1, seed: 75, from: [-9.2, 0, 7.4] as V3, at: [-8.6, 0, 3.85] as V3, run: [996, 1024] as [number, number], yaw: 120 };
+const F4 = { spec: EXTRAS.fan4, k: EXTRAS.fan4.height ?? 1, seed: 77, from: [-11.9, 0, 5.6] as V3, at: [-9.6, 0, 3.0] as V3, run: [988, 1026] as [number, number], yaw: 105 };
+const PH = { spec: EXTRAS.photog, k: EXTRAS.photog.height ?? 1, seed: 79, from: [-5.2, 0, -0.6] as V3, at: [-6.6, 0, 2.0] as V3, run: [998, 1030] as [number, number], yaw: -83 };
+type Who9 = typeof P1;
+type Person9 = { pos: V3; yaw: number; pose: PoseInput; t: number; look?: Look; expr?: ExprName; blink?: number; reachL?: Actor["reachL"]; reachR?: Actor["reachR"] };
+/** arrival (run in, ease to a stand, turn to the final yaw) */
+const arrive = (P: Who9, f: number, gait: "walk" | "jog" = "jog"): Person9 => {
+  const m = moveAlong(P.k, f, P.run[0], P.run[1], P.from, P.at, gait, 12);
+  const yaw = lerp(m.yaw, P.yaw, ss(P.run[1] - 10, P.run[1] + 6, f));
+  return { pos: m.pos, yaw, pose: [{ pose: "stand" }, m.gait as never], t: f / 30 };
+};
+const pPlaced = (P: Who9, p: Person9) => ({ spec: P.spec, pose: p.pose, t: p.t, position: p.pos, rotationY: p.yaw, scale: P.k, look: p.look, reachL: p.reachL, reachR: p.reachR });
+/** P1 (the star player): runs in from the left, high-fives him, grips his wrist and lifts his arm; his right fist up */
+const p1At = (f: number, hero: Actor): Person9 => {
+  const p = arrive(P1, f);
+  const lift = ss(C9.lift[0], C9.lift[1], f);
+  p.pose = [...(p.pose as never[]), { pose: "laugh", t: p.t + 0.3, w: 0.4 * ss(P1.run[1] - 6, P1.run[1] + 6, f) }] as PoseInput;
+  p.look = [lerp(0, 18, ss(P1.run[1] - 12, P1.run[1], f)), 4 + 14 * lift];
+  Object.assign(p, exprs(f, [[0, "smile"], [C9.hf[1] + 3, "laugh"]]));
+  const wHF = ss(C9.hf[0] - 2, C9.hf[1], f);
+  if (wHF > 0.001) {
+    const nat = v3(youPoint(pPlaced(P1, p), "haL"));
+    const wr = v3(youPoint(placed("hero", hero), "haR", [0, -0.06, 0]));      // his real hand (after his IK)
+    const toMe = new THREE.Vector3(p.pos[0] - wr[0], 0, p.pos[2] - wr[2]).normalize();
+    const grip = add(wr, [toMe.x * 0.08, 0.02, toMe.z * 0.08]);
+    p.reachL = { hand: pL(p.pos, p.yaw, P1.k, lerp3(nat, grip, wHF)), pole: [0.9, 0.1, -0.4], rot: [lerp(-20, 10, wHF), lerp(0, -70, wHF), 0] };
+  }
+  // his free fist pumps out to his side (not in front of his face)
+  if (lift > 0.001) p.reachR = { hand: lerp3([-0.2, 1.0, 0.2], [-0.5, 1.52, -0.06], lift), pole: [-0.9, 0.6, -0.5], rot: [0, 0, 20] };
+  return p;
+};
+/** P2 (the tall teammate): runs in from behind, pats his back (while he hugs the car, and again during the lift), claps */
+const PAT1: [number, number] = [976, 1012], PAT2: [number, number] = [1046, 1086];
+/** after the pats he steps back and aside (clapping), so in the closer angle his head sits clear between the hero's and
+ *  P1's (coordinator fix: no stacked heads); there he cheers with both arms up */
+const P2B: V3 = [-9.15, 0, 2.45], P2_STEP: [number, number] = [1016, 1040];
+const p2At = (f: number, hero: Actor): Person9 => {
+  const p = arrive(P2, f);
+  const t = f / 30;
+  if (f > P2_STEP[0]) {
+    const m = moveAlong(P2.k, f, P2_STEP[0], P2_STEP[1], P2.at, P2B, "walk", 12);
+    p.pos = m.pos; p.yaw = lerp(P2.yaw, 100, ss(P2_STEP[0], P2_STEP[1], f));
+    p.pose = [{ pose: "stand" }, m.gait as never] as PoseInput;
+  }
+  Object.assign(p, exprs(f, [[0, "laugh"]]));
+  p.look = f < P2_STEP[0] ? [-14, -10] : [lerp(-14, -24, ss(P2_STEP[0], P2_STEP[1], f)), lerp(-10, 6, ss(P2_STEP[0], P2_STEP[1], f))];
+  const patW = ss(PAT1[0] - 6, PAT1[0], f) * (1 - ss(PAT1[1] - 2, PAT1[1] + 4, f));
+  const clapW = ss(PAT1[1], PAT1[1] + 6, f) * (1 - ss(PAT2[0] - 8, PAT2[0] - 2, f));
+  const upW = ss(PAT2[0] - 8, PAT2[0], f);
+  if (clapW > 0.001) p.pose = [...(p.pose as never[]), { pose: standClap(t), w: clapW }] as PoseInput;
+  if (upW > 0.001) p.pose = [...(p.pose as never[]), { pose: armsUp(t, 1.9), w: upW }] as PoseInput;
+  if (patW > 0.001) {
+    const back = v3(youPoint(placed("hero", hero), "spine", [-0.08, 0.27, -0.16]));
+    const bounce = 0.07 * Math.max(0, Math.sin(t * 2 * Math.PI * 2.3)) ** 1.5;
+    const tgt = add(back, [0, 0.03 + bounce, 0]);
+    const nat = v3(youPoint(pPlaced(P2, { ...p, reachL: undefined }), "haL"));
+    p.reachL = { hand: pL(p.pos, p.yaw, P2.k, lerp3(nat, tgt, patW)), pole: [0.9, 0.3, -0.4], rot: [-80, 0, 0] };
+  }
+  return p;
+};
+const f3At = (f: number): Person9 => {
+  const p = arrive(F3, f);
+  const t = f / 30, on = ss(F3.run[1] - 4, F3.run[1] + 4, f);
+  const hop = on * 0.1 * Math.abs(Math.sin(Math.PI * 2.0 * (t - F3.run[1] / 30)));
+  p.pos = [p.pos[0], hop, p.pos[2]];
+  p.pose = [...(p.pose as never[]), { pose: armsUp(t, 0.6), w: on }] as PoseInput;
+  Object.assign(p, exprs(f, [[0, "smile"], [F3.run[1] + 2, "laugh"]]));
+  p.look = [-20, 8];
+  return p;
+};
+const f4At = (f: number): Person9 => {
+  const p = arrive(F4, f, "walk");
+  const on = ss(F4.run[1] - 8, F4.run[1], f);
+  p.pose = [...(p.pose as never[]), { pose: standClap(f / 30 + 0.2), w: on }] as PoseInput;
+  Object.assign(p, exprs(f, [[0, "smile"], [F4.run[1] + 6, "laugh"]]));
+  p.look = [0, 2];
+  return p;
+};
+/** the photographer: walks in, raises the camera to his eye and shoots; flash frames */
+const FLASH9 = [1033, 1049, 1060, 1071, 1081];
+const flashK = (f: number) => { let k = 0; for (const x of FLASH9) k = Math.max(k, [1, 0.45, 0.12][f - x] ?? 0); return k; };
+const phAt = (f: number): Person9 => {
+  const p = arrive(PH, f, "walk");
+  const up = ss(PH.run[1] - 10, PH.run[1] - 2, f);
+  if (up > 0.001) {
+    p.pose = [...(p.pose as never[]), { pose: { ikL: { hand: [0.09, 1.5, 0.22], pole: [0.8, 0.2, -0.3], rot: [-10, -80, 0] }, ikR: { hand: [-0.09, 1.5, 0.22], pole: [-0.8, 0.2, -0.3], rot: [-10, 80, 0] }, spine: [2, 0, 0] } as PoseDef, w: up, mask: "upper" }] as PoseInput;
+  }
+  p.look = [0, -4 * up];
+  Object.assign(p, exprs(f, [[0, "neutral"]]));
+  return p;
+};
+const PCam: React.FC<{ p: Person9 }> = ({ p }) => {
+  const at = pW(p.pos, p.yaw, PH.k, [0, 1.52, 0.27]);
+  const M = placeM(at, [0, p.yaw * D2R, 0]);
+  const fk = flashK(Math.round(p.t * 30));
+  const lens = pW(p.pos, p.yaw, PH.k, [0, 1.52, 0.36]);
+  return (
+    <>
+      <group matrixAutoUpdate={false} matrix={M}>
+        <mesh castShadow layers={NOINK}><boxGeometry args={[0.15, 0.1, 0.08]} /><meshStandardMaterial color="#17181b" roughness={0.5} /></mesh>
+        <mesh position={[0, -0.005, 0.07]} rotation={[Math.PI / 2, 0, 0]} castShadow layers={NOINK}><cylinderGeometry args={[0.035, 0.038, 0.08, 20]} /><meshStandardMaterial color="#222327" roughness={0.35} /></mesh>
+        <mesh position={[0, 0.075, 0.0]} layers={NOINK}><boxGeometry args={[0.06, 0.045, 0.05]} /><meshStandardMaterial color="#1c1d20" roughness={0.5} emissive="#ffffff" emissiveIntensity={4 * fk} /></mesh>
+      </group>
+      <pointLight position={[lens[0], lens[1] + 0.1, lens[2]]} color="#eef3ff" intensity={45 * fk} distance={9} decay={2} />
+      {fk > 0 ? <FlashPop at={[lens[0], lens[1] + 0.1, lens[2]]} k={fk} /> : null}
+    </>
+  );
+};
+const FlashPop: React.FC<{ at: V3; k: number }> = ({ at, k }) => (
+  <sprite position={at} scale={[0.9 * k + 0.2, 0.9 * k + 0.2, 1]} renderOrder={9} layers={NOINK}>
+    <spriteMaterial map={starTex()} color="#f4f8ff" blending={THREE.AdditiveBlending} transparent depthWrite={false} opacity={k} toneMapped={false} fog={false} />
+  </sprite>
+);
+const Person: React.FC<{ P: Who9; p: Person9 }> = ({ P, p }) => (
+  <You spec={P.spec} seed={P.seed} pose={p.pose} t={p.t} position={p.pos} rotationY={p.yaw} scale={P.k} look={p.look} expr={p.expr} blink={p.blink} reachL={p.reachL} reachR={p.reachR} />
+);
+
+// ---- the car: glint sweeps and star twinkles (car space: +z = nose, +x = the car's left side, y up)
+const SWEEPS: [number, number][] = [[913, 936], [1012, 1034], [1060, 1082]];
+const sweepAt = (f: number) => { for (const [a, b] of SWEEPS) if (f >= a - 1 && f <= b + 1) { const u = clamp01((f - a) / (b - a)); return { u, k: Math.sin(Math.PI * u) ** 0.8 }; } return { u: 0, k: 0 }; };
+const STARS: { p: V3; f: number; d: number }[] = [
+  { p: [-0.62, 1.38, 0.55], f: 933, d: 12 },     // the windshield's top corner (court side)
+  { p: [-0.7, 0.78, 1.98], f: 948, d: 10 },      // the headlight
+  { p: [-0.62, 1.38, 0.55], f: 1030, d: 12 },    // the windshield again, as the second glint passes (the wide)
+  { p: [-0.6, 1.45, -0.2], f: 1077, d: 12 },     // the roof's front corner as the third glint passes ("ting")
+];
+const starsAt = (f: number): [V3, number][] => STARS.map((s) => [s.p, Math.max(0, Math.sin(Math.PI * clamp01((f - s.f + s.d / 2) / s.d)))]);
+
 const friendPhone = (f: number): { a: Actor; phone: THREE.Matrix4 } => {
   const t = f / 30;
   // filming the shot with his phone held up; it slips at S9.slip and falls to the concrete step in front of his feet
@@ -392,25 +605,57 @@ const friendPhone = (f: number): { a: Actor; phone: THREE.Matrix4 } => {
   pos[1] = lerp(p0.y, ground[1], u * u) + (u < 1 ? 0.1 * Math.sin(Math.PI * u) : 0);
   return { a, phone: placeM(pos, u < 1 ? [-0.5 * u, Math.PI / 2 - 0.35, 0.3 + 1.4 * u] : [-Math.PI / 2, 0, 0.4]) };   // screen toward the court while it tumbles
 };
+/** round-1 s9 camera: kept for replayPhone (s13 starts from it) */
 const s9Cam = { pos: (f: number) => lerp3(add(HERO9, [3.7, 1.2, 0.55]), add(HERO9, [3.35, 1.24, 0.5]), ss(SEG.s9, SEG.s10, f)), look: (f: number) => lerp3(add(HERO9, [-1.2, 1.32, -0.2]), add(HERO9, [-1.3, 1.36, -0.2]), ss(SEG.s9, SEG.s10, f)), fov: 44 };
+/** draft 3: s9 + the first ext shot, one move: a slow push on the hug, then (as the people arrive) a pull-back, crane up
+ *  and arc to the left: the wide of the crowd round him */
+const cam9 = (f: number) => {
+  const u1 = ss(SEG.s9, 968, f), u2 = ss(960, C9.cutB + 2, f);
+  const pos = lerp3(lerp3(add(HERO9, [3.7, 1.2, 0.55]), add(HERO9, [3.25, 1.22, 0.85]), u1), add(HERO9, [5.5, 2.15, 2.75]), u2);
+  const look = lerp3(lerp3(add(HERO9, [-1.2, 1.32, -0.2]), add(HERO9, [-1.25, 1.3, -0.05]), u1), add(HERO9B, [-0.35, 1.0, 0.45]), u2);
+  return { pos, look, fov: lerp(44, 47, u2) };
+};
+/** the closer angle (ext, from frame cutB): 3/4 front, a slow push and arc toward his face as his arm goes up */
+const cam9b = (f: number) => {
+  const u = ss(C9.cutB, E1 + 4, f);
+  // a little above their heads (looking slightly down): the far heads clear the near arms
+  return { pos: lerp3(add(HERO9B, [4.0, 1.95, 1.15]), add(HERO9B, [3.3, 2.0, 0.85]), u), look: lerp3(add(HERO9B, [-0.1, 1.38, 0.42]), add(HERO9B, [-0.1, 1.45, 0.4]), u), fov: 44 };
+};
+/** streamers never fall within these circles (x, z, r): the lenses of cam9 / cam9b and the hero's face */
+const STREAM_AVOID: [number, number, number][] = [
+  ...[0, 0.25, 0.5, 0.75, 1].map((u) => { const p = cam9(lerp(SEG.s9, C9.cutB, u)).pos; return [p[0], p[2], 1.0] as [number, number, number]; }),
+  ...[0, 0.5, 1].map((u) => { const p = cam9b(lerp(C9.cutB, E1, u)).pos; return [p[0], p[2], 1.2] as [number, number, number]; }),
+  [HERO9B[0] + 0.4, HERO9B[2] + 0.5, 0.9],
+  // the whole sight line of the closer angle (camera -> him)
+  ...[0.25, 0.5, 0.75].map((k) => { const p = cam9b(E1).pos; return [lerp(p[0], HERO9B[0], k), lerp(p[2], HERO9B[2] + 0.3, k), 0.75] as [number, number, number]; }),
+];
 const S9Scene: React.FC<{ f: number; frozen?: number }> = ({ f, frozen }) => {
   const fh = f, ff = frozen ?? f;
-  const fp = friendPhone(ff);
+  const fp = friendPhone(ff), h = heroCar(fh), sw = sweepAt(fh);
+  const p1 = p1At(fh, h), p2 = p2At(fh, h), f3 = f3At(fh), f4 = f4At(fh), ph = phAt(fh);
   return (
     <>
       <LuckArena f={fh} target={CAR_AT} skip={SKIP} dim={0.15} excite={1} cheer={1} shadow={8} />
-      <PrizeCar position={CAR_AT} yaw={CAR_YAW} />
+      <PrizeCar position={CAR_AT} yaw={CAR_YAW} gleam sweep={sw.u} sweepK={sw.k} stars={starsAt(fh)} />
       <Confetti f={fh} f0={SEG.s9 - 14} center={[HERO9[0] - 0.5, 0, HERO9[2]]} n={1400} spread={6} height={3.2} />
-      <Actor who="hero" a={heroCar(fh)} />
+      <Confetti f={fh} f0={998} center={[HERO9B[0] + 0.6, 0, HERO9B[2] + 0.6]} n={700} spread={3.2} height={3.4} />
+      <Streamers f={fh} f0={SEG.s9 - 8} center={[HERO9[0] - 0.2, 0, HERO9[2] + 0.4]} n={64} spread={4} height={4.6} avoid={STREAM_AVOID} />
+      <CrowdFlashes f={fh} a={SEG.s9 + 4} b={E1} n={150} size={0.7} />
+      <Actor who="hero" a={h} />
       <Actor who="friend" a={fp.a} gain={0.8} />
       <FriendPhone matrix={fp.phone} broken={ff >= S9.land} glow={0.9} />
       <Neighbours f={fh} cheer={1} />
+      {fh >= P1.run[0] ? <Person P={P1} p={p1} /> : null}
+      {fh >= P2.run[0] ? <Person P={P2} p={p2} /> : null}
+      {fh >= F3.run[0] ? <Person P={F3} p={f3} /> : null}
+      {fh >= F4.run[0] ? <Person P={F4} p={f4} /> : null}
+      {fh >= PH.run[0] ? <><Person P={PH} p={ph} /><PCam p={ph} /></> : <pointLight intensity={0} />}
     </>
   );
 };
 const s9: Shot = {
   id: "A9-car", from: SEG.s9, to: SEG.s10, ...ARENA,
-  cam: [{ f: SEG.s9, pos: s9Cam.pos, look: s9Cam.look, fov: s9Cam.fov }],
+  cam: [{ f: SEG.s9, pos: (f) => cam9(f).pos, look: (f) => cam9(f).look, fov: (f) => cam9(f).fov }],
   dof: { blur: 10, focus: (f) => add(heroCar(f).position, [0, 1.0, 0]) },
   scene: ({ f }) => <S9Scene f={f} />,
 };
@@ -425,6 +670,18 @@ export const replayPhone = (from: number, to: number): Shot => {
     scene: () => <S9Scene f={PHONE_MOMENT} frozen={PHONE_MOMENT} />,
   };
 };
+/** the ext window "car" (local frames 0..90): the s9 move carries on (same camera function, the scene clock in old frames
+ *  E0 + g), then the closer angle for the arm raise; ends on the held arm-up beat for the cut to the garage sale */
+const extCar: Shot[] = [
+  { id: "A9x-crowd", from: 0, to: C9.cutB - E0, ...ARENA,
+    cam: [{ f: 0, pos: (g) => cam9(E0 + g).pos, look: (g) => cam9(E0 + g).look, fov: (g) => cam9(E0 + g).fov }],
+    dof: { blur: 8, focus: (g) => add(heroCar(E0 + g).position, [0, 1.1, 0]) },
+    scene: ({ f: g }) => <S9Scene f={E0 + g} /> },
+  { id: "A9y-arm", from: C9.cutB - E0, to: EXT_LEN.car, ...ARENA,
+    cam: [{ f: C9.cutB - E0, pos: (g) => cam9b(E0 + g).pos, look: (g) => cam9b(E0 + g).look, fov: (g) => cam9b(E0 + g).fov }],
+    dof: { blur: 10, focus: (g) => add(heroCar(E0 + g).position, [0, 1.3, 0]) },
+    scene: ({ f: g }) => <S9Scene f={E0 + g} /> },
+];
 
 // ================================================================ s15: he puts it back, heads up, and walks away
 const S15 = { lower: [1699, 1713] as [number, number], place: W.coin2, let: [1721, 1737] as [number, number], cutB: 1742, rise: [1757, 1771] as [number, number], cutC: 1772, turn: [1775, 1789] as [number, number], go: W.walk - 1 };
@@ -477,20 +734,22 @@ const S15Scene: React.FC<{ f: number; cam: V3; close?: boolean }> = ({ f, cam, c
 };
 const s15a: Shot = {
   id: "A15a-put", from: SEG.s15, to: S15.cutB, ...NIGHT,
-  cam: [{ f: SEG.s15, pos: (f) => lerp3(add(H15, [-1.25, 0.72, 2.3]), add(H15, [-0.95, 0.55, 1.75]), ss(SEG.s15 + 2, S15.place + 8, f)), look: (f) => lerp3(add(H15, [-0.12, 0.72, 0.2]), add(C, [0.08, 0.32, -0.1]), ss(SEG.s15 + 2, S15.place + 8, f)), fov: 40 }],
+  cam: [{ f: SEG.s15, pos: (f) => lerp3(add(H15, [-1.35, 0.76, 2.35]), add(H15, [-0.74, 0.52, 1.7]), ss(SEG.s15 + 2, S15.place + 10, f)), look: (f) => lerp3(add(H15, [-0.12, 0.72, 0.2]), add(C, [0.08, 0.32, -0.1]), ss(SEG.s15 + 2, S15.place + 8, f)), fov: 40 }],
   dof: { blur: 12, focus: (f) => lerp3([H15[0], 0.8, H15[2] + 0.2], [C[0], 0.2, C[2] - 0.05], ss(S15.lower[0], S15.place, f)) },
   scene: ({ f, cam }) => <S15Scene f={f} cam={cam.pos} />,
 };
 const CAM15B0 = macro({ pos: add(C, [0.14, 0.058, 0.07]), look: add(C, [-0.01, 0.018, -0.004]), fov: 44 }, 2), CAM15B1 = macro({ pos: add(C, [0.15, 0.062, 0.08]), look: add(C, [-0.01, 0.018, -0.004]), fov: 44 }, 2);
+/** a slow orbit round the coin as his hand lets go (draft 3) */
+const cam15b = (f: number) => orbitCam(lerpCam(CAM15B0, CAM15B1, ss(S15.cutB, S15.cutC, f)), -16 * ss(S15.cutB, S15.cutC + 6, f));
 const s15b: Shot = {
   id: "A15b-heads", from: S15.cutB, to: S15.cutC, ...NIGHT,
-  cam: [{ f: S15.cutB, pos: (f) => lerpCam(CAM15B0, CAM15B1, ss(S15.cutB, S15.cutC, f)).pos, look: (f) => lerpCam(CAM15B0, CAM15B1, ss(S15.cutB, S15.cutC, f)).look, fov: (f) => lerpCam(CAM15B0, CAM15B1, ss(S15.cutB, S15.cutC, f)).fov }],     // from the curb side: his feet stay out of frame
+  cam: [{ f: S15.cutB, pos: (f) => cam15b(f).pos, look: (f) => cam15b(f).look, fov: (f) => cam15b(f).fov }],     // from the curb side: his feet stay out of frame
   dof: { blur: 18, focus: add(C, [0, 0.002, 0]) },
   scene: ({ f, cam }) => <S15Scene f={f} cam={cam.pos} close />,
 };
 const s15c: Shot = {
   id: "A15c-away", from: S15.cutC, to: SEG.s16, ...NIGHT,
-  cam: [{ f: S15.cutC, pos: (f) => lerp3(add(C, [0.32, 0.5, 1.95]), add(C, [0.3, 0.48, 1.8]), ss(S15.cutC, SEG.s16, f)), look: (f) => lerp3(add(H15, [-0.08, 0.68, 0]), add(H15, [-0.08, 0.55, -1.2]), ss(S15.go, SEG.s16 + 6, f)), fov: 50 }],
+  cam: [{ f: S15.cutC, pos: (f) => lerp3(add(C, [0.3, 0.46, 1.95]), add(C, [0.4, 0.62, 2.1]), ss(S15.cutC, SEG.s16, f)), look: (f) => lerp3(add(H15, [-0.08, 0.68, 0]), add(H15, [-0.08, 0.55, -1.2]), ss(S15.go, SEG.s16 + 6, f)), fov: 50 }],
   dof: { blur: 10, focus: (f) => { const h = hero15(f); return lerp3([h.position[0], 0.9, h.position[2]], add(C, [0, 0.01, 0]), ss(W.away, W.away + 14, f)); } },
   scene: ({ f, cam }) => <S15Scene f={f} cam={cam.pos} />,
 };
@@ -566,19 +825,19 @@ const S16Scene: React.FC<{ f: number; friend?: boolean }> = ({ f, friend = true 
 };
 const s16a: Shot = {
   id: "A16a-pour", from: SEG.s16, to: 1838, ...NIGHT,
-  cam: [{ f: SEG.s16, pos: (f) => lerp3(add(HP, [0.5, 1.0, -3.0]), add(HP, [0.42, 1.05, -2.7]), ss(SEG.s16, 1838, f)), look: (f) => lerp3(add(HP, [0.05, 0.95, 0.4]), add(HP, [0.02, 1.05, 0]), ss(SEG.s16, 1838, f)), fov: 40 }],
+  cam: [{ f: SEG.s16, pos: (f) => lerp3(add(HP, [0.6, 0.95, -3.1]), add(HP, [0.18, 1.12, -2.45]), ss(SEG.s16, 1838, f)), look: (f) => lerp3(add(HP, [0.05, 0.95, 0.4]), add(HP, [0.02, 1.05, 0]), ss(SEG.s16, 1838, f)), fov: 40 }],
   dof: { blur: 8, focus: (f) => add(hero16(f).position, [0, 1.1, 0]) },
   scene: ({ f }) => <S16Scene f={f} friend={false} />,
 };
 const s16b: Shot = {
   id: "A16b-bird", from: 1838, to: S16.run[0], ...NIGHT,
-  cam: [{ f: 1838, pos: (f) => lerp3(add(HP, [0.25, 1.4, -2.1]), add(HP, [0.22, 1.4, -1.9]), ss(1838, S16.run[0], f)), look: add(HP, [0, 1.42, 0]), fov: 40 }],
+  cam: [{ f: 1838, pos: (f) => lerp3(add(HP, [0.42, 1.36, -2.2]), add(HP, [0.04, 1.46, -1.75]), ss(1838, S16.run[0], f)), look: add(HP, [0, 1.42, 0]), fov: 40 }],
   dof: { blur: 10, focus: add(HP, [0, 1.35, 0]) },
   scene: ({ f }) => <S16Scene f={f} friend={false} />,
 };
 const s16c: Shot = {
   id: "A16c-laugh", from: S16.run[0], to: SEG.s17, ...NIGHT,
-  cam: [{ f: S16.run[0], pos: (f) => lerp3(add(HP, [-0.35, 1.25, -2.6]), add(HP, [-0.3, 1.25, -2.35]), ss(S16.run[0], SEG.s17, f)), look: add(HP, [-0.24, 1.2, 0]), fov: 40 }],
+  cam: [{ f: S16.run[0], pos: (f) => lerp3(add(HP, [-0.62, 1.2, -2.75]), add(HP, [-0.14, 1.3, -2.3]), ss(S16.run[0], SEG.s17, f)), look: add(HP, [-0.24, 1.2, 0]), fov: 40 }],
   dof: { blur: 6, focus: add(HP, [-0.2, 1.3, 0]) },
   scene: ({ f }) => <S16Scene f={f} />,
 };
@@ -655,8 +914,9 @@ export function shotsA(): Shot[] {
 // (the same camera as split17Right, centred on them instead of shifted into the right half).
 export const friends17: Shot = {
   ...split17Right, id: "A17-friends",
-  cam: [{ f: SEG.s17, pos: (f) => add(HP, [-0.22, 1.42, -lerp(D17, D17 - 0.25, ss(SEG.s17, SEG.s18, f))]), look: (f) => add(HP, [-0.22, 1.22, 0]), fov: 40 }],
+  // draft 3: a slow arc round them (left to right) with a push in, never standing still
+  cam: [{ f: SEG.s17, pos: (f) => { const u = ss(SEG.s17, SEG.s18, f), a = lerp(-16, 12, u) * DEG, d = lerp(D17 + 0.1, D17 - 0.55, u); return add(HP, [-0.22 - Math.sin(a) * d, lerp(1.46, 1.36, u), -Math.cos(a) * d]); }, look: (f) => add(HP, [-0.22, 1.22, 0]), fov: 40 }],
 };
 
 // draft 3: ext windows owned by A (timeline.ts EXT): shots in LOCAL frames 0..len-1, keyed by ext id
-export const extA: Partial<Record<"car", Shot[]>> = {};
+export const extA: Partial<Record<"car", Shot[]>> = { car: extCar };
