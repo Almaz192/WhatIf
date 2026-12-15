@@ -27,7 +27,7 @@ TOTAL2 = int(MAP[-1, 1])
 N = ns(TOTAL2 / FPS)
 SEG = dict(s1=0, s2=113, s3=315, s4=468, s5=531, s6=583, s7=691, s8=956, s9=1056, s10=1135, s11=1301, s12=1442, s13=1653, s14=1798, s15=1911, s16=1972)
 # picture events (absolute frames)
-EV = dict(grab=11, turn=172, plug=333, wake=338, keys=[385, 389, 393, 397, 401, 405, 409], open=422, roll0=588, grate=641, idlamp=675, bump=665,
+EV = dict(grab=21, goldburst=82, goldland=97, turn=172, plug=333, wake=338, keys=[385, 389, 393, 397, 401, 405, 409], open=422, roll0=588, grate=641, idlamp=675, bump=665,
           burst=738, boxes=764, swap=805, race=850, calm=935, noodle=980, call=1003, facedown=1049, sun=1056, pick=1140, post=1222, tap=1318,
           dread=1385, flash=1421, eyes=1446, relight=1543, public=1613, forever=1643, vault=1653, stream=1672, stolen=1718, dot=1894, you=1961, police=1974)
 
@@ -142,6 +142,10 @@ def effects():
     put(whoosh(0.35, 400, 2200), E["grab"] - 5, -25, "the hand snatches")
     put(KR("metalClick.ogg"), E["grab"], -22, "grab: small metal click")
     put(load(os.path.join(AS, "sfx_ten", "k_handleSmallLeather.ogg")), 30, -30, "jacket cloth")
+    put(L("sfx_luck", "coin_magic_shimmer.mp3"), E["goldburst"] - 4, -21, "gold bursts out of the stick", rev=0.25, dur=1.1, fout=0.4)
+    put(L("sfx_luck", "case_cash_spill.mp3"), E["goldburst"] + 4, -21, "coin fountain rains on the street", dur=1.2, fout=0.45, rev=0.2)
+    for i in range(9):
+        put(L("sfx_luck", "coin_clink.mp3"), E["goldland"] + i * 1.9, -29 + r.uniform(-2, 2), "coin lands", p=r.uniform(-0.7, 0.7), dur=0.35, fout=0.1)
     put(load(os.path.join(AS, "sfx_ten", "k_handleSmallLeather2.ogg")), 138, -28, "thumb wipes the dust")
     put(whoosh(0.4, 600, 2600), E["turn"], -28, "the stick turns over")
     put(L("sfx_sleep", "pen_scribble.mp3"), 222, -27, "marker squeak on the text", dur=0.55, fout=0.1)

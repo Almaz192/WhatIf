@@ -1,16 +1,16 @@
 mix -14.0 LUFS, true peak -1.30 dBTP, 69.467 s
-  s1      0-113   voice over bed   8.0 dB | music  -19.9 | sfx  -25.7
-  s2    113-315   voice over bed   7.1 dB | music  -25.8 | sfx  -34.8
+  s1      0-113   voice over bed   7.9 dB | music  -19.9 | sfx  -23.9
+  s2    113-315   voice over bed   7.1 dB | music  -25.8 | sfx  -34.6
   s3    315-468   voice over bed   7.1 dB | music  -22.2 | sfx  -25.0
   s4    468-531   voice over bed   9.7 dB | music  -20.2 | sfx  -34.1
-  s5    531-583   voice over bed   4.3 dB | music  -24.1 | sfx  -40.7
-  s6    583-691   voice over bed   7.7 dB | music  -24.2 | sfx  -24.3
-  s7    691-956   voice over bed   6.6 dB | music  -25.8 | sfx  -30.7
+  s5    531-583   voice over bed   6.7 dB | music  -26.6 | sfx  -40.7
+  s6    583-691   voice over bed   7.8 dB | music  -24.2 | sfx  -24.3
+  s7    691-956   voice over bed   6.6 dB | music  -25.8 | sfx  -30.6
   s8    956-1056  voice over bed   6.4 dB | music  -25.6 | sfx  -28.6
   s9   1056-1135  voice over bed   6.8 dB | music  -24.7 | sfx  -35.8
   s10  1135-1301  voice over bed   8.0 dB | music  -23.2 | sfx  -36.4
   s11  1301-1442  voice over bed   6.7 dB | music  -27.6 | sfx  -34.5
-  s12  1442-1653  voice over bed   6.7 dB | music  -23.6 | sfx  -26.6
+  s12  1442-1653  voice over bed   6.7 dB | music  -23.6 | sfx  -26.7
   s13  1653-1798  voice over bed   6.6 dB | music  -18.1 | sfx  -24.8
   s14  1798-1911  voice over bed   6.5 dB | music  -22.3 | sfx  -33.1
   s15  1911-1972  voice over bed   7.8 dB | music  -24.0 | sfx  -43.1
@@ -18,9 +18,20 @@ mix -14.0 LUFS, true peak -1.30 dBTP, 69.467 s
 
     0.0    0.00s   -38.0  bed: night crickets to 315
     0.0    0.00s   -23.0  title hit
-    6.0    0.20s   -25.0  the hand snatches
-   11.0    0.37s   -22.0  grab: small metal click
+   16.0    0.53s   -25.0  the hand snatches
+   21.0    0.70s   -22.0  grab: small metal click
    30.0    1.00s   -30.0  jacket cloth
+   78.0    2.60s   -21.0  gold bursts out of the stick
+   86.0    2.87s   -21.0  coin fountain rains on the street
+   97.0    3.23s   -27.4  coin lands
+   98.9    3.30s   -28.0  coin lands
+  100.8    3.36s   -27.6  coin lands
+  102.7    3.42s   -27.5  coin lands
+  104.6    3.49s   -28.9  coin lands
+  106.5    3.55s   -28.8  coin lands
+  108.4    3.61s   -30.0  coin lands
+  110.3    3.68s   -30.6  coin lands
+  112.2    3.74s   -31.0  coin lands
   138.0    4.60s   -28.0  thumb wipes the dust
   172.0    5.73s   -28.0  the stick turns over
   222.0    7.40s   -27.0  marker squeak on the text
@@ -29,13 +40,13 @@ mix -14.0 LUFS, true peak -1.30 dBTP, 69.467 s
   333.0   11.10s   -20.0  USB slides in
   338.0   11.27s   -26.0  soft connect chime
   345.0   11.50s   -42.0  bed: laptop hum to 583
-  385.0   12.83s   -25.9  key
-  389.0   12.97s   -26.6  key
-  393.0   13.10s   -25.2  key
-  397.0   13.23s   -26.3  key
-  401.0   13.37s   -27.1  key
-  405.0   13.50s   -25.6  key
-  409.0   13.63s   -26.2  key
+  385.0   12.83s   -26.0  key
+  389.0   12.97s   -26.8  key
+  393.0   13.10s   -26.8  key
+  397.0   13.23s   -25.8  key
+  401.0   13.37s   -26.9  key
+  405.0   13.50s   -25.7  key
+  409.0   13.63s   -25.9  key
   422.0   14.07s   -22.0  3,000 BTC shimmer
   424.0   14.13s   -22.0  unlock ka-ching
   476.0   15.87s   -27.0  he gasps

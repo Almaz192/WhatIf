@@ -19,7 +19,8 @@ import { Phone } from "../../world/ten/phone";
 import { UsbStick, USB } from "../../world/usb/usbStick";
 import { RoomA, ChairA, SIT, SEAT, DESK } from "../../world/usb/roomA";
 import { LaptopA, LAP, PORT, PASS, NoodleCup, Fork, Steam } from "../../world/usb/laptopA";
-import { MacroHand, GripFingers } from "../../world/usb/macroHandA";
+import { GripFingers } from "../../world/usb/macroHandA";
+import { HandC, handPose } from "../../world/usb/handC";
 import { HERO_DAY1, HERO_MONTH6, HERO_SEED } from "./cast";
 import { SEG, TOTAL, W } from "./timeline";
 
@@ -152,6 +153,13 @@ const macroCam = (f0: number, f1: number, w0: number, w1: number, dy: number) =>
   const D = 0.52, w = (f: number) => lerp(w0, w1, ss(f0 - 10, f1 + 10, f));
   return { f: f0, pos: add(P2, [0.012, dy + 0.03, D]), look: add(P2, [0.002, dy, 0]), fov: (f: number) => (2 * Math.atan((w(f) * (16 / 9)) / 2 / D)) / D2R };
 };
+// draft 2: the real hand (handC): his open left palm toward the lens, the stick resting across the fingers, the thumb on top of it
+const HK = 0.92, HX = 0.112, HY = 0.034;       // the hand's scale; where the stick's middle lies in hand space (along the fingers, out of the palm)
+const PALM = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, HK, 0), new THREE.Vector3(0, 0, HK), new THREE.Vector3(HK, 0, 0)).setPosition(P2[0] + 0.002, P2[1] - HX * HK, P2[2] - HY * HK);
+const palmPose = (t: V3, curl: number) => handPose({
+  index: [5, 15 + 3 * curl, 20], middle: [1, 13, 18 + 3 * curl], ring: [-3, 14, 20], pinky: [-8, 17, 24],
+  thumb: [HX + t[1] / HK, HY + (t[2] + 0.0085) / HK, -t[0] / HK],
+});
 const MacroSet: React.FC<{ stick: THREE.Quaternion; pos: V3; thumb: V3; tilt: number; wipe: number }> = ({ stick, pos, thumb, tilt, wipe }) => (
   <>
     <Near n={0.1} />
@@ -159,7 +167,7 @@ const MacroSet: React.FC<{ stick: THREE.Quaternion; pos: V3; thumb: V3; tilt: nu
     {/* a soft lamp close to the lens side so the label / the dust read clearly */}
     <pointLight position={add(P2, [-0.35, 0.4, 0.55])} color="#fff0dc" intensity={1.15} distance={2} decay={1.6} />
     <UsbStick matrix={compose(add(P2, pos), stick)} wipe={wipe} />
-    <group position={P2}><MacroHand skin={HERO_DAY1.skin} thumb={thumb} thumbTilt={tilt} gain={0.96} tint={0.4} /></group>
+    <HandC matrix={PALM} side={1} skin={HERO_DAY1.skin} gain={0.96} tint={0.4} res={0.0012} line={0.6} pose={palmPose(thumb, tilt)} />
   </>
 );
 const S2B = 208, WIPE: [number, number] = [134, 156], TURN = W.back;

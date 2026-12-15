@@ -1,17 +1,24 @@
 // What If 09 "Bitcoin USB" - the whole video: shotsA (street, his room, the ending) + shotsB (coin, maze, phone, vault, office), merged in
 // time order + the voice (previews only) + captions + titles + the DAY 1 / MONTH 6 tag. Hard cuts. Coordinator file: agents do not edit it.
 import React, { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
 import { useSceneState } from "../../engine/assets";
 import { shotsA } from "./shotsA";
 import { shotsB } from "./shotsB";
-import { SEG, TOTAL, W } from "./timeline";
+import { SEG as S1, TOTAL as TOTAL1, W as W1 } from "./timeline";
+import { MAP, N, O, TOTAL2 } from "./retime";
+import { hookC } from "./hookC";
+import { vaultShotsD } from "./vaultShotsD";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
-import CAPS from "../../../../videos/09-bitcoin-usb/captions/captions.json";
+import CAPS from "../../../../videos/09-bitcoin-usb/captions_v2/captions.json";
 
-export const WI_USB_FRAMES = TOTAL;
+// titles / captions / fade run in the real (voice v2) frames; the shots are drawn at their draft 1 frame O(f)
+const TOTAL = TOTAL2;
+const remap = <K extends string>(o: Record<K, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, N(v as number)])) as Record<K, number>;
+const SEG = remap(S1), W = remap(W1);
+export const WI_USB_FRAMES = TOTAL2;
 // every shot starts from a clean scene (What If 05 lesson)
 const SceneReset: React.FC = () => {
   const scene = useThree((s) => s.scene);
@@ -19,12 +26,14 @@ const SceneReset: React.FC = () => {
   return null;
 };
 const clean = (s: Shot): Shot => ({ ...s, xfade: undefined, scene: (c: Parameters<Shot["scene"]>[0]) => <><SceneReset />{s.scene(c)}</> });
-const MAIN: Shot[] = [...shotsA(), ...shotsB()].map(clean).sort((a, b) => a.from - b.from);
+const MAIN: Shot[] = [...shotsA().filter((s) => s.from >= S1.s2), ...hookC(), ...shotsB().filter((s) => s.from < S1.s13 || s.from >= S1.s14), ...vaultShotsD()].map(clean).sort((a, b) => a.from - b.from);
 MAIN.forEach((s, i) => {
   const prev = i ? MAIN[i - 1].to : 0;
   if (s.from !== prev || s.to <= s.from) throw new Error(`WiUsb: shot ${s.id} [${s.from}, ${s.to}) does not follow ${i ? MAIN[i - 1].id : "the start"} (${prev})`);
 });
-if (MAIN[MAIN.length - 1].to !== TOTAL) throw new Error(`WiUsb: last shot ends at ${MAIN[MAIN.length - 1].to}, not ${TOTAL}`);
+if (MAIN[MAIN.length - 1].to !== TOTAL1) throw new Error(`WiUsb: last shot ends at ${MAIN[MAIN.length - 1].to}, not ${TOTAL1}`);
+if (Math.min(...MAP.slice(1).map((m, i) => (m[1] - MAP[i][1]) / (m[0] - MAP[i][0]))) < 0.6) console.warn("WiUsb: a beat is squeezed below 60 %");
+const Retimed: React.FC = () => { const f = useCurrentFrame(); return <Sequence from={f - O(f)} layout="none"><Shots shots={MAIN} /></Sequence>; };
 
 // ---------------------------------------------------------------- captions (What If style: Montserrat Black 72)
 const FAMILY = "WiCaption";
@@ -58,7 +67,7 @@ const Tag: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
   const a0 = SEG.s3, a1 = SEG.s10, off = SEG.s13;   // the 2016 flashback and the end have no tag
-  if (!ready || f < a0 || f >= off || (f >= SEG.s9 && f < a1) || (f >= 1196 && f < 1371)) return null;   // hidden under "6 MONTHS LATER" and over the post
+  if (!ready || f < a0 || f >= off || (f >= SEG.s9 && f < a1) || (f >= N(1196) && f < SEG.s11)) return null;   // hidden under "6 MONTHS LATER" and over the post
   const m6 = f >= a1, t = f - (m6 ? a1 : a0), k = [0.35, 0.8, 1.14, 1.08, 0.98, 1][t] ?? 1, p = m6 ? PAL.yellow : PAL.white, S = 64;
   const ext = Array.from({ length: 5 }, (_, i) => `${i * 0.5 + 0.5}px ${i + 1}px 0 ${p.ext}`).join(", ") + ", 4px 12px 14px rgba(0,0,0,0.55)";
   return (
@@ -85,10 +94,10 @@ const Fade: React.FC = () => { const f = useCurrentFrame(); return f < TOTAL - 9
 
 export const WiUsb: React.FC<{ voice?: boolean; captions?: boolean; titles?: boolean }> = ({ voice = true, captions = true, titles = true }) => (
   <AbsoluteFill style={{ background: "#000" }}>
-    <Shots shots={MAIN} />
+    <Retimed />
     {titles ? <Titles /> : null}
     {captions ? <WiUsbCaptions /> : null}
     <Fade />
-    {voice ? <Audio src={staticFile("audio/usb/voice.wav")} /> : null}
+    {voice ? <Audio src={staticFile("audio/usb/voice_v2.wav")} /> : null}
   </AbsoluteFill>
 );
