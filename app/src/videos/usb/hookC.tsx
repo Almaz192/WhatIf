@@ -114,7 +114,7 @@ const FACES: [number, Face][] = [
 ];
 const faceAt = (f: number, a: Act): { expr: ExprName; blink: number; look: [number, number] } => {
   let i = 0, blink = 0;
-  for (let k = 1; k < FACES.length; k++) { if (f >= FACES[k][0]) i = k; const d = Math.abs(f - FACES[k][0]); if (k < FACES.length - 1 && d < 3) blink = Math.max(blink, d <= 1 ? 1 : k === 3 ? 0 : 0.5); }
+  for (let k = 1; k < FACES.length; k++) { if (f >= FACES[k][0]) i = k; const d = Math.abs(f - FACES[k][0]); if (k < 3 && d < 3) blink = Math.max(blink, d <= 1 ? 1 : 0.5); }
   const F = FACES[i][1], [y, p] = aim(a, stickPos(f)), max = F.eye === "arch" ? 6.6 : F.eye === "shock" ? 7 : 5.2, g = F.eye === "arch" ? 0.4 : 0.32;
   let lx = y * g, ly = -p * g; const l = Math.hypot(lx, ly * 0.9); if (l > max) { lx *= max / l; ly *= max / l; }
   lx = Math.round(lx * 2) / 2; ly = Math.round(ly * 2) / 2;

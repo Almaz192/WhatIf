@@ -42,12 +42,13 @@ const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/
   .load().then((f) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(f); });
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
+const CAP0 = 115;                                // the first caption after the title line ("wallet on it?" ends here, 2-3 frames after the cut)
 export const WiUsbCaptions: React.FC = () => {
   const f = useCurrentFrame();
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender("caption font"));
   useEffect(() => { loadFont().then(() => { setReady(true); continueRender(handle); }); }, [handle]);
-  if (!ready || f < SEG.s2) return null;          // the first line is the title: no captions under it
+  if (!ready || f < CAP0) return null;          // the first line is the title: no captions under it
   const g = (CAPS as Groups).groups.find((x) => f >= x.f0 && f < x.f1);
   if (!g || g.text.startsWith("Six months later")) return null;   // the title says it
   const t = f - Math.max(g.f0, SEG.s2), pop = [0.9, 0.98, 1.04, 1.015][t] ?? 1, rise = [5, 2, 0, 0][t] ?? 0;
