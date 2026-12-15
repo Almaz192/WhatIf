@@ -1,0 +1,422 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if",
+   "f0": 0,
+   "f1": 9
+  },
+  {
+   "text": "you found",
+   "f0": 9,
+   "f1": 19
+  },
+  {
+   "text": "a USB stick",
+   "f0": 19,
+   "f1": 54
+  },
+  {
+   "text": "with a Bitcoin",
+   "f0": 54,
+   "f1": 81
+  },
+  {
+   "text": "wallet on it?",
+   "f0": 81,
+   "f1": 116
+  },
+  {
+   "text": "It's dusty",
+   "f0": 116,
+   "f1": 127
+  },
+  {
+   "text": "and scratched",
+   "f0": 127,
+   "f1": 148
+  },
+  {
+   "text": "On the back,",
+   "f0": 165,
+   "f1": 186
+  },
+  {
+   "text": "in marker,",
+   "f0": 186,
+   "f1": 198
+  },
+  {
+   "text": "someone wrote 2016",
+   "f0": 210,
+   "f1": 245
+  },
+  {
+   "text": "and some",
+   "f0": 264,
+   "f1": 281
+  },
+  {
+   "text": "random symbols",
+   "f0": 281,
+   "f1": 306
+  },
+  {
+   "text": "You plug",
+   "f0": 318,
+   "f1": 325
+  },
+  {
+   "text": "it in",
+   "f0": 325,
+   "f1": 341
+  },
+  {
+   "text": "It asks",
+   "f0": 341,
+   "f1": 350
+  },
+  {
+   "text": "for a password",
+   "f0": 350,
+   "f1": 382
+  },
+  {
+   "text": "You type",
+   "f0": 382,
+   "f1": 388
+  },
+  {
+   "text": "the symbols",
+   "f0": 388,
+   "f1": 405
+  },
+  {
+   "text": "Three thousand",
+   "f0": 423,
+   "f1": 441
+  },
+  {
+   "text": "Bitcoin",
+   "f0": 441,
+   "f1": 456
+  },
+  {
+   "text": "Over a hundred",
+   "f0": 471,
+   "f1": 487
+  },
+  {
+   "text": "million dollars",
+   "f0": 487,
+   "f1": 534
+  },
+  {
+   "text": "Nobody knows who",
+   "f0": 534,
+   "f1": 559
+  },
+  {
+   "text": "it belongs to",
+   "f0": 559,
+   "f1": 586
+  },
+  {
+   "text": "But you can't",
+   "f0": 586,
+   "f1": 599
+  },
+  {
+   "text": "just cash",
+   "f0": 599,
+   "f1": 610
+  },
+  {
+   "text": "it out",
+   "f0": 610,
+   "f1": 631
+  },
+  {
+   "text": "Every exchange asks",
+   "f0": 631,
+   "f1": 662
+  },
+  {
+   "text": "for your ID",
+   "f0": 662,
+   "f1": 694
+  },
+  {
+   "text": "So you",
+   "f0": 694,
+   "f1": 710
+  },
+  {
+   "text": "get careful",
+   "f0": 710,
+   "f1": 736
+  },
+  {
+   "text": "You split it",
+   "f0": 736,
+   "f1": 750
+  },
+  {
+   "text": "into hundreds",
+   "f0": 750,
+   "f1": 770
+  },
+  {
+   "text": "of new wallets",
+   "f0": 770,
+   "f1": 792
+  },
+  {
+   "text": "Swap it",
+   "f0": 804,
+   "f1": 819
+  },
+  {
+   "text": "into other coins",
+   "f0": 819,
+   "f1": 849
+  },
+  {
+   "text": "Move it again",
+   "f0": 849,
+   "f1": 873
+  },
+  {
+   "text": "and again,",
+   "f0": 873,
+   "f1": 900
+  },
+  {
+   "text": "until nobody could",
+   "f0": 900,
+   "f1": 927
+  },
+  {
+   "text": "ever follow it",
+   "f0": 927,
+   "f1": 960
+  },
+  {
+   "text": "You don't",
+   "f0": 960,
+   "f1": 968
+  },
+  {
+   "text": "buy anything",
+   "f0": 968,
+   "f1": 995
+  },
+  {
+   "text": "You don't",
+   "f0": 995,
+   "f1": 1002
+  },
+  {
+   "text": "tell anyone",
+   "f0": 1002,
+   "f1": 1026
+  },
+  {
+   "text": "Not even",
+   "f0": 1026,
+   "f1": 1035
+  },
+  {
+   "text": "your mom",
+   "f0": 1035,
+   "f1": 1059
+  },
+  {
+   "text": "Six months later,",
+   "f0": 1059,
+   "f1": 1087
+  },
+  {
+   "text": "you finally",
+   "f0": 1087,
+   "f1": 1103
+  },
+  {
+   "text": "feel safe",
+   "f0": 1103,
+   "f1": 1138
+  },
+  {
+   "text": "Then you see",
+   "f0": 1138,
+   "f1": 1159
+  },
+  {
+   "text": "a post online:",
+   "f0": 1159,
+   "f1": 1179
+  },
+  {
+   "text": "Bitcoin wallet asleep",
+   "f0": 1193,
+   "f1": 1227
+  },
+  {
+   "text": "since 2016",
+   "f0": 1227,
+   "f1": 1259
+  },
+  {
+   "text": "just woke up",
+   "f0": 1259,
+   "f1": 1304
+  },
+  {
+   "text": "You check",
+   "f0": 1304,
+   "f1": 1311
+  },
+  {
+   "text": "the date",
+   "f0": 1311,
+   "f1": 1330
+  },
+  {
+   "text": "It's six",
+   "f0": 1330,
+   "f1": 1341
+  },
+  {
+   "text": "months old",
+   "f0": 1341,
+   "f1": 1374
+  },
+  {
+   "text": "Posted the day",
+   "f0": 1374,
+   "f1": 1396
+  },
+  {
+   "text": "you made",
+   "f0": 1396,
+   "f1": 1408
+  },
+  {
+   "text": "your first move",
+   "f0": 1408,
+   "f1": 1445
+  },
+  {
+   "text": "Because bots watch",
+   "f0": 1445,
+   "f1": 1471
+  },
+  {
+   "text": "old wallets,",
+   "f0": 1471,
+   "f1": 1492
+  },
+  {
+   "text": "24/7",
+   "f0": 1492,
+   "f1": 1531
+  },
+  {
+   "text": "And every move",
+   "f0": 1531,
+   "f1": 1558
+  },
+  {
+   "text": "you made",
+   "f0": 1558,
+   "f1": 1573
+  },
+  {
+   "text": "is still there",
+   "f0": 1573,
+   "f1": 1612
+  },
+  {
+   "text": "Public",
+   "f0": 1612,
+   "f1": 1619
+  },
+  {
+   "text": "Forever",
+   "f0": 1642,
+   "f1": 1654
+  },
+  {
+   "text": "And those coins",
+   "f0": 1654,
+   "f1": 1674
+  },
+  {
+   "text": "weren't lost",
+   "f0": 1674,
+   "f1": 1698
+  },
+  {
+   "text": "They were stolen,",
+   "f0": 1713,
+   "f1": 1729
+  },
+  {
+   "text": "in one of",
+   "f0": 1729,
+   "f1": 1751
+  },
+  {
+   "text": "the biggest",
+   "f0": 1751,
+   "f1": 1765
+  },
+  {
+   "text": "hacks ever",
+   "f0": 1765,
+   "f1": 1801
+  },
+  {
+   "text": "For ten years,",
+   "f0": 1801,
+   "f1": 1833
+  },
+  {
+   "text": "the FBI has",
+   "f0": 1833,
+   "f1": 1857
+  },
+  {
+   "text": "been waiting",
+   "f0": 1857,
+   "f1": 1869
+  },
+  {
+   "text": "for the hacker",
+   "f0": 1869,
+   "f1": 1886
+  },
+  {
+   "text": "to move them",
+   "f0": 1886,
+   "f1": 1914
+  },
+  {
+   "text": "And now",
+   "f0": 1914,
+   "f1": 1932
+  },
+  {
+   "text": "the hacker",
+   "f0": 1932,
+   "f1": 1945
+  },
+  {
+   "text": "is you",
+   "f0": 1945,
+   "f1": 1969
+  }
+ ]
+}
