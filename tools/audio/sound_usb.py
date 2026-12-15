@@ -23,9 +23,9 @@ FPS, TOTAL = 30, 2046
 N = ns(TOTAL / FPS)
 SEG = dict(s1=0, s2=113, s3=315, s4=468, s5=531, s6=583, s7=691, s8=956, s9=1056, s10=1135, s11=1301, s12=1442, s13=1653, s14=1798, s15=1911, s16=1972)
 # picture events (absolute frames)
-EV = dict(grab=12, turn=172, plug=331, wake=345, keys=[385, 389, 393, 396, 400, 404, 408, 412], open=422, roll0=588, grate=637, idlamp=675, bump=690,
-          burst=738, boxes=760, swap=805, race=850, calm=935, noodle=962, call=1006, facedown=1040, sun=1056, pick=1148, post=1212, tap=1318,
-          dread=1380, flash=1406, eyes=1446, relight=1545, public=1613, forever=1643, vault=1653, stream=1672, stolen=1718, dot=1896, you=1961, police=1974)
+EV = dict(grab=11, turn=172, plug=333, wake=338, keys=[385, 389, 393, 397, 401, 405, 409], open=422, roll0=588, grate=641, idlamp=675, bump=665,
+          burst=738, boxes=764, swap=805, race=850, calm=935, noodle=980, call=1003, facedown=1049, sun=1056, pick=1140, post=1222, tap=1318,
+          dread=1385, flash=1421, eyes=1446, relight=1543, public=1613, forever=1643, vault=1653, stream=1672, stolen=1718, dot=1894, you=1961, police=1974)
 
 
 def S(f):
@@ -342,7 +342,7 @@ def effects():
     # ---- month 6
     put(KM("impactMetal_light_000.ogg"), 1066, -34, "chair leans back")
     put(L("sfx_sleep", "man_yawn_groan.mp3"), 1074, -30, "relaxed sigh", dur=1.2, fout=0.4)
-    for f in (1160, 1172, 1184, 1199, 1206):
+    for f in (1160, 1172, 1184, 1198, 1205, 1211):
         put(tick(1500, 1, 0.02), f, -34, "scroll tick", t=False)
     put(ding(988, 0.7), E["post"], -27, "the post lands", rev=0.2)
     put(tick(2100), E["tap"], -25, "thumb taps the date", t=False)
@@ -368,7 +368,7 @@ def effects():
     # ---- the hacker is you
     sir = lp(L("sfx_ten", "police_whoop_siren.mp3"), 620, 4)
     put(sir, E["police"] + 4, -31, "a far, muffled siren behind the glass", fin=0.3, fout=0.7, dur=2.3, rev=0.35, t=False)
-    put(L("sfx_inv", "nervous_gulp.mp3"), 2008, -29, "he swallows", dur=0.7, fout=0.15)
+    put(L("sfx_inv", "nervous_gulp.mp3"), 2005, -29, "he swallows", dur=0.7, fout=0.15)
     sfx = buf + convolve_st(wet, make_ir(1.3, 21)) * 0.8
     cut = ns(S(TOTAL - 10))
     for x in (sfx, bed):
