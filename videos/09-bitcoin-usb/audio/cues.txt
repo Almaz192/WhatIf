@@ -1,20 +1,20 @@
-mix -14.1 LUFS, true peak -1.30 dBTP, 68.200 s
-  s1      0-113   voice over bed   7.2 dB | music  -29.9 | sfx  -25.7
-  s2    113-315   voice over bed  11.5 dB | music  -28.5 | sfx  -34.8
-  s3    315-468   voice over bed   8.3 dB | music  -26.6 | sfx  -24.8
-  s4    468-531   voice over bed  11.6 dB | music  -25.8 | sfx  -32.3
-  s5    531-583   voice over bed  19.6 dB | music  -31.8 | sfx  -40.4
-  s6    583-691   voice over bed  12.2 dB | music  -26.9 | sfx  -24.7
-  s7    691-956   voice over bed  13.2 dB | music  -28.0 | sfx  -30.7
-  s8    956-1056  voice over bed  16.1 dB | music  -31.0 | sfx  -28.9
-  s9   1056-1135  voice over bed   9.6 dB | music  -30.1 | sfx  -35.3
-  s10  1135-1301  voice over bed  11.6 dB | music  -28.5 | sfx  -36.6
-  s11  1301-1442  voice over bed   8.9 dB | music  -30.4 | sfx  -35.1
-  s12  1442-1653  voice over bed  10.8 dB | music  -24.2 | sfx  -26.3
-  s13  1653-1798  voice over bed  13.1 dB | music  -23.1 | sfx  -25.0
-  s14  1798-1911  voice over bed  12.8 dB | music  -29.7 | sfx  -33.2
-  s15  1911-1972  voice over bed  22.2 dB | music  -28.8 | sfx  -42.8
-  s16  1972-2046  voice over bed   0.3 dB | music  -27.8 | sfx  -30.9
+mix -14.0 LUFS, true peak -1.30 dBTP, 69.467 s
+  s1      0-113   voice over bed   8.0 dB | music  -19.9 | sfx  -25.7
+  s2    113-315   voice over bed   7.1 dB | music  -25.8 | sfx  -34.8
+  s3    315-468   voice over bed   7.1 dB | music  -22.2 | sfx  -25.0
+  s4    468-531   voice over bed   9.7 dB | music  -20.2 | sfx  -34.1
+  s5    531-583   voice over bed   4.3 dB | music  -24.1 | sfx  -40.7
+  s6    583-691   voice over bed   7.7 dB | music  -24.2 | sfx  -24.3
+  s7    691-956   voice over bed   6.6 dB | music  -25.8 | sfx  -30.7
+  s8    956-1056  voice over bed   6.4 dB | music  -25.6 | sfx  -28.6
+  s9   1056-1135  voice over bed   6.8 dB | music  -24.7 | sfx  -35.8
+  s10  1135-1301  voice over bed   8.0 dB | music  -23.2 | sfx  -36.4
+  s11  1301-1442  voice over bed   6.7 dB | music  -27.6 | sfx  -34.5
+  s12  1442-1653  voice over bed   6.7 dB | music  -23.6 | sfx  -26.6
+  s13  1653-1798  voice over bed   6.6 dB | music  -18.1 | sfx  -24.8
+  s14  1798-1911  voice over bed   6.5 dB | music  -22.3 | sfx  -33.1
+  s15  1911-1972  voice over bed   7.8 dB | music  -24.0 | sfx  -43.1
+  s16  1972-2046  voice over bed -15.7 dB | music  -25.8 | sfx  -30.9
 
     0.0    0.00s   -38.0  bed: night crickets to 315
     0.0    0.00s   -23.0  title hit

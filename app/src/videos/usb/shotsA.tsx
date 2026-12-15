@@ -192,6 +192,11 @@ const seated = (lean: number, o: Partial<PoseDef> = {}): PoseDef => ({
   root: [0, SEAT + 0.13 - DIM.pelvisY, 0], pelvis: [-4, 0, 0], spine: [lean, 0, 0], neck: [4, 0, 0], head: [2, 0, 0],
   ikFL: { ankle: [0.14, 0.08, 0.36], pole: [0.2, 0.6, 1.2], yaw: 6 }, ikFR: { ankle: [-0.14, 0.08, 0.34], pole: [-0.2, 0.6, 1.2], yaw: 6 }, ...o,
 });
+/** draft 2: nobody sits like a statue: slow breathing, a sway of the trunk and the head (degrees; different periods, always smooth) */
+const live = (p: PoseDef, f: number, k = 1): PoseDef => {
+  const q = (v: V3 | undefined, d: V3): V3 => add(v ?? [0, 0, 0], [d[0] * k, d[1] * k, d[2] * k]);
+  return { ...p, spine: q(p.spine as V3, [1.5 * Math.sin(f / 13), 2.2 * Math.sin(f / 23 + 1), 1.2 * Math.sin(f / 29)]), neck: q(p.neck as V3, [1.2 * Math.sin(f / 17 + 2), 1.5 * Math.sin(f / 21), 0]), head: q(p.head as V3, [1.2 * Math.sin(f / 19), 1.5 * Math.sin(f / 26 + 2), 2.2 * Math.sin(f / 24 + 0.5)]) };
+};
 const U3 = 1.6;                               // the stick in the port shots: a little bigger, so its label reads next to the password box
 // plugged into the side at his left hand: the label up, readable from his seat
 const PLUGGED = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)));
@@ -279,7 +284,7 @@ const mixIK = (a: IK, b: IK, u: number): IK => ({ hand: lerp3(a.hand, b.hand, u)
 const ROLL = (f: number) => ss(W.million - 4, W.million + 28, f);
 const heroRich = (f: number): Act => {
   const up = ss(SEG.s4 + 10, SEG.s4 + 24, f), r = ROLL(f);
-  const a: Act = { pose: seated(lerp(12, -4, Math.max(up * 0.5, r))), t: f / 30, position: [SIT[0], 0, SIT[2] - 0.36 * r], rotationY: 0, look: [0, lerp(-8, 1, r)], ...exprs(f, [[0, "shock"], [SEG.s4 + 7, "gasp"]]) };
+  const a: Act = { pose: live(seated(lerp(12, -4, Math.max(up * 0.5, r))), f, 1.2), t: f / 30, position: [SIT[0], 0, SIT[2] - 0.36 * r], rotationY: 0, look: [0, lerp(-8, 1, r)], ...exprs(f, [[0, "shock"], [SEG.s4 + 7, "gasp"]]) };
   a.reachL = mixIK(restHand(1, a), headHold(1), up); a.reachR = mixIK(restHand(-1, a), headHold(-1), up);
   const out = 0.1 * Math.sin(Math.PI * up);      // the hands travel outside the face and the ears
   a.reachL.hand = add(a.reachL.hand, [out, 0, 0]); a.reachR.hand = add(a.reachR.hand, [-out, 0, 0]);
@@ -306,9 +311,10 @@ const S5 = { turn: SEG.s5 + 14, back: SEG.s5 + 31, smile: SEG.s5 + 37 };
 const USB_HOLD: V3 = [0.0, -0.125, 0.032];
 const heroSly = (f: number): Act => {
   const g = ss(S5.turn, S5.turn + 9, f) * (1 - ss(S5.back, S5.back + 9, f));
-  const a: Act = { pose: seated(4), t: f / 30, position: [SIT[0], 0, SIT[2] - 0.2], rotationY: -8, look: [lerp(lerp(-10, 14, ss(S5.back, S5.back + 10, f)), -62, g), lerp(-14, 4, g)], ...exprs(f, [[0, "worried"], [S5.turn + 4, "wary"], [S5.smile, "smile"]]) };
-  a.reachR = { hand: [-0.2, 1.0, 0.36], pole: [-0.8, 0.4, -0.2], rot: [-30, 20, 0] };
-  a.reachL = { hand: [0.2, 0.66, 0.24], pole: [0.8, 0.3, -0.5], rot: [-60, 0, 0] };
+  const a: Act = { pose: live(seated(lerp(9, 2, ss(S5.back, S5.back + 14, f))), f, 1.1), t: f / 30, position: [SIT[0], 0, SIT[2] - 0.2], rotationY: -8, look: [lerp(lerp(-10, 14, ss(S5.back, S5.back + 10, f)), -62, g), lerp(-14, 4, g)], ...exprs(f, [[0, "worried"], [S5.turn + 4, "wary"], [S5.smile, "smile"]]) };
+  const lift = ss(SEG.s5 - 4, SEG.s5 + 14, f), wag = ss(S5.smile, S5.smile + 6, f) * Math.sin((f - S5.smile) / 3.2);   // brings it up to his eyes; a pleased little wag
+  a.reachR = { hand: [-0.2 + 0.018 * wag, lerp(0.88, 1.0, lift) + 0.012 * wag, lerp(0.32, 0.36, lift)], pole: [-0.8, 0.4, -0.2], rot: [-30, 20 + 5 * wag, 0] };
+  a.reachL = { hand: [0.25, 0.7, 0.34], pole: [0.95, 0.75, -0.1], rot: [-78, 0, 0] };
   return a;
 };
 /** the stick between the thumb and the palm of a hand, its wide side toward the point `cam` */
@@ -345,7 +351,7 @@ const BITE = { dip: 956, lift: [962, 979] as [number, number], mouth: 986, down:
 const biteU = (f: number) => ss(BITE.lift[0], BITE.lift[1], f) * (1 - ss(BITE.down[0], BITE.down[1], f));
 const heroNoodles = (f: number): Act => {
   const u = biteU(f);
-  const a: Act = { pose: seated(17), t: f / 30, position: SIT, rotationY: 0, look: [0, lerp(-13, -6, u)], ...exprs(f, [[0, "tired"], [BITE.lift[1] + 1, "munch"], [BITE.down[0] + 1, "deadpan"]]) };
+  const a: Act = { pose: live(seated(17 + 3 * biteU(f)), f, 0.8), t: f / 30, position: SIT, rotationY: 0, look: [0, lerp(-13, -6, u)], ...exprs(f, [[0, "tired"], [BITE.lift[1] + 1, "munch"], [BITE.down[0] + 1, "deadpan"]]) };
   a.reachL = { hand: toP(add(CUP, [0.085, 0.105, -0.055]), a), pole: [0.8, 0.5, -0.4], rot: [-55, 0, -60] };
   const dip = toP(add(CUP, [-0.09, 0.2, -0.06]), a), mouth: V3 = [-0.215, 1.03, 0.36];
   a.reachR = { hand: bez(dip, [dip[0] - 0.22, (dip[1] + mouth[1]) / 2, dip[2] + 0.02], mouth, u), pole: [-0.9, 0.5, -0.2], rot: [-50, 0, 0] };
@@ -388,7 +394,7 @@ const phoneM = (f: number) => {
 };
 const heroMom = (f: number): Act => {
   const go = ss(FLIP[0] - 12, FLIP[0] - 1, f), u = ss(FLIP[0], FLIP[1], f), away = ss(FLIP[1] - 2, FLIP[1] + 8, f);
-  const a: Act = { pose: seated(15), t: f / 30, position: SIT, rotationY: 0, look: [lerp(-2, 12, away), lerp(-16, -4, away)], ...exprs(f, [[0, "shock"], [1022, "worried"], [FLIP[1] + 2, "forced"]]) };
+  const a: Act = { pose: live(seated(15), f, 0.8), t: f / 30, position: SIT, rotationY: 0, look: [lerp(-2, 12, away), lerp(-16, -4, away)], ...exprs(f, [[0, "shock"], [1022, "worried"], [FLIP[1] + 2, "forced"]]) };
   const rest = toP([0.2, DESK.top + 0.04, -0.98], a), on = toP(add(PH, [-0.045, 0.048 + 0.075 * Math.sin(Math.PI * u), -0.075]), a);
   a.reachR = { hand: lerp3(rest, on, go), pole: [-0.9, 0.6, -0.2], rot: [-72, 0, -20 * go] };
   a.reachL = { hand: toP(add(CUP, [0.145, 0.105, -0.055]), a), pole: [0.8, 0.5, -0.4], rot: [-55, 0, -60] };
@@ -420,14 +426,15 @@ const RELAX: PoseDef = {
   root: [0, SEAT + 0.13 - DIM.pelvisY, 0], pelvis: [-20, 0, 0], spine: [-6, 0, 0], neck: [8, 0, 0], head: [7, 0, 0],
   ikFL: { ankle: [0.13, 0.08, 0.5], pole: [0.25, 0.7, 1.4], yaw: 8 }, ikFR: { ankle: [-0.13, 0.08, 0.46], pole: [-0.25, 0.7, 1.4], yaw: 8 },
 };
+const ROCK = (f: number) => 2.6 * Math.sin((f - SEG.s9) / 11);      // he rocks on the back legs of the chair (degrees)
 const behind = (s: 1 | -1): IK => ({ space: "chest", hand: [s * 0.215, 0.535, -0.185], pole: [s * 0.95, 0.5, 0.05], rot: [0, 0, s * 35] });
 const PHONE_AT: V3 = [-0.15, 0.98, 0.22];
 const heroRelax = (f: number): Act => {
   const take = ss(SEG.s10, SEG.s10 + 16, f), breath = Math.sin((f - SEG.s9) / 17);
-  const a: Act = { pose: RELAX, t: f / 30, position: SITB, rotationY: 0, look: [lerp(-4, -10, take), lerp(2 + 1.5 * breath, -12, take)], ...exprs(f, [[0, "smile"], [SEG.s9 + 14, "relieved"], [SEG.s9 + 58, "smile"], [SEG.s10 + 22, "neutral"], [SEG.s10 + 42, "smile"]]) };
+  const a: Act = { pose: live({ ...RELAX, pelvis: add(RELAX.pelvis as V3, [-ROCK(f), 0, 0]) }, f, 0.9), t: f / 30, position: SITB, rotationY: 0, look: [lerp(-4, -10, take), lerp(2 + 1.5 * breath, -12, take)], ...exprs(f, [[0, "smile"], [SEG.s9 + 14, "relieved"], [SEG.s9 + 58, "smile"], [SEG.s10 + 22, "neutral"], [SEG.s10 + 42, "smile"]]) };
   a.reachL = behind(1);
   if (f < SEG.s10) a.reachR = behind(-1);
-  else a.reachR = { hand: lerp3([-0.2, 0.86, 0.22], PHONE_AT, take), pole: [-0.9, 0.5, -0.1], rot: [-35, 25, 0] };
+  else a.reachR = { hand: add(lerp3([-0.2, 0.86, 0.22], PHONE_AT, take), [0, 0.008 * Math.sin(f / 5) * take, 0]), pole: [-0.9, 0.5, -0.1], rot: [-35, 25, 0] };
   return a;
 };
 /** the phone in the right hand, the screen toward his face */
@@ -446,20 +453,21 @@ const s9: Shot = {
   id: "A9-safe", from: SEG.s9, to: SEG.s10, ...DAY,
   cam: [{ f: SEG.s9, pos: (f) => lerp3([0.12, 1.5, 0.75], [0.18, 1.46, 0.5], ss(SEG.s9 - 8, SEG.s10 + 8, f)), look: [0.42, 1.2, -1.5], fov: 42 }],
   dof: { blur: 5, focus: [0.45, 1.25, -1.5] },
-  scene: ({ f }) => <><DayRoom /><Hero s={HERO_MONTH6} a={heroRelax(f)} gain={1.0} tint={0.22} /><ChairA z={SITB[2]} recline={0.42} /></>,
+  scene: ({ f }) => <><DayRoom /><Hero s={HERO_MONTH6} a={heroRelax(f)} gain={1.0} tint={0.22} /><ChairA z={SITB[2]} recline={0.42 + ROCK(f) * D2R} /></>,
 };
 const S10B = 1196;
 const s10a: Shot = {
   id: "A10a-scroll", from: SEG.s10, to: S10B, ...DAY,
   cam: [{ f: SEG.s10, pos: (f) => lerp3([1.0, 1.42, -0.05], [0.94, 1.4, -0.2], ss(SEG.s10 - 8, S10B + 8, f)), look: [0.44, 1.18, -1.5], fov: 39 }],
   dof: { blur: 6, focus: [0.45, 1.25, -1.5] },
-  scene: ({ f }) => { const a = heroRelax(f); return <><DayRoom /><Hero s={HERO_MONTH6} a={a} gain={1.0} tint={0.22} /><ChairA z={SITB[2]} recline={0.42} /><Phone matrix={phoneHeld(a)} ui={{ screen: "dark" }} frame={f} /></>; },
+  scene: ({ f }) => { const a = heroRelax(f); return <><DayRoom /><Hero s={HERO_MONTH6} a={a} gain={1.0} tint={0.22} /><ChairA z={SITB[2]} recline={0.42 + ROCK(f) * D2R} /><Phone matrix={phoneHeld(a)} ui={{ screen: "dark" }} frame={f} /></>; },
 };
 const DIE = 1385;
 const heroDread = (f: number): Act => {
-  const a: Act = { pose: seated(lerp(2, 8, ss(DIE, DIE + 16, f)), { pelvis: [-8, 0, 0] }), t: f / 30, position: SIT, rotationY: 0, look: [0, -8], ...exprs(f, [[0, "smile"], [DIE, "panic"]]) };
+  const a: Act = { pose: live(seated(2 - 9 * ss(DIE, DIE + 5, f) + 19 * ss(DIE + 6, DIE + 19, f), { pelvis: [-8, 0, 0] }), f, 0.8), t: f / 30, position: SIT, rotationY: 0, look: [0, -8], ...exprs(f, [[0, "smile"], [DIE, "panic"]]) };
   a.reachR = { hand: [-0.12, 0.93, 0.32], pole: [-0.8, 0.4, -0.2], rot: [-35, 20, 0] };
-  a.reachL = { hand: [0.2, 0.64, 0.24], pole: [0.8, 0.3, -0.5], rot: [-60, 0, 0] };
+  const grab = ss(DIE + 4, DIE + 17, f);       // the free hand flies to his head
+  a.reachL = mixIK({ hand: [0.2, 0.64, 0.24], pole: [0.8, 0.3, -0.5], rot: [-60, 0, 0] }, headHold(1), grab); a.reachL.hand = add(a.reachL.hand, [0.1 * Math.sin(Math.PI * grab), 0, 0]);
   return a;
 };
 const s11a: Shot = {
@@ -486,11 +494,12 @@ const SIT15: V3 = [SIT[0], 0, SIT[2] + 0.05];
 const heroEnd = (f: number): Act => {
   const up = ss(SEG.s15 + 12, W.you, f), sw = Math.sin(Math.PI * clamp01((f - 2004) / 13));
   const a: Act = {
-    pose: seated(lerp(13, 5, up) - 1.2 * sw), t: f < SEG.s16 ? f / 30 : SEG.s16 / 30 + (f - SEG.s16) / 90, position: SIT15, rotationY: 22,
+    pose: live(seated(lerp(14, 4, up) - 1.2 * sw), f, lerp(1, 0.35, ss(SEG.s16, SEG.s16 + 20, f))), t: f < SEG.s16 ? f / 30 : SEG.s16 / 30 + (f - SEG.s16) / 90, position: SIT15, rotationY: 22,
     look: [lerp(-4, 9, up), lerp(-17, 0, up) - 3.5 * sw], ...exprs(f, [[0, "worried"], [SEG.s16 + 8, "panic"]]),
   };
   if (a.blink === undefined) a.blink = Math.abs(f - 2010) <= 1 ? 1 : Math.abs(f - 2010) === 2 ? 0.5 : 0;
-  a.reachR = { hand: [-0.19, 0.915, 0.34], pole: [-0.8, 0.4, -0.2], rot: [-30, 20, 0] };
+  const bring = ss(SEG.s15 - 2, SEG.s15 + 20, f), shake = 0.0035 * Math.sin(f / 2.6) * ss(SEG.s16 + 4, SEG.s16 + 24, f);   // brings the stick up; a faint tremble at the end
+  a.reachR = { hand: [-0.19 + shake, lerp(0.83, 0.915, bring), 0.34], pole: [-0.8, 0.4, -0.2], rot: [-30, 20, 0] };
   a.reachL = { hand: [0.17, 0.83, 0.33], pole: [0.8, 0.4, -0.3], rot: [-60, 0, 0] };
   return a;
 };

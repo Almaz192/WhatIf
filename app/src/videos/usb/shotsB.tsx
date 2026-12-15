@@ -30,7 +30,7 @@ const FB_OFF = 685;     // flashback scene clock: scene frame = shot frame - 685
 export const shotsB = (): Shot[] => [
   // ---- s6: the coin and the window
   { id: "B6-cashier", from: 583, to: 691, ...NIGHT, bloom: 0.45, fov: 40,
-    cam: [{ f: 583, pos: dolly([0.1, 1.38, 3.45], [0.85, 1.34, 3.4], 583, 691, ez), look: dolly([0.1, 1.5, 0.1], [0.85, 1.52, -0.1], 583, 691, ez), fov: 38 }],
+    cam: [{ f: 583, pos: dolly([0.32, 1.38, 3.5], [0.85, 1.34, 3.4], 579, 660, ez), look: dolly([0.32, 1.5, 0.1], [0.85, 1.52, -0.1], 579, 660, ez), fov: 38 }],
     dof: { blur: 9, focus: (f) => [lerp(-0.1, 0.6, gl5(583, 655, f)), 1.2, 0.0] }, scene: ({ f }) => <CashierScene f={f} /> },
   // ---- s7a: the burst
   { id: "B7a-burst", from: 691, to: 757, ...NIGHT, bloom: 0.55, fov: 40,

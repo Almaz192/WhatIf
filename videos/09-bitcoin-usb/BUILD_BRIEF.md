@@ -75,3 +75,10 @@ Type-check: `npx tsc --noEmit` in `app` (`export PATH="/c/Program Files/nodejs:$
 
 ## Report (<= 12 lines)
 Weak spots, honestly; frames of the key SOUND events; the path of one contact sheet `stills/usb<X>_sheet.png` (3 frames per shot). No code.
+
+# Draft 2 (2026-12-16): the user's feedback and two new owners
+The picture stays in the **draft 1 frames** (timeline.ts / words.json of voice v1); the coordinator re-times it to the new voice in WiUsb. Use the same
+frame numbers as in the table above. New owners, one writer per file; all other files are read-only (shotsA.tsx is being edited by the coordinator):
+- **C** (hook, s1, 0-113): `videos/usb/hookC.tsx` (exports `hookC(): Shot[]`, tiles exactly 0-113), `world/usb/handC.tsx`.
+- **D** (vault, s13, 1653-1798): `videos/usb/vaultShotsD.tsx` (exports `vaultShotsD(): Shot[]`, tiles exactly 1653-1798), `world/usb/vaultD.tsx`.
+Stills: the same script with your letter C / D. The sound is not yours.

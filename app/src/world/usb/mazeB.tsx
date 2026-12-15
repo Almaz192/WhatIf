@@ -2,13 +2,14 @@
 //   mode "race" (s7c 850-956)   coins of light race outward from the glowing origin ring through a huge dark maze (a tree of wide glowing
 //                               corridors); each trail fades out behind them; by "follow" (935) it is dark and calm.
 //   mode "eyes" (s12a 1442-1541) the same maze from above: hundreds of round "eye" lights wake one after another and turn to look at the old
-//                               box that stands on the origin ring (the old wallet).
+//                               USB stick that floats over the origin ring (the old wallet).
 //   mode "lit"  (s12b 1541-1653) every trail that was ever walked lights up again, bright and permanent; ALL lines lead back to the centre,
 //                               where the hero (HERO_MONTH6) stands; waves of light run inward at "public" (1613) and "forever" (1643).
 // The coin paths are the tree paths from the origin to their targets, so "the trails" of s7c and of s12b are the very same edges.
 // Corridors are flat ribbons 0.15 m wide (>= 3 px at 1080 even at 60 m), nodes are discs that cover every joint (no coplanar overlap).
 // Metres, y up; origin = the centre cell. Everything instanced, everything a pure function of the frame (seeded).
 import React from "react";
+import { UsbStick } from "./usbStick";
 import * as THREE from "three";
 import { NOINK } from "../../engine/ink";
 import { You } from "../../cast/You";
@@ -194,16 +195,11 @@ export const MazeScene: React.FC<{ f: number; mode: "race" | "eyes" | "lit"; her
   );
 };
 
-/** the old wallet: a dusty gold box on the origin */
-const OldBox: React.FC<{ f: number }> = ({ f }) => {
-  const m = React.useMemo(() => ({ body: new THREE.MeshStandardMaterial({ color: "#9a7a3a", roughness: 0.8, metalness: 0.2, emissive: "#4a3414", emissiveIntensity: 0.7 }), lid: new THREE.MeshStandardMaterial({ color: "#7a5e2a", roughness: 0.85, emissive: "#3a280e", emissiveIntensity: 0.6 }) }), []);
-  const k = 2.3;
-  return (
-    <group position={[0, 0, 0]} scale={k} rotation={[0, 0.5, 0]}>
-      <mesh position={[0, 0.2, 0]} material={m.body} layers={NOINK}><boxGeometry args={[0.8, 0.4, 0.55]} /></mesh>
-      <mesh position={[0, 0.46, 0]} material={m.lid} layers={NOINK}><boxGeometry args={[0.86, 0.13, 0.6]} /></mesh>
-      <pointLight position={[0, 0.9, 0]} color="#ffcf70" intensity={5 + 1.2 * Math.sin(f * 0.08)} distance={5} decay={1.6} />
-    </group>
-  );
-};
+/** the old wallet: the same USB stick, its marker label up (every eye turns to it), slowly rocking over the origin ring */
+const OldBox: React.FC<{ f: number }> = ({ f }) => (
+  <group position={[0, 1.0 + 0.08 * Math.sin(f / 16), 0]}>
+    <group rotation={[0.42, 0.08 * Math.sin(f / 22), 0]}><group rotation={[-Math.PI / 2, 0, 0]}><UsbStick position={[-0.35, 0, 0]} scale={62} dust={0.3} /></group></group>
+    <pointLight position={[0, 2.6, 0.9]} color="#ffe2ac" intensity={9 + 1.2 * Math.sin(f * 0.08)} distance={3.2} decay={1.5} />
+  </group>
+);
 export const MAZE_HERO_V: V3 = [0, 0, 0];

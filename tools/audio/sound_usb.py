@@ -3,6 +3,7 @@
 # Kenney CC0 one-shots and small synths; no new paid generations. Event frames = EV (read from shotsA / shotsB).
 #   python tools/audio/sound_usb.py   -> videos/09-bitcoin-usb/audio/{music,sfx,mix}.wav, cues.txt (-14 LUFS, peak <= -1.2 dBTP)
 import glob
+import json
 import os
 import subprocess
 import sys
@@ -10,7 +11,7 @@ import numpy as np
 from scipy import ndimage, signal
 from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, colored, smooth_noise, ramp, fades, phase, pan, st, place, make_ir, convolve_st, \
     integrated, momentary_max, true_peak, write_wav
-from instruments import pluck, vibes, pad, timpani, brush
+from music_usb2 import music as score
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -19,8 +20,11 @@ AUD = os.path.join(VID, "audio")
 AS = os.path.join(ROOT, "assets")
 GEN = os.path.join(os.path.dirname(ROOT), "Generations")
 GH = os.path.join(os.path.dirname(ROOT), "GlitchHistory", "assets", "sfx", "kenney")
-FPS, TOTAL = 30, 2046
-N = ns(TOTAL / FPS)
+FPS, TOTAL = 30, 2046                        # TOTAL, SEG, EV = draft 1 frames; S() maps them to voice v2 (voice/retime_v2.json, from app/.../retime.ts)
+MAP = np.array(json.load(open(os.path.join(VID, "voice", "retime_v2.json"))), float)
+M2 = lambda f: float(np.interp(f, MAP[:, 0], MAP[:, 1]))
+TOTAL2 = int(MAP[-1, 1])
+N = ns(TOTAL2 / FPS)
 SEG = dict(s1=0, s2=113, s3=315, s4=468, s5=531, s6=583, s7=691, s8=956, s9=1056, s10=1135, s11=1301, s12=1442, s13=1653, s14=1798, s15=1911, s16=1972)
 # picture events (absolute frames)
 EV = dict(grab=11, turn=172, plug=333, wake=338, keys=[385, 389, 393, 397, 401, 405, 409], open=422, roll0=588, grate=641, idlamp=675, bump=665,
@@ -29,7 +33,7 @@ EV = dict(grab=11, turn=172, plug=333, wake=338, keys=[385, 389, 393, 397, 401, 
 
 
 def S(f):
-    return f / FPS
+    return M2(f) / FPS
 
 
 def hz(m):
@@ -55,173 +59,6 @@ def trim(x, db=-38):
     e = np.abs(x).max(0)
     i = int(np.argmax(e > e.max() * dbg(db)))
     return x[:, max(0, i - ns(0.004)):]
-
-
-# ================================================================ MUSIC
-def kick(r, v=0.6):
-    t = tt(0.32)
-    y = np.sin(phase(52 * (1 + 0.9 * np.exp(-t / 0.018)))) * np.exp(-t / 0.13) * np.clip(t / 0.002, 0, 1)
-    return fades((y + lp(r.standard_normal(len(t)), 1500) * np.exp(-t / 0.004) * 0.25) * v, 0.0003, 0.04)
-
-
-def hat(r, v=0.2):
-    t = tt(0.05)
-    return fades(hp(r.standard_normal(len(t)), 7000) * np.exp(-t / 0.012) * v, 0.0002, 0.01)
-
-
-def rim(r, v=0.3, f=1650.0):
-    t = tt(0.06)
-    return fades((np.sin(TAU * f * t) + 0.4 * np.sin(TAU * 2.7 * f * t)) * np.exp(-t / 0.008) * v, 0.0002, 0.01)
-
-
-def bass(m, r, v=0.6, d=0.42):
-    f = hz(m)
-    y = pluck(f, v, r, d + 0.15, bright=0.35, pos=0.2)
-    t = np.arange(len(y)) / SR
-    return fades(lp((y + np.sin(TAU * f * t) * np.exp(-t / 0.2) * 0.5 * v) * np.clip((d + 0.12 - t) / 0.08, 0, 1) ** 1.5, 3000, 1), 0.0005, 0.03)
-
-
-def boom(r, v=1.0, f=41.0, d=2.4):
-    t = tt(d)
-    y = np.sin(phase(f * (1 + 1.2 * np.exp(-t / 0.03)))) * np.exp(-t / (d * 0.28))
-    return fades((y + lp(r.standard_normal(len(t)), 500) * np.exp(-t / 0.05) * 0.5) * v, 0.0005, 0.2)
-
-
-def riser(r, d, v=0.4):
-    n = ns(d)
-    u = np.linspace(0, 1, n)
-    x = r.standard_normal(n)
-    lo, hi = bp(x, 300, 1200), bp(x, 1800, 7000)
-    return fades((lo * (1 - u) + hi * u) * u ** 2.2 * v, 0.02, 0.015)
-
-
-def heart(r, v=0.8):
-    t = tt(0.5)
-    y = np.zeros(len(t))
-    for t0, g in ((0, 1.0), (0.2, 0.7)):
-        u = np.clip(t - t0, 0, None)
-        y += g * (t >= t0) * np.sin(phase(46 * (1 + 0.5 * np.exp(-u / 0.02)))) * np.exp(-u / 0.07) * np.clip(u / 0.004, 0, 1)
-    return fades(y * v, 0.001, 0.05)
-
-
-D2, A1, G1, BB1, F1 = 38, 33, 31, 34, 29
-RIFF = [(0, D2), (1.5, D2), (2, 41), (3, 40), (4, A1), (5.5, A1), (6, 36), (7, 37)]    # 8 beats, sneaky chromatic walk
-
-
-def music():
-    r = rng(909)
-    dry, wet = np.zeros((2, N)), np.zeros((2, N))
-
-    def put(x, f, g=1.0, rev=0.15, p=0.0):
-        x = pan(x, p) if np.ndim(x) == 1 else x
-        place(dry, x, S(f), g)
-        if rev:
-            place(wet, x, S(f), g * rev)
-
-    def riff(f0, f1, v=0.6, kicks=True, hats=True, sparse=False):
-        for k in range(int((f1 - f0) / 144) + 2):
-            for bt, m in RIFF:
-                f = f0 + k * 144 + bt * 18
-                if f < f1 - 4 and not (sparse and bt in (1.5, 3, 5.5, 7)):
-                    put(bass(m, r, v * r.uniform(0.9, 1.05)), f, 0.9, 0.08)
-            for b in range(8):
-                f = f0 + k * 144 + b * 18
-                if f >= f1 - 4:
-                    break
-                if kicks and b % 2 == 0:
-                    put(kick(r, 0.5), f, 0.9, 0)
-                if b % 2 == 1:
-                    put(rim(r, 0.16), f, 1, 0.3, 0.25)
-                if hats:
-                    put(hat(r, 0.10), f + 9, 1, 0.1, -0.3)
-                    put(hat(r, 0.05), f, 1, 0.1, -0.3)
-
-    def arp(f0, f1, notes, v0, v1, step=4.5, fout=0):
-        n = int((f1 - f0) / step)
-        for i in range(n):
-            u = i / max(1, n)
-            v = v0 + (v1 - v0) * u
-            if fout and f1 - (f0 + i * step) < fout:
-                v *= max(0, (f1 - f0 - i * step) / fout)
-            put(pluck(hz(notes[i % len(notes)]), v, r, 0.3, bright=0.6), f0 + i * step, 1, 0.35, 0.5 * np.sin(i * 0.7))
-
-    # hook: a hit, a low pulse and three questioning plucks
-    put(boom(r, 0.7), 0, 1, 0.2)
-    put(pad([hz(38), hz(45), hz(50)], 3.4, 0.16, r, 0.3, 0.6, 500), 0)
-    for f in range(0, 108, 18):
-        put(kick(r, 0.42), f, 1, 0)
-        put(hat(r, 0.07), f + 9, 1, 0.1, -0.3)
-    for f, m in ((14, 62), (32, 65), (50, 69), (86, 68)):
-        put(vibes(hz(m), 0.34, r, 1.4), f, 1, 0.5)
-    put(riser(r, 0.9, 0.12), 86)
-    # the find / the password: sparse riff, a held minor pad
-    riff(113, 410, 0.55, kicks=False, hats=True, sparse=True)
-    put(pad([hz(50), hz(53), hz(57)], 9.5, 0.10, r, 2.0, 0.6, 700), 113)
-    for f, m in ((224, 74), (236, 73), (292, 69)):
-        put(vibes(hz(m), 0.3, r, 1.6), f, 1, 0.6)
-    put(riser(r, 1.0, 0.22), 392)
-    # 3,000 BTC: the golden hit, a wide major bloom that darkens on "nobody knows"
-    put(boom(r, 0.9), 422, 1, 0.25)
-    put(pad([hz(46), hz(53), hz(58), hz(62), hz(69)], 3.4, 0.24, r, 0.08, 0.7, 1500), 422)
-    for i, m in enumerate((70, 74, 77, 81, 86)):
-        put(vibes(hz(m), 0.32, r, 1.8), 422 + i * 4, 1, 0.6, -0.4 + 0.2 * i)
-    put(timpani(hz(34), 0.55, r), 486, 1, 0.3)
-    put(pad([hz(45), hz(49), hz(52), hz(58)], 1.6, 0.16, r, 0.3, 0.4, 900), 531)
-    # the plan: the full sneaky groove; the maze = a running arpeggio that dissolves into silence at "follow it"
-    riff(583, 850, 0.66)
-    arp(738, 850, (62, 65, 69, 74, 69, 65), 0.10, 0.20)
-    arp(850, 952, (62, 65, 69, 72, 74, 77, 74, 69), 0.22, 0.12, fout=80)
-    put(pad([hz(38), hz(50), hz(57)], 3.2, 0.14, r, 0.5, 1.2, 600), 850)
-    put(boom(r, 0.55), 738, 1, 0.2)
-    # you don't tell anyone: the thin riff, it stops on "mom"
-    riff(956, 1038, 0.5, kicks=False, hats=False, sparse=True)
-    put(vibes(hz(61), 0.3, r, 1.6), 1041, 1, 0.6)
-    # six months later: warm F major
-    put(pad([hz(41), hz(53), hz(57), hz(60), hz(64)], 2.5, 0.20, r, 0.4, 0.5, 1300), 1056)
-    put(pad([hz(46), hz(53), hz(58), hz(62), hz(65)], 4.6, 0.18, r, 0.4, 0.6, 1200), 1135)
-    for i, (f, m) in enumerate(((1056, 65), (1074, 69), (1092, 72), (1110, 76), (1137, 74), (1155, 70), (1173, 77), (1191, 74), (1218, 70), (1245, 69))):
-        put(vibes(hz(m), 0.30, r, 1.4), f, 1, 0.5, 0.3 * (-1) ** i)
-    for k, f in enumerate(range(1056, 1262, 36)):
-        put(bass((41, 45, 46, 43, 46, 45)[k % 6] - 0, r, 0.45), f, 0.9, 0.05)
-        put(brush(0.22, r), f + 18, 1, 0.2, 0.3)
-    # "just woke up": everything drops, a sour note; the date
-    put(boom(r, 0.85, 37), 1280, 1, 0.3)
-    put(pad([hz(38), hz(39), hz(50)], 5.2, 0.17, r, 0.6, 0.6, 500), 1280)
-    for f in range(1301, 1442, 36):
-        put(heart(r, 0.75), f, 1, 0.05)
-    put(vibes(hz(68), 0.3, r, 2.0), 1336, 1, 0.7)
-    put(vibes(hz(67), 0.3, r, 2.0), 1375, 1, 0.7)
-    put(riser(r, 1.15, 0.2), 1407)
-    # the bots: a ticking machine pulse that grows; two hits on "public" / "forever"
-    put(boom(r, 0.7), 1442, 1, 0.2)
-    for i, f in enumerate(np.arange(1442, 1650, 9)):
-        u = i / 23
-        put(bass(D2 if (i // 8) % 2 == 0 else 39, r, 0.32 + 0.25 * u, 0.2), f, 0.9, 0.05)
-        put(hat(r, 0.06 + 0.06 * u), f + 4.5, 1, 0.1, 0.4)
-    arp(1541, 1648, (62, 65, 68, 74, 68, 65), 0.10, 0.26)
-    put(pad([hz(38), hz(44), hz(50), hz(53)], 3.6, 0.20, r, 1.0, 0.3, 900), 1541)
-    for f, v in ((1613, 0.85), (1643, 1.0)):
-        put(boom(r, v), f, 1, 0.3)
-        put(timpani(hz(38), 0.7 * v, r), f, 1, 0.35)
-    # stolen: wide and dark; then the waiting office, a clock and a slow swell into the dot
-    put(pad([hz(26), hz(38), hz(45), hz(53)], 4.7, 0.26, r, 0.5, 0.6, 650), 1655)
-    for f in (1655, 1691, 1718, 1755):
-        put(timpani(hz(38 if f != 1755 else 34), 0.5 if f != 1718 else 0.8, r), f, 1, 0.4)
-    put(boom(r, 0.8), 1718, 1, 0.3)
-    put(pad([hz(38), hz(45), hz(46)], 3.4, 0.15, r, 0.5, 0.3, 450), 1798)
-    for i, f in enumerate(range(1800, 1896, 15)):
-        put(rim(r, 0.18, 2100 if i % 2 else 1700), f, 1, 0.5, 0.2)
-    put(riser(r, 1.1, 0.2), 1863)
-    put(boom(r, 0.9), 1896, 1, 0.3)
-    # the hacker is you: almost nothing, the last hit on "you", then a low drone and a slow heart
-    put(pad([hz(26), hz(38), hz(39)], 4.0, 0.16, r, 0.8, 0.35, 380), 1911)
-    put(boom(r, 1.0, 36, 3.0), EV["you"], 1, 0.4)
-    for f in (1984, 2012):
-        put(heart(r, 0.8), f, 1, 0.1)
-    out = dry + convolve_st(wet, make_ir(1.9, 7)) * 0.9
-    out = hp(out, 28)
-    out[:, ns(S(TOTAL - 12)):] *= ramp(N - ns(S(TOTAL - 12)))[::-1]
-    return out
 
 
 # ================================================================ EFFECTS
@@ -250,7 +87,7 @@ def effects():
         CUES.append((f, name, lufs))
 
     def loop(x, f0, f1, lufs, name, fin=0.12, fout=0.12):
-        n = ns(S(f1 - f0))
+        n = ns(S(f1) - S(f0))
         xf = ns(0.4)
         x = st(np.asarray(x, float))
         y = x.copy()
@@ -407,24 +244,28 @@ def limiter(x, ceil_db):
     return x * ndimage.uniform_filter1d(g, ns(0.004))[None]
 
 
+MUS = -18.0
+RIDE = [(0, 0.5), (112, 0.5), (118, -2), (410, -2), (422, 0), (528, 1), (536, 3.5), (580, 3.5), (590, 1.5), (686, 1.5), (694, -4.5), (738, -6), (950, -6), (960, 5), (1050, 5), (1058, -1.5),
+        (1270, 0), (1282, 0), (1304, -5), (1436, -5), (1446, -3), (1650, -3), (1656, 0), (1795, 0), (1802, 1), (1908, 1), (1914, 1), (1968, 0), (1990, -4), (TOTAL, -5)]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     os.makedirs(AUD, exist_ok=True)
-    v = load(os.path.join(VID, "voice", "voice.wav")).mean(0)
+    v = load(os.path.join(VID, "voice", "voice_v2.wav")).mean(0)
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
     v = hp(v, 75)
     v *= dbg(-15.0 - integrated(v))
     act = activity(v)
-    m = music()
-    m *= dbg(-21.5 - integrated(m))
-    # section ride (dB): keeps the words 8+ dB over the bed where the melody sits in the speech band
-    ride = [(0, -5), (105, -5), (118, 0), (420, -1), (465, -1), (475, 0), (525, 0), (540, 3), (583, 1), (1045, 1), (1060, -5.5), (1130, -5.5), (1145, -2),
-            (1275, -1), (1290, -4), (1436, -4), (1446, 0), (1650, 0), (1660, -3), (1790, -2), (1805, 2), (TOTAL, 2)]
-    m *= dbg(np.interp(np.arange(N) / SR * FPS, [x[0] for x in ride], [x[1] for x in ride]))[None]
+    m = score(M2, N)
+    m *= dbg(MUS - integrated(m))
+    # section ride (dB, draft 1 frames)
+    ride = RIDE
+    m *= dbg(np.interp(np.arange(N) / SR * FPS, [M2(x[0]) for x in ride], [x[1] for x in ride]))[None]
     s, bed = effects()
     write_wav(os.path.join(AUD, "music.wav"), m)
     write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
-    md, sd, bd = duck(m, act, 4.0, 5.0), duck(s, act, 1.5, 4.0), duck(bed, act, 2.0, 2.0)
+    md, sd, bd = duck(m, act, 2.5, 4.5), duck(s, act, 1.5, 4.0), duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd
     mix *= dbg(-14.0 - integrated(mix))
     for _ in range(3):

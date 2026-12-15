@@ -61,6 +61,8 @@ export type YouSpec = {
   noCowlick?: boolean;         // hairStyle "short" without the two crown spikes (neater / older hair)
   // ---- What If 06 "No Spacesuit": optional, nothing changes when left out
   harness?: string;            // a safety-harness waist belt (webbing colour) with a steel D-ring on the left hip (youHarness)
+  // ---- What If 09 "Bitcoin USB": optional, nothing changes when left out
+  noseInk?: boolean;           // the nose reads from the front too: a bigger wedge in a warmer skin tone + a drawn contour (bridge, tip, nostril line)
   headphones?: string;         // over-ear headphones (colour): a band over the crown and two padded cups over the ears
 };
 /** the retro palette (coral / denim / cream + a teal accent): reads on grey asphalt, golden sand, green moss, cold blue */
@@ -230,6 +232,15 @@ const noseGeo = () => facets("you:nose2", [
   [0.004, 0.0, NOSE_Z - 0.01], [-0.024, -0.082, NOSE_Z - 0.004], [0.028, -0.08, NOSE_Z - 0.004],
   [0.014, -0.074, NOSE_Z + 0.078], [0.0, -0.045, NOSE_Z - 0.045], [-0.006, -0.035, NOSE_Z + 0.012],
 ]);
+/** noseInk (What If 09): a wider wedge that stands clear of the face, and its drawn contour: down the bridge, round the tip, back to the face */
+const noseFrontGeo = () => facets("you:noseFront", [
+  [0.002, 0.012, NOSE_Z - 0.004], [-0.036, -0.088, NOSE_Z + 0.002], [0.036, -0.086, NOSE_Z + 0.002],
+  [-0.012, -0.082, NOSE_Z + 0.084], [0.016, -0.08, NOSE_Z + 0.084], [0.0, -0.045, NOSE_Z - 0.045], [-0.004, -0.03, NOSE_Z + 0.022],
+]);
+const noseLineGeo = () => tubePath("you:noseLine", [
+  [-0.006, 0.004, NOSE_Z + 0.006], [-0.02, -0.04, NOSE_Z + 0.02], [-0.04, -0.084, NOSE_Z + 0.012], [-0.03, -0.095, NOSE_Z + 0.03],
+  [0.002, -0.093, NOSE_Z + 0.07], [0.03, -0.094, NOSE_Z + 0.03], [0.04, -0.084, NOSE_Z + 0.01],
+], 0.0036, 40);
 /** cowlick: two angular spikes on the crown (head-centre space) */
 const cowlickGeo = (i: number) => facets(`you:cowlick${i}`, i === 0
   ? [[-0.035, 0.17, -0.01], [0.03, 0.17, -0.03], [0.0, 0.16, -0.07], [-0.012, 0.27, -0.075], [0.0, 0.18, 0.02]]
@@ -517,6 +528,7 @@ export const You: React.FC<YouProps> = (props) => {
   const skin = role("skin", spec.skin);
   const neckM = role("neck", spec.skin, { t0: -0.6 });                    // the neck sits in the shadow tone
   const nose = role("nose", mixHex(spec.skin, "#e8706a", 0.5 * coldK));
+  const noseF = role("noseF", mixHex(mixHex(spec.skin, "#d9683f", 0.2), "#e8706a", 0.5 * coldK));
   const hair = role("hair", hairCol, { shade: spec.hairDots });
   const hood = role("hoodie", spec.hoodie);
   const top2 = role("top2", spec.top2 ?? mixHex(spec.hoodie, "#ffffff", 0.6));
@@ -650,7 +662,10 @@ export const You: React.FC<YouProps> = (props) => {
         <mesh geometry={headGeo(headPuff)} material={mats.headPlate} receiveShadow={sh} layers={layer} renderOrder={1} />
         <mesh geometry={headGeo(headPuff)} material={mats.hull} layers={layer} renderOrder={2} />
       </>}
-      {(() => { const k = (1 - 0.45 * kid) * (1 + 0.1 * ageK), P: V3 = [0.004, -0.05, NOSE_Z]; return k === 1 ? part(noseGeo(), nose, undefined, undefined, undefined, { plate: false }) : part(noseGeo(), nose, [P[0] * (1 - k), P[1] * (1 - k), P[2] * (1 - k)], undefined, k, { plate: false }); })()}
+      {spec.noseInk ? <group position={[0, 0.002, NOSE_Z * (1 - 0.6)]} scale={[0.8, 0.74, 0.6]}>
+        {part(noseFrontGeo(), noseF, undefined, undefined, undefined, { plate: false })}
+        {part(noseLineGeo(), inkM, undefined, undefined, undefined, { hull: false, plate: false, shadow: false })}
+      </group> : (() => { const k = (1 - 0.45 * kid) * (1 + 0.1 * ageK), P: V3 = [0.004, -0.05, NOSE_Z]; return k === 1 ? part(noseGeo(), nose, undefined, undefined, undefined, { plate: false }) : part(noseGeo(), nose, [P[0] * (1 - k), P[1] * (1 - k), P[2] * (1 - k)], undefined, k, { plate: false }); })()}
       {earKids}
       {hairKids}
       {faceExtras}

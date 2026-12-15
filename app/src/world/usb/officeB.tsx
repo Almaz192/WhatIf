@@ -44,6 +44,9 @@ const M = () => memo("usb:office:mats", () => ({
   wall: new THREE.MeshStandardMaterial({ color: "#2a3448", roughness: 0.9 }),
   desk: new THREE.MeshStandardMaterial({ color: "#232a38", roughness: 0.6 }),
   bezel: new THREE.MeshStandardMaterial({ color: "#0b0d12", roughness: 0.6 }),
+  monWarm: new THREE.MeshBasicMaterial({ color: new THREE.Color("#e0a050").multiplyScalar(0.6) }),
+  file: new THREE.MeshStandardMaterial({ color: "#8a6a44", roughness: 0.9 }),
+  file2: new THREE.MeshStandardMaterial({ color: "#5a6c86", roughness: 0.9 }),
   mon: new THREE.MeshBasicMaterial({ color: new THREE.Color("#4a78c8").multiplyScalar(0.55) }),
 }));
 const Box: React.FC<{ p: V3; s: V3; m: THREE.Material }> = ({ p, s, m }) => <mesh position={p} scale={s} material={m} layers={NOINK} castShadow receiveShadow><boxGeometry args={[1, 1, 1]} /></mesh>;
@@ -66,9 +69,20 @@ export const OfficeScene: React.FC<{ f: number; front?: boolean }> = ({ f, front
   return (
     <>
       <Backdrop color="#04060a" fog={["#04060a", 8, 28]} />
-      <hemisphereLight args={["#8fa3cc", "#141824", 1.3]} />
+      <hemisphereLight args={["#9fb4e0", "#1c2233", front ? 1.3 : 2.4]} />
       <directionalLight position={[-3, 4, 5]} intensity={1.9} color="#a9bce6" />
-      {front ? <pointLight position={[4.3, 1.9, 0.0]} color="#8fb4ff" intensity={26} distance={9} decay={1.4} /> : null}
+      {front ? <>
+        <pointLight position={[4.3, 1.9, 0.0]} color="#b4ccff" intensity={48} distance={9} decay={1.4} />
+        {/* behind them: a row of monitors, shelves of evidence boxes and two wall lamps, so the room is not an empty blue */}
+        {[-1.5, -0.5, 0.5, 1.5].map((z, i) => <group key={`bg${i}`}>
+          <Box p={[-2.6, 1.5 + 0.25 * (i % 2), z]} s={[0.06, 0.5, 0.82]} m={m.bezel} />
+          <Box p={[-2.555, 1.5 + 0.25 * (i % 2), z]} s={[0.02, 0.42, 0.74]} m={i === 1 ? m.monWarm : m.mon} />
+          <Box p={[-2.5, 2.35, z]} s={[0.4, 0.05, 0.96]} m={m.desk} />
+          {[-0.27, 0.08, 0.34].map((dz, j) => <Box key={j} p={[-2.5, 2.375 + 0.12 + 0.03 * ((i + j) % 2), z + dz]} s={[0.26, 0.24 + 0.06 * ((i + j) % 2), 0.22]} m={(i + j) % 3 ? m.file : m.file2} />)}
+        </group>)}
+        <pointLight position={[-1.9, 2.0, -0.9]} color="#6fa0ff" intensity={9} distance={4} decay={1.4} />
+        <pointLight position={[-1.9, 2.2, 0.9]} color="#ffb060" intensity={7} distance={4} decay={1.4} />
+      </> : null}
       <pointLight position={[2.45, 1.85, -0.65]} color={lit > 0.05 ? "#ff8a24" : "#7fa4ff"} intensity={lerp(13, 60, lit)} distance={11} decay={1.4} />
       <directionalLight position={[-4, 3, -4]} intensity={2.4} color="#8aa4d8" />
       <Box p={[0, -0.05, -1]} s={[18, 0.1, 14]} m={m.floor} />
@@ -93,7 +107,7 @@ export const OfficeScene: React.FC<{ f: number; front?: boolean }> = ({ f, front
       ))}
       {AGENTS.map((spec0, i) => { const spec = { ...spec0, top2: "#2f3a52", tie: undefined }; return (
         <You key={i} spec={spec} pose="stand" position={(front ? AGENT_FRONT : AGENT_POS)[i]} rotationY={90} t={f / 30 + i * 0.7} look={front ? [LOOK_FRONT[i][0] + 2 * Math.sin(f * 0.03 + i), LOOK_FRONT[i][1], 0] : lookAt(i, f)}
-          expr={front ? "tired" : f < S14.dot + 2 + i * 2 ? "neutral" : "tense"} blink={blinkAt(f, [S14.dot + 1 + i * 2, 1818 + i * 9, 1841 + i * 6])} seed={20 + i} />
+          expr={front ? "tired" : f < S14.dot + 2 + i * 2 ? "neutral" : "tense"} blink={blinkAt(f, [S14.dot + 1 + i * 2, 1818 + i * 9, 1841 + i * 6])} seed={20 + i} light={{ gain: front ? 1.22 : 1.35, tint: 0.3 }} />
       ); })}
     </>
   );
