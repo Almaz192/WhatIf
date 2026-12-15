@@ -199,7 +199,7 @@ export const MazeScene: React.FC<{ f: number; mode: "race" | "eyes" | "lit"; her
 const OldBox: React.FC<{ f: number }> = ({ f }) => (
   <group position={[0, 1.0 + 0.08 * Math.sin(f / 16), 0]}>
     <group rotation={[0.42, 0.08 * Math.sin(f / 22), 0]}><group rotation={[-Math.PI / 2, 0, 0]}><UsbStick position={[-0.35, 0, 0]} scale={62} dust={0.3} /></group></group>
-    <pointLight position={[0, 2.6, 0.9]} color="#ffe2ac" intensity={9 + 1.2 * Math.sin(f * 0.08)} distance={3.2} decay={1.5} />
+    <pointLight position={[0, 2.6, 0.9]} color="#ffe2ac" intensity={22 + 2 * Math.sin(f * 0.08)} distance={3.4} decay={1.5} />
   </group>
 );
 export const MAZE_HERO_V: V3 = [0, 0, 0];
