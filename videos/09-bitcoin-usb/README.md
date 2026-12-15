@@ -1,0 +1,1 @@
+# What If 09 — «What if you found a USB stick with a Bitcoin wallet on it?» — флешка с 3000 BTC, деньги с крупного взлома, финал «the hacker is you», ~1 мин. Делает: чат ролика (morningchel228), 2026-12-15
