@@ -57,13 +57,13 @@ export const WiUsbCaptions: React.FC = () => {
 const Tag: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useTitleFont();
-  const a0 = SEG.s3, a1 = W.six, off = SEG.s13;   // the 2016 flashback and the end have no tag
-  if (!ready || f < a0 || f >= off) return null;
+  const a0 = SEG.s3, a1 = SEG.s10, off = SEG.s13;   // the 2016 flashback and the end have no tag
+  if (!ready || f < a0 || f >= off || (f >= SEG.s9 && f < a1) || (f >= 1196 && f < 1371)) return null;   // hidden under "6 MONTHS LATER" and over the post
   const m6 = f >= a1, t = f - (m6 ? a1 : a0), k = [0.35, 0.8, 1.14, 1.08, 0.98, 1][t] ?? 1, p = m6 ? PAL.yellow : PAL.white, S = 64;
   const ext = Array.from({ length: 5 }, (_, i) => `${i * 0.5 + 0.5}px ${i + 1}px 0 ${p.ext}`).join(", ") + ", 4px 12px 14px rgba(0,0,0,0.55)";
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 120, left: 56, transformOrigin: "left center", transform: `rotate(-2deg) scale(${k})`, fontFamily: "WiTitle", fontSize: S, lineHeight: 1,
+      <div style={{ position: "absolute", top: 120, right: 60, transformOrigin: "right center", transform: `rotate(2deg) scale(${k})`, fontFamily: "WiTitle", fontSize: S, lineHeight: 1,
         color: p.fill, WebkitTextStroke: `4px ${p.stroke}`, paintOrder: "stroke fill", textShadow: ext, letterSpacing: 2, whiteSpace: "nowrap" }}>{m6 ? "MONTH 6" : "DAY 1"}</div>
     </AbsoluteFill>
   );
