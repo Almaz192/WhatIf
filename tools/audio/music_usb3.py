@@ -54,3 +54,94 @@ def music(which, load, N):
     k = ns(0.6)
     y[:, -k:] *= ramp(k)[::-1]
     return y
+
+
+# ================================================================ "The Heist", darker (the user, 2026-12-16: picks The Heist, but its tune is too cheerful)
+# The bass riff itself is A minor; the cheer comes from the brass / guitar licks, the bright swung clicks and the tempo. So: 17 % slower and lower
+# (83 bpm, 3 semitones down), licks pulled down, clicks dulled, the bass growls, plus a cold drone stretched out of the track's own bass stab.
+DBAR = (48.93 - 2.67) / 16                                       # video seconds per bar: 16 bars between the gold burst and the bots
+DRATE = 2.4 / DBAR                                               # 0.83
+_b = lambda n: 2.67 + n * DBAR
+DK = [(0.0, 72.198 - 2.67 * DRATE, 1.0),                         # riser -> the gold burst
+      (_b(0), 72.198, 0.0), (_b(2), 4.373, 2.0),                 # two bars of groove, then only the heavy stab
+      (_b(4), 76.998, 0.0), (_b(6), 9.173, 2.0),                 # "three thousand bitcoin"; the cashier
+      (_b(8), 81.798, 0.0),                                      # the coins split
+      (_b(10.5), 57.18, 0.0), (_b(12.5), 63.798, 3.0),           # "you don't buy anything": last hit, ticking, riser
+      (_b(16), 96.198, 0.0),                                     # the bots, the vault
+      (_b(20), 59.58, 2.0),                                      # the FBI: ticking + heartbeat
+      (66.54, 4.973, 3.0)]                                       # "you": one low stab
+# drone level over the video, dB relative to its own -24 LUFS
+DRONE = [(0, -4), (2.6, -2), (3.2, -9), (19.5, -7), (25, -9), (32.5, -8), (33.8, 0), (44, 2), (48.8, 5), (49.2, -7), (60, -6), (61, 2), (66.4, 5), (68.5, 4), (69.4, -20)]
+
+
+def split(x):
+    """sustained part and struck part (median filtering of the spectrogram)"""
+    from scipy import ndimage
+    f, _, Z = signal.stft(x, fs=SR, nperseg=4096, noverlap=3072)
+    P = np.abs(Z).mean(0)
+    h, p = ndimage.median_filter(P, (1, 19)), ndimage.median_filter(P, (25, 1))
+    mh = h ** 2 / (h ** 2 + p ** 2 + 1e-14)
+    up = np.clip(np.log2(np.maximum(f, 1) / 260) / 1.0, 0, 1)[:, None]          # 0 below 260 Hz (bass untouched) .. 1 above 520 Hz
+    gh = 10 ** (-11 * up / 20)
+    gp = 10 ** (-9 * np.clip(np.log2(np.maximum(f, 1) / 2500) / 1.2, 0, 1)[:, None] / 20)
+    _, y = signal.istft(Z * (mh * gh + (1 - mh) * gp)[None], fs=SR, nperseg=4096, noverlap=3072)
+    return y[:, :x.shape[1]]
+
+
+def stretch(x, n, seed=5, w=16384):
+    """a frozen cloud of the sound (random phases, very slow walk through it)"""
+    r = np.random.default_rng(seed)
+    win = np.hanning(w)
+    y = np.zeros((2, n + w))
+    hop = w // 4
+    for k, o in enumerate(range(0, n, hop)):
+        s = int((0.5 - 0.5 * np.cos(2 * np.pi * k / 90)) * (x.shape[1] - w))
+        F = np.abs(np.fft.rfft(x[:, s: s + w] * win, axis=1))
+        y[:, o: o + w] += np.fft.irfft(F * np.exp(2j * np.pi * r.random(F.shape)), axis=1) * win
+    return y[:, :n]
+
+
+def dark(load, heart, N):
+    from dsp import integrated, make_ir, convolve_st, place, momentary_max
+    x = load("heist.m4a")
+    x = split(x)
+    x = signal.resample_poly(x, 10000, int(round(10000 * DRATE)), axis=1)
+    y = np.zeros((2, N))
+    xf = ns(0.03)
+    for i, (t, s, g) in enumerate(DK):
+        e = DK[i + 1][0] if i + 1 < len(DK) else N / SR
+        a, b = max(0, ns(t) - xf // 2), min(N, ns(e) + xf // 2)
+        o = max(0, ns(s / DRATE) - (xf // 2 if a else 0))
+        p = x[:, o: o + b - a] * dbg(g)
+        if a:
+            p[:, :xf] *= np.sqrt(ramp(xf))
+        if b < N:
+            p[:, -xf:] *= np.sqrt(ramp(xf))[::-1]
+        y[:, a: a + p.shape[1]] += p
+    y *= dbg(-18 - integrated(y))
+    # growl: the bass gets harmonics that a phone can play
+    band = lambda z, lo, hi: signal.sosfilt(signal.butter(2, [lo, hi], "bp", fs=SR, output="sos"), z, axis=1)
+    low = band(y, 35, 220)
+    y = y + 0.9 * band(np.tanh(low * 9) / 4, 150, 1100)
+    sub = signal.sosfiltfilt(signal.butter(2, 150, "lp", fs=SR, output="sos"), y, axis=1)
+    y = y - sub * (1 - dbg(-9))                                  # the weight sits in 150-900 Hz, not in the sub
+    y = y + 0.16 * convolve_st(band(y, 120, 2500), make_ir(2.4, 33))             # a big cold room
+    # the drone
+    d = stretch(x[:, ns(14.2 / DRATE): ns(15.15 / DRATE)], N)
+    d = band(band(d, 130, 800), 130, 800)
+    e = np.sqrt(signal.sosfiltfilt(signal.butter(1, 0.6, "lp", fs=SR, output="sos"), (d ** 2).mean(0)).clip(1e-10))
+    d = d / e                                                    # an even cloud
+    d *= dbg(-24 - integrated(d))
+    ts, gs = zip(*DRONE)
+    sway = 1 + 0.18 * np.sin(2 * np.pi * np.arange(N) / SR / (2 * DBAR))
+    y += d * (dbg(np.interp(np.arange(N) / SR, ts, gs)) * sway)[None]
+    # heartbeat under the FBI, on the half bars
+    if heart is not None:
+        h = band(heart, 35, 900)
+        h *= dbg(-17 - momentary_max(h))
+        for k in (0, 1, 2, 3, 5):
+            place(y, h, _b(20 + k / 2))
+    y = signal.sosfilt(signal.butter(2, 34, "hp", fs=SR, output="sos"), y, axis=1)
+    k = ns(0.6)
+    y[:, -k:] *= ramp(k)[::-1]
+    return y

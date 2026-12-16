@@ -544,3 +544,7 @@
   `videos/09-bitcoin-usb/audio/music_src/` (в git не идут). Черновик 3: `out/WhatIf09_USB_draft3_matrix.mp4` и `..._heist.mp4` (+ `whatif09_draft3_*_phone.mp4`).
   **Выбран «Matrix»** (2026-12-16): `WhatIf09_BitcoinUSB_final.mp4` = черновик 3 с «Clubbed to Death». Риск: «Clubbed to Death» — чужое сочинение, возможна претензия Content ID.
 - **Синтезированную музыку в стиле `music_usb2.py` пользователю не предлагать**: лучше готовые треки, нарезанные по событиям сюжета.
+- **Ролик 09 — музыка, круг 2** (2026-12-16): пользователь передумал: оба трека «слишком веселые», берёт The Heist, но без весёлого мотива.
+  Черновик 4: `out/WhatIf09_USB_draft4_heistdark.mp4` (`whatif09_draft4_phone.mp4`), `python tools/audio/sound_usb.py heistdark` (`dark()` в `music_usb3.py`):
+  медленнее и ниже на 17 % (83 bpm), духовые и гитара приглушены, бас с хрипом, гул из самого трека, сердце под ФБР. Ждёт отзыва;
+  `WhatIf09_BitcoinUSB_final.mp4` пока с «Matrix».

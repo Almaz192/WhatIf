@@ -1,7 +1,7 @@
 # What If 09 "Bitcoin USB": music + effects + mix in ONE compact script (dsp.py / instruments.py helpers are imported read-only).
 # All music is synthesized here (original, D minor, 100 bpm: one beat = 18 frames). Effects: our own library (assets/sfx_*),
 # Kenney CC0 one-shots and small synths; no new paid generations. Event frames = EV (read from shotsA / shotsB).
-#   Draft 3: python tools/audio/sound_usb.py clubbed|heist -> mix_clubbed.wav / mix_heist.wav (the user's tracks, music_usb3.py); no argument = draft 2
+#   Draft 3: python tools/audio/sound_usb.py clubbed|heist|heistdark -> mix_clubbed.wav / mix_heist.wav (the user's tracks, music_usb3.py); no argument = draft 2
 #   python tools/audio/sound_usb.py   -> videos/09-bitcoin-usb/audio/{music,sfx,mix}.wav, cues.txt (-14 LUFS, peak <= -1.2 dBTP)
 import glob
 import json
@@ -13,7 +13,7 @@ from scipy import ndimage, signal
 from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, colored, smooth_noise, ramp, fades, phase, pan, st, place, make_ir, convolve_st, \
     integrated, momentary_max, true_peak, write_wav
 from music_usb2 import music as score
-from music_usb3 import music as track
+from music_usb3 import music as track, dark
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -260,7 +260,7 @@ TARGET = dict(s1=5.0, s4=7.0, s6=7.5, s13=7.0)
 END_LUFS = -19.0
 
 
-def auto_ride(m, v, act, s, bed):
+def auto_ride(m, v, act, s, bed, cap=None):
     """one gain per scene (both tracks have loud and quiet parts), glided over 0.7 s; the steps are softened so that the level does not jump"""
     sb = lambda x: bp(st(x), 300, 5000)
     md, o, sv = sb(duck(m, act, 2.5, 4.5)), sb(duck(s, act, 1.5, 4.0) + duck(bed, act, 2.0, 2.0)), sb(v)
@@ -279,6 +279,10 @@ def auto_ride(m, v, act, s, bed):
         gs += [g, g]
     med = float(np.median(gs[:-2]))
     gs = [min(g + 2.2, med + 2.0 + 0.6 * (g - med)) for g in gs[:-2]] + gs[-2:]
+    if cap is not None:                                          # a bass-heavy track: also keep its plain loudness in check
+        for q, ((k, a), (_, b)) in enumerate(zip(ks, ks[1:])):
+            top = cap + dict(s1=3, s4=2, s13=1.5, s16=1).get(k, 0) - integrated(duck(m, act, 2.5, 4.5)[:, ns(S(a)):ns(S(b))])
+            gs[2 * q] = gs[2 * q + 1] = min(gs[2 * q], top)
     return dbg(np.interp(np.arange(N) / SR, ts, gs))[None], gs[::2]
 
 
@@ -294,9 +298,13 @@ def main():
     act = activity(v)
     s, bed = effects()
     if which:
-        m = track(which, lambda n: load(os.path.join(AUD, "music_src", n)), N)
+        src = lambda n: load(os.path.join(AUD, "music_src", n))
+        if which == "heistdark":
+            m = dark(src, load(os.path.join(AS, "sfx_space", "heartbeat_inside.mp3"), 0.15, 0.9), N)
+        else:
+            m = track(which, src, N)
         m *= dbg(MUS - integrated(m))
-        g, gs = auto_ride(m, v, act, s, bed)
+        g, gs = auto_ride(m, v, act, s, bed, -20.0 if which == "heistdark" else None)
         m *= g
         print("ride:", " ".join(f"{k}{x:+.1f}" for k, x in zip(SEG, gs)))
     else:
