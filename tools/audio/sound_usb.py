@@ -1,6 +1,7 @@
 # What If 09 "Bitcoin USB": music + effects + mix in ONE compact script (dsp.py / instruments.py helpers are imported read-only).
 # All music is synthesized here (original, D minor, 100 bpm: one beat = 18 frames). Effects: our own library (assets/sfx_*),
 # Kenney CC0 one-shots and small synths; no new paid generations. Event frames = EV (read from shotsA / shotsB).
+#   Draft 3: python tools/audio/sound_usb.py clubbed|heist -> mix_clubbed.wav / mix_heist.wav (the user's tracks, music_usb3.py); no argument = draft 2
 #   python tools/audio/sound_usb.py   -> videos/09-bitcoin-usb/audio/{music,sfx,mix}.wav, cues.txt (-14 LUFS, peak <= -1.2 dBTP)
 import glob
 import json
@@ -12,6 +13,7 @@ from scipy import ndimage, signal
 from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, colored, smooth_noise, ramp, fades, phase, pan, st, place, make_ir, convolve_st, \
     integrated, momentary_max, true_peak, write_wav
 from music_usb2 import music as score
+from music_usb3 import music as track
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -253,21 +255,56 @@ RIDE = [(0, 0.5), (112, 0.5), (118, -2), (410, -2), (422, 0), (528, 1), (536, 3.
         (1270, 0), (1282, 0), (1304, -5), (1436, -5), (1446, -3), (1650, -3), (1656, 0), (1795, 0), (1802, 1), (1908, 1), (1914, 1), (1968, 0), (1990, -4), (TOTAL, -5)]
 
 
+# draft 3: how far the voice stays over music + effects in the speech band, dB; s16 (no voice) = plain music loudness, LUFS
+TARGET = dict(s1=5.0, s4=7.0, s6=7.5, s13=7.0)
+END_LUFS = -19.0
+
+
+def auto_ride(m, v, act, s, bed):
+    """one gain per scene (both tracks have loud and quiet parts), glided over 0.7 s; the steps are softened so that the level does not jump"""
+    sb = lambda x: bp(st(x), 300, 5000)
+    md, o, sv = sb(duck(m, act, 2.5, 4.5)), sb(duck(s, act, 1.5, 4.0) + duck(bed, act, 2.0, 2.0)), sb(v)
+    ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("end", TOTAL)]
+    ts, gs = [], []
+    for (k, a), (_, b) in zip(ks, ks[1:]):
+        i, j = ns(S(a)), ns(S(b))
+        on = act[i:j] > 0.5
+        P = lambda x: (x[:, i:j][:, on] ** 2).mean()
+        if k == "s16":
+            g = END_LUFS - integrated(m[:, i:j])
+        else:
+            room = max(P(sv) * dbg(-TARGET.get(k, 7.5)) ** 2 - P(o), P(sv) * dbg(-11) ** 2)
+            g = 10 * np.log10(room / P(md))
+        ts += [S(a) + (0.35 if a else 0), S(b) - 0.35]
+        gs += [g, g]
+    med = float(np.median(gs[:-2]))
+    gs = [min(g + 2.2, med + 2.0 + 0.6 * (g - med)) for g in gs[:-2]] + gs[-2:]
+    return dbg(np.interp(np.arange(N) / SR, ts, gs))[None], gs[::2]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    which = sys.argv[1] if len(sys.argv) > 1 else ""
+    tag = "_" + which if which else ""
     os.makedirs(AUD, exist_ok=True)
     v = load(os.path.join(VID, "voice", "voice_v2.wav")).mean(0)
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
     v = hp(v, 75)
     v *= dbg(-15.0 - integrated(v))
     act = activity(v)
-    m = score(M2, N)
-    m *= dbg(MUS - integrated(m))
-    # section ride (dB, draft 1 frames)
-    ride = RIDE
-    m *= dbg(np.interp(np.arange(N) / SR * FPS, [M2(x[0]) for x in ride], [x[1] for x in ride]))[None]
     s, bed = effects()
-    write_wav(os.path.join(AUD, "music.wav"), m)
+    if which:
+        m = track(which, lambda n: load(os.path.join(AUD, "music_src", n)), N)
+        m *= dbg(MUS - integrated(m))
+        g, gs = auto_ride(m, v, act, s, bed)
+        m *= g
+        print("ride:", " ".join(f"{k}{x:+.1f}" for k, x in zip(SEG, gs)))
+    else:
+        m = score(M2, N)
+        m *= dbg(MUS - integrated(m))
+        # section ride (dB, draft 1 frames)
+        m *= dbg(np.interp(np.arange(N) / SR * FPS, [M2(x[0]) for x in RIDE], [x[1] for x in RIDE]))[None]
+    write_wav(os.path.join(AUD, f"music{tag}.wav"), m)
     write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
     md, sd, bd = duck(m, act, 2.5, 4.5), duck(s, act, 1.5, 4.0), duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd
@@ -276,7 +313,7 @@ def main():
         y = limiter(mix, -1.3)
         mix = mix * dbg(-14.0 - integrated(y))
     y = limiter(mix, -1.3)
-    write_wav(os.path.join(AUD, "mix.wav"), y)
+    write_wav(os.path.join(AUD, f"mix{tag}.wav"), y)
     # report: loudness, peak and how far the bed stays under the voice per segment (speech band)
     sb = lambda x: bp(st(x), 300, 5000)
     ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("end", TOTAL)]
@@ -288,7 +325,7 @@ def main():
         marg = 10 * np.log10((rv ** 2).mean() / ((rb ** 2).mean() + 1e-12)) if on.any() else float("nan")
         lines.append(f"  {k:<4}{a:5d}-{b:<5d} voice over bed {marg:5.1f} dB | music {integrated(md[:, i:j]):6.1f} | sfx {integrated((sd + bd)[:, i:j]):6.1f}")
     print("\n".join(lines))
-    with open(os.path.join(AUD, "cues.txt"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(AUD, f"cues{tag}.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n\n" + "\n".join(f"{f:7.1f}  {f / FPS:6.2f}s  {l:6.1f}  {n}" for f, n, l in sorted(CUES)))
 
 

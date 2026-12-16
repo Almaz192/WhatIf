@@ -538,3 +538,9 @@
 - Хранилище и хакер для переиспользования: `app/src/world/usb/vaultD.tsx`.
 - **Ролик 09 — черновик 2 принят как финал** (2026-12-16, «Финал»): `videos/09-bitcoin-usb/out/WhatIf09_BitcoinUSB_final.mp4` (69,5 с).
   Название **What If You Found a USB Full of Bitcoin?**; описание, запасные и источники — `videos/09-bitcoin-usb/PUBLISH.md`.
+- **Ролик 09 — музыка заменена** (2026-12-16, отзыв после «Финал»: прежний синтезированный фон «sucks, we don't like it»). Пользователь дал
+  два своих трека, приоритет — «Clubbed to Death» (ремейк темы из «Матрицы»), второй — «The Heist» (Bobby Cole). Картинка, голос и эффекты прежние.
+  `python tools/audio/sound_usb.py clubbed|heist`, нарезка по тактам — `tools/audio/music_usb3.py`; сами треки лежат локально в
+  `videos/09-bitcoin-usb/audio/music_src/` (в git не идут). Черновик 3: `out/WhatIf09_USB_draft3_matrix.mp4` и `..._heist.mp4` (+ `whatif09_draft3_*_phone.mp4`).
+  Ждёт выбора; `WhatIf09_BitcoinUSB_final.mp4` пока со старой музыкой. Риск: «Clubbed to Death» — чужое сочинение, возможна претензия Content ID.
+- **Синтезированную музыку в стиле `music_usb2.py` пользователю не предлагать**: лучше готовые треки, нарезанные по событиям сюжета.
