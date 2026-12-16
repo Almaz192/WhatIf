@@ -1,6 +1,6 @@
-# What If 09 «Bitcoin USB» — название и описание (2026-12-16, черновик 2 принят как финал)
+# What If 09 «Bitcoin USB» — название и описание (2026-12-16, финал — черновик 3, музыка «Matrix»)
 
-Финал: `out/WhatIf09_BitcoinUSB_final.mp4` (= черновик 2, 69,5 с). Формат: `Generations/docs/PUBLISH_GUIDE.md`.
+Финал: `out/WhatIf09_BitcoinUSB_final.mp4` (= черновик 3 `WhatIf09_USB_draft3_matrix.mp4`, 69,5 с). Формат: `Generations/docs/PUBLISH_GUIDE.md`.
 Это же — в общем Claude Doc «Titles & descriptions — all channels» (вносит менеджер).
 
 ## Название
@@ -31,3 +31,5 @@ The USB stick, the hero and the ten-year wait are made up: in the real case, a m
 ## Заметки
 - Биржу и людей в описании не называем (как и в ролике).
 - Озвучка сделана на бесплатном плане ElevenLabs — он не даёт прав на коммерческое использование (как в роликах 07 и 08).
+- Музыка: «clubbed to death - Matrix soundtrack Remake free» (Universal Sound Machine), ремейк «Clubbed to Death» Роба Дугана. Права не
+  подтверждены, возможна претензия Content ID: сначала залить как Private/Unlisted и проверить. Запасной вариант — `WhatIf09_USB_draft3_heist.mp4`.

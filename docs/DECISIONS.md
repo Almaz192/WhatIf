@@ -542,5 +542,5 @@
   два своих трека, приоритет — «Clubbed to Death» (ремейк темы из «Матрицы»), второй — «The Heist» (Bobby Cole). Картинка, голос и эффекты прежние.
   `python tools/audio/sound_usb.py clubbed|heist`, нарезка по тактам — `tools/audio/music_usb3.py`; сами треки лежат локально в
   `videos/09-bitcoin-usb/audio/music_src/` (в git не идут). Черновик 3: `out/WhatIf09_USB_draft3_matrix.mp4` и `..._heist.mp4` (+ `whatif09_draft3_*_phone.mp4`).
-  Ждёт выбора; `WhatIf09_BitcoinUSB_final.mp4` пока со старой музыкой. Риск: «Clubbed to Death» — чужое сочинение, возможна претензия Content ID.
+  **Выбран «Matrix»** (2026-12-16): `WhatIf09_BitcoinUSB_final.mp4` = черновик 3 с «Clubbed to Death». Риск: «Clubbed to Death» — чужое сочинение, возможна претензия Content ID.
 - **Синтезированную музыку в стиле `music_usb2.py` пользователю не предлагать**: лучше готовые треки, нарезанные по событиям сюжета.
