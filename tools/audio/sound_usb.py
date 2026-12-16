@@ -1,7 +1,7 @@
 # What If 09 "Bitcoin USB": music + effects + mix in ONE compact script (dsp.py / instruments.py helpers are imported read-only).
 # All music is synthesized here (original, D minor, 100 bpm: one beat = 18 frames). Effects: our own library (assets/sfx_*),
 # Kenney CC0 one-shots and small synths; no new paid generations. Event frames = EV (read from shotsA / shotsB).
-#   Draft 3: python tools/audio/sound_usb.py clubbed|heist|heistdark -> mix_clubbed.wav / mix_heist.wav (the user's tracks, music_usb3.py); no argument = draft 2
+#   Draft 3: python tools/audio/sound_usb.py clubbed|heist|heistdark|heistholes -> mix_clubbed.wav / mix_heist.wav (the user's tracks, music_usb3.py); no argument = draft 2
 #   python tools/audio/sound_usb.py   -> videos/09-bitcoin-usb/audio/{music,sfx,mix}.wav, cues.txt (-14 LUFS, peak <= -1.2 dBTP)
 import glob
 import json
@@ -13,7 +13,7 @@ from scipy import ndimage, signal
 from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, colored, smooth_noise, ramp, fades, phase, pan, st, place, make_ir, convolve_st, \
     integrated, momentary_max, true_peak, write_wav
 from music_usb2 import music as score
-from music_usb3 import music as track, dark
+from music_usb3 import music as track, dark, gate
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -299,13 +299,18 @@ def main():
     s, bed = effects()
     if which:
         src = lambda n: load(os.path.join(AUD, "music_src", n))
-        if which == "heistdark":
-            m = dark(src, load(os.path.join(AS, "sfx_space", "heartbeat_inside.mp3"), 0.15, 0.9), N)
+        solo = None
+        if which in ("heistdark", "heistholes"):
+            m = dark(src, load(os.path.join(AS, "sfx_space", "heartbeat_inside.mp3"), 0.15, 0.9), N, which == "heistholes")
+            if which == "heistholes":
+                m, solo = m
         else:
             m = track(which, src, N)
         m *= dbg(MUS - integrated(m))
-        g, gs = auto_ride(m, v, act, s, bed, -20.0 if which == "heistdark" else None)
+        g, gs = auto_ride(m, v, act, s, bed, -20.0 if which.startswith("heistd") or solo is not None else None)
         m *= g
+        if solo is not None:                                     # the ride is set on the full music; only then the silences are cut
+            m = gate(m) + solo
         print("ride:", " ".join(f"{k}{x:+.1f}" for k, x in zip(SEG, gs)))
     else:
         m = score(M2, N)

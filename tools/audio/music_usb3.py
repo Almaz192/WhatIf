@@ -74,6 +74,30 @@ DK = [(0.0, 72.198 - 2.67 * DRATE, 1.0),                         # riser -> the 
 DRONE = [(0, -4), (2.6, -2), (3.2, -9), (19.5, -7), (25, -9), (32.5, -8), (33.8, 0), (44, 2), (48.8, 5), (49.2, -7), (60, -6), (61, 2), (66.4, 5), (68.5, 4), (69.4, -20)]
 
 
+# Draft 5: "play with the viewer's emotions": at the turns the music sinks (as if under water), real silence, one low note, then it comes back.
+# (fade from, silent at, comes back from, full at), video seconds
+HOLES = [(12.6, 13.5, 14.20, 14.24),                             # a held breath; the beat lands on "three thousand bitcoin"
+         (22.20, 22.36, 24.10, 25.60),                           # the grate slams: the music is cut dead; back with "so you get careful"
+         (34.60, 35.45, 36.90, 38.60),                           # "not even your mom"
+         (44.20, 45.40, 46.90, 48.00),                           # "it's six months old"; the riser brings the bots
+         (55.10, 55.60, 56.40, 57.58),                           # "forever"; the beat hits again right before "they were stolen"
+         (63.50, 64.70, 99.0, 99.1)]                             # "and now...": one last heartbeat, nothing; the music never comes back
+NOTES = [(22.36, -19.0), (36.28, -20.0), (45.95, -20.0), (55.70, -18.5), (66.54, -15.0)]   # the low note in the silence (s, momentary LUFS); the last one on "you"
+
+
+def gate(m):
+    t = np.arange(m.shape[1]) / SR
+    g, u = np.ones(len(t)), np.zeros(len(t))
+    for a, b, c, d in HOLES:
+        dn, up = np.clip((t - a) / (b - a), 0, 1), np.clip((t - c) / (d - c), 0, 1)
+        s = lambda z: z * z * (3 - 2 * z)
+        w = np.where(t < (b + c) / 2, 1 - s(dn), s(up))
+        g *= w ** 1.5
+        u = np.maximum(u, np.where((t > a) & (t < d), np.clip(1.6 * (1 - w), 0, 1), 0))
+    lo = signal.sosfilt(signal.butter(2, 260, "lp", fs=SR, output="sos"), m, axis=1)
+    return (m * (1 - u) + lo * u) * g
+
+
 def split(x):
     """sustained part and struck part (median filtering of the spectrogram)"""
     from scipy import ndimage
@@ -101,7 +125,8 @@ def stretch(x, n, seed=5, w=16384):
     return y[:, :n]
 
 
-def dark(load, heart, N):
+def dark(load, heart, N, holes=False):
+    """-> music; with holes=True -> (music, separate track of notes + heartbeat that stays alive in the silences)"""
     from dsp import integrated, make_ir, convolve_st, place, momentary_max
     x = load("heist.m4a")
     x = split(x)
@@ -135,13 +160,33 @@ def dark(load, heart, N):
     ts, gs = zip(*DRONE)
     sway = 1 + 0.18 * np.sin(2 * np.pi * np.arange(N) / SR / (2 * DBAR))
     y += d * (dbg(np.interp(np.arange(N) / SR, ts, gs)) * sway)[None]
+    solo = np.zeros((2, N)) if holes else y
     # heartbeat under the FBI, on the half bars
     if heart is not None:
         h = band(heart, 35, 900)
         h *= dbg(-17 - momentary_max(h))
-        for k in (0, 1, 2, 3, 5):
-            place(y, h, _b(20 + k / 2))
+        for k in (0, 1, 2, 3) + (() if holes else (5,)):
+            place(solo, h, _b(20 + k / 2))
     y = signal.sosfilt(signal.butter(2, 34, "hp", fs=SR, output="sos"), y, axis=1)
     k = ns(0.6)
     y[:, -k:] *= ramp(k)[::-1]
-    return y
+    if not holes:
+        return y
+    o = ns(4.973 / DRATE)                                        # the same stab as the last note, let ring in a big room
+    n = x[:, o: o + ns(0.62)].copy()
+    n[:, -ns(0.3):] *= ramp(ns(0.3))[::-1]
+    n[:, :ns(0.004)] *= ramp(ns(0.004))
+    n = np.pad(n, ((0, 0), (0, ns(3.0))))
+    n = band(n, 60, 1400) + 0.8 * band(np.tanh(band(n, 35, 220) * 9) / 4, 150, 1100)
+    n = n + 0.5 * convolve_st(n, make_ir(2.6, 41))
+    n -= signal.sosfiltfilt(signal.butter(2, 120, "lp", fs=SR, output="sos"), n, axis=1) * (1 - dbg(-6))
+    for s, lv in NOTES:
+        z = n * np.exp(-np.maximum(0, np.arange(n.shape[1]) / SR - 0.3) / (1.5 if s > 66 else 0.75))
+        z = z * dbg(lv - momentary_max(z))
+        if s > 66:                                               # the last note hangs in the air until the black frame
+            q = np.arange(min(z.shape[1], N - ns(s))) / SR
+            c = d[:, :len(q)] * (np.clip(q / 0.15, 0, 1) * np.exp(-q / 0.95))[None]
+            place(solo, c * dbg(lv - 5 - momentary_max(c)), s)
+        place(solo, z, s)
+    solo[:, -k:] *= ramp(k)[::-1]
+    return y, solo

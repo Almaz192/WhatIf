@@ -548,3 +548,7 @@
   Черновик 4: `out/WhatIf09_USB_draft4_heistdark.mp4` (`whatif09_draft4_phone.mp4`), `python tools/audio/sound_usb.py heistdark` (`dark()` в `music_usb3.py`):
   медленнее и ниже на 17 % (83 bpm), духовые и гитара приглушены, бас с хрипом, гул из самого трека, сердце под ФБР. Ждёт отзыва;
   `WhatIf09_BitcoinUSB_final.mp4` пока с «Matrix».
+- **Ролик 09 — музыка, круг 3** (2026-12-16): пользователь просит «затухания на кульминационных моментах» и завершающую ноту, «играющие с эмоциями зрителей».
+  Черновик 5: `out/WhatIf09_USB_draft5.mp4` (`whatif09_draft5_phone.mp4`), `sound_usb.py heistholes`. Приём (`HOLES`, `NOTES`, `gate()` в `music_usb3.py`):
+  музыка глохнет «как под водой» → тишина → одна низкая нота → возврат. Моменты: перед «three thousand bitcoin», решётка кассы, «not even your mom»,
+  «it's six months old», «forever», финал (последний удар сердца, тишина, нота на «you», музыка не возвращается). Ждёт отзыва.
