@@ -536,3 +536,5 @@
   поза. Старые `MacroHand` / `GripFingers` (macroHandA.tsx) не брать: пальцы выглядят «как сосиски».
 - **Нос анфас**: опция `noseInk: true` в YouSpec (cast/You.tsx), включена только в ролике 09; без неё герой прежний.
 - Хранилище и хакер для переиспользования: `app/src/world/usb/vaultD.tsx`.
+- **Ролик 09 — черновик 2 принят как финал** (2026-12-16, «Финал»): `videos/09-bitcoin-usb/out/WhatIf09_BitcoinUSB_final.mp4` (69,5 с).
+  Название **What If You Found a USB Full of Bitcoin?**; описание, запасные и источники — `videos/09-bitcoin-usb/PUBLISH.md`.
