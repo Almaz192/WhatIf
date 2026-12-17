@@ -1,0 +1,487 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "had to fake",
+   "f0": 13,
+   "f1": 30
+  },
+  {
+   "text": "your own death",
+   "f0": 30,
+   "f1": 54
+  },
+  {
+   "text": "to find out",
+   "f0": 54,
+   "f1": 84
+  },
+  {
+   "text": "who wants",
+   "f0": 84,
+   "f1": 101
+  },
+  {
+   "text": "you dead?",
+   "f0": 101,
+   "f1": 126
+  },
+  {
+   "text": "At thirty-two,",
+   "f0": 126,
+   "f1": 141
+  },
+  {
+   "text": "you have",
+   "f0": 155,
+   "f1": 168
+  },
+  {
+   "text": "it all:",
+   "f0": 168,
+   "f1": 189
+  },
+  {
+   "text": "a fiancée and",
+   "f0": 189,
+   "f1": 219
+  },
+  {
+   "text": "a forty-million-dollar",
+   "f0": 219,
+   "f1": 244
+  },
+  {
+   "text": "security camera",
+   "f0": 244,
+   "f1": 280
+  },
+  {
+   "text": "company",
+   "f0": 280,
+   "f1": 299
+  },
+  {
+   "text": "Every morning,",
+   "f0": 299,
+   "f1": 311
+  },
+  {
+   "text": "your partner",
+   "f0": 311,
+   "f1": 330
+  },
+  {
+   "text": "and best friend",
+   "f0": 330,
+   "f1": 353
+  },
+  {
+   "text": "brings two coffees",
+   "f0": 353,
+   "f1": 395
+  },
+  {
+   "text": "One for him,",
+   "f0": 395,
+   "f1": 420
+  },
+  {
+   "text": "one for you",
+   "f0": 420,
+   "f1": 444
+  },
+  {
+   "text": "Then one night,",
+   "f0": 444,
+   "f1": 469
+  },
+  {
+   "text": "a stranger gets",
+   "f0": 469,
+   "f1": 494
+  },
+  {
+   "text": "into your car",
+   "f0": 494,
+   "f1": 522
+  },
+  {
+   "text": "Someone paid me",
+   "f0": 522,
+   "f1": 540
+  },
+  {
+   "text": "fifty grand",
+   "f0": 540,
+   "f1": 561
+  },
+  {
+   "text": "to make sure",
+   "f0": 561,
+   "f1": 580
+  },
+  {
+   "text": "you have",
+   "f0": 580,
+   "f1": 589
+  },
+  {
+   "text": "an accident",
+   "f0": 589,
+   "f1": 602
+  },
+  {
+   "text": "He's an undercover",
+   "f0": 615,
+   "f1": 628
+  },
+  {
+   "text": "cop who never",
+   "f0": 628,
+   "f1": 658
+  },
+  {
+   "text": "saw his client",
+   "f0": 658,
+   "f1": 693
+  },
+  {
+   "text": "But the message",
+   "f0": 693,
+   "f1": 708
+  },
+  {
+   "text": "had your gate",
+   "f0": 708,
+   "f1": 730
+  },
+  {
+   "text": "code in it",
+   "f0": 730,
+   "f1": 753
+  },
+  {
+   "text": "Only three people",
+   "f0": 753,
+   "f1": 781
+  },
+  {
+   "text": "have it:",
+   "f0": 781,
+   "f1": 797
+  },
+  {
+   "text": "your brother,",
+   "f0": 797,
+   "f1": 816
+  },
+  {
+   "text": "who's deep",
+   "f0": 816,
+   "f1": 828
+  },
+  {
+   "text": "in debt,",
+   "f0": 828,
+   "f1": 841
+  },
+  {
+   "text": "your partner,",
+   "f0": 841,
+   "f1": 861
+  },
+  {
+   "text": "who wants",
+   "f0": 861,
+   "f1": 877
+  },
+  {
+   "text": "to sell",
+   "f0": 877,
+   "f1": 889
+  },
+  {
+   "text": "the company,",
+   "f0": 889,
+   "f1": 913
+  },
+  {
+   "text": "and your fiancée,",
+   "f0": 913,
+   "f1": 927
+  },
+  {
+   "text": "who gets",
+   "f0": 941,
+   "f1": 949
+  },
+  {
+   "text": "your half",
+   "f0": 949,
+   "f1": 967
+  },
+  {
+   "text": "if you die",
+   "f0": 967,
+   "f1": 996
+  },
+  {
+   "text": "So that night,",
+   "f0": 996,
+   "f1": 1020
+  },
+  {
+   "text": "your empty",
+   "f0": 1020,
+   "f1": 1030
+  },
+  {
+   "text": "car goes",
+   "f0": 1030,
+   "f1": 1050
+  },
+  {
+   "text": "into the river,",
+   "f0": 1050,
+   "f1": 1069
+  },
+  {
+   "text": "and the cop",
+   "f0": 1069,
+   "f1": 1087
+  },
+  {
+   "text": "texts back:",
+   "f0": 1087,
+   "f1": 1109
+  },
+  {
+   "text": "Done",
+   "f0": 1121,
+   "f1": 1135
+  },
+  {
+   "text": "From a motel,",
+   "f0": 1135,
+   "f1": 1149
+  },
+  {
+   "text": "you watch",
+   "f0": 1149,
+   "f1": 1171
+  },
+  {
+   "text": "them through",
+   "f0": 1171,
+   "f1": 1185
+  },
+  {
+   "text": "your own cameras",
+   "f0": 1185,
+   "f1": 1208
+  },
+  {
+   "text": "Day two,",
+   "f0": 1225,
+   "f1": 1242
+  },
+  {
+   "text": "your brother breaks",
+   "f0": 1242,
+   "f1": 1263
+  },
+  {
+   "text": "into your safe",
+   "f0": 1263,
+   "f1": 1283
+  },
+  {
+   "text": "Day five,",
+   "f0": 1295,
+   "f1": 1317
+  },
+  {
+   "text": "he sells",
+   "f0": 1317,
+   "f1": 1325
+  },
+  {
+   "text": "your watch",
+   "f0": 1325,
+   "f1": 1342
+  },
+  {
+   "text": "Day nine,",
+   "f0": 1354,
+   "f1": 1374
+  },
+  {
+   "text": "the police are",
+   "f0": 1374,
+   "f1": 1393
+  },
+  {
+   "text": "at his door",
+   "f0": 1393,
+   "f1": 1416
+  },
+  {
+   "text": "when the client",
+   "f0": 1416,
+   "f1": 1429
+  },
+  {
+   "text": "texts again:",
+   "f0": 1429,
+   "f1": 1458
+  },
+  {
+   "text": "Fifty more",
+   "f0": 1458,
+   "f1": 1482
+  },
+  {
+   "text": "The brother",
+   "f0": 1482,
+   "f1": 1488
+  },
+  {
+   "text": "is asking questions",
+   "f0": 1488,
+   "f1": 1515
+  },
+  {
+   "text": "It's not him",
+   "f0": 1534,
+   "f1": 1556
+  },
+  {
+   "text": "So you replay",
+   "f0": 1570,
+   "f1": 1590
+  },
+  {
+   "text": "that first morning",
+   "f0": 1590,
+   "f1": 1626
+  },
+  {
+   "text": "Eight am",
+   "f0": 1626,
+   "f1": 1648
+  },
+  {
+   "text": "Nobody knows",
+   "f0": 1648,
+   "f1": 1666
+  },
+  {
+   "text": "you're dead",
+   "f0": 1666,
+   "f1": 1679
+  },
+  {
+   "text": "Your partner walks",
+   "f0": 1679,
+   "f1": 1705
+  },
+  {
+   "text": "in with",
+   "f0": 1705,
+   "f1": 1719
+  },
+  {
+   "text": "two coffees,",
+   "f0": 1719,
+   "f1": 1748
+  },
+  {
+   "text": "like always",
+   "f0": 1748,
+   "f1": 1771
+  },
+  {
+   "text": "And he",
+   "f0": 1771,
+   "f1": 1779
+  },
+  {
+   "text": "hands yours",
+   "f0": 1779,
+   "f1": 1798
+  },
+  {
+   "text": "to your fiancée",
+   "f0": 1798,
+   "f1": 1833
+  },
+  {
+   "text": "That night,",
+   "f0": 1864,
+   "f1": 1891
+  },
+  {
+   "text": "they're in",
+   "f0": 1891,
+   "f1": 1900
+  },
+  {
+   "text": "your office,",
+   "f0": 1900,
+   "f1": 1913
+  },
+  {
+   "text": "signing the sale",
+   "f0": 1913,
+   "f1": 1955
+  },
+  {
+   "text": "A hidden phone",
+   "f0": 1955,
+   "f1": 1972
+  },
+  {
+   "text": "lights up:",
+   "f0": 1972,
+   "f1": 1992
+  },
+  {
+   "text": "Turn around",
+   "f0": 2005,
+   "f1": 2021
+  },
+  {
+   "text": "And there",
+   "f0": 2039,
+   "f1": 2046
+  },
+  {
+   "text": "you are",
+   "f0": 2046,
+   "f1": 2064
+  },
+  {
+   "text": "with two coffees",
+   "f0": 2064,
+   "f1": 2104
+  },
+  {
+   "text": "One for him,",
+   "f0": 2104,
+   "f1": 2127
+  },
+  {
+   "text": "one for her",
+   "f0": 2127,
+   "f1": 2144
+  }
+ ]
+}

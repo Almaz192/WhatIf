@@ -20,6 +20,7 @@ import { WiSpace, WiSpaceCaptions, WI_SPACE_FRAMES } from "./videos/space/WiSpac
 import { WiHole, WiHoleCaptions, WI_HOLE_FRAMES } from "./videos/blackhole/WiHole";
 import { WiHoleG, WI_HOLE_G_FRAMES } from "./videos/blackhole/devGarg";
 import { WiUsb, WiUsbCaptions, WI_USB_FRAMES } from "./videos/usb/WiUsb";
+import { WiDeath, WiDeathCaptions, WI_DEATH_FRAMES } from "./videos/death/WiDeath";
 import { WiLuck, WiLuckCaptions, WI_LUCK_FRAMES } from "./videos/luck/WiLuck";
 
 export const RemotionRoot: React.FC = () => (
@@ -53,6 +54,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WiHoleG" component={WiHoleG} durationInFrames={WI_HOLE_G_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WiUsb" component={WiUsb} durationInFrames={WI_USB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
     <Composition id="WiUsbCaptions" component={WiUsbCaptions} durationInFrames={WI_USB_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="WiDeath" component={WiDeath} durationInFrames={WI_DEATH_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
+    <Composition id="WiDeathCaptions" component={WiDeathCaptions} durationInFrames={WI_DEATH_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WiLuck" component={WiLuck} durationInFrames={WI_LUCK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ voice: true, captions: true, titles: true }} />
     <Composition id="WiLuckCaptions" component={WiLuckCaptions} durationInFrames={WI_LUCK_FRAMES} fps={30} width={1080} height={1920} />
   </>
