@@ -1,4 +1,43 @@
-# What If 10 «Faked Death» — сценарий v4 (2026-12-17)
+# What If 10 «Faked Death» — сценарий v5 (2026-12-17)
+
+Статус: **ЖДЁТ «ДА» человека.** До «да» нет новой озвучки, агентов и рендера. Отзыв на v4 после голоса v1: нужно нарастание,
+шок, неожиданный поворот, интрига должна расти весь ролик.
+
+## Текст диктора
+```
+What if you had to fake your own death... to find out who wants you dead?
+At thirty-two, you have it all: a fiancée and a forty-million-dollar security camera company.
+Every morning, your partner and best friend brings two coffees. One for him, one for you.
+Then one night, a stranger gets into your car. "Someone paid me fifty grand to make sure you have an accident."
+He's an undercover cop who never saw his client. But the message had your gate code in it.
+Only three people have it: your brother, who's deep in debt, your partner, who wants to sell the company, and your fiancée, who gets your half if you die.
+So that night, your empty car goes into the river, and the cop texts back: "Done."
+From a motel, you watch them through your own cameras.
+Day two, your brother breaks into your safe.
+Day five, he sells your watch.
+Day nine, the police are at his door... when the client texts again: "Fifty more. The brother is asking questions."
+It's not him.
+So you replay that first morning. Eight a.m. Nobody knows you're dead.
+Your partner walks in with two coffees, like always.
+And he hands yours... to your fiancée.
+That night, they're in your office, signing the sale. A hidden phone lights up: "Turn around."
+And there you are... with two coffees. One for him, one for her.
+```
+
+## Как растёт интрига
+1. Трое подозреваемых, у каждого мотив. 2. День 2, 5: всё указывает на брата. 3. День 9, шок: заказчик платит за брата, значит, это не он, и он
+в опасности. 4. Остались двое, запись 8 утра: два кофе «как всегда» (партнёр кажется чистым). 5. Поворот: твой кофе он отдаёт невесте; они заодно.
+
+## Логика
+- Мотивы работают только вместе: невеста получает половину, партнёр хочет продать. Оба факта названы до смерти.
+- Брат вскрыл сейф и продал часы: в долгах, но ищет правду; поэтому мешает заказчику (сообщение «asking questions»).
+- 8 утра: о смерти сообщат в полдень. Они уже знают, что ты не придёшь. Полиция эту запись видела, но привычку с кофе знаешь только ты.
+- Доказательство — не кофе: сообщение на номер заказчика, и загорается спрятанный телефон у них в офисе.
+- Невеста и партнёр знают о камерах, но о «несчастном случае» никто записи пересматривать не должен.
+
+---
+
+# ПРЕЖНЯЯ ВЕРСИЯ v4 (один кофе; озвучена, заменяется на v5)
 
 Статус: **текст утверждён 2026-12-17 («Да, озвучивай»), концовка 1 «Turn around».** Голос v1 ждёт «ок»; до него нет агентов и рендера. Отклонены: страховка и собака (`SCRIPT_v1_rejected.md`),
 шуточный tutorial, пиццерия и ботинок. Основа v4 — черновик менеджера («один кофе»).
