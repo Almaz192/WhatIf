@@ -1,1 +1,1 @@
-# What If 10 — «What if you faked your own death... and one detective didn't believe it?» — детектив не верит, план «оставаться мёртвым», выдаёт собака, ~1:20. Делает: чат ролика (morningchel228), 2026-12-17
+# What If 10 — «What If You Had to Fake Your Own Death?» — инсценировка с полицией, чтобы найти заказчика; выдаёт один кофе вместо двух. Сценарий v4 ждёт «да» (`SCRIPT.md`). Делает: чат ролика (morningchel228), 2026-12-17
