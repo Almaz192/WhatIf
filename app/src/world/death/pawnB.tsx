@@ -125,7 +125,9 @@ export const GoldWatch: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => (
   <group matrixAutoUpdate={false} matrix={matrix}>
     <mesh castShadow layers={NOINK}><cylinderGeometry args={[0.032, 0.032, 0.012, 24]} /><meshStandardMaterial color="#e8c05a" roughness={0.2} metalness={0.95} emissive="#6a4a10" emissiveIntensity={0.35} /></mesh>
     <mesh position={[0, 0.0066, 0]} layers={NOINK}><cylinderGeometry args={[0.025, 0.025, 0.002, 24]} /><meshStandardMaterial color="#f4e8c0" roughness={0.4} /></mesh>
-    <mesh position={[0, 0.0082, 0]} layers={NOINK}><boxGeometry args={[0.002, 0.0004, 0.018]} /><meshBasicMaterial color="#222" /></mesh>
+    {[[0, -0.008, 0.0034, 0.018, 0], [0.0055, -0.003, 0.0034, 0.014, -1.1]].map(([x, z, w, l, r], i) => <mesh key={i} position={[x, 0.0082, z]} rotation={[0, r, 0]} layers={NOINK}><boxGeometry args={[w, 0.0006, l]} /><meshBasicMaterial color="#1a1a22" /></mesh>)}
+    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => <mesh key={`t${i}`} position={[0.0208 * Math.sin(i * Math.PI / 6), 0.008, -0.0208 * Math.cos(i * Math.PI / 6)]} rotation={[0, -i * Math.PI / 6, 0]} layers={NOINK}><boxGeometry args={[0.0022, 0.0005, i % 3 ? 0.004 : 0.007]} /><meshBasicMaterial color="#5a3a10" /></mesh>)}
+    {[-1, 1].map((sd) => [0.036, 0.052, 0.068, 0.084].map((z) => <mesh key={`${sd}${z}`} position={[0, 0.0044, sd * z]} layers={NOINK}><boxGeometry args={[0.0245, 0.0006, 0.0018]} /><meshBasicMaterial color="#7a5414" /></mesh>))}
     <mesh position={[0, 0, 0.06]} layers={NOINK}><boxGeometry args={[0.024, 0.008, 0.07]} /><meshStandardMaterial color="#e0b850" roughness={0.25} metalness={0.9} /></mesh>
     <mesh position={[0, 0, -0.06]} layers={NOINK}><boxGeometry args={[0.024, 0.008, 0.07]} /><meshStandardMaterial color="#e0b850" roughness={0.25} metalness={0.9} /></mesh>
   </group>

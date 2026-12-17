@@ -425,11 +425,18 @@ const s9a: Shot = {
 // ================================================================ s9b: the pawn shop (counter height, from the pawnbroker's end, slightly low)
 const PB: V3 = [-0.1, 0, 0.62], PP: V3 = [-0.05, 0, -0.56];
 const WATCH_FROM = 1298, SLID = 1312, TAKE = 1316, BILLS = 1329, GRAB = 1343;
+/** the watch shows its dial to the lens: hanging in a hand, leaning back on the glass */
+const watchQ = (p: V3, lean: number) => {
+  const y = new THREE.Vector3(1.8 - p[0], 0, -1.22 - p[2]).normalize().multiplyScalar(Math.cos(lean)).add(new THREE.Vector3(0, Math.sin(lean), 0)).normalize();
+  const x = new THREE.Vector3(0, 1, 0).cross(y).normalize(), z = new THREE.Vector3().crossVectors(x, y);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+};
+const WS = 2.1, WLEAN = 0.75, WTOP = COUNTER.top + 0.095 * WS * Math.cos(WLEAN) + 0.01;
 const watchPos = (f: number, hand: THREE.Vector3): V3 => {
-  const top = COUNTER.top + 0.016;
-  if (f < WATCH_FROM + 3) return [hand.x, hand.y - 0.03, hand.z];
+  const top = WTOP;
+  if (f < WATCH_FROM + 3) return [hand.x + 0.08, hand.y - 0.08, hand.z - 0.05];
   const down = ss(WATCH_FROM + 3, WATCH_FROM + 9, f), slide = ss(WATCH_FROM + 9, SLID, f);
-  if (f < SLID + 2) return [PB[0], lerp(hand.y - 0.03, top, down), lerp(0.4, -0.12, slide)];
+  if (f < SLID + 2) return [lerp(hand.x + 0.08, PB[0] + 0.08 * (1 - slide), down), lerp(hand.y - 0.08, top, down), lerp(lerp(hand.z - 0.05, 0.3, down), -0.12, slide)];
   return [PB[0], top, -0.12];
 };
 const pawnBrother = (f: number): Act => {
@@ -451,7 +458,7 @@ const pawnBroker = (f: number): Act => {
     pose: liveOn({ pelvis: [2, 0, 0], spine: [4, 0, 0], neck: [4, 0, 0], head: [0, 0, 0], hipL: [-1, 0, 3], hipR: [-1, 0, -3] }, f, 0.6), t: f / 30 + 1, position: PP, rotationY: 62,
     look: [30, -6 - 12 * up], ...exprs(f, [[0, "neutral"], [TAKE + 2, "eyebrow"], [BILLS + 6, "neutral"]]),
   };
-  const on: V3 = [PB[0], COUNTER.top + 0.07, -0.16], loupe: V3 = [PB[0] + 0.1, 1.38, -0.4], billsAt: V3 = [PB[0] + 0.02, COUNTER.top + 0.07, -0.05], rest: V3 = [PB[0] + 0.2, 1.1, -0.42];
+  const on: V3 = [PB[0], COUNTER.top + 0.07, -0.16], loupe: V3 = [PB[0] + 0.12, 1.3, -0.2], billsAt: V3 = [PB[0] + 0.02, COUNTER.top + 0.07, -0.05], rest: V3 = [PB[0] + 0.2, 1.1, -0.42];
   const hp = lerp3(lerp3(lerp3(rest, on, take), loupe, up), billsAt, give);
   a.reachR = { hand: toP(hp, a, 1), pole: [-0.9, 0.3, 0.3], rot: [-70, 0, 0] };
   a.reachL = { hand: toP([PB[0] + 0.3, 1.0, -0.8], a, 1), pole: [0.8, 0.3, -0.3], rot: [-60, 0, 0] };
@@ -464,7 +471,8 @@ const s9b: Shot = {
   scene: ({ f }) => {
     const b = pawnBrother(f), p = pawnBroker(f);
     const rh = handPoint(BROTHER, b, -1, [0, -0.07, 0.03]), lh = handPoint(PAWNBROKER, p, -1, [0, -0.07, 0.03]);
-    const wp: V3 = f < SLID + 2 ? watchPos(f, rh) : f < BILLS - 2 ? [lh.x, lh.y - 0.02, lh.z] : [PB[0], COUNTER.top + 0.016, -0.12];
+    const wp: V3 = f < SLID + 2 ? watchPos(f, rh) : f < BILLS - 2 ? [lh.x + 0.07, lh.y - 0.06, lh.z - 0.04] : [PB[0], WTOP, -0.12];
+    const lean = f < SLID + 2 ? lerp(0.1, WLEAN, ss(WATCH_FROM + 3, WATCH_FROM + 9, f)) : f < BILLS - 2 ? 0.1 : WLEAN;
     const slide = ss(BILLS + 2, BILLS + 12, f), grabbed = f >= GRAB + 2;
     return (
       <>
@@ -472,7 +480,7 @@ const s9b: Shot = {
         <PawnShop f={f} />
         <Actor s={BROTHER} a={b} gain={0.95} tint={0.3} seed={12} />
         <Actor s={PAWNBROKER} a={p} gain={0.95} tint={0.3} seed={15} />
-        <GoldWatch matrix={compose(wp, quat(0, 0.6, 0), 3.2)} />
+        <GoldWatch matrix={compose(wp, watchQ(wp, lean), WS)} />
         {f >= BILLS - 4 && !grabbed ? [0, 1, 2].map((i) => <DollarBill key={i} position={[PB[0] + 0.03 * i, COUNTER.top + 0.006 + 0.004 * i, lerp(-0.05, 0.36, slide) + 0.015 * i]} rotation={[0, 1.5 + 0.25 * i, 0]} scale={2.2} crumple={0.1} />) : null}
         {grabbed ? [0, 1, 2].map((i) => <DollarBill key={i} position={[rh.x + 0.01 * i, rh.y - 0.01, rh.z]} rotation={[0, 1.5, 0.3]} scale={2.0} crumple={0.1} />) : null}
       </>

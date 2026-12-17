@@ -195,6 +195,7 @@ def effects():
     put(L("sfx_inv", "k_doorOpen_2.ogg"), E["door"] - 8, -24, "the door behind them", rev=0.25)
     for k, g in (("put1", -20), ("put2", -18)):
         put(L("sfx_ten", "k_impactPlank_medium_001.ogg"), E[k], g, "cup on the desk", rev=0.3)
+        put(whoosh(0.35, 250, 900), E[k] + 1, -29, "the cup slides across the desk")
     put(lp(L("sfx_ten", "police_whoop_siren.mp3"), 620, 4), 2044, -32, "far siren", fin=0.4, fout=0.8, dur=3.0, rev=0.3, t=False)
     sfx = buf + convolve_st(wet, make_ir(1.4, 21)) * 0.8
     cut = ns((TOTAL - 10) / 30)

@@ -34,7 +34,7 @@ const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/
 type Groups = { groups: { text: string; f0: number; f1: number }[] };
 const SHADOW = "5px 6px 9px rgba(0,0,0,0.95), 5px 6px 9px rgba(0,0,0,0.9), 6px 8px 16px rgba(0,0,0,0.8)";
 // the phone screen already shows these very words
-const HIDE: [number, number][] = [[W.done - 1, CUT.s8a], [W.fifty2 - 1, CUT.s11], [W.turn - 1, CUT.s15a]];
+const HIDE: [number, number][] = [[W.done - 1, CUT.s8a + 1], [W.fifty2 - 1, CUT.s11], [W.turn - 1, CUT.s15a]];
 const CAP0 = 126;                                // the first line is the title
 export const WiDeathCaptions: React.FC = () => {
   const f = useCurrentFrame();
@@ -44,7 +44,7 @@ export const WiDeathCaptions: React.FC = () => {
   if (!ready || f < CAP0) return null;          // the first line is the title: no captions under it
   const g = (CAPS as Groups).groups.find((x) => f >= x.f0 && f < x.f1);
   if (!g || HIDE.some(([x, y]) => f >= x && f < y)) return null;
-  const top = (f >= CUT.s5b && f < CUT.s6a ? 1625 : 1470) - 72 * 0.62;      // s5b: below the second bubble
+  const top = (f >= CUT.s5b && f < CUT.s6a ? 1625 : f >= CUT.s7b && f < CUT.s8a ? 1650 : 1470) - 72 * 0.62;      // s5b: below the second bubble
   const t = f - Math.max(g.f0, CAP0), pop = [0.9, 0.98, 1.04, 1.015][t] ?? 1, rise = [5, 2, 0, 0][t] ?? 0;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>

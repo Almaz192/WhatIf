@@ -469,12 +469,13 @@ const doorGlow = () => canvasTex("deathA:doorGlow", 512, 1024, (g) => {
   g.clearRect(0, 0, 512, 1024); const q = g.createLinearGradient(0, 0, 0, 1024); q.addColorStop(0, "#ffd9a0"); q.addColorStop(0.7, "#e0a468"); q.addColorStop(1, "#8a5a38"); g.fillStyle = q; g.fillRect(40, 20, 432, 990);
   g.fillStyle = "rgba(70,40,24,0.35)"; for (let x = 60; x < 470; x += 46) g.fillRect(x, 20, 12, 990); g.strokeStyle = "#1a1512"; g.lineWidth = 16; g.strokeRect(40, 20, 432, 990);
 });
+const CUTW = 1992;      // a hard cut from the drawer to the phone in front of the window (a fast tilt strobes)
 const s14b: Shot = {
   id: "A14b-phone", from: CUT.s14b, to: CUT.s15a, look: "night", ink: false, bloom: 0.6,
-  cam: [{ f: CUT.s14b, pos: move([0.2, 1.42, -1.72], [0.1, 1.36, -1.86], CUT.s14b, 2012), look: (f) => lerp3([0.06, 0.64, -2.8], [0.0, 1.15, -2.9], ss(1981, 2010, f)), fov: 46 }],
-  dof: { blur: 8, focus: (f) => lerp3([0.1, 0.62, -2.6], [0.05, 1.2, -2.3], ss(1982, 2002, f)) },
+  cam: [{ f: CUT.s14b, pos: move([0.2, 1.42, -1.72], [0.1, 1.36, -1.86], CUT.s14b, 2012), look: (f) => f < CUTW ? [0.06, 0.64, -2.8] : lerp3([0.02, 1.11, -2.9], [0.0, 1.15, -2.9], ss(CUTW, 2036, f)), fov: 46 }],
+  dof: { blur: 8, focus: (f) => f < CUTW ? [0.1, 0.62, -2.6] : [0.05, 1.2, -2.3] },
   scene: ({ f, cam }) => {
-    const on = ss(1973, 1978, f), go = ss(1976, 1986, f), up = ss(1984, 2002, f), rise = ss(1986, 2016, f);
+    const on = ss(1973, 1978, f), go = ss(1976, 1986, f), up = f < CUTW ? 0.3 * ss(1984, CUTW + 6, f) : lerp(0.9, 1, ss(CUTW, CUTW + 12, f)), rise = ss(1986, 2016, f);
     const inD: V3 = [DRW[0] + 0.14, 0.592, DRW[2] + 0.02], held: V3 = [0.09, 1.18, -2.26];
     const pos = lerp3(inD, held, up), face = quat(-Math.atan2(cam.pos[1] - held[1], cam.pos[2] - held[2]), Math.atan2(cam.pos[0] - held[0], cam.pos[2] - held[2]), -0.05), lie = quat(-Math.PI / 2, 0, 0).multiply(quat(0, 0, 0.12));
     const q = lie.clone().slerp(face, up), pm = compose(pos, q, 1.3);
