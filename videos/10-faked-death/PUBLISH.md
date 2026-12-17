@@ -12,9 +12,9 @@
 
 ## Описание (готово к вставке)
 ```
-What if you had to fake your own death to find out who wants you dead? A stranger gets into your car and says someone paid him fifty grand. The message had your gate code in it, and only three people know that code. So your empty car goes into the river, and you start watching.
+What if you had to fake your own death to find out who wants you dead? A stranger gets into your car and says someone paid him fifty grand. The message had your gate code in it, and only three people know it. So your empty car goes into the river.
 
-Real: in 2015, police near Houston staged a man's murder with makeup and a shallow grave, after his wife tried to have him killed. She pleaded guilty in 2016. In 2009, police in Florida set up a fake crime scene in another murder-for-hire case. In 2018, Ukraine's security service faked a journalist's murder and said it was to stop a real plot.
+Real: in 2015, police near Houston staged a man's murder with makeup and a shallow grave, after his wife tried to have him killed. She pleaded guilty in 2016. In 2009, Florida police faked a crime scene in another murder-for-hire case. In 2018, Ukraine's security service faked a journalist's murder and said it was to stop a real plot.
 
 The company, the coffees and everyone in this story are made up. (Oxygen; ABC13 Houston; Good Morning America; NPR)
 
