@@ -1,0 +1,1004 @@
+{
+"words": [
+{
+"w": "What",
+"start": 0.0,
+"end": 0.3
+},
+{
+"w": "if",
+"start": 0.3,
+"end": 0.42
+},
+{
+"w": "you",
+"start": 0.42,
+"end": 0.54
+},
+{
+"w": "found",
+"start": 0.54,
+"end": 0.78
+},
+{
+"w": "a",
+"start": 0.78,
+"end": 0.94
+},
+{
+"w": "USB",
+"start": 0.94,
+"end": 1.3
+},
+{
+"w": "stick...",
+"start": 1.3,
+"end": 1.94
+},
+{
+"w": "with",
+"start": 1.94,
+"end": 2.44
+},
+{
+"w": "a",
+"start": 2.44,
+"end": 2.56
+},
+{
+"w": "Bitcoin",
+"start": 2.56,
+"end": 2.92
+},
+{
+"w": "wallet",
+"start": 2.92,
+"end": 3.42
+},
+{
+"w": "on",
+"start": 3.42,
+"end": 3.7
+},
+{
+"w": "it?",
+"start": 3.7,
+"end": 3.86
+},
+{
+"w": "It's",
+"start": 4.4,
+"end": 4.66
+},
+{
+"w": "dusty",
+"start": 4.66,
+"end": 4.86
+},
+{
+"w": "and",
+"start": 4.86,
+"end": 5.32
+},
+{
+"w": "scratched.",
+"start": 5.32,
+"end": 5.58
+},
+{
+"w": "On",
+"start": 6.4,
+"end": 6.52
+},
+{
+"w": "the",
+"start": 6.52,
+"end": 6.62
+},
+{
+"w": "back,",
+"start": 6.62,
+"end": 6.9
+},
+{
+"w": "in",
+"start": 7.06,
+"end": 7.3
+},
+{
+"w": "marker,",
+"start": 7.3,
+"end": 7.52
+},
+{
+"w": "someone",
+"start": 8.2,
+"end": 8.26
+},
+{
+"w": "wrote",
+"start": 8.26,
+"end": 8.58
+},
+{
+"w": "\"twenty",
+"start": 8.58,
+"end": 9.0
+},
+{
+"w": "sixteen\"...",
+"start": 9.0,
+"end": 9.42
+},
+{
+"w": "and",
+"start": 9.42,
+"end": 10.44
+},
+{
+"w": "some",
+"start": 10.44,
+"end": 10.72
+},
+{
+"w": "random",
+"start": 10.72,
+"end": 11.08
+},
+{
+"w": "symbols.",
+"start": 11.08,
+"end": 11.5
+},
+{
+"w": "You",
+"start": 12.24,
+"end": 12.36
+},
+{
+"w": "plug",
+"start": 12.36,
+"end": 12.54
+},
+{
+"w": "it",
+"start": 12.54,
+"end": 12.7
+},
+{
+"w": "in.",
+"start": 12.7,
+"end": 12.88
+},
+{
+"w": "It",
+"start": 13.42,
+"end": 13.5
+},
+{
+"w": "asks",
+"start": 13.5,
+"end": 13.72
+},
+{
+"w": "for",
+"start": 13.72,
+"end": 13.96
+},
+{
+"w": "a",
+"start": 13.96,
+"end": 14.02
+},
+{
+"w": "password.",
+"start": 14.02,
+"end": 14.4
+},
+{
+"w": "You",
+"start": 15.12,
+"end": 15.18
+},
+{
+"w": "type",
+"start": 15.18,
+"end": 15.34
+},
+{
+"w": "the",
+"start": 15.34,
+"end": 15.5
+},
+{
+"w": "symbols.",
+"start": 15.5,
+"end": 15.76
+},
+{
+"w": "Three",
+"start": 16.94,
+"end": 17.08
+},
+{
+"w": "thousand",
+"start": 17.08,
+"end": 17.66
+},
+{
+"w": "Bitcoin.",
+"start": 17.66,
+"end": 18.16
+},
+{
+"w": "Over",
+"start": 19.02,
+"end": 19.14
+},
+{
+"w": "a",
+"start": 19.14,
+"end": 19.42
+},
+{
+"w": "hundred",
+"start": 19.42,
+"end": 19.92
+},
+{
+"w": "million",
+"start": 19.92,
+"end": 20.36
+},
+{
+"w": "dollars.",
+"start": 20.36,
+"end": 21.06
+},
+{
+"w": "Nobody",
+"start": 21.68,
+"end": 22.0
+},
+{
+"w": "knows",
+"start": 22.0,
+"end": 22.48
+},
+{
+"w": "who",
+"start": 22.48,
+"end": 22.76
+},
+{
+"w": "it",
+"start": 22.76,
+"end": 22.86
+},
+{
+"w": "belongs",
+"start": 22.86,
+"end": 23.12
+},
+{
+"w": "to.",
+"start": 23.12,
+"end": 23.52
+},
+{
+"w": "But",
+"start": 24.0,
+"end": 24.14
+},
+{
+"w": "you",
+"start": 24.14,
+"end": 24.24
+},
+{
+"w": "can't",
+"start": 24.24,
+"end": 24.52
+},
+{
+"w": "just",
+"start": 24.52,
+"end": 24.66
+},
+{
+"w": "cash",
+"start": 24.66,
+"end": 24.96
+},
+{
+"w": "it",
+"start": 24.96,
+"end": 25.18
+},
+{
+"w": "out.",
+"start": 25.18,
+"end": 25.38
+},
+{
+"w": "Every",
+"start": 25.84,
+"end": 26.04
+},
+{
+"w": "exchange",
+"start": 26.04,
+"end": 26.44
+},
+{
+"w": "asks",
+"start": 26.44,
+"end": 26.94
+},
+{
+"w": "for",
+"start": 26.94,
+"end": 27.22
+},
+{
+"w": "your",
+"start": 27.22,
+"end": 27.34
+},
+{
+"w": "ID.",
+"start": 27.34,
+"end": 27.58
+},
+{
+"w": "So",
+"start": 28.22,
+"end": 28.5
+},
+{
+"w": "you",
+"start": 28.84,
+"end": 28.92
+},
+{
+"w": "get",
+"start": 28.92,
+"end": 29.04
+},
+{
+"w": "careful.",
+"start": 29.04,
+"end": 29.4
+},
+{
+"w": "You",
+"start": 30.1,
+"end": 30.1
+},
+{
+"w": "split",
+"start": 30.1,
+"end": 30.38
+},
+{
+"w": "it",
+"start": 30.38,
+"end": 30.54
+},
+{
+"w": "into",
+"start": 30.54,
+"end": 30.76
+},
+{
+"w": "hundreds",
+"start": 30.76,
+"end": 31.26
+},
+{
+"w": "of",
+"start": 31.26,
+"end": 31.5
+},
+{
+"w": "new",
+"start": 31.5,
+"end": 31.66
+},
+{
+"w": "wallets.",
+"start": 31.66,
+"end": 31.96
+},
+{
+"w": "Swap",
+"start": 32.56,
+"end": 32.76
+},
+{
+"w": "it",
+"start": 32.76,
+"end": 32.98
+},
+{
+"w": "into",
+"start": 32.98,
+"end": 33.16
+},
+{
+"w": "other",
+"start": 33.16,
+"end": 33.36
+},
+{
+"w": "coins.",
+"start": 33.36,
+"end": 33.64
+},
+{
+"w": "Move",
+"start": 34.28,
+"end": 34.32
+},
+{
+"w": "it",
+"start": 34.32,
+"end": 34.44
+},
+{
+"w": "again",
+"start": 34.44,
+"end": 34.7
+},
+{
+"w": "and",
+"start": 34.7,
+"end": 35.24
+},
+{
+"w": "again,",
+"start": 35.24,
+"end": 35.64
+},
+{
+"w": "until",
+"start": 35.64,
+"end": 36.24
+},
+{
+"w": "nobody",
+"start": 36.24,
+"end": 36.88
+},
+{
+"w": "could",
+"start": 36.88,
+"end": 37.18
+},
+{
+"w": "ever",
+"start": 37.18,
+"end": 37.46
+},
+{
+"w": "follow",
+"start": 37.46,
+"end": 37.96
+},
+{
+"w": "it.",
+"start": 37.96,
+"end": 38.16
+},
+{
+"w": "You",
+"start": 38.58,
+"end": 38.76
+},
+{
+"w": "don't",
+"start": 38.76,
+"end": 38.92
+},
+{
+"w": "buy",
+"start": 38.92,
+"end": 39.1
+},
+{
+"w": "anything.",
+"start": 39.1,
+"end": 39.38
+},
+{
+"w": "You",
+"start": 40.06,
+"end": 40.1
+},
+{
+"w": "don't",
+"start": 40.1,
+"end": 40.3
+},
+{
+"w": "tell",
+"start": 40.3,
+"end": 40.52
+},
+{
+"w": "anyone.",
+"start": 40.52,
+"end": 40.84
+},
+{
+"w": "Not",
+"start": 41.3,
+"end": 41.48
+},
+{
+"w": "even",
+"start": 41.48,
+"end": 41.78
+},
+{
+"w": "your",
+"start": 41.78,
+"end": 41.98
+},
+{
+"w": "mom.",
+"start": 41.98,
+"end": 42.3
+},
+{
+"w": "Six",
+"start": 42.9,
+"end": 43.28
+},
+{
+"w": "months",
+"start": 43.28,
+"end": 43.52
+},
+{
+"w": "later,",
+"start": 43.52,
+"end": 43.86
+},
+{
+"w": "you",
+"start": 44.12,
+"end": 44.32
+},
+{
+"w": "finally",
+"start": 44.32,
+"end": 44.7
+},
+{
+"w": "feel",
+"start": 44.7,
+"end": 45.12
+},
+{
+"w": "safe.",
+"start": 45.12,
+"end": 45.46
+},
+{
+"w": "Then",
+"start": 46.24,
+"end": 46.34
+},
+{
+"w": "you",
+"start": 46.34,
+"end": 46.72
+},
+{
+"w": "see",
+"start": 46.72,
+"end": 46.88
+},
+{
+"w": "a",
+"start": 46.88,
+"end": 46.96
+},
+{
+"w": "post",
+"start": 46.96,
+"end": 47.24
+},
+{
+"w": "online:",
+"start": 47.24,
+"end": 47.48
+},
+{
+"w": "\"Bitcoin",
+"start": 48.28,
+"end": 48.52
+},
+{
+"w": "wallet",
+"start": 48.52,
+"end": 49.08
+},
+{
+"w": "asleep",
+"start": 49.08,
+"end": 49.42
+},
+{
+"w": "since",
+"start": 49.42,
+"end": 49.82
+},
+{
+"w": "twenty",
+"start": 49.82,
+"end": 50.22
+},
+{
+"w": "sixteen",
+"start": 50.22,
+"end": 50.62
+},
+{
+"w": "just",
+"start": 50.62,
+"end": 51.2
+},
+{
+"w": "woke",
+"start": 51.2,
+"end": 51.44
+},
+{
+"w": "up.\"",
+"start": 51.44,
+"end": 51.74
+},
+{
+"w": "You",
+"start": 52.26,
+"end": 52.44
+},
+{
+"w": "check",
+"start": 52.44,
+"end": 52.6
+},
+{
+"w": "the",
+"start": 52.6,
+"end": 52.8
+},
+{
+"w": "date.",
+"start": 52.8,
+"end": 53.06
+},
+{
+"w": "It's",
+"start": 53.6,
+"end": 53.8
+},
+{
+"w": "six",
+"start": 53.8,
+"end": 54.02
+},
+{
+"w": "months",
+"start": 54.02,
+"end": 54.34
+},
+{
+"w": "old.",
+"start": 54.34,
+"end": 54.66
+},
+{
+"w": "Posted",
+"start": 55.1,
+"end": 55.4
+},
+{
+"w": "the",
+"start": 55.4,
+"end": 55.76
+},
+{
+"w": "day",
+"start": 55.76,
+"end": 56.0
+},
+{
+"w": "you",
+"start": 56.0,
+"end": 56.16
+},
+{
+"w": "made",
+"start": 56.16,
+"end": 56.3
+},
+{
+"w": "your",
+"start": 56.3,
+"end": 56.48
+},
+{
+"w": "first",
+"start": 56.48,
+"end": 56.72
+},
+{
+"w": "move.",
+"start": 56.72,
+"end": 57.24
+},
+{
+"w": "Because",
+"start": 57.88,
+"end": 58.1
+},
+{
+"w": "bots",
+"start": 58.1,
+"end": 58.42
+},
+{
+"w": "watch",
+"start": 58.42,
+"end": 58.84
+},
+{
+"w": "old",
+"start": 58.84,
+"end": 59.22
+},
+{
+"w": "wallets,",
+"start": 59.22,
+"end": 59.58
+},
+{
+"w": "twenty-four",
+"start": 59.58,
+"end": 60.18
+},
+{
+"w": "seven.",
+"start": 60.18,
+"end": 60.84
+},
+{
+"w": "And",
+"start": 61.34,
+"end": 61.44
+},
+{
+"w": "every",
+"start": 61.44,
+"end": 61.74
+},
+{
+"w": "move",
+"start": 61.74,
+"end": 62.1
+},
+{
+"w": "you",
+"start": 62.1,
+"end": 62.28
+},
+{
+"w": "made",
+"start": 62.28,
+"end": 62.56
+},
+{
+"w": "is",
+"start": 62.56,
+"end": 62.82
+},
+{
+"w": "still",
+"start": 62.82,
+"end": 63.14
+},
+{
+"w": "there.",
+"start": 63.14,
+"end": 63.46
+},
+{
+"w": "Public.",
+"start": 63.98,
+"end": 64.22
+},
+{
+"w": "Forever.",
+"start": 64.94,
+"end": 65.0
+},
+{
+"w": "And",
+"start": 65.92,
+"end": 65.96
+},
+{
+"w": "those",
+"start": 65.96,
+"end": 66.1
+},
+{
+"w": "coins",
+"start": 66.1,
+"end": 66.4
+},
+{
+"w": "weren't",
+"start": 66.4,
+"end": 66.98
+},
+{
+"w": "lost.",
+"start": 66.98,
+"end": 67.26
+},
+{
+"w": "They",
+"start": 67.9,
+"end": 67.92
+},
+{
+"w": "were",
+"start": 67.92,
+"end": 68.04
+},
+{
+"w": "stolen,",
+"start": 68.04,
+"end": 68.42
+},
+{
+"w": "in",
+"start": 68.42,
+"end": 69.02
+},
+{
+"w": "one",
+"start": 69.02,
+"end": 69.18
+},
+{
+"w": "of",
+"start": 69.18,
+"end": 69.28
+},
+{
+"w": "the",
+"start": 69.28,
+"end": 69.4
+},
+{
+"w": "biggest",
+"start": 69.4,
+"end": 69.78
+},
+{
+"w": "hacks",
+"start": 69.78,
+"end": 70.12
+},
+{
+"w": "ever.",
+"start": 70.12,
+"end": 70.7
+},
+{
+"w": "For",
+"start": 71.32,
+"end": 71.38
+},
+{
+"w": "ten",
+"start": 71.38,
+"end": 71.7
+},
+{
+"w": "years,",
+"start": 71.7,
+"end": 72.16
+},
+{
+"w": "the",
+"start": 72.46,
+"end": 72.56
+},
+{
+"w": "FBI",
+"start": 72.56,
+"end": 72.76
+},
+{
+"w": "has",
+"start": 72.76,
+"end": 73.32
+},
+{
+"w": "been",
+"start": 73.32,
+"end": 73.48
+},
+{
+"w": "waiting",
+"start": 73.48,
+"end": 73.76
+},
+{
+"w": "for",
+"start": 73.76,
+"end": 74.06
+},
+{
+"w": "the",
+"start": 74.06,
+"end": 74.16
+},
+{
+"w": "hacker",
+"start": 74.16,
+"end": 74.34
+},
+{
+"w": "to",
+"start": 74.34,
+"end": 74.6
+},
+{
+"w": "move",
+"start": 74.6,
+"end": 74.84
+},
+{
+"w": "them.",
+"start": 74.84,
+"end": 75.04
+},
+{
+"w": "And",
+"start": 75.52,
+"end": 75.62
+},
+{
+"w": "now...",
+"start": 75.62,
+"end": 75.92
+},
+{
+"w": "the",
+"start": 76.26,
+"end": 76.54
+},
+{
+"w": "hacker",
+"start": 76.54,
+"end": 76.82
+},
+{
+"w": "is",
+"start": 76.82,
+"end": 77.38
+},
+{
+"w": "you.",
+"start": 77.38,
+"end": 77.66
+}
+]
+}

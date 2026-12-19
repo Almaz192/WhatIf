@@ -1,0 +1,141 @@
+mix -14.0 LUFS, true peak -1.30 dBTP, 73.200 s
+  hook       0-123   voice over bed   4.1 dB | music  -25.2 | sfx  -23.1 | mix  -15.1
+  rich     123-296   voice over bed  13.1 dB | music  -24.1 | sfx  -35.3 | mix  -14.4
+  coffee   296-441   voice over bed  10.4 dB | music  -23.2 | sfx  -27.4 | mix  -14.6
+  car      441-612   voice over bed   6.9 dB | music  -21.1 | sfx  -24.0 | mix  -14.6
+  cop      612-750   voice over bed   8.7 dB | music  -21.1 | sfx  -30.4 | mix  -14.3
+  three    750-993   voice over bed   5.4 dB | music  -19.1 | sfx  -24.5 | mix  -13.7
+  river    993-1134  voice over bed   5.6 dB | music  -20.9 | sfx  -25.5 | mix  -14.4
+  motel   1134-1222  voice over bed  12.2 dB | music  -24.0 | sfx  -35.7 | mix  -14.1
+  day2    1222-1292  voice over bed   7.6 dB | music  -20.1 | sfx  -28.1 | mix  -13.2
+  day5    1292-1351  voice over bed   6.7 dB | music  -19.4 | sfx  -27.9 | mix  -12.7
+  day9    1351-1413  voice over bed   7.3 dB | music  -18.7 | sfx  -25.7 | mix  -12.3
+  text2   1413-1531  voice over bed   6.2 dB | music  -18.1 | sfx  -25.0 | mix  -12.5
+  nothim  1531-1567  voice over bed  14.2 dB | music  -20.5 | sfx  -35.0 | mix  -11.5
+  replay  1567-1676  voice over bed  12.1 dB | music  -22.8 | sfx  -32.4 | mix  -13.6
+  walks   1676-1768  voice over bed  16.4 dB | music  -25.1 | sfx  -31.7 | mix  -14.5
+  twist   1768-1861  voice over bed   7.2 dB | music  -19.9 | sfx  -29.9 | mix  -16.1
+  night   1861-1952  voice over bed   5.9 dB | music  -18.2 | sfx  -34.1 | mix  -12.5
+  phone   1952-2036  voice over bed   7.0 dB | music  -19.5 | sfx  -24.3 | mix  -13.6
+  door    2036-2100  voice over bed   4.9 dB | music  -20.5 | sfx  -37.0 | mix  -15.0
+  cups    2100-2143  voice over bed   3.9 dB | music  -25.3 | sfx  -20.8 | mix  -15.6
+  s16     2143-2196  voice over bed  -4.7 dB | music  -18.7 | sfx  -41.6 | mix  -17.8
+
+    0.0    0.00s   -36.0  bed: wet night at the dock to 123
+    0.0    0.00s   -22.0  title hit
+    2.0    0.07s   -21.0  car scrapes off the dock
+   12.0    0.40s   -17.0  big splash
+   12.0    0.40s   -19.0  low boom
+   14.0    0.47s   -24.0  splash detail
+   21.0    0.70s   -20.0  second splash
+   42.0    1.40s   -28.0  bubbles
+   95.0    3.17s   -23.0  the lights go out
+  123.0    4.10s   -35.0  bed: morning birds at home to 217
+  185.0    6.17s   -28.0  she straightens his coat
+  217.0    7.23s   -38.0  bed: office by day to 441
+  225.0    7.50s   -27.0  monitors
+  300.0   10.00s   -28.0  office door
+  308.0   10.27s   -31.0  steps
+  322.0   10.73s   -31.0  steps
+  336.0   11.20s   -31.0  steps
+  350.0   11.67s   -31.0  steps
+  400.0   13.33s   -22.0  cup on the desk
+  401.0   13.37s   -35.0  coffee moves
+  406.0   13.53s   -21.0  cup on the desk
+  407.0   13.57s   -35.0  coffee moves
+  421.0   14.03s   -31.0  the cup slides over
+  441.0   14.70s   -43.0  bed: night outside the car to 750
+  441.0   14.70s   -42.0  bed: parked car, distant rumble to 750
+  468.0   15.60s   -21.0  the back door opens
+  512.0   17.07s   -29.0  he swallows
+  515.0   17.17s   -22.0  low hit
+  515.0   17.17s   -18.0  shut
+  541.0   18.03s   -22.0  the envelope of cash
+  549.0   18.30s   -29.0  banknotes
+  618.0   20.60s   -28.0  out of the jacket
+  626.0   20.87s   -22.0  badge
+  696.0   23.20s   -29.0  the message
+  731.0   24.37s   -27.0  the code lights up
+  750.0   25.00s   -38.0  bed: evening at the gate to 993
+  756.0   25.20s   -26.0  keypad
+  763.0   25.43s   -26.0  keypad
+  770.0   25.67s   -26.0  keypad
+  777.0   25.90s   -26.0  keypad
+  778.0   25.93s   -26.0  accepted
+  782.0   26.07s   -31.0  the gate slides
+  794.0   26.47s   -23.0  low hit
+  794.0   26.47s   -21.0  mug shot hit
+  800.0   26.67s   -29.0  keypad
+  806.0   26.87s   -29.0  keypad
+  812.0   27.07s   -28.0  unpaid bills
+  838.0   27.93s   -23.0  low hit
+  838.0   27.93s   -21.0  mug shot hit
+  846.0   28.20s   -29.0  keypad
+  852.0   28.40s   -29.0  keypad
+  912.0   30.40s   -23.0  low hit
+  912.0   30.40s   -21.0  mug shot hit
+  920.0   30.67s   -29.0  keypad
+  926.0   30.87s   -29.0  keypad
+  993.0   33.10s   -36.0  bed: wet night at the dock to 1134
+  998.0   33.27s   -21.0  water closes over the car
+ 1012.0   33.73s   -25.0  bubbles
+ 1048.0   34.93s   -20.0  lights out
+ 1086.0   36.20s   -32.0  typing
+ 1091.0   36.37s   -32.0  typing
+ 1096.0   36.53s   -32.0  typing
+ 1101.0   36.70s   -32.0  typing
+ 1117.0   37.23s   -27.0  sent
+ 1119.0   37.30s   -25.0  send
+ 1122.0   37.40s   -23.0  Done.
+ 1134.0   37.80s   -37.0  bed: motel room to 1222
+ 1146.0   38.20s   -32.0  keys
+ 1182.0   39.40s   -34.0  camera window
+ 1190.0   39.67s   -34.0  camera window
+ 1198.0   39.93s   -34.0  camera window
+ 1222.0   40.73s   -40.0  bed: dark study to 1292
+ 1222.0   40.73s   -22.0  day hit
+ 1222.0   40.73s   -23.0  low hit
+ 1240.0   41.33s   -29.0  picture swings
+ 1266.0   42.20s   -24.0  safe handle
+ 1272.0   42.40s   -24.0  safe opens
+ 1292.0   43.07s   -36.0  bed: pawn shop clocks to 1351
+ 1292.0   43.07s   -21.0  day hit
+ 1292.0   43.07s   -22.0  low hit
+ 1309.0   43.63s   -25.0  watch on the glass
+ 1338.0   44.60s   -27.0  a few bills
+ 1351.0   45.03s   -39.0  bed: night at his door to 1567
+ 1351.0   45.03s   -19.0  day hit
+ 1351.0   45.03s   -20.0  low hit
+ 1353.0   45.10s   -27.0  police outside
+ 1401.0   46.70s   -20.0  knock
+ 1421.0   47.37s   -22.0  his pocket buzzes
+ 1459.0   48.63s   -22.0  low hit
+ 1459.0   48.63s   -23.0  message
+ 1484.0   49.47s   -22.0  low hit
+ 1484.0   49.47s   -23.0  message
+ 1523.0   50.77s   -25.0  the door opens
+ 1567.0   52.23s   -37.0  bed: motel room to 1676
+ 1592.0   53.07s   -27.0  key
+ 1623.0   54.10s   -31.0  tape rewinds
+ 1640.0   54.67s   -24.0  it stops at 8:00
+ 1676.0   55.87s   -33.0  bed: office clock to 1799
+ 1676.0   55.87s   -37.0  bed: office, 8 am to 1799
+ 1680.0   56.00s   -29.0  office door
+ 1693.0   56.43s   -31.0  steps
+ 1713.0   57.10s   -31.0  steps
+ 1732.0   57.73s   -31.0  steps
+ 1760.0   58.67s   -31.0  steps
+ 1773.0   59.10s   -29.0  he holds out the cup
+ 1799.0   59.97s   -22.0  your chair turns
+ 1842.0   61.40s   -33.0  she sips
+ 1861.0   62.03s   -41.0  bed: office at night to 2196
+ 1914.0   63.80s   -25.0  she signs
+ 1973.0   65.77s   -21.0  the hidden phone
+ 1980.0   66.00s   -29.0  he takes it
+ 2006.0   66.87s   -22.0  Turn around.
+ 2028.0   67.60s   -24.0  the door behind them
+ 2044.0   68.13s   -32.0  far siren
+ 2107.0   70.23s   -20.0  cup on the desk
+ 2108.0   70.27s   -29.0  the cup slides across the desk
+ 2129.0   70.97s   -18.0  cup on the desk
+ 2130.0   71.00s   -29.0  the cup slides across the desk

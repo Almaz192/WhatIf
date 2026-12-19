@@ -1,0 +1,160 @@
+mix -14.0 LUFS, true peak -1.30 dBTP, 69.467 s
+  s1      0-113   voice over bed   5.9 dB | music  -15.4 | sfx  -23.9
+  s2    113-315   voice over bed   5.5 dB | music  -20.1 | sfx  -34.6
+  s3    315-468   voice over bed   5.8 dB | music  -18.7 | sfx  -25.0
+  s4    468-531   voice over bed   8.2 dB | music  -15.3 | sfx  -34.1
+  s5    531-583   voice over bed   5.2 dB | music  -20.4 | sfx  -40.7
+  s6    583-691   voice over bed   6.3 dB | music  -24.3 | sfx  -24.3
+  s7    691-956   voice over bed   5.7 dB | music  -21.7 | sfx  -30.6
+  s8    956-1056  voice over bed   5.4 dB | music  -19.2 | sfx  -28.6
+  s9   1056-1135  voice over bed  10.3 dB | music  -25.4 | sfx  -35.8
+  s10  1135-1301  voice over bed  10.8 dB | music  -23.0 | sfx  -36.4
+  s11  1301-1442  voice over bed   5.6 dB | music  -22.3 | sfx  -34.5
+  s12  1442-1653  voice over bed   6.1 dB | music  -21.7 | sfx  -26.7
+  s13  1653-1798  voice over bed   6.6 dB | music  -17.6 | sfx  -24.8
+  s14  1798-1911  voice over bed   8.9 dB | music  -24.9 | sfx  -33.1
+  s15  1911-1972  voice over bed   7.7 dB | music  -22.4 | sfx  -43.1
+  s16  1972-2046  voice over bed -18.2 dB | music  -19.7 | sfx  -30.9
+
+    0.0    0.00s   -38.0  bed: night crickets to 315
+    0.0    0.00s   -23.0  title hit
+   16.0    0.53s   -25.0  the hand snatches
+   21.0    0.70s   -22.0  grab: small metal click
+   30.0    1.00s   -30.0  jacket cloth
+   78.0    2.60s   -21.0  gold bursts out of the stick
+   86.0    2.87s   -21.0  coin fountain rains on the street
+   97.0    3.23s   -27.4  coin lands
+   98.9    3.30s   -28.0  coin lands
+  100.8    3.36s   -27.6  coin lands
+  102.7    3.42s   -27.5  coin lands
+  104.6    3.49s   -28.9  coin lands
+  106.5    3.55s   -28.8  coin lands
+  108.4    3.61s   -30.0  coin lands
+  110.3    3.68s   -30.6  coin lands
+  112.2    3.74s   -31.0  coin lands
+  138.0    4.60s   -28.0  thumb wipes the dust
+  172.0    5.73s   -28.0  the stick turns over
+  222.0    7.40s   -27.0  marker squeak on the text
+  290.0    9.67s   -27.0  marker squeak 2
+  315.0   10.50s   -41.0  bed: room tone to 583
+  333.0   11.10s   -20.0  USB slides in
+  338.0   11.27s   -26.0  soft connect chime
+  345.0   11.50s   -42.0  bed: laptop hum to 583
+  385.0   12.83s   -26.0  key
+  389.0   12.97s   -26.8  key
+  393.0   13.10s   -26.8  key
+  397.0   13.23s   -25.8  key
+  401.0   13.37s   -26.9  key
+  405.0   13.50s   -25.7  key
+  409.0   13.63s   -25.9  key
+  422.0   14.07s   -22.0  3,000 BTC shimmer
+  424.0   14.13s   -22.0  unlock ka-ching
+  476.0   15.87s   -27.0  he gasps
+  506.0   16.87s   -32.0  chair rolls back
+  583.0   19.43s   -40.0  bed: dark space to 956
+  588.0   19.60s   -32.0  coin rolls on the counter
+  641.0   21.37s   -18.0  steel grate slams
+  645.0   21.50s   -24.0  grate rattle
+  653.0   21.77s   -24.0  coin bumps, wobbles
+  675.0   22.50s   -27.0  ID? buzzer
+  738.0   24.60s   -23.0  coin bursts into hundreds
+  764.0   25.47s   -33.0  box tick
+  765.7   25.52s   -33.0  box tick
+  767.4   25.58s   -33.0  box tick
+  769.1   25.64s   -33.0  box tick
+  770.8   25.69s   -33.0  box tick
+  772.5   25.75s   -33.0  box tick
+  774.2   25.81s   -33.0  box tick
+  775.9   25.86s   -33.0  box tick
+  777.6   25.92s   -33.0  box tick
+  779.3   25.98s   -33.0  box tick
+  781.0   26.03s   -33.0  box tick
+  782.7   26.09s   -33.0  box tick
+  784.4   26.15s   -33.0  box tick
+  786.1   26.20s   -33.0  box tick
+  787.8   26.26s   -33.0  box tick
+  789.5   26.32s   -33.0  box tick
+  791.2   26.37s   -33.0  box tick
+  792.9   26.43s   -33.0  box tick
+  794.6   26.49s   -33.0  box tick
+  796.3   26.54s   -33.0  box tick
+  798.0   26.60s   -33.0  box tick
+  799.7   26.66s   -33.0  box tick
+  801.4   26.71s   -33.0  box tick
+  803.1   26.77s   -33.0  box tick
+  804.8   26.83s   -33.0  box tick
+  805.0   26.83s   -31.0  colour flip
+  805.0   26.83s   -26.0  colour wave
+  806.5   26.88s   -33.0  box tick
+  811.0   27.03s   -31.0  colour flip
+  817.0   27.23s   -31.0  colour flip
+  823.0   27.43s   -31.0  colour flip
+  850.0   28.33s   -25.0  lights race off
+  884.0   29.47s   -28.0  lights race 2
+  956.0   31.87s   -41.0  bed: room tone to 1056
+  980.0   32.67s   -31.0  eats noodles
+ 1003.0   33.43s   -25.0  mom is calling (buzz)
+ 1049.0   34.97s   -23.0  phone face down
+ 1056.0   35.20s   -38.0  bed: morning birds outside to 1371
+ 1066.0   35.53s   -34.0  chair leans back
+ 1074.0   35.80s   -30.0  relaxed sigh
+ 1160.0   38.67s   -34.0  scroll tick
+ 1172.0   39.07s   -34.0  scroll tick
+ 1184.0   39.47s   -34.0  scroll tick
+ 1198.0   39.93s   -34.0  scroll tick
+ 1205.0   40.17s   -34.0  scroll tick
+ 1211.0   40.37s   -34.0  scroll tick
+ 1222.0   40.73s   -27.0  the post lands
+ 1318.0   43.93s   -25.0  thumb taps the date
+ 1324.0   44.13s   -28.0  the date grows
+ 1371.0   45.70s   -42.0  bed: room tone to 1442
+ 1389.0   46.30s   -28.0  gulp
+ 1423.0   47.43s   -26.0  flashback: the burst, slower
+ 1442.0   48.07s   -37.0  bed: maze hum to 1653
+ 1446.0   48.20s   -31.0  eye opens
+ 1448.8   48.29s   -30.9  eye opens
+ 1451.6   48.39s   -30.8  eye opens
+ 1454.4   48.48s   -30.7  eye opens
+ 1457.2   48.57s   -30.6  eye opens
+ 1460.0   48.67s   -30.5  eye opens
+ 1462.8   48.76s   -30.4  eye opens
+ 1465.6   48.85s   -30.3  eye opens
+ 1468.4   48.95s   -30.2  eye opens
+ 1471.2   49.04s   -30.1  eye opens
+ 1474.0   49.13s   -30.0  eye opens
+ 1476.8   49.23s   -29.9  eye opens
+ 1479.6   49.32s   -29.8  eye opens
+ 1482.4   49.41s   -29.7  eye opens
+ 1485.2   49.51s   -29.6  eye opens
+ 1488.0   49.60s   -29.5  eye opens
+ 1490.8   49.69s   -29.4  eye opens
+ 1493.6   49.79s   -29.3  eye opens
+ 1496.4   49.88s   -29.2  eye opens
+ 1499.2   49.97s   -29.1  eye opens
+ 1502.0   50.07s   -29.0  eye opens
+ 1504.8   50.16s   -28.9  eye opens
+ 1507.6   50.25s   -28.8  eye opens
+ 1510.4   50.35s   -28.7  eye opens
+ 1513.2   50.44s   -28.6  eye opens
+ 1516.0   50.53s   -28.5  eye opens
+ 1518.8   50.63s   -28.4  eye opens
+ 1521.6   50.72s   -28.3  eye opens
+ 1524.4   50.81s   -28.2  eye opens
+ 1527.2   50.91s   -28.1  eye opens
+ 1543.0   51.43s   -26.0  trails light up
+ 1613.0   53.77s   -24.0  power clunk
+ 1613.0   53.77s   -20.0  wave of light
+ 1643.0   54.77s   -22.0  power clunk
+ 1643.0   54.77s   -18.0  wave of light
+ 1653.0   55.10s   -39.0  bed: vault hum to 1798
+ 1653.0   55.10s   -22.0  vault door
+ 1672.0   55.73s   -24.0  river of coins
+ 1726.0   57.53s   -25.0  coins into the stick
+ 1752.0   58.40s   -26.0  coins into the stick 2
+ 1786.0   59.53s   -24.0  the stick is full: click
+ 1798.0   59.93s   -40.0  bed: dark office hum to 1911
+ 1894.0   63.13s   -22.0  the dot wakes
+ 1899.0   63.30s   -28.0  jackets turn
+ 1911.0   63.70s   -42.0  bed: room tone to 2046
+ 1978.0   65.93s   -31.0  a far, muffled siren behind the glass
+ 2005.0   66.83s   -29.0  he swallows
