@@ -1,0 +1,297 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 10
+  },
+  {
+   "text": "had sixty",
+   "f0": 10,
+   "f1": 27
+  },
+  {
+   "text": "seconds in",
+   "f0": 27,
+   "f1": 51
+  },
+  {
+   "text": "a bank vault,",
+   "f0": 51,
+   "f1": 67
+  },
+  {
+   "text": "and you",
+   "f0": 67,
+   "f1": 85
+  },
+  {
+   "text": "could keep anything",
+   "f0": 85,
+   "f1": 107
+  },
+  {
+   "text": "you carried out?",
+   "f0": 107,
+   "f1": 135
+  },
+  {
+   "text": "One rule:",
+   "f0": 148,
+   "f1": 173
+  },
+  {
+   "text": "it has",
+   "f0": 173,
+   "f1": 181
+  },
+  {
+   "text": "to cross",
+   "f0": 181,
+   "f1": 193
+  },
+  {
+   "text": "the yellow line",
+   "f0": 193,
+   "f1": 217
+  },
+  {
+   "text": "before zero",
+   "f0": 217,
+   "f1": 245
+  },
+  {
+   "text": "Go!",
+   "f0": 258,
+   "f1": 273
+  },
+  {
+   "text": "You jump over",
+   "f0": 273,
+   "f1": 295
+  },
+  {
+   "text": "a little",
+   "f0": 295,
+   "f1": 306
+  },
+  {
+   "text": "black pouch",
+   "f0": 306,
+   "f1": 321
+  },
+  {
+   "text": "and run straight",
+   "f0": 321,
+   "f1": 347
+  },
+  {
+   "text": "for the gold",
+   "f0": 347,
+   "f1": 366
+  },
+  {
+   "text": "One bar weighs",
+   "f0": 382,
+   "f1": 400
+  },
+  {
+   "text": "twenty-seven pounds",
+   "f0": 400,
+   "f1": 434
+  },
+  {
+   "text": "and it's",
+   "f0": 434,
+   "f1": 448
+  },
+  {
+   "text": "worth over",
+   "f0": 448,
+   "f1": 463
+  },
+  {
+   "text": "a million dollars",
+   "f0": 463,
+   "f1": 496
+  },
+  {
+   "text": "You grab five",
+   "f0": 508,
+   "f1": 541
+  },
+  {
+   "text": "You can't even",
+   "f0": 541,
+   "f1": 561
+  },
+  {
+   "text": "stand up",
+   "f0": 561,
+   "f1": 582
+  },
+  {
+   "text": "Forty seconds",
+   "f0": 596,
+   "f1": 622
+  },
+  {
+   "text": "You drop three",
+   "f0": 622,
+   "f1": 655
+  },
+  {
+   "text": "Then you see",
+   "f0": 655,
+   "f1": 675
+  },
+  {
+   "text": "the cash",
+   "f0": 675,
+   "f1": 689
+  },
+  {
+   "text": "You stuff",
+   "f0": 705,
+   "f1": 712
+  },
+  {
+   "text": "your hoodie",
+   "f0": 712,
+   "f1": 733
+  },
+  {
+   "text": "You stuff",
+   "f0": 733,
+   "f1": 741
+  },
+  {
+   "text": "your pants",
+   "f0": 741,
+   "f1": 755
+  },
+  {
+   "text": "Now you're running",
+   "f0": 772,
+   "f1": 792
+  },
+  {
+   "text": "like a penguin",
+   "f0": 792,
+   "f1": 817
+  },
+  {
+   "text": "Ten seconds",
+   "f0": 817,
+   "f1": 841
+  },
+  {
+   "text": "The hoodie rips",
+   "f0": 854,
+   "f1": 883
+  },
+  {
+   "text": "Money everywhere!",
+   "f0": 883,
+   "f1": 909
+  },
+  {
+   "text": "Three",
+   "f0": 928,
+   "f1": 952
+  },
+  {
+   "text": "Two",
+   "f0": 960,
+   "f1": 974
+  },
+  {
+   "text": "You drop everything",
+   "f0": 976,
+   "f1": 997
+  },
+  {
+   "text": "and dive with",
+   "f0": 997,
+   "f1": 1025
+  },
+  {
+   "text": "one gold bar",
+   "f0": 1025,
+   "f1": 1062
+  },
+  {
+   "text": "It crosses",
+   "f0": 1062,
+   "f1": 1072
+  },
+  {
+   "text": "the line",
+   "f0": 1072,
+   "f1": 1098
+  },
+  {
+   "text": "You're a millionaire!",
+   "f0": 1098,
+   "f1": 1118
+  },
+  {
+   "text": "Then the guard",
+   "f0": 1143,
+   "f1": 1170
+  },
+  {
+   "text": "picks up",
+   "f0": 1170,
+   "f1": 1184
+  },
+  {
+   "text": "the little",
+   "f0": 1184,
+   "f1": 1194
+  },
+  {
+   "text": "black pouch",
+   "f0": 1194,
+   "f1": 1210
+  },
+  {
+   "text": "and opens it",
+   "f0": 1210,
+   "f1": 1242
+  },
+  {
+   "text": "Diamonds",
+   "f0": 1257,
+   "f1": 1266
+  },
+  {
+   "text": "Forty million dollars",
+   "f0": 1297,
+   "f1": 1346
+  },
+  {
+   "text": "Funny,",
+   "f0": 1362,
+   "f1": 1380
+  },
+  {
+   "text": "he says",
+   "f0": 1380,
+   "f1": 1392
+  },
+  {
+   "text": "Everybody jumps",
+   "f0": 1408,
+   "f1": 1427
+  },
+  {
+   "text": "over it",
+   "f0": 1427,
+   "f1": 1445
+  }
+ ]
+}
