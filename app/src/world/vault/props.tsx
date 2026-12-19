@@ -106,9 +106,9 @@ const gemGeo = () => memo("v11:gem", () => {
   const t = ringP(0.27, 0.2, 0.5), st = ringP(0.385, 0.125, 0), g1 = ringP(0.5, 0.025, 0.5), g2 = ringP(0.5, 0.025, 0), lo = ringP(0.5, -0.01, 0.5), lo2 = ringP(0.5, -0.01, 0), tip: V3 = [0, -0.43, 0];
   const W = "#ffffff", A = "#d9efff", B = "#7fb6e6", D = "#2c5c9c", K = "#16305e";
   for (let i = 0; i < S; i++) { const n = (i + 1) % S, p = (i + S - 1) % S;
-    tri([0, 0.2, 0], t[i], t[n], i % 4 === 1 ? A : W);                                        // the table: one flat window
-    tri(t[p], t[i], st[i], [B, W, D, W, A, K, W, B][i]);                                      // star facets
-    tri(t[i], st[i], g1[i], [W, D, A, B, W, K, A, D][i]); tri(t[i], g1[i], st[n], [A, B, W, K, A, W, D, W][i]);   // kites
+    tri([0, 0.2, 0], t[i], t[n], "#f4fbff");                                        // the table: one flat window
+    tri(t[p], t[i], st[i], [D, B, K, B, D, B, K, B][i]);                                      // star facets
+    tri(t[i], st[i], g1[i], [A, B, W, D, A, B, W, D][i]); tri(t[i], g1[i], st[n], [B, A, D, W, B, A, D, W][i]);   // kites
     tri(st[i], g2[i], g1[i], [D, W, B, A, K, W, B, W][i]); tri(st[i], g1[p], g2[i], [W, K, W, D, B, A, W, D][i]);   // upper girdle
     tri(g1[i], g2[n], lo[i], W); tri(g2[i], g1[i], lo2[i], A); tri(g1[i], lo[i], lo2[i], A); tri(g2[n], lo2[n], lo[i], W);
     tri(lo2[i], lo[i], tip, [B, D, A, K, B, W, D, A][i]); tri(lo[i], lo2[n], tip, [K, A, D, W, B, D, A, K][i]); }
@@ -123,7 +123,7 @@ export const Gems: React.FC<{ list: Gem[]; matrix?: THREE.Matrix4 }> = ({ list, 
 /** gems heaped in the open pouch (pouch space) */
 export const heap = (n = 30, seed = 3, R = 0.052, y0 = 0.14, s0 = 0.032): Gem[] => { const r = rng(seed); return Array.from({ length: n }, (_, i) => { const a = i * 2.4, q = Math.sqrt((i + 0.5) / n) * R; return { p: [Math.cos(a) * q, y0 + 0.026 * (1 - (q / R) ** 2) + r() * 0.008, Math.sin(a) * q] as V3, r: [r() * 2.4 - 1.2, r() * 6, r() * 2.4 - 1.2] as V3, s: s0 * (0.75 + r() * 0.6) }; }); };
 /** the few big stones on top of the heap that read as cut diamonds */
-export const BIG: Gem[] = [{ p: [-0.024, 0.181, -0.014], r: [-0.62, 0.2, 0.22], s: 0.056 }, { p: [0.03, 0.178, 0.0], r: [-0.5, 0.5, -0.4], s: 0.05 }, { p: [-0.004, 0.176, 0.034], r: [-0.12, 0.1, 0.28], s: 0.047 }];
+export const BIG: Gem[] = [{ p: [-0.029, 0.187, -0.004], r: [-0.55, 0.2, 0.2], s: 0.05 }, { p: [0.031, 0.184, -0.012], r: [-0.5, 0.5, -0.24], s: 0.045 }, { p: [0.004, 0.183, 0.035], r: [-0.3, 0.1, -0.06], s: 0.043 }, { p: [0.002, 0.19, -0.04], r: [-0.75, 0.9, 0.05], s: 0.038 }];
 const starTex = () => canvasTex("v11Star", 128, 128, (g) => {
   g.fillStyle = "#000"; g.fillRect(0, 0, 128, 128); g.globalCompositeOperation = "lighter";
   const rg = g.createRadialGradient(64, 64, 0, 64, 64, 30); rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(0.3, "rgba(190,225,255,.45)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
