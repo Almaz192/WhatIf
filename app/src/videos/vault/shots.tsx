@@ -78,7 +78,7 @@ const s3a = sh("3a-guard", CUT.s3a, CUT.s3b, move(CUT.s3a, CUT.s3b, [0.3, 1.5, 0
     const h: FH = { side: -1, wrist: toW(a, lerp3([-0.16, 0.95, 0.24], [-0.3, 1.36, 0.3], up), 1.03), dir: dirW(a, lerp3([0.5, -0.3, 0.6], [S(wag * D2R), 1, 0.06], up)), palm: dirW(a, lerp3([0.2, -0.8, -0.4], [0, 0, 1], up)), pose: mixPose(HAND.relaxed, POINT, up), pole: [-0.9, 0.3, -0.2], s: 1.2 };
     return (<><Set f={f} /><Guard a={a} hands={[h]} /></>); });
 const creep = (f: number) => 2.78 - 0.16 * ss(CUT.s3b + 4, CUT.s3b + 14, f) - 0.14 * ss(W.yellow + 16, W.yellow + 26, f);
-const s3b = sh("3b-line", CUT.s3b, CUT.s4, move(CUT.s3b, CUT.s4, [-1.15, 0.5, 0.95], [-0.75, 0.46, 0.82], [0.0, 0.3, 2.45], [0.06, 0.3, 2.45], 43),
+const s3b = sh("3b-line", CUT.s3b, CUT.s4, move(CUT.s3b, CUT.s4, [-1.15, 0.5, 0.95], [-0.75, 0.46, 0.82], [0.1, 0.24, 2.45], [0.14, 0.24, 2.45], 52),
   ({ f }) => { const z = creep(f), st1 = S(Math.PI * clamp01((f - CUT.s3b - 4) / 10)), st2 = S(Math.PI * clamp01((f - W.yellow - 16) / 10)), tap = Math.max(0, S((TAU * (f - W.yellow)) / 12)) * ss(W.yellow - 3, W.yellow, f) * (1 - ss(W.yellow + 22, W.yellow + 25, f)), G: V3 = [0.86, 0, 2.62];
     const g = guardIdle(f, G, [0.86, 0, 0]), q: PoseDef = { ...STAND, hipL: 0, hipR: 0, ikFL: { ankle: [0.1, 0.08 + 0.05 * st1 + 0.04 * st2, 0.02], yaw: 5 }, ikFR: { ankle: [-0.1, 0.08 + 0.03 * st2 + 0.02 * st1, -0.02], yaw: 5 } };
     return (<><Set f={f} near={0.03} lineK={ss(W.yellow - 4, W.yellow + 4, f) * (1 - ss(W.yellow + 30, W.yellow + 44, f))} /><Hero f={f} a={{ ...heroLine(f, [[0, "worried"]]), pose: liveOn(q, f, 1), position: [0.1, 0, z] }} /><Guard a={{ ...g, pose: liveOn({ ...GUARD_IDLE, hipL: 0, hipR: 0, ikFL: { ankle: [0.1, 0.08, 0.0], yaw: 8 }, ikFR: { ankle: [-0.09, 0.085 + 0.02 * tap, 0.2], yaw: 4, toe: -16 * tap } }, f, 0.5) }} /><Pouch matrix={mtx(POUCH)} /></>); });
@@ -230,7 +230,7 @@ const C14b: [V3, V3] = [[1.95, 0.82, 3.0], [1.8, 0.72, 3.25]];
 const s14b = sh("14b-dive", CUT.s14b, CUT.s15a, move(CUT.s14b, CUT.s15a, ...C14b, [0.14, 0.72, 0.95], [0.12, 0.6, 1.3], 54),
   ({ f, cam }) => { const a = diveA(f), m = barHeld(a), eye = camP(...C14b, CUT.s14b, CUT.s15a)(f), b = new THREE.Vector3().setFromMatrixPosition(m); return (<><Set f={f} taken={5} alarm={0.8} /><Hero f={f} a={a} rip={1} /><GoldBar matrix={m} /><Glints f={f} q={camQuat(cam)} s={0.26} pts={[[b.x - 0.1, b.y + 0.05, b.z + 0.04], [b.x + 0.12, b.y + 0.05, b.z + 0.03]]} /><Money f={f} keep={[...faceKeep(eye, a, 0.26), { eye, p: [b.x, b.y, b.z], r: 0.28 }]} /><Pouch matrix={mtx(POUCH)} /></>); });
 // ================================================================ s15: across; a millionaire
-const s15a = sh("15a-cross", CUT.s15a, CUT.s15b, move(CUT.s15a, CUT.s15b, [-0.72, 0.3, 3.1], [-0.62, 0.28, 3.2], [-0.14, 0.2, 2.1], [-0.02, 0.18, 2.35], 46),
+const s15a = sh("15a-cross", CUT.s15a, CUT.s15b, move(CUT.s15a, CUT.s15b, [-0.72, 0.3, 3.1], [-0.62, 0.28, 3.2], [-0.08, 0.19, 2.2], [-0.03, 0.18, 2.32], 47),
   ({ f }) => { const a = diveA(f); return (<><Set f={f} taken={5} near={0.03} lineK={ss(W.crosses + 4, W.crosses + 9, f) * (1 - 0.6 * ss(W.crosses + 12, CUT.s15b, f))} /><Hero f={f} a={a} rip={1} /><GoldBar matrix={barHeld(a)} /><Money f={f} /></>); });
 const P15: V3 = [0.05, 0, 2.95];
 const KISS = W.youre2 + 19;

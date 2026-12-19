@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { NOINK } from "../../engine/ink";
 import { You, YouSpec, youMats } from "../../cast/You";
 import { facets, rbox, ring } from "../../cast/toon";
-import { HandC, HandPose, handPose, HideHands } from "../usb/handC";
+import { HandC, HandPose, handPose } from "../usb/handC";
 import { Act, placed, toP } from "../death/actB";
 import { canvasTex, std } from "../ten/motelKit";
 import { memo } from "../util";
@@ -19,9 +19,14 @@ export const handM = (h: FH) => {
   const Z = new THREE.Vector3().crossVectors(X, Y); return new THREE.Matrix4().makeBasis(X.multiplyScalar(k), Y.multiplyScalar(k), Z.multiplyScalar(k)).setPosition(...h.wrist);
 };
 export const withHands = (s: YouSpec, a: Act, hs: FH[]): Act => { const o = { ...a }; for (const h of hs) { const ik = { hand: toP(h.wrist, a, s.height ?? 1), pole: h.pole ?? [h.side * 0.8, 0.4, -0.5] as V3, rot: [0, 0, 0] as V3 }; if (h.side > 0) o.reachL = ik; else o.reachR = ik; } return o; };
+/** hides the mitten (and the bare forearm inside the sleeve). The rig numbers its parts and the numbers shift when the face changes, so React reuses a hidden part as a sleeve (torn arms in the draft 2 render, never in single stills): `Handed` therefore mounts the figure anew on every frame (key = time). */
+const HideHands: React.FC<{ left: boolean; right: boolean; children: React.ReactNode }> = ({ left, right, children }) => (
+  <group ref={(g: THREE.Group | null) => { const you = g?.children[0]; if (!you) return; you.traverse((o) => { o.visible = true; });
+    for (const [fore, hand, off] of [[5, 6, left], [8, 9, right]] as [number, number, boolean][]) { if (you.children[hand]) you.children[hand].visible = !off; const c = you.children[fore]?.children; if (c?.length === 3) c[2].visible = !off; } }}>{children}</group>
+);
 export const Handed: React.FC<{ s: YouSpec; a: Act; hands: FH[]; seed?: number }> = ({ s, a: a0, hands, seed = 8 }) => {
   const a = withHands(s, a0, hands), M = youMats(placed(s, a));
-  return (<><HideHands left={hands.some((h) => h.side > 0)} right={hands.some((h) => h.side < 0)}><You {...placed(s, a)} expr={a.expr} blink={a.blink} seed={seed} light={{ gain: 1, tint: 0.25 }} /></HideHands>
+  return (<><HideHands key={a.t} left={hands.some((h) => h.side > 0)} right={hands.some((h) => h.side < 0)}><You {...placed(s, a)} expr={a.expr} blink={a.blink} seed={seed} light={{ gain: 1, tint: 0.25 }} /></HideHands>
     {hands.map((h, i) => { const m = handM(h), e = new THREE.Vector3().setFromMatrixPosition(M[h.side > 0 ? "elL" : "elR"]), f = e.applyMatrix4(m.clone().invert()).normalize(); return <HandC key={i} matrix={m} pose={h.pose} skin={s.skin} side={h.side} fore={[f.x, f.y, f.z]} gain={1} tint={0.3} res={0.0015} />; })}</>);
 };
 const up: V3 = [3, 3, 6], dn: V3 = [0, 84, 96];

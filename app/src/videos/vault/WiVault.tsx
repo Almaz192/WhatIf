@@ -61,7 +61,7 @@ const Titles: React.FC = () => {
       <Slam at={W.forty} until={HOLD40 - 7} y={250} size={132} pal={PAL.yellow} rot={-3} text="40 SECONDS" />
       <Slam at={W.ten} until={HOLD10 - 7} y={250} size={132} pal={PAL.red} rot={-3} text="10 SECONDS" />
       <Slam at={W.youre2} until={CUT.s16a - 7} y={280} size={122} pal={PAL.money} rot={-3} text="MILLIONAIRE!" />
-      <Slam at={W.forty2} until={CUT.s18a - 8} y={235} size={134} pal={PAL.money} rot={-3} text="$40,000,000" />
+      <Slam at={W.forty2} until={CUT.s18a - 8} y={455} size={134} pal={PAL.money} rot={-3} text="$40,000,000" />
     </>
   );
 };
