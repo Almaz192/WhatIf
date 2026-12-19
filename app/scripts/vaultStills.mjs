@@ -5,7 +5,7 @@ import { openBrowser, renderStill, selectComposition } from "@remotion/renderer"
 import { execFileSync } from "node:child_process";
 import fs from "node:fs"; import path from "node:path";
 const [, , out, comp, ...specs] = process.argv, E = process.env;
-const tmp = `${E.STUDIO_TMP}/whatif11-stills`, outDir = `${E.STUDIO_TMP}/whatif11-bundle`;
+const tmp = `${E.STUDIO_TMP}/whatif11-stills${process.env.T ?? ""}`, outDir = `${E.STUDIO_TMP}/whatif11-bundle`;
 fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
 let t = Date.now(); const lap = (m) => { console.log(m, ((Date.now() - t) / 1000).toFixed(1) + "s"); t = Date.now(); };
 if (!E.NOBUNDLE) await bundle({ entryPoint: path.resolve("src/devVault.tsx"), outDir, enableCaching: true, symlinkPublicDir: false });

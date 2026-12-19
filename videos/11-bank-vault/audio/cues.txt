@@ -1,211 +1,258 @@
 mix -14.0 LUFS, true peak -1.30 dBTP, 49.333 s
-  hook        0-142   voice over bed   7.5 dB | music  -20.6 | sfx  -28.0 | mix  -13.7
-  rule      142-250   voice over bed   9.9 dB | music  -20.1 | sfx  -36.2 | mix  -14.1
-  go        250-374   voice over bed   7.0 dB | music  -20.0 | sfx  -22.3 | mix  -13.4
-  bar       374-503   voice over bed   5.7 dB | music  -22.4 | sfx  -25.3 | mix  -14.0
-  five      503-652   voice over bed   7.4 dB | music  -21.6 | sfx  -27.9 | mix  -14.2
-  cash      652-702   voice over bed   2.6 dB | music  -28.4 | sfx  -24.4 | mix  -12.7
-  stuff     702-770   voice over bed   6.2 dB | music  -24.4 | sfx  -24.8 | mix  -13.2
-  penguin   770-818   voice over bed   8.3 dB | music  -20.2 | sfx  -21.3 | mix  -13.1
-  ten       818-852   voice over bed   4.8 dB | music  -21.0 | sfx  -20.7 | mix  -12.8
-  rip       852-926   voice over bed   5.5 dB | music  -20.0 | sfx  -19.8 | mix  -12.4
-  count     926-1012  voice over bed   3.6 dB | music  -20.5 | sfx  -20.0 | mix  -13.0
-  dive     1012-1096  voice over bed   4.8 dB | music  -20.9 | sfx  -20.3 | mix  -12.9
-  win      1096-1142  voice over bed   3.9 dB | music  -20.9 | sfx  -24.0 | mix  -12.6
-  pouch    1142-1254  voice over bed   7.4 dB | music  -24.1 | sfx  -26.3 | mix  -15.4
-  gems     1254-1298  voice over bed   4.9 dB | music  -25.6 | sfx  -24.2 | mix  -15.8
-  shock    1298-1352  voice over bed   2.4 dB | music  -28.9 | sfx  -23.9 | mix  -15.2
-  funny    1352-1480  voice over bed   9.1 dB | music  -22.2 | sfx  -25.9 | mix  -16.0
+  hook        0-142   voice over bed   4.3 dB | music  -20.9 | sfx  -25.8 | mix  -13.9
+  rule      142-250   voice over bed   7.1 dB | music  -20.6 | sfx  -26.9 | mix  -14.6
+  go        250-374   voice over bed   5.6 dB | music  -20.0 | sfx  -22.6 | mix  -13.5
+  bar       374-503   voice over bed   6.3 dB | music  -21.1 | sfx  -25.3 | mix  -13.8
+  five      503-652   voice over bed   4.1 dB | music  -21.5 | sfx  -22.1 | mix  -13.9
+  cash      652-702   voice over bed   4.6 dB | music  -22.0 | sfx  -22.4 | mix  -12.6
+  stuff     702-770   voice over bed   5.5 dB | music  -22.7 | sfx  -23.2 | mix  -13.1
+  penguin   770-818   voice over bed   7.9 dB | music  -20.0 | sfx  -19.6 | mix  -13.2
+  ten       818-852   voice over bed   3.8 dB | music  -21.4 | sfx  -19.9 | mix  -13.1
+  rip       852-926   voice over bed   3.8 dB | music  -20.4 | sfx  -18.4 | mix  -12.7
+  count     926-1012  voice over bed   3.0 dB | music  -20.5 | sfx  -19.1 | mix  -13.7
+  dive     1012-1096  voice over bed   6.1 dB | music  -20.0 | sfx  -19.0 | mix  -12.8
+  win      1096-1142  voice over bed   6.8 dB | music  -20.0 | sfx  -26.1 | mix  -12.8
+  pouch    1142-1254  voice over bed   7.9 dB | music  -20.0 | sfx  -25.2 | mix  -14.8
+  gems     1254-1298  voice over bed   5.7 dB | music  -22.4 | sfx  -24.0 | mix  -15.5
+  shock    1298-1352  voice over bed   2.8 dB | music  -26.4 | sfx  -21.6 | mix  -15.8
+  funny    1352-1480  voice over bed   8.2 dB | music  -26.1 | sfx  -24.1 | mix  -16.3
 
-    0.0    0.00s   -46.0  bed: low steel hum to 1480
     0.0    0.00s   -40.0  bed: the vault's air to 1480
     0.0    0.00s   -21.0  title hit
-    4.0    0.13s   -27.0  the camera flies over the gold
-   40.0    1.33s   -23.0  a vault lands on the title
-   78.0    2.60s   -30.0  gold glitters
-  150.0    5.00s   -29.0  the guard raises a finger
-  190.0    6.33s   -32.0  along the line
-  200.0    6.67s   -31.0  the line lights up
-  259.0    8.63s   -19.0  GO
-  262.0    8.73s   -25.0  sneakers
-  268.0    8.93s   -25.0  sneakers
-  274.0    9.13s   -25.0  sneakers
-  276.6    9.22s   -37.0  clock 59
-  280.0    9.33s   -25.0  sneakers
-  283.0    9.43s   -22.0  the leap
-  285.0    9.50s   -28.0  hoodie
-  294.2    9.81s   -37.0  clock 58
-  305.0   10.17s   -23.0  landing
+    6.0    0.20s   -28.0  the camera flies over the gold
+   17.0    0.57s   -24.0  60 SECONDS
+   53.0    1.77s   -22.0  IN A BANK VAULT
+   78.0    2.60s   -29.0  gold
+  148.0    4.93s   -28.0  the guard raises a finger
+  152.0    5.07s   -33.0  his keys
+  188.0    6.27s   -32.0  down to the line
+  194.0    6.47s   -28.0  his toes creep up
+  203.0    6.77s   -24.0  the guard taps the line
+  215.0    7.17s   -24.0  the guard taps the line
+  219.0    7.30s   -28.0  and a bit more
+  259.0    8.63s   -20.0  GO
+  262.0    8.73s   -24.0  sneakers
+  268.0    8.93s   -24.0  sneakers
+  274.0    9.13s   -24.0  sneakers
+  276.6    9.22s   -31.0  clock 59
+  280.0    9.33s   -24.0  sneakers
+  282.0    9.40s   -22.0  the leap
+  285.0    9.50s   -27.0  hoodie
+  294.2    9.81s   -31.0  clock 58
+  305.0   10.17s   -22.0  landing
   305.0   10.17s   -20.0  landing
-  311.7   10.39s   -37.0  clock 57
+  311.7   10.39s   -31.0  clock 57
   313.0   10.43s   -24.0  sneakers
   322.0   10.73s   -24.0  sneakers
-  329.3   10.98s   -37.0  clock 56
+  329.3   10.98s   -31.0  clock 56
   332.0   11.07s   -24.0  sneakers
   342.0   11.40s   -24.0  sneakers
-  346.9   11.56s   -37.0  clock 55
+  346.9   11.56s   -31.0  clock 55
   350.0   11.67s   -25.0  he brakes
-  354.0   11.80s   -29.0  the gold
-  364.5   12.15s   -37.0  clock 54
-  382.1   12.74s   -37.0  clock 53
+  364.5   12.15s   -31.0  clock 54
+  382.1   12.74s   -31.0  clock 53
   386.0   12.87s   -24.0  hands on the bar
-  392.0   13.07s   -27.0  the bar scrapes off
-  399.6   13.32s   -37.0  clock 52
-  401.0   13.37s   -20.0  27 LB
-  401.0   13.37s   -20.0  27 LB
-  417.2   13.91s   -37.0  clock 51
-  434.8   14.49s   -37.0  clock 50
-  452.4   15.08s   -37.0  clock 49
+  393.0   13.10s   -25.0  the bar comes off the pile
+  399.6   13.32s   -31.0  clock 52
+  401.0   13.37s   -24.0  27 LB
+  401.0   13.37s   -19.0  27 LB
+  404.0   13.47s   -27.0  it pulls his arms down
+  417.2   13.91s   -31.0  clock 51
+  434.8   14.49s   -31.0  clock 50
+  452.4   15.08s   -31.0  clock 49
   464.0   15.47s   -21.0  a million
-  469.9   15.66s   -37.0  clock 48
-  487.5   16.25s   -37.0  clock 47
-  505.1   16.84s   -37.0  clock 46
-  518.0   17.27s   -17.0  the fifth bar
-  522.7   17.42s   -37.0  clock 45
-  540.3   18.01s   -37.0  clock 44
-  549.0   18.30s   -25.0  he strains
-  557.8   18.59s   -37.0  clock 43
-  566.0   18.87s   -26.0  he strains
-  574.0   19.13s   -27.0  he gives up
-  575.4   19.18s   -37.0  clock 42
-  593.0   19.77s   -37.0  clock 41
-  597.0   19.90s   -24.0  40 seconds
-  604.6   20.15s   -37.0  clock 39
-  612.2   20.41s   -37.0  clock 38
-  619.9   20.66s   -37.0  clock 37
-  627.5   20.92s   -37.0  clock 36
-  635.1   21.17s   -37.0  clock 35
-  642.7   21.42s   -37.0  clock 34
+  469.9   15.66s   -31.0  clock 48
+  487.5   16.25s   -31.0  clock 47
+  505.1   16.84s   -31.0  clock 46
+  509.0   16.97s   -17.0  a bar lands on the stack
+  510.0   17.00s   -23.0  his knees give
+  519.0   17.30s   -16.0  a bar lands on the stack
+  520.0   17.33s   -23.0  his knees give
+  522.7   17.42s   -31.0  clock 45
+  530.0   17.67s   -15.0  a bar lands on the stack
+  531.0   17.70s   -23.0  his knees give
+  540.3   18.01s   -31.0  clock 44
+  549.0   18.30s   -24.0  he strains
+  553.0   18.43s   -29.0  the stack rattles
+  557.8   18.59s   -31.0  clock 43
+  560.0   18.67s   -29.0  the stack rattles
+  566.0   18.87s   -25.0  he strains
+  567.0   18.90s   -29.0  the stack rattles
+  574.0   19.13s   -26.0  he gives up
+  575.4   19.18s   -31.0  clock 42
+  593.0   19.77s   -31.0  clock 41
+  597.0   19.90s   -23.0  40 seconds
+  636.6   21.22s   -31.0  clock 38
+  643.3   21.44s   -31.0  clock 37
+  649.0   21.63s   -21.0  a bar hits the floor
+  649.0   21.63s   -20.0  a bar hits the floor
   649.0   21.63s   -17.0  a bar hits the floor
-  650.3   21.68s   -37.0  clock 33
+  649.9   21.66s   -31.0  clock 36
+  652.0   21.73s   -22.0  a bar hits the floor
+  652.0   21.73s   -21.0  a bar hits the floor
   652.0   21.73s   -18.0  a bar hits the floor
+  656.0   21.87s   -22.0  a bar hits the floor
+  656.0   21.87s   -21.0  a bar hits the floor
   656.0   21.87s   -18.0  a bar hits the floor
-  658.0   21.93s   -37.0  clock 32
-  664.0   22.13s   -31.0  his head turns
-  665.6   22.19s   -37.0  clock 31
-  673.2   22.44s   -37.0  clock 30
-  680.8   22.69s   -37.0  clock 29
-  681.0   22.70s   -30.0  the cash
-  688.4   22.95s   -37.0  clock 28
-  696.1   23.20s   -37.0  clock 27
-  703.7   23.46s   -37.0  clock 26
-  704.0   23.47s   -25.0  bundles into the hoodie / pants
-  705.0   23.50s   -27.0  cloth
-  708.5   23.62s   -27.0  bundles into the hoodie / pants
-  711.3   23.71s   -37.0  clock 25
-  713.0   23.77s   -25.0  bundles into the hoodie / pants
-  717.5   23.92s   -27.0  bundles into the hoodie / pants
-  718.5   23.95s   -27.0  cloth
-  718.9   23.96s   -37.0  clock 24
+  656.6   21.89s   -31.0  clock 35
+  663.2   22.11s   -31.0  clock 34
+  664.0   22.13s   -29.0  his head turns
+  669.9   22.33s   -31.0  clock 33
+  676.5   22.55s   -31.0  clock 32
+  681.0   22.70s   -26.0  the cash
+  683.1   22.77s   -31.0  clock 31
+  689.8   22.99s   -31.0  clock 30
+  696.4   23.21s   -31.0  clock 29
+  703.1   23.44s   -31.0  clock 28
+  704.0   23.47s   -24.0  bundles into the hoodie / pants
+  705.0   23.50s   -26.0  cloth
+  709.5   23.65s   -26.0  bundles into the hoodie / pants
+  709.7   23.66s   -31.0  clock 27
+  715.0   23.83s   -24.0  bundles into the hoodie / pants
+  716.4   23.88s   -31.0  clock 26
   720.0   24.00s   -27.0  the hoodie swells
-  722.0   24.07s   -25.0  bundles into the hoodie / pants
-  726.5   24.22s   -27.0  bundles into the hoodie / pants
-  726.6   24.22s   -37.0  clock 23
-  731.0   24.37s   -25.0  bundles into the hoodie / pants
-  732.0   24.40s   -27.0  cloth
-  734.2   24.47s   -37.0  clock 22
-  735.5   24.52s   -27.0  bundles into the hoodie / pants
-  740.0   24.67s   -25.0  bundles into the hoodie / pants
-  741.8   24.73s   -37.0  clock 21
-  744.5   24.82s   -27.0  bundles into the hoodie / pants
-  745.5   24.85s   -27.0  cloth
-  749.0   24.97s   -25.0  bundles into the hoodie / pants
-  749.4   24.98s   -37.0  clock 20
-  753.5   25.12s   -27.0  bundles into the hoodie / pants
-  757.0   25.23s   -37.0  clock 19
-  764.7   25.49s   -37.0  clock 18
-  772.0   25.73s   -22.0  a heavy waddle
-  772.0   25.73s   -29.0  squeak
-  772.3   25.74s   -37.0  clock 17
-  775.0   25.83s   -31.0  bundles rub
-  779.9   26.00s   -37.0  clock 16
-  781.0   26.03s   -22.0  a heavy waddle
-  781.0   26.03s   -29.0  squeak
-  784.0   26.13s   -31.0  bundles rub
-  787.5   26.25s   -37.0  clock 15
-  790.0   26.33s   -22.0  a heavy waddle
-  790.0   26.33s   -29.0  squeak
-  793.0   26.43s   -31.0  bundles rub
-  795.1   26.50s   -37.0  clock 14
-  799.0   26.63s   -22.0  a heavy waddle
-  799.0   26.63s   -29.0  squeak
-  802.0   26.73s   -31.0  bundles rub
-  802.8   26.76s   -37.0  clock 13
-  808.0   26.93s   -22.0  a heavy waddle
-  808.0   26.93s   -29.0  squeak
-  810.4   27.01s   -37.0  clock 12
-  811.0   27.03s   -31.0  bundles rub
-  817.0   27.23s   -22.0  a heavy waddle
-  817.0   27.23s   -29.0  squeak
+  720.5   24.02s   -26.0  bundles into the hoodie / pants
+  721.5   24.05s   -26.0  cloth
+  723.0   24.10s   -31.0  clock 25
+  726.0   24.20s   -24.0  bundles into the hoodie / pants
+  729.6   24.32s   -31.0  clock 24
+  731.5   24.38s   -26.0  bundles into the hoodie / pants
+  736.3   24.54s   -31.0  clock 23
+  737.0   24.57s   -24.0  bundles into the hoodie / pants
+  738.0   24.60s   -26.0  cloth
+  742.5   24.75s   -26.0  bundles into the hoodie / pants
+  742.9   24.76s   -31.0  clock 22
+  748.0   24.93s   -24.0  bundles into the hoodie / pants
+  749.6   24.99s   -31.0  clock 21
+  753.5   25.12s   -26.0  bundles into the hoodie / pants
+  754.5   25.15s   -26.0  cloth
+  756.2   25.21s   -31.0  clock 20
+  759.0   25.30s   -24.0  bundles into the hoodie / pants
+  762.9   25.43s   -31.0  clock 19
+  764.5   25.48s   -26.0  bundles into the hoodie / pants
+  769.5   25.65s   -31.0  clock 18
+  772.0   25.73s   -21.0  a heavy waddle
+  772.0   25.73s   -30.0  squeak
+  775.0   25.83s   -30.0  bundles rub
+  776.1   25.87s   -31.0  clock 17
+  781.0   26.03s   -21.0  a heavy waddle
+  781.0   26.03s   -30.0  squeak
+  782.8   26.09s   -31.0  clock 16
+  784.0   26.13s   -30.0  bundles rub
+  788.0   26.27s   -27.0  a lost bundle
+  789.4   26.31s   -31.0  clock 15
+  790.0   26.33s   -21.0  a heavy waddle
+  790.0   26.33s   -30.0  squeak
+  793.0   26.43s   -30.0  bundles rub
+  796.1   26.54s   -31.0  clock 14
+  797.0   26.57s   -27.0  a lost bundle
+  799.0   26.63s   -21.0  a heavy waddle
+  799.0   26.63s   -30.0  squeak
+  802.0   26.73s   -30.0  bundles rub
+  802.7   26.76s   -31.0  clock 13
+  806.0   26.87s   -27.0  a lost bundle
+  808.0   26.93s   -21.0  a heavy waddle
+  808.0   26.93s   -30.0  squeak
+  809.4   26.98s   -31.0  clock 12
+  811.0   27.03s   -30.0  bundles rub
+  815.0   27.17s   -27.0  a lost bundle
+  816.0   27.20s   -31.0  clock 11
+  817.0   27.23s   -21.0  a heavy waddle
+  817.0   27.23s   -30.0  squeak
   818.0   27.27s   -20.0  10 SECONDS
-  818.0   27.27s   -33.0  bed: alarm to 1084
-  818.0   27.27s   -27.0  clock 10
-  818.0   27.27s   -37.0  clock 11
-  820.0   27.33s   -31.0  bundles rub
-  826.0   27.53s   -22.0  a heavy waddle
-  826.0   27.53s   -29.0  squeak
-  829.0   27.63s   -31.0  bundles rub
-  835.0   27.83s   -22.0  a heavy waddle
-  835.0   27.83s   -27.0  clock 9
-  835.0   27.83s   -29.0  squeak
-  838.0   27.93s   -31.0  bundles rub
-  844.0   28.13s   -22.0  a heavy waddle
-  844.0   28.13s   -29.0  squeak
-  847.0   28.23s   -31.0  bundles rub
+  818.0   27.27s   -32.0  bed: alarm to 1084
+  818.0   27.27s   -29.0  clock 10
+  818.0   27.27s   -23.0  clock 10
+  820.0   27.33s   -30.0  bundles rub
+  826.0   27.53s   -21.0  a heavy waddle
+  826.0   27.53s   -30.0  squeak
+  829.0   27.63s   -30.0  bundles rub
+  835.0   27.83s   -21.0  a heavy waddle
+  835.0   27.83s   -30.0  squeak
+  838.0   27.93s   -30.0  bundles rub
+  844.0   28.13s   -21.0  a heavy waddle
+  844.0   28.13s   -30.0  squeak
+  847.0   28.23s   -30.0  bundles rub
+  850.0   28.33s   -29.0  clock 9
+  850.0   28.33s   -23.0  clock 9
   850.0   28.33s   -23.0  the seam gives
-  852.0   28.40s   -27.0  clock 8
+  862.0   28.73s   -18.0  RIP
   862.0   28.73s   -14.0  RIP
+  863.0   28.77s   -29.0  clock 8
+  863.0   28.77s   -23.0  clock 8
   866.0   28.87s   -18.0  pop
-  868.0   28.93s   -27.0  clock 7
   870.0   29.00s   -19.0  money everywhere
-  880.0   29.33s   -20.0  the burst
-  885.0   29.50s   -27.0  clock 6
+  876.0   29.20s   -29.0  clock 7
+  876.0   29.20s   -23.0  clock 7
+  876.0   29.20s   -20.0  the burst
   886.0   29.53s   -25.0  bundles on the floor
+  889.0   29.63s   -29.0  clock 6
+  889.0   29.63s   -23.0  clock 6
   890.0   29.67s   -34.0  bed: bills flutter to 1010
   892.0   29.73s   -25.0  bundles on the floor
   897.0   29.90s   -25.0  bundles on the floor
   902.0   30.07s   -25.0  bundles on the floor
-  903.0   30.10s   -27.0  clock 5
+  903.0   30.10s   -29.0  clock 5
+  903.0   30.10s   -23.0  clock 5
   908.0   30.27s   -25.0  bundles on the floor
   914.0   30.47s   -25.0  bundles on the floor
-  919.0   30.63s   -27.0  clock 4
-  929.0   30.97s   -19.0  boom
-  929.0   30.97s   -19.0  last seconds
-  961.0   32.03s   -18.0  boom
-  961.0   32.03s   -18.0  last seconds
+  916.0   30.53s   -29.0  clock 4
+  916.0   30.53s   -23.0  clock 4
+  926.0   30.87s   -27.0  last seconds
+  926.0   30.87s   -24.0  last seconds
+  926.0   30.87s   -22.0  last seconds
+  957.0   31.90s   -27.0  last seconds
+  957.0   31.90s   -24.0  last seconds
+  957.0   31.90s   -22.0  last seconds
+  957.0   31.90s   -28.0  one finger down
   978.0   32.60s   -25.0  he lets go
   986.0   32.87s   -24.0  bundles
   990.0   33.00s   -24.0  bundles
+  993.0   33.10s   -20.0  the bar he drops
+  993.0   33.10s   -19.0  the bar he drops
   993.0   33.10s   -16.0  the bar he drops
   994.0   33.13s   -24.0  bundles
   996.0   33.20s   -21.0  dash
- 1003.0   33.43s   -20.0  boom
- 1003.0   33.43s   -20.0  last seconds
+ 1003.0   33.43s   -26.0  last seconds
+ 1003.0   33.43s   -23.0  last seconds
+ 1003.0   33.43s   -21.0  last seconds
  1004.0   33.47s   -21.0  dash
- 1012.0   33.73s   -20.0  slow-motion dive
- 1016.0   33.87s   -20.0  heart
- 1038.0   34.60s   -20.0  heart
- 1058.0   35.27s   -20.0  heart
- 1065.0   35.50s   -17.0  he lands
- 1066.0   35.53s   -22.0  he slides
- 1077.0   35.90s   -20.0  it crosses
+ 1012.0   33.73s   -19.0  slow-motion dive
+ 1016.0   33.87s   -19.0  heart
+ 1038.0   34.60s   -19.0  heart
+ 1058.0   35.27s   -19.0  heart
+ 1065.0   35.50s   -16.0  he lands
+ 1066.0   35.53s   -20.0  the bar on the floor
+ 1067.0   35.57s   -20.0  he slides
  1078.0   35.93s   -22.0  it crosses
- 1086.0   36.20s   -20.0  zero
+ 1087.0   36.23s   -21.0  zero
  1099.0   36.63s   -21.0  millionaire
- 1117.0   37.23s   -29.0  he laughs
+ 1118.0   37.27s   -28.0  he kisses the bar
+ 1126.0   37.53s   -28.0  he laughs
  1144.0   38.13s   -22.0  the guard's shoes
+ 1146.0   38.20s   -29.0  his keys
  1155.0   38.50s   -22.0  the guard's shoes
- 1178.0   39.27s   -23.0  he picks it up
- 1181.0   39.37s   -31.0  something clinks
- 1221.0   40.70s   -24.0  the cord opens
+ 1159.0   38.63s   -28.0  he hops behind him
+ 1176.0   39.20s   -28.0  he hops behind him
+ 1178.0   39.27s   -22.0  he picks it up
+ 1181.0   39.37s   -30.0  something clinks
+ 1221.0   40.70s   -23.0  the cord opens
  1226.0   40.87s   -27.0  light on his face
  1256.0   41.87s   -22.0  diamonds
- 1297.0   43.23s   -25.0  forty million
- 1298.0   43.27s   -19.0  low hit
- 1324.0   44.13s   -27.0  gulp
+ 1262.0   42.07s   -30.0  stones
+ 1294.0   43.13s   -28.0  low hit
+ 1294.0   43.13s   -23.0  low hit
+ 1322.0   44.07s   -25.0  forty million
+ 1324.0   44.13s   -26.0  gulp
+ 1344.0   44.80s   -21.0  his bar hits the floor
+ 1344.0   44.80s   -20.0  his bar hits the floor
  1344.0   44.80s   -17.0  his bar hits the floor
- 1405.0   46.83s   -30.0  the guard's sleeve
- 1414.0   47.13s   -25.0  the clock resets to 1:00
- 1420.0   47.33s   -31.0  it drops
+ 1405.0   46.83s   -26.0  the next one walks in
+ 1410.0   47.00s   -28.0  the loser throws up his hand
+ 1413.0   47.10s   -26.0  the next one walks in
+ 1421.0   47.37s   -26.0  the next one walks in
+ 1424.0   47.47s   -22.0  the clock resets to 1:00
+ 1429.0   47.63s   -26.0  the next one walks in
  1431.0   47.70s   -27.0  stones inside
  1431.0   47.70s   -20.0  the pouch lands
+ 1434.0   47.80s   -30.0  the camera pulls back over the gold

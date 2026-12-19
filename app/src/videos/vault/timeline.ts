@@ -18,15 +18,18 @@ export const CUT = {
   s1: 0, s2: 66, s3a: 142, s3b: 188, s4: 250, s5: 322, s6a: 376, s6b: 440, s7: 503, s8: 592, s9: 652, s10: 702, s11: 770, s12a: 818, s12b: 852, s12c: 884, s13: 926,
   s14a: 974, s14b: 1012, s15a: 1062, s15b: 1096, s16a: 1142, s16b: 1211, s17a: 1254, s17b: 1298, s18a: 1352, s18b: 1402, end: TOTAL,
 };
+export const HOLD40 = W.forty + 33, HOLD10 = W.ten + 32;
 /** the seconds on the clock */
 export const clockAt = (f: number) => {
   const lin = (a: number, b: number, s0: number, s1: number) => Math.round(s0 + ((f - a) / (b - a)) * (s1 - s0));
   if (f < W.go) return 60;
   if (f < W.forty - 4) return lin(W.go, W.forty - 4, 60, 41);
-  if (f < W.ten) return Math.max(11, lin(W.forty - 4, W.ten, 40.4, 10.6));
-  if (f < W.c3 - 3) return Math.max(4, lin(W.ten, W.c3 - 3, 10.4, 3.6));
+  if (f < HOLD40) return 40;                                        // the number holds while it is said and written
+  if (f < W.ten - 2) return Math.max(11, lin(HOLD40, W.ten - 2, 39.4, 10.6));
+  if (f < HOLD10) return 10;
+  if (f < W.c3 - 3) return Math.max(4, lin(HOLD10, W.c3 - 3, 9.4, 3.6));
   if (f < W.c2) return 3;
   if (f < W.dive - 6) return 2;
   if (f < W.line + 4) return 1;
-  return f < CUT.s18b + 12 ? 0 : 60;
+  return f < CUT.s18b + 22 ? 0 : 60;
 };

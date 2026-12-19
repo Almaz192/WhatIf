@@ -5,7 +5,7 @@ import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
 import { useSceneState } from "../../engine/assets";
 import { vaultShots } from "./shots";
-import { CUT, TOTAL, W } from "./timeline";
+import { CUT, HOLD10, HOLD40, TOTAL, W } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
 import CAPS from "../../../../videos/11-bank-vault/captions/captions.json";
 
@@ -53,25 +53,23 @@ const Titles: React.FC = () => {
   if (!ready) return null;
   return (
     <>
-      <Slam at={-8} until={CUT.s2 - 7} y={250} size={92} pal={PAL.white} rot={-3} text="WHAT IF YOU HAD" />
-      <Slam at={W.sixty - 4} until={CUT.s2 - 7} y={365} size={132} pal={PAL.yellow} rot={-3} text="60 SECONDS" />
-      <Slam at={W.bank - 8} until={CUT.s2 - 7} y={490} size={92} pal={PAL.white} rot={-3} text="IN A BANK VAULT?" />
-      <Slam at={W.twenty7} until={CUT.s6b - 7} y={290} size={150} pal={PAL.yellow} rot={-3} text="27 LB" />
-      <Slam at={W.million - 3} until={CUT.s7 - 7} y={270} size={132} pal={PAL.money} rot={-3} text="$1,000,000" />
-      <Slam at={W.forty} until={CUT.s9 - 8} y={270} size={132} pal={PAL.yellow} rot={-3} text="40 SECONDS" />
-      <Slam at={W.ten} until={CUT.s12b - 6} y={270} size={132} pal={PAL.red} rot={-3} text="10 SECONDS" />
+      <Slam at={-8} until={CUT.s2 - 7} y={205} size={88} pal={PAL.white} rot={-3} text="WHAT IF YOU HAD" />
+      <Slam at={W.sixty - 4} until={CUT.s2 - 7} y={308} size={126} pal={PAL.yellow} rot={-3} text="60 SECONDS" />
+      <Slam at={W.bank - 8} until={CUT.s2 - 7} y={440} size={88} pal={PAL.white} rot={-3} text="IN A BANK VAULT?" />
+      <Slam at={W.twenty7} until={CUT.s6b - 7} y={240} size={150} pal={PAL.yellow} rot={-3} text="27 LB" />
+      <Slam at={W.million - 3} until={CUT.s7 - 7} y={235} size={132} pal={PAL.money} rot={-3} text="$1,000,000" />
+      <Slam at={W.forty} until={HOLD40 - 7} y={250} size={132} pal={PAL.yellow} rot={-3} text="40 SECONDS" />
+      <Slam at={W.ten} until={HOLD10 - 7} y={250} size={132} pal={PAL.red} rot={-3} text="10 SECONDS" />
       <Slam at={W.youre2} until={CUT.s16a - 7} y={280} size={122} pal={PAL.money} rot={-3} text="MILLIONAIRE!" />
-      <Slam at={W.forty2} until={CUT.s18a - 8} y={280} size={124} pal={PAL.money} rot={-3} text="$40,000,000" />
+      <Slam at={W.forty2} until={CUT.s18a - 8} y={235} size={134} pal={PAL.money} rot={-3} text="$40,000,000" />
     </>
   );
 };
-const Fade: React.FC = () => { const f = useCurrentFrame(); return f < TOTAL - 7 ? null : <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, (f - (TOTAL - 7)) / 6) }} />; };
 export const WiVault: React.FC<{ voice?: boolean; captions?: boolean; titles?: boolean }> = ({ voice = true, captions = true, titles = true }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     <Shots shots={MAIN} />
     {titles ? <Titles /> : null}
     {captions ? <WiVaultCaptions /> : null}
-    <Fade />
     {voice ? <Audio src={staticFile("audio/vault/voice.wav")} /> : null}
   </AbsoluteFill>
 );
