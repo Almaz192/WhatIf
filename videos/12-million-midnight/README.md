@@ -1,0 +1,1 @@
+# What If 12 — «What If You Had to Spend a Million Dollars by Midnight?» — миллион на карте надо потратить до полуночи, останется хоть цент — потеряешь всё; спасает «Plus tax»: $1.07 → ноль. Делает: чат ролика (Devokrite), 2026-12-20
