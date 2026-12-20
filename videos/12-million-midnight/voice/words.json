@@ -1,0 +1,819 @@
+{
+"words": [
+{
+"w": "What",
+"start": 0.0,
+"end": 0.22
+},
+{
+"w": "if",
+"start": 0.22,
+"end": 0.34
+},
+{
+"w": "you",
+"start": 0.34,
+"end": 0.48
+},
+{
+"w": "had",
+"start": 0.48,
+"end": 0.62
+},
+{
+"w": "to",
+"start": 0.62,
+"end": 0.74
+},
+{
+"w": "spend",
+"start": 0.74,
+"end": 0.98
+},
+{
+"w": "a",
+"start": 0.98,
+"end": 1.18
+},
+{
+"w": "million",
+"start": 1.18,
+"end": 1.58
+},
+{
+"w": "dollars",
+"start": 1.58,
+"end": 2.14
+},
+{
+"w": "by",
+"start": 2.14,
+"end": 2.36
+},
+{
+"w": "midnight,",
+"start": 2.36,
+"end": 2.8
+},
+{
+"w": "and",
+"start": 3.16,
+"end": 3.24
+},
+{
+"w": "if",
+"start": 3.24,
+"end": 3.38
+},
+{
+"w": "one",
+"start": 3.38,
+"end": 3.76
+},
+{
+"w": "cent",
+"start": 3.76,
+"end": 4.02
+},
+{
+"w": "was",
+"start": 4.02,
+"end": 4.22
+},
+{
+"w": "left,",
+"start": 4.22,
+"end": 4.54
+},
+{
+"w": "you",
+"start": 4.8,
+"end": 4.98
+},
+{
+"w": "lost",
+"start": 4.98,
+"end": 5.26
+},
+{
+"w": "everything?",
+"start": 5.26,
+"end": 5.88
+},
+{
+"w": "A",
+"start": 6.16,
+"end": 6.28
+},
+{
+"w": "stranger",
+"start": 6.28,
+"end": 6.66
+},
+{
+"w": "hands",
+"start": 6.66,
+"end": 7.0
+},
+{
+"w": "you",
+"start": 7.0,
+"end": 7.18
+},
+{
+"w": "a",
+"start": 7.18,
+"end": 7.34
+},
+{
+"w": "card.",
+"start": 7.34,
+"end": 7.58
+},
+{
+"w": "Balance:",
+"start": 8.16,
+"end": 8.26
+},
+{
+"w": "one",
+"start": 8.74,
+"end": 8.94
+},
+{
+"w": "million.",
+"start": 8.94,
+"end": 9.2
+},
+{
+"w": "Go!",
+"start": 9.58,
+"end": 9.8
+},
+{
+"w": "You",
+"start": 10.14,
+"end": 10.24
+},
+{
+"w": "try",
+"start": 10.24,
+"end": 10.46
+},
+{
+"w": "to",
+"start": 10.46,
+"end": 10.56
+},
+{
+"w": "buy",
+"start": 10.56,
+"end": 10.72
+},
+{
+"w": "a",
+"start": 10.72,
+"end": 10.86
+},
+{
+"w": "house.",
+"start": 10.86,
+"end": 11.1
+},
+{
+"w": "\"Great!",
+"start": 11.52,
+"end": 11.8
+},
+{
+"w": "The",
+"start": 12.18,
+"end": 12.3
+},
+{
+"w": "paperwork",
+"start": 12.3,
+"end": 12.6
+},
+{
+"w": "takes",
+"start": 12.6,
+"end": 12.92
+},
+{
+"w": "a",
+"start": 12.92,
+"end": 13.12
+},
+{
+"w": "month.\"",
+"start": 13.12,
+"end": 13.3
+},
+{
+"w": "Nope.",
+"start": 13.76,
+"end": 14.04
+},
+{
+"w": "So",
+"start": 14.44,
+"end": 14.6
+},
+{
+"w": "you",
+"start": 14.6,
+"end": 14.84
+},
+{
+"w": "buy",
+"start": 14.84,
+"end": 14.98
+},
+{
+"w": "a",
+"start": 14.98,
+"end": 15.12
+},
+{
+"w": "sports",
+"start": 15.12,
+"end": 15.36
+},
+{
+"w": "car.",
+"start": 15.36,
+"end": 15.68
+},
+{
+"w": "Three",
+"start": 15.96,
+"end": 16.08
+},
+{
+"w": "hundred",
+"start": 16.08,
+"end": 16.32
+},
+{
+"w": "thousand,",
+"start": 16.32,
+"end": 16.72
+},
+{
+"w": "gone.",
+"start": 17.04,
+"end": 17.36
+},
+{
+"w": "A",
+"start": 17.62,
+"end": 17.7
+},
+{
+"w": "gold",
+"start": 17.7,
+"end": 17.9
+},
+{
+"w": "watch.",
+"start": 17.9,
+"end": 18.24
+},
+{
+"w": "Two",
+"start": 18.64,
+"end": 18.76
+},
+{
+"w": "hundred",
+"start": 18.76,
+"end": 19.02
+},
+{
+"w": "more.",
+"start": 19.02,
+"end": 19.32
+},
+{
+"w": "Nine",
+"start": 19.68,
+"end": 19.88
+},
+{
+"w": "p.m.",
+"start": 19.88,
+"end": 20.16
+},
+{
+"w": "The",
+"start": 20.58,
+"end": 20.7
+},
+{
+"w": "stores",
+"start": 20.7,
+"end": 20.94
+},
+{
+"w": "are",
+"start": 20.94,
+"end": 21.16
+},
+{
+"w": "closing,",
+"start": 21.16,
+"end": 21.5
+},
+{
+"w": "and",
+"start": 21.74,
+"end": 21.88
+},
+{
+"w": "you",
+"start": 21.88,
+"end": 22.0
+},
+{
+"w": "still",
+"start": 22.0,
+"end": 22.34
+},
+{
+"w": "have",
+"start": 22.34,
+"end": 22.64
+},
+{
+"w": "half",
+"start": 22.64,
+"end": 22.96
+},
+{
+"w": "a",
+"start": 22.96,
+"end": 23.16
+},
+{
+"w": "million.",
+"start": 23.16,
+"end": 23.34
+},
+{
+"w": "You",
+"start": 23.66,
+"end": 23.8
+},
+{
+"w": "find",
+"start": 23.8,
+"end": 24.0
+},
+{
+"w": "a",
+"start": 24.0,
+"end": 24.18
+},
+{
+"w": "store",
+"start": 24.18,
+"end": 24.38
+},
+{
+"w": "that's",
+"start": 24.38,
+"end": 24.64
+},
+{
+"w": "open",
+"start": 24.64,
+"end": 24.86
+},
+{
+"w": "all",
+"start": 24.86,
+"end": 25.18
+},
+{
+"w": "night.",
+"start": 25.18,
+"end": 25.44
+},
+{
+"w": "You",
+"start": 25.76,
+"end": 25.9
+},
+{
+"w": "buy",
+"start": 25.9,
+"end": 26.1
+},
+{
+"w": "every",
+"start": 26.1,
+"end": 26.54
+},
+{
+"w": "TV.",
+"start": 26.54,
+"end": 26.92
+},
+{
+"w": "Every",
+"start": 27.24,
+"end": 27.48
+},
+{
+"w": "bike.",
+"start": 27.48,
+"end": 27.78
+},
+{
+"w": "Every",
+"start": 28.12,
+"end": 28.38
+},
+{
+"w": "couch.",
+"start": 28.38,
+"end": 28.7
+},
+{
+"w": "Eleven",
+"start": 29.28,
+"end": 29.56
+},
+{
+"w": "fifty-eight.",
+"start": 29.56,
+"end": 30.18
+},
+{
+"w": "You",
+"start": 30.48,
+"end": 30.58
+},
+{
+"w": "check",
+"start": 30.58,
+"end": 30.8
+},
+{
+"w": "the",
+"start": 30.8,
+"end": 30.96
+},
+{
+"w": "card.",
+"start": 30.96,
+"end": 31.22
+},
+{
+"w": "One",
+"start": 31.74,
+"end": 32.08
+},
+{
+"w": "dollar",
+"start": 32.08,
+"end": 32.4
+},
+{
+"w": "and",
+"start": 32.4,
+"end": 32.9
+},
+{
+"w": "seven",
+"start": 32.9,
+"end": 33.3
+},
+{
+"w": "cents.",
+"start": 33.3,
+"end": 33.78
+},
+{
+"w": "You",
+"start": 34.22,
+"end": 34.38
+},
+{
+"w": "run",
+"start": 34.38,
+"end": 34.6
+},
+{
+"w": "to",
+"start": 34.6,
+"end": 34.8
+},
+{
+"w": "the",
+"start": 34.8,
+"end": 34.9
+},
+{
+"w": "register.",
+"start": 34.9,
+"end": 35.28
+},
+{
+"w": "The",
+"start": 35.56,
+"end": 35.68
+},
+{
+"w": "cheapest",
+"start": 35.68,
+"end": 35.94
+},
+{
+"w": "thing",
+"start": 35.94,
+"end": 36.2
+},
+{
+"w": "there",
+"start": 36.2,
+"end": 36.44
+},
+{
+"w": "is",
+"start": 36.44,
+"end": 36.62
+},
+{
+"w": "a",
+"start": 36.62,
+"end": 36.76
+},
+{
+"w": "candy",
+"start": 36.76,
+"end": 37.08
+},
+{
+"w": "bar.",
+"start": 37.08,
+"end": 37.36
+},
+{
+"w": "Ninety-nine",
+"start": 37.78,
+"end": 38.14
+},
+{
+"w": "cents.",
+"start": 38.14,
+"end": 38.56
+},
+{
+"w": "You",
+"start": 39.02,
+"end": 39.1
+},
+{
+"w": "do",
+"start": 39.1,
+"end": 39.24
+},
+{
+"w": "the",
+"start": 39.24,
+"end": 39.38
+},
+{
+"w": "math.",
+"start": 39.38,
+"end": 39.62
+},
+{
+"w": "Eight",
+"start": 39.98,
+"end": 40.12
+},
+{
+"w": "cents",
+"start": 40.12,
+"end": 40.5
+},
+{
+"w": "left.",
+"start": 40.5,
+"end": 40.9
+},
+{
+"w": "You",
+"start": 41.26,
+"end": 41.38
+},
+{
+"w": "lose",
+"start": 41.38,
+"end": 41.56
+},
+{
+"w": "the",
+"start": 41.56,
+"end": 41.76
+},
+{
+"w": "car.",
+"start": 41.76,
+"end": 42.06
+},
+{
+"w": "The",
+"start": 42.34,
+"end": 42.44
+},
+{
+"w": "watch.",
+"start": 42.44,
+"end": 42.7
+},
+{
+"w": "Everything.",
+"start": 43.16,
+"end": 43.42
+},
+{
+"w": "Ten",
+"start": 43.98,
+"end": 44.18
+},
+{
+"w": "seconds.",
+"start": 44.18,
+"end": 44.6
+},
+{
+"w": "You",
+"start": 44.96,
+"end": 45.1
+},
+{
+"w": "buy",
+"start": 45.1,
+"end": 45.28
+},
+{
+"w": "it",
+"start": 45.28,
+"end": 45.42
+},
+{
+"w": "anyway",
+"start": 45.42,
+"end": 45.7
+},
+{
+"w": "and",
+"start": 46.1,
+"end": 46.16
+},
+{
+"w": "close",
+"start": 46.16,
+"end": 46.44
+},
+{
+"w": "your",
+"start": 46.44,
+"end": 46.64
+},
+{
+"w": "eyes.",
+"start": 46.64,
+"end": 46.92
+},
+{
+"w": "The",
+"start": 47.38,
+"end": 47.52
+},
+{
+"w": "cashier",
+"start": 47.52,
+"end": 47.98
+},
+{
+"w": "says",
+"start": 47.98,
+"end": 48.24
+},
+{
+"w": "two",
+"start": 48.24,
+"end": 48.6
+},
+{
+"w": "words.",
+"start": 48.6,
+"end": 49.0
+},
+{
+"w": "\"Plus",
+"start": 49.88,
+"end": 50.06
+},
+{
+"w": "tax.\"",
+"start": 50.06,
+"end": 50.36
+},
+{
+"w": "One",
+"start": 51.26,
+"end": 51.4
+},
+{
+"w": "dollar",
+"start": 51.4,
+"end": 51.7
+},
+{
+"w": "and",
+"start": 51.7,
+"end": 52.1
+},
+{
+"w": "seven",
+"start": 52.1,
+"end": 52.56
+},
+{
+"w": "cents.",
+"start": 52.56,
+"end": 53.14
+},
+{
+"w": "Balance:",
+"start": 53.72,
+"end": 53.92
+},
+{
+"w": "zero.",
+"start": 54.6,
+"end": 55.14
+},
+{
+"w": "You're",
+"start": 55.14,
+"end": 55.84
+},
+{
+"w": "the",
+"start": 55.84,
+"end": 55.92
+},
+{
+"w": "first",
+"start": 55.92,
+"end": 56.22
+},
+{
+"w": "person",
+"start": 56.22,
+"end": 56.48
+},
+{
+"w": "in",
+"start": 56.48,
+"end": 56.74
+},
+{
+"w": "history",
+"start": 56.74,
+"end": 56.98
+},
+{
+"w": "to",
+"start": 56.98,
+"end": 57.34
+},
+{
+"w": "say,",
+"start": 57.34,
+"end": 57.56
+},
+{
+"w": "\"Thank",
+"start": 57.56,
+"end": 58.0
+},
+{
+"w": "you,",
+"start": 58.0,
+"end": 58.2
+},
+{
+"w": "taxes.\"",
+"start": 58.2,
+"end": 58.52
+}
+]
+}

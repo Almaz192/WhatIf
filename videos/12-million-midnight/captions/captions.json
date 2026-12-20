@@ -1,0 +1,372 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "had to spend",
+   "f0": 13,
+   "f1": 28
+  },
+  {
+   "text": "a million dollars",
+   "f0": 28,
+   "f1": 63
+  },
+  {
+   "text": "by midnight,",
+   "f0": 63,
+   "f1": 94
+  },
+  {
+   "text": "and if one",
+   "f0": 94,
+   "f1": 112
+  },
+  {
+   "text": "cent was left,",
+   "f0": 112,
+   "f1": 143
+  },
+  {
+   "text": "you lost everything?",
+   "f0": 143,
+   "f1": 184
+  },
+  {
+   "text": "A stranger hands",
+   "f0": 184,
+   "f1": 209
+  },
+  {
+   "text": "you a card",
+   "f0": 209,
+   "f1": 228
+  },
+  {
+   "text": "Balance:",
+   "f0": 244,
+   "f1": 250
+  },
+  {
+   "text": "one million",
+   "f0": 261,
+   "f1": 286
+  },
+  {
+   "text": "Go!",
+   "f0": 286,
+   "f1": 303
+  },
+  {
+   "text": "You try",
+   "f0": 303,
+   "f1": 313
+  },
+  {
+   "text": "to buy",
+   "f0": 313,
+   "f1": 321
+  },
+  {
+   "text": "a house",
+   "f0": 321,
+   "f1": 345
+  },
+  {
+   "text": "Great!",
+   "f0": 345,
+   "f1": 364
+  },
+  {
+   "text": "The paperwork takes",
+   "f0": 364,
+   "f1": 387
+  },
+  {
+   "text": "a month",
+   "f0": 387,
+   "f1": 400
+  },
+  {
+   "text": "Nope",
+   "f0": 412,
+   "f1": 432
+  },
+  {
+   "text": "So you buy",
+   "f0": 432,
+   "f1": 448
+  },
+  {
+   "text": "a sports car",
+   "f0": 448,
+   "f1": 478
+  },
+  {
+   "text": "Three hundred",
+   "f0": 478,
+   "f1": 489
+  },
+  {
+   "text": "thousand,",
+   "f0": 489,
+   "f1": 510
+  },
+  {
+   "text": "gone",
+   "f0": 510,
+   "f1": 528
+  },
+  {
+   "text": "A gold watch",
+   "f0": 528,
+   "f1": 558
+  },
+  {
+   "text": "Two hundred more",
+   "f0": 558,
+   "f1": 589
+  },
+  {
+   "text": "9 PM",
+   "f0": 589,
+   "f1": 616
+  },
+  {
+   "text": "The stores",
+   "f0": 616,
+   "f1": 627
+  },
+  {
+   "text": "are closing,",
+   "f0": 627,
+   "f1": 651
+  },
+  {
+   "text": "and you still",
+   "f0": 651,
+   "f1": 669
+  },
+  {
+   "text": "have half",
+   "f0": 669,
+   "f1": 688
+  },
+  {
+   "text": "a million",
+   "f0": 688,
+   "f1": 709
+  },
+  {
+   "text": "You find",
+   "f0": 709,
+   "f1": 719
+  },
+  {
+   "text": "a store that's",
+   "f0": 719,
+   "f1": 738
+  },
+  {
+   "text": "open all night",
+   "f0": 738,
+   "f1": 772
+  },
+  {
+   "text": "You buy",
+   "f0": 772,
+   "f1": 782
+  },
+  {
+   "text": "every TV",
+   "f0": 782,
+   "f1": 816
+  },
+  {
+   "text": "Every bike",
+   "f0": 816,
+   "f1": 843
+  },
+  {
+   "text": "Every couch",
+   "f0": 843,
+   "f1": 862
+  },
+  {
+   "text": "11:58",
+   "f0": 877,
+   "f1": 913
+  },
+  {
+   "text": "You check",
+   "f0": 913,
+   "f1": 923
+  },
+  {
+   "text": "the card",
+   "f0": 923,
+   "f1": 938
+  },
+  {
+   "text": "One dollar",
+   "f0": 951,
+   "f1": 971
+  },
+  {
+   "text": "and seven cents",
+   "f0": 971,
+   "f1": 1014
+  },
+  {
+   "text": "You run",
+   "f0": 1026,
+   "f1": 1037
+  },
+  {
+   "text": "to the register",
+   "f0": 1037,
+   "f1": 1066
+  },
+  {
+   "text": "The cheapest thing",
+   "f0": 1066,
+   "f1": 1085
+  },
+  {
+   "text": "there is",
+   "f0": 1085,
+   "f1": 1098
+  },
+  {
+   "text": "a candy bar",
+   "f0": 1098,
+   "f1": 1132
+  },
+  {
+   "text": "Ninety-nine cents",
+   "f0": 1132,
+   "f1": 1158
+  },
+  {
+   "text": "You do",
+   "f0": 1170,
+   "f1": 1176
+  },
+  {
+   "text": "the math",
+   "f0": 1176,
+   "f1": 1198
+  },
+  {
+   "text": "Eight cents left",
+   "f0": 1198,
+   "f1": 1237
+  },
+  {
+   "text": "You lose",
+   "f0": 1237,
+   "f1": 1246
+  },
+  {
+   "text": "the car",
+   "f0": 1246,
+   "f1": 1269
+  },
+  {
+   "text": "The watch",
+   "f0": 1269,
+   "f1": 1282
+  },
+  {
+   "text": "Everything",
+   "f0": 1294,
+   "f1": 1304
+  },
+  {
+   "text": "Ten seconds",
+   "f0": 1318,
+   "f1": 1348
+  },
+  {
+   "text": "You buy it",
+   "f0": 1348,
+   "f1": 1362
+  },
+  {
+   "text": "anyway and close",
+   "f0": 1362,
+   "f1": 1392
+  },
+  {
+   "text": "your eyes",
+   "f0": 1392,
+   "f1": 1420
+  },
+  {
+   "text": "The cashier says",
+   "f0": 1420,
+   "f1": 1446
+  },
+  {
+   "text": "two words",
+   "f0": 1446,
+   "f1": 1471
+  },
+  {
+   "text": "Plus tax",
+   "f0": 1495,
+   "f1": 1512
+  },
+  {
+   "text": "One dollar",
+   "f0": 1537,
+   "f1": 1550
+  },
+  {
+   "text": "and seven cents",
+   "f0": 1550,
+   "f1": 1595
+  },
+  {
+   "text": "Balance:",
+   "f0": 1611,
+   "f1": 1619
+  },
+  {
+   "text": "zero",
+   "f0": 1637,
+   "f1": 1653
+  },
+  {
+   "text": "You're the first",
+   "f0": 1653,
+   "f1": 1686
+  },
+  {
+   "text": "person in history",
+   "f0": 1686,
+   "f1": 1708
+  },
+  {
+   "text": "to say,",
+   "f0": 1708,
+   "f1": 1726
+  },
+  {
+   "text": "Thank you,",
+   "f0": 1726,
+   "f1": 1745
+  },
+  {
+   "text": "taxes",
+   "f0": 1745,
+   "f1": 1757
+  }
+ ]
+}

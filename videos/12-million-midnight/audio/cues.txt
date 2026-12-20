@@ -1,0 +1,234 @@
+mix -14.0 LUFS, true peak -1.30 dBTP, 60.000 s
+  hook        0-185   voice over bed   6.4 dB | music  -23.8 | sfx  -26.7 | mix  -14.6
+  give      185-304   voice over bed   7.3 dB | music  -22.1 | sfx  -31.9 | mix  -14.4
+  house     304-433   voice over bed   8.0 dB | music  -22.9 | sfx  -25.9 | mix  -14.4
+  car       433-529   voice over bed   6.6 dB | music  -20.0 | sfx  -29.1 | mix  -13.4
+  watch     529-590   voice over bed   8.2 dB | music  -20.1 | sfx  -28.8 | mix  -13.6
+  nine      590-710   voice over bed   6.5 dB | music  -24.9 | sfx  -27.2 | mix  -14.4
+  store     710-773   voice over bed   7.9 dB | music  -23.4 | sfx  -26.2 | mix  -14.0
+  buy       773-878   voice over bed   6.6 dB | music  -21.4 | sfx  -20.8 | mix  -13.0
+  two       878-952   voice over bed   7.2 dB | music  -23.5 | sfx  -29.0 | mix  -16.4
+  shock     952-1027  voice over bed   6.1 dB | music  -25.3 | sfx  -26.8 | mix  -13.2
+  run      1027-1070  voice over bed   4.8 dB | music  -24.0 | sfx  -23.0 | mix  -13.7
+  candy    1070-1171  voice over bed   6.0 dB | music  -21.8 | sfx  -31.6 | mix  -13.0
+  math     1171-1238  voice over bed   6.2 dB | music  -25.9 | sfx  -29.2 | mix  -13.8
+  lose     1238-1319  voice over bed   4.7 dB | music  -27.6 | sfx  -28.1 | mix  -15.9
+  ten      1319-1383  voice over bed   6.2 dB | music  -22.8 | sfx  -22.4 | mix  -13.3
+  eyes     1383-1421  voice over bed   4.7 dB | music  -27.5 | sfx  -27.5 | mix  -14.8
+  cashier  1421-1478  voice over bed   8.1 dB | music  -26.0 | sfx  -27.6 | mix  -12.5
+  tax      1478-1538  voice over bed  14.3 dB | music  -38.4 | sfx  -37.2 | mix  -16.4
+  receipt  1538-1598  voice over bed   8.9 dB | music  -24.2 | sfx  -24.2 | mix  -12.3
+  zero     1598-1654  voice over bed   6.5 dB | music  -24.0 | sfx  -22.1 | mix  -13.1
+  joy      1654-1720  voice over bed   4.8 dB | music  -21.4 | sfx  -19.6 | mix  -13.1
+  loop     1720-1800  voice over bed   7.5 dB | music  -20.0 | sfx  -29.4 | mix  -15.1
+
+    0.0    0.00s   -40.0  bed: night street to 185
+    0.0    0.00s   -21.0  title hit
+    4.0    0.13s   -30.0  the card glows
+   23.0    0.77s   -25.0  $1,000,000
+   66.0    2.20s   -25.0  the hands race
+   68.5    2.28s   -25.0  the hands race
+   71.0    2.37s   -25.0  the hands race
+   73.5    2.45s   -25.0  the hands race
+   76.0    2.53s   -25.0  the hands race
+   78.0    2.60s   -25.0  the hands race
+   80.0    2.67s   -19.0  midnight
+   95.0    3.17s   -26.0  one cent
+  112.0    3.73s   -30.0  one cent left
+  143.0    4.77s   -25.0  a thing is yanked up
+  147.2    4.91s   -26.0  a thing is yanked up
+  151.4    5.05s   -25.0  a thing is yanked up
+  155.6    5.19s   -26.0  a thing is yanked up
+  159.8    5.33s   -25.0  a thing is yanked up
+  164.0    5.47s   -26.0  a thing is yanked up
+  168.0    5.60s   -23.0  the car leaves the ground
+  168.2    5.61s   -25.0  a thing is yanked up
+  185.0    6.17s   -38.0  bed: a sunny morning to 433
+  190.0    6.33s   -28.0  his sleeve
+  214.0    7.13s   -27.0  the card changes hands
+  246.0    8.20s   -27.0  one million
+  287.0    9.57s   -27.0  GO
+  291.0    9.70s   -23.0  he dashes off
+  292.0    9.73s   -24.0  sneakers
+  297.0    9.90s   -24.0  sneakers
+  302.0   10.07s   -24.0  sneakers
+  305.0   10.17s   -25.0  he runs up
+  311.0   10.37s   -25.0  he runs up
+  317.0   10.57s   -25.0  he runs up
+  323.0   10.77s   -25.0  he runs up
+  347.0   11.57s   -31.0  her folder
+  362.0   12.07s   -26.0  the paperwork falls
+  370.0   12.33s   -17.0  THUD
+  370.0   12.33s   -22.0  paper
+  384.0   12.80s   -27.0  more sheets
+  403.0   13.43s   -21.0  he throws it all away
+  404.0   13.47s   -20.0  flying paper
+  433.0   14.43s   -44.0  bed: the showroom to 590
+  436.0   14.53s   -24.0  the engine
+  449.0   14.97s   -26.0  he hops
+  464.0   15.47s   -26.0  he hops
+  494.0   16.47s   -31.0  the balance runs
+  497.0   16.57s   -31.0  the balance runs
+  500.0   16.67s   -31.0  the balance runs
+  503.0   16.77s   -31.0  the balance runs
+  506.0   16.87s   -31.0  the balance runs
+  509.0   16.97s   -31.0  the balance runs
+  512.0   17.07s   -31.0  the balance runs
+  513.0   17.10s   -20.0  three hundred thousand
+  530.0   17.67s   -28.0  the strap
+  534.0   17.80s   -25.0  gold
+  572.0   19.07s   -20.0  two hundred more
+  590.0   19.67s   -39.0  bed: the evening street to 773
+  592.0   19.73s   -22.0  nine
+  616.0   20.53s   -24.0  he runs
+  622.0   20.73s   -24.0  he runs
+  628.0   20.93s   -24.0  he runs
+  629.0   20.97s   -22.0  the shop lights go out
+  638.0   21.27s   -24.0  the sign flips: CLOSED
+  643.0   21.43s   -28.0  it rattles
+  655.0   21.83s   -28.0  he turns
+  692.0   23.07s   -28.0  gulp
+  711.0   23.70s   -27.0  the big sign buzzes
+  716.0   23.87s   -25.0  open!
+  733.0   24.43s   -23.0  he runs in
+  739.0   24.63s   -23.6  he runs in
+  745.0   24.83s   -24.2  he runs in
+  746.0   24.87s   -24.0  the doors slide
+  751.0   25.03s   -24.8  he runs in
+  757.0   25.23s   -25.4  he runs in
+  773.0   25.77s   -42.0  bed: the store's hum to 1654
+  779.0   25.97s   -19.0  SOLD
+  783.4   26.11s   -20.0  SOLD
+  787.8   26.26s   -19.0  SOLD
+  792.2   26.41s   -20.0  SOLD
+  796.6   26.55s   -19.0  SOLD
+  800.0   26.67s   -24.0  every TV
+  801.0   26.70s   -20.0  SOLD
+  805.4   26.85s   -19.0  SOLD
+  816.0   27.20s   -20.0  SOLD
+  819.2   27.31s   -20.0  SOLD
+  822.4   27.41s   -20.0  SOLD
+  825.6   27.52s   -20.0  SOLD
+  828.8   27.63s   -20.0  SOLD
+  830.0   27.67s   -25.0  every bike
+  832.0   27.73s   -20.0  SOLD
+  853.0   28.43s   -20.0  SOLD
+  853.0   28.43s   -17.0  he lands on the couch
+  854.0   28.47s   -23.0  cushions
+  856.0   28.53s   -27.0  springs
+  858.0   28.60s   -20.0  SOLD
+  859.0   28.63s   -20.0  SOLD
+  883.0   29.43s   -21.0  11:58
+  883.0   29.43s   -25.0  the digits jump
+  895.0   29.83s   -28.0  clock
+  916.0   30.53s   -28.0  the card out of the pocket
+  925.0   30.83s   -28.0  clock
+  953.0   31.77s   -25.0  $1.07
+  953.0   31.77s   -20.0  $1.07
+  955.0   31.83s   -28.0  clock
+  971.0   32.37s   -29.0  seven cents
+  978.0   32.60s   -25.0  heart
+  985.0   32.83s   -28.0  clock
+ 1002.0   33.40s   -25.0  heart
+ 1015.0   33.83s   -28.0  clock
+ 1029.0   34.30s   -24.0  he runs to the register
+ 1035.0   34.50s   -23.4  he runs to the register
+ 1041.0   34.70s   -22.8  he runs to the register
+ 1047.0   34.90s   -22.2  he runs to the register
+ 1053.0   35.10s   -21.6  he runs to the register
+ 1059.0   35.30s   -21.0  he runs to the register
+ 1062.0   35.40s   -26.0  he brakes
+ 1068.0   35.60s   -27.0  a finger on a price tag
+ 1078.0   35.93s   -27.0  a finger on a price tag
+ 1088.0   36.27s   -27.0  a finger on a price tag
+ 1096.0   36.53s   -28.0  the cheapest
+ 1133.0   37.77s   -26.0  he taps 99 cents
+ 1140.0   38.00s   -26.0  he taps 99 cents
+ 1148.0   38.27s   -26.0  he taps 99 cents
+ 1176.0   39.20s   -24.0  $1.07 - $0.99
+ 1198.0   39.93s   -22.0  8 cents left
+ 1243.0   41.43s   -20.0  the car leaves the ground
+ 1244.0   41.47s   -22.0  up it goes
+ 1276.0   42.53s   -20.0  the watch pops off
+ 1277.0   42.57s   -25.0  the watch flies
+ 1278.0   42.60s   -26.0  gold
+ 1294.0   43.13s   -29.0  everything
+ 1294.0   43.13s   -24.0  everything
+ 1296.0   43.20s   -27.0  the lights of the dream go down
+ 1319.0   43.97s   -21.0  second 0
+ 1319.0   43.97s   -22.0  ten seconds
+ 1335.0   44.50s   -25.0  heart
+ 1350.0   45.00s   -21.0  second 1
+ 1351.0   45.03s   -16.0  candy and card on the counter
+ 1351.0   45.03s   -18.0  the counter
+ 1351.0   45.03s   -24.0  the wrapper
+ 1359.0   45.30s   -25.0  heart
+ 1381.0   46.03s   -21.0  second 2
+ 1383.0   46.10s   -25.0  heart
+ 1390.0   46.33s   -29.0  he holds his breath
+ 1407.0   46.90s   -25.0  heart
+ 1412.0   47.07s   -21.0  second 3
+ 1428.0   47.60s   -31.0  the cashier looks up
+ 1431.0   47.70s   -25.0  heart
+ 1443.0   48.10s   -21.0  second 4
+ 1455.0   48.50s   -25.0  heart
+ 1474.0   49.13s   -21.0  second 5
+ 1530.0   51.00s   -27.0  a key
+ 1536.0   51.20s   -21.0  second 7
+ 1538.0   51.27s   -20.0  the till
+ 1541.0   51.37s   -31.0  paper
+ 1541.0   51.37s   -27.0  the receipt prints
+ 1544.4   51.48s   -31.0  paper
+ 1544.4   51.48s   -27.0  the receipt prints
+ 1547.8   51.59s   -31.0  paper
+ 1547.8   51.59s   -27.0  the receipt prints
+ 1551.2   51.71s   -31.0  paper
+ 1551.2   51.71s   -27.0  the receipt prints
+ 1554.6   51.82s   -31.0  paper
+ 1554.6   51.82s   -27.0  the receipt prints
+ 1558.0   51.93s   -31.0  paper
+ 1558.0   51.93s   -27.0  the receipt prints
+ 1561.4   52.05s   -31.0  paper
+ 1561.4   52.05s   -27.0  the receipt prints
+ 1564.8   52.16s   -31.0  paper
+ 1564.8   52.16s   -27.0  the receipt prints
+ 1567.0   52.23s   -21.0  second 8
+ 1568.2   52.27s   -31.0  paper
+ 1568.2   52.27s   -27.0  the receipt prints
+ 1571.6   52.39s   -31.0  paper
+ 1571.6   52.39s   -27.0  the receipt prints
+ 1575.0   52.50s   -31.0  paper
+ 1575.0   52.50s   -27.0  the receipt prints
+ 1578.4   52.61s   -31.0  paper
+ 1578.4   52.61s   -27.0  the receipt prints
+ 1598.0   53.27s   -21.0  second 9
+ 1606.0   53.53s   -20.0  heart
+ 1624.0   54.13s   -20.0  heart
+ 1629.0   54.30s   -21.0  second 10
+ 1638.0   54.60s   -17.0  ZERO
+ 1642.0   54.73s   -22.0  green light
+ 1644.0   54.80s   -23.0  he made it
+ 1654.0   55.13s   -40.0  bed: night street to 1800
+ 1656.0   55.20s   -27.0  joy
+ 1656.0   55.20s   -26.0  the loot lands
+ 1656.0   55.20s   -20.0  the loot lands
+ 1664.0   55.47s   -28.0  he laughs
+ 1665.0   55.50s   -26.0  the loot lands
+ 1665.0   55.50s   -20.0  the loot lands
+ 1669.0   55.63s   -26.0  the loot lands
+ 1669.0   55.63s   -20.0  the loot lands
+ 1673.0   55.77s   -26.0  the loot lands
+ 1673.0   55.77s   -20.0  the loot lands
+ 1677.0   55.90s   -26.0  the loot lands
+ 1677.0   55.90s   -20.0  the loot lands
+ 1681.0   56.03s   -26.0  the loot lands
+ 1681.0   56.03s   -20.0  the loot lands
+ 1685.0   56.17s   -26.0  the loot lands
+ 1685.0   56.17s   -20.0  the loot lands
+ 1722.0   57.40s   -27.0  he hugs the receipt
+ 1762.0   58.73s   -27.0  the camera finds the stranger
+ 1783.0   59.43s   -30.0  the card fills up again
+ 1786.0   59.53s   -30.0  the card fills up again
+ 1789.0   59.63s   -30.0  the card fills up again
+ 1792.0   59.73s   -30.0  the card fills up again
+ 1795.0   59.83s   -30.0  the card fills up again
