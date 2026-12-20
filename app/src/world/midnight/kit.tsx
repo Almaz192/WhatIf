@@ -138,7 +138,7 @@ export const LedClock: React.FC<{ p: V3; w?: number; yaw?: number; txt: string; 
   return (
     <group position={p} rotation={[0, yaw, 0]}>
       <mesh position={[0, 0, -0.045]} geometry={G1(`ledB${w}`, () => new RoundedBoxGeometry(w + 0.12, h + 0.12, 0.09, 3, 0.03))} material={M1("ledB", () => std("#22262e", 0.4, 0.4))} layers={NOINK} castShadow />
-      <mesh position={[0, 0, 0.004]} geometry={G1(`ledF${w}`, () => new THREE.PlaneGeometry(w, h))} material={M1(`ledM:${txt}:${q}`, () => new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(c, c, c) }))} layers={NOINK} />
+      <mesh position={[0, 0, 0.01]} geometry={G1(`ledF${w}`, () => new THREE.PlaneGeometry(w, h))} material={M1(`ledM:${txt}:${q}`, () => new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(c, c, c) }))} layers={NOINK} />
     </group>
   );
 };
@@ -241,8 +241,8 @@ export const GoldWatchB: React.FC<{ matrix: THREE.Matrix4; t: number; r?: number
     <group position={[0, 0, r + 0.004]}>
       <mesh rotation={[Math.PI / 2, 0, 0]} geometry={G1("wcase", () => new THREE.CylinderGeometry(0.04, 0.043, 0.018, 40))} material={goldM()} layers={NOINK} castShadow />
       <mesh position={[0, 0, 0.0095]} geometry={G1("wbez", () => new THREE.TorusGeometry(0.0365, 0.0042, 10, 44))} material={goldM()} layers={NOINK} />
-      <mesh position={[0, 0, 0.0098]} geometry={G1("wface", () => new THREE.CircleGeometry(0.034, 40))} material={M1("wfaceM", () => new THREE.MeshStandardMaterial({ map: wdial(), emissiveMap: wdial(), emissive: new THREE.Color("#fff"), emissiveIntensity: 0.4, roughness: 0.25 }))} layers={NOINK} />
-      {[[0.018, 0.0046, ((t % 12) / 12) * TAU], [0.027, 0.0032, (t % 1) * TAU]].map(([l, w, a], i) => <mesh key={i} position={[(Math.sin(a) * l) / 2.4, (Math.cos(a) * l) / 2.4, 0.0118 + i * 0.0014]} rotation={[0, 0, -a]} layers={NOINK} material={M1("whand", () => new THREE.MeshBasicMaterial({ color: "#fff6da" }))}><boxGeometry args={[w, l, 0.001]} /></mesh>)}
+      <mesh position={[0, 0, 0.0108]} geometry={G1("wface", () => new THREE.CircleGeometry(0.034, 40))} material={M1("wfaceM", () => new THREE.MeshStandardMaterial({ map: wdial(), emissiveMap: wdial(), emissive: new THREE.Color("#fff"), emissiveIntensity: 0.4, roughness: 0.25 }))} layers={NOINK} />
+      {[[0.018, 0.0046, ((t % 12) / 12) * TAU], [0.027, 0.0032, (t % 1) * TAU]].map(([l, w, a], i) => <mesh key={i} position={[(Math.sin(a) * l) / 2.4, (Math.cos(a) * l) / 2.4, 0.0124 + i * 0.0014]} rotation={[0, 0, -a]} layers={NOINK} material={M1("whand", () => new THREE.MeshBasicMaterial({ color: "#fff6da" }))}><boxGeometry args={[w, l, 0.001]} /></mesh>)}
       <mesh position={[0.046, 0, 0]} rotation={[0, 0, Math.PI / 2]} geometry={G1("wcrown", () => new THREE.CylinderGeometry(0.006, 0.006, 0.01, 12))} material={goldM()} layers={NOINK} />
     </group>
   </group>

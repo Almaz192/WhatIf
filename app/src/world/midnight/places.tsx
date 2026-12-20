@@ -115,8 +115,8 @@ export const StoreStreet: React.FC = () => (<>
 export const BigSign: React.FC<{ k?: number }> = ({ k = 1 }) => (<>
   <Sign p={[-0.5, 3.74, STORE.z1 + 0.34]} w={3.5} h={1.9} d={0.16} text="OPEN" o={{ bg: "#b3182c", fg: "#fff6d8", border: "#ffd9a0", size: 0.44, sub: "ALL NIGHT", subSize: 0.34, glow: 0.9 * k, font: FUN }} />
   {[-1, 1].flatMap((s) => Array.from({ length: 8 }, (_, i) => <mesh key={`${s}${i}`} position={[-0.5 - 1.61 + i * 0.46, 3.74 + s * 1.01, STORE.z1 + 0.4]} layers={NOINK} material={M1("bulb", () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffe3a0").multiplyScalar(2) }))}><sphereGeometry args={[0.048, 12, 8]} /></mesh>))}
-  <Sign p={[-3.3, 1.72, STORE.z1 + 0.11]} w={0.86} h={1.1} d={0.01} text="TVS" o={{ bg: "#163a8c", fg: "#ffffff", sub: "BIKES + COUCHES", subSize: 0.11, size: 0.34, glow: 0.35 }} />
-  <Sign p={[1.6, 1.62, STORE.z1 + 0.11]} w={0.86} h={1.1} d={0.01} text="24 H" o={{ bg: "#1f7f78", fg: "#ffffff", sub: "EVERY NIGHT", subSize: 0.12, size: 0.34, glow: 0.35 }} />
+  <Sign p={[-3.3, 1.72, STORE.z1 + 0.14]} w={0.86} h={1.1} d={0.01} text="TVS" o={{ bg: "#163a8c", fg: "#ffffff", sub: "BIKES + COUCHES", subSize: 0.11, size: 0.34, glow: 0.35 }} />
+  <Sign p={[1.6, 1.62, STORE.z1 + 0.14]} w={0.86} h={1.1} d={0.01} text="24 H" o={{ bg: "#1f7f78", fg: "#ffffff", sub: "EVERY NIGHT", subSize: 0.12, size: 0.34, glow: 0.35 }} />
 </>);
 export const StoreOutside: React.FC<{ open: number; target?: V3 }> = ({ open, target = [0, 1, 8] }) => (<>
   <LookRig look="night" background={false} keyColor="#fff1dc" keyI={2.2} sky="#4a5da8" ground="#2a2634" fillI={0.85} envI={0.3} sunWorld={[0.12, 0.55, -1]} target={target} shadowSize={9} fog={["#26336a", 30, 140]} /><HDRI path={HDR} intensity={0.3} rotation={40} />

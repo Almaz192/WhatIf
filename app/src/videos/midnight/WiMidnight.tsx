@@ -7,12 +7,13 @@ import { useSceneState } from "../../engine/assets";
 import { shotsA } from "./shotsA";
 import { shotsB } from "./shotsB";
 import { CUT } from "./act";
+import { useCoplanarQA } from "./coplanarQA";
 import { TOTAL, W } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
 import CAPS from "../../../../videos/12-million-midnight/captions/captions.json";
 
 export const WI_MIDNIGHT_FRAMES = TOTAL;
-const SceneReset: React.FC = () => { const scene = useThree((s) => s.scene); useSceneState(scene, "reset", () => ({ environment: null, environmentIntensity: 1, fog: null, background: null })); return null; };
+const SceneReset: React.FC = () => { const scene = useThree((s) => s.scene), camera = useThree((s) => s.camera); useCoplanarQA(scene, camera); useSceneState(scene, "reset", () => ({ environment: null, environmentIntensity: 1, fog: null, background: null })); return null; };
 const MAIN: Shot[] = [...shotsA(), ...shotsB()].map((s) => ({ ...s, xfade: undefined, scene: (c: Parameters<Shot["scene"]>[0]) => <><SceneReset />{s.scene(c)}</> }));
 MAIN.forEach((s, i) => { const prev = i ? MAIN[i - 1].to : 0; if (s.from !== prev || s.to <= s.from) throw new Error(`WiMidnight: shot ${s.id} [${s.from}, ${s.to}) does not follow ${prev}`); });
 if (MAIN[MAIN.length - 1].to !== TOTAL) throw new Error("WiMidnight: the last shot does not end at TOTAL");
@@ -47,8 +48,8 @@ const Titles: React.FC = () => {
       <Slam at={-8} until={CUT.s2a - 7} y={196} size={72} pal={PAL.white} rot={-3} text="WHAT IF YOU HAD TO SPEND" />
       <Slam at={W.million1 - 5} until={CUT.s2a - 7} y={284} size={146} pal={PAL.money} rot={-3} text="$1,000,000" />
       <Slam at={W.mid - 7} until={CUT.s2a - 7} y={436} size={112} pal={PAL.yellow} rot={-3} text="BY MIDNIGHT?" />
-      <Slam at={W.math} until={CUT.s15a - 7} y={215} size={118} pal={PAL.white} rot={-2} text="$1.07 - $0.99" />
-      <Slam at={W.eight} until={CUT.s15a - 7} y={345} size={128} pal={PAL.red} rot={-2} text="= 8¢ LEFT" />
+      <Slam at={W.math} until={CUT.s15a - 7} y={180} size={112} pal={PAL.white} rot={-2} text="$1.07 - $0.99" />
+      <Slam at={W.eight} until={CUT.s15a - 7} y={300} size={118} pal={PAL.red} rot={-2} text="= 8¢ LEFT" />
     </>
   );
 };

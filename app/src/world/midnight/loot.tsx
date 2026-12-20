@@ -73,7 +73,7 @@ export const Tv: React.FC<{ matrix: THREE.Matrix4; i?: number; on?: number; legs
   return (
     <group matrixAutoUpdate={false} matrix={matrix}>
       <mesh geometry={G1("tvB", () => new RoundedBoxGeometry(TV.w, TV.h, TV.d, 3, 0.02))} material={M1("tvB", () => std("#1b1f2b", 0.35, 0.4))} layers={NOINK} castShadow receiveShadow />
-      <mesh position={[0, 0.01, TV.d / 2 + 0.003]} geometry={G1("tvF", () => new THREE.PlaneGeometry(TV.w - 0.07, TV.h - 0.09))} material={M1(`tvM${p}:${q}`, () => new THREE.MeshBasicMaterial({ map: tvPic(p), color: new THREE.Color(c, c, c) }))} layers={NOINK} />
+      <mesh position={[0, 0.01, TV.d / 2 + 0.009]} geometry={G1("tvF", () => new THREE.PlaneGeometry(TV.w - 0.07, TV.h - 0.09))} material={M1(`tvM${p}:${q}`, () => new THREE.MeshBasicMaterial({ map: tvPic(p), color: new THREE.Color(c, c, c) }))} layers={NOINK} />
       <mesh position={[0, -TV.h / 2 + 0.02, TV.d / 2 + 0.003]} layers={NOINK} material={M1("tvLed", () => new THREE.MeshBasicMaterial({ color: "#6dffb0" }))}><boxGeometry args={[0.04, 0.007, 0.004]} /></mesh>
       {legs ? [-0.36, 0.36].map((x) => <mesh key={x} position={[x, -TV.h / 2 - 0.035, 0.02]} layers={NOINK} material={M1("tvL", () => std("#2c3242", 0.4, 0.5))} castShadow><boxGeometry args={[0.04, 0.08, 0.26]} /></mesh>) : null}
     </group>);

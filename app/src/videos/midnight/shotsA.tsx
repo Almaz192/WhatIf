@@ -62,10 +62,10 @@ const s2b = sh("2b-lost", CUT.s2b, CUT.s3a, "night", move(CUT.s2b, CUT.s3a, [-3.
     return (<><NightTown target={[1, 1, -3.2]} t={12} /><Hero a={a} watch={undefined} ground={RY} /><Loot dy={(i) => flyUp(UP[i], f)} tilt={(i) => 0.05 * S(f * 1.4 + i) * ss(UP[i] - 10, UP[i] - 2, f) + 0.5 * Math.max(0, f - UP[i]) / 30} /></>); });
 
 // ================================================================ s3: a stranger hands you a card
-const SD: V3 = [0.95, 0, -6.35], HD: V3 = [0.95, 0, -7.6];
-const s3a = sh("3a-give", CUT.s3a, CUT.s3b, "day", move(CUT.s3a, CUT.s3b, [-2.2, 1.5, -7.3], [-1.75, 1.5, -7.15], [1.0, 1.46, -6.98], [1.0, 1.44, -6.98], 54, 50),
-  ({ f }) => { const g = ss(W.stranger + 4, W.hands + 2, f), take = ss(W.hands + 2, W.card1, f), s: Act = { pose: liveOn({ ...STAND, spine: [3 * g, 0, 0] }, f, 0.6), t: tt(f), position: SD, rotationY: 206, look: [6, 0], ...e(f, [[0, "smirk"]]) }, h: Act = { pose: liveOn({ ...STAND, spine: [4 * take, 0, 0], head: [4 * take, 0, 0] }, f, 1), t: tt(f), position: HD, rotationY: -22, look: [-4, -2], ...e(f, [[0, "curious"], [W.hands + 4, "wonder"]]) };
-    const m = faceTo(lerp3([0.62, 1.02, -6.7], [0.58, 1.3, -6.98], g), [-1.75, 1.5, -7.2], 0.04 * S(f / 15)), hh = hnd(h, 1, lerp3([0.28, 0.85, 0.12], [0.24, 1.2, 0.36], take), lerp3([0, -1, 0.1], [-0.3, 0.35, 0.9], take), lerp3([-1, 0, 0], [0, 1, 0.2], take), mixPose(HAND.relaxed, HAND.open, take));
+const SD: V3 = [0.98, 0, -6.42], HD: V3 = [0.95, 0, -7.52];
+const s3a = sh("3a-give", CUT.s3a, CUT.s3b, "day", move(CUT.s3a, CUT.s3b, [-2.25, 1.5, -7.3], [-2.1, 1.5, -7.2], [1.0, 1.48, -6.98], [1.0, 1.5, -6.96], 54, 53),
+  ({ f }) => { const g = ss(W.stranger + 4, W.hands + 2, f), take = ss(W.hands + 2, W.card1, f), s: Act = { pose: liveOn({ ...STAND, spine: [3 * g, 0, 0] }, f, 0.6), t: tt(f), position: SD, rotationY: 244, look: [-34, 0], ...e(f, [[0, "smirk"]]) }, h: Act = { pose: liveOn({ ...STAND, spine: [4 * take, 0, 0], head: [4 * take, 0, 0] }, f, 1), t: tt(f), position: HD, rotationY: -22, look: [-4, -2], ...e(f, [[0, "curious"], [W.hands + 4, "wonder"]]) };
+    const m = faceTo(lerp3([0.74, 1.0, -6.72], [0.68, 1.27, -6.9], g), [-1.75, 1.5, -7.2], 0.04 * S(f / 15)), hh = hnd(h, 1, lerp3([0.28, 0.85, 0.12], [0.24, 1.2, 0.36], take), lerp3([0, -1, 0.1], [-0.3, 0.35, 0.9], take), lerp3([-1, 0, 0], [0, 1, 0.2], take), mixPose(HAND.relaxed, HAND.open, take));
     return (<><DayTown target={[0.9, 1, -7]} t={10} /><Stranger a={s} hands={[holdCard(m, { along: 0.05, pole: [-0.7, 0.2, -0.3] })]} /><Hero a={h} hands={[hh]} /><Card matrix={m} v={1000000} glow={0.2} /></>); }, { dof: { blur: 2.5, focus: [0.7, 1.4, -7] } });
 const A3: V3 = [0.85, 0, -7.0], C3 = cu({ position: A3, rotationY: -90 });
 const s3b = sh("3b-million", CUT.s3b, CUT.s4a, "day", C3.cam(CUT.s3b, CUT.s4a, 0.16),
@@ -126,7 +126,7 @@ void BigSign;
 
 // ================================================================ s9: every TV, every bike, every couch
 const TVT = (i: number, j: number) => CUT.s9a + 6 + i * 4.4 + (2 - j) * 1.6;
-const s9a = sh("9a-tvs", CUT.s9a, CUT.s9b, "interior", move(CUT.s9a, CUT.s9b, [-1.6, 1.6, -1.6], [0.9, 1.6, -1.9], [-1.4, 1.95, -8], [0.8, 1.95, -8], 58, 56),
+const s9a = sh("9a-tvs", CUT.s9a, CUT.s9b, "interior", move(CUT.s9a, CUT.s9b, [-1.0, 1.6, -1.6], [0.9, 1.6, -1.9], [-0.8, 1.95, -8], [0.8, 1.95, -8], 58, 56),
   ({ f }) => { const t = (f - CUT.s9a) / 30, x = lerp(-3.2, 2.4, clamp01(t / 1.35)), a: Act = { pose: [{ pose: runPose, t }, { pose: { shR: [-30, 0, -150 + 26 * S(t * 16)], elR: -14 }, mask: "armR", w: 1 }], t: tt(f), position: [x, 0, -6.0], rotationY: 62, ...e(f, [[0, "laugh"]]) };
     return (<><Hall time="11:20" bikes={false} flick={f} target={[0, 1, -6]} skip={[0, 1, 2, 3, 4]} /><Hero a={a} watch={[0, 0, 1]} wt={11.33} />{Array.from({ length: 21 }, (_, k) => { const i = k % 7, j = Math.floor(k / 7), p = TV_AT(i, j); return <Sold key={k} matrix={mtx([p[0] + 0.3, p[1] - 0.12, p[2] + TV.d / 2 + 0.03 + 0.002 * (k % 3)])} t={f - TVT(i, j)} s={0.52} />; })}</>); });
 const RB = 4;

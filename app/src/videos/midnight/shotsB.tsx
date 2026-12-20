@@ -19,7 +19,7 @@ const e = (f: number, k: [number, Ex][]) => exprs(f, k);
 const wob = (f: number) => 0.03 * S(f / 8);
 
 // ================================================================ s10: 11:58; the card
-const s10a = sh("10a-1158", CUT.s10a, CUT.s10b, "interior", move(CUT.s10a, CUT.s10b, [0.2, 3.4, -3.2], [0.08, 3.6, -4.0], [0, 4.2, HALL.z0], [0, 4.24, HALL.z0], 46, 45),
+const s10a = sh("10a-1158", CUT.s10a, CUT.s10b, "interior", move(CUT.s10a, CUT.s10b, [0.2, 3.4, -3.2], [0.08, 3.5, -3.6], [0, 4.2, HALL.z0], [0, 4.24, HALL.z0], 47, 46),
   ({ f }) => (<Hall time={f < W.eleven + 5 ? "11:57" : "11:58"} flick={f} target={[0, 2, -6]} />));
 const PC: V3 = [0, 0.02, 2.31];
 const sitA = (f: number, x: Partial<Act> = {}): Act => ({ pose: liveOn({ root: [0, -0.235, -0.05], pelvis: [-8, 0, 0], spine: [4, 0, 0], neck: [2, 0, 0], head: [2, 0, 0], hipL: [-80, 0, 9], knL: 80, ftL: 0, hipR: [-80, 0, -9], knR: 80, ftR: 0, shL: [10, 0, 22], elL: -50 }, f, 1), t: tt(f), position: PC, rotationY: 4, ...x });
@@ -44,7 +44,7 @@ const s12 = sh("12-run", CUT.s12, CUT.s13, "interior", move(CUT.s12, CUT.s13, [-
 const TGT = (i: number): V3 => { const p = RACK.tag(i); return [p[0] + 0.05, p[1] - 0.04, p[2] + 0.03]; };
 const STEP = [W.cheapest + 2, W.cheapest + 12, W.cheapest + 22, W.candy - 4];
 const fingerAt = (f: number): V3 => { let p = TGT(0); p = [p[0] - 0.12, p[1] - 0.05, p[2] + 0.1]; for (let i = 0; i < 4; i++) { const q = ss(STEP[i] - 7, STEP[i], f); const g = TGT(i); p = [lerp(p[0], g[0], q), lerp(p[1], g[1], q) , lerp(p[2], g[2] + 0.045 * S(Math.PI * q), q)]; } return p; };
-const s13 = sh("13-candy", CUT.s13, CUT.s14, "interior", [{ f: CUT.s13, cut: true, pos: (f) => lerp3([-1.12, 1.5, -2.05], [-0.74, 1.24, -2.72], ss(W.candy - 14, W.ninety + 2, f) * 0.94 + 0.06 * u01(f, CUT.s13, CUT.s14)), look: (f) => lerp3([-1.1, 1.14, -3.6], [-0.69, 1.02, -3.45], ss(W.candy - 14, W.ninety + 2, f)), fov: (f) => lerp(50, 42, ss(W.candy - 14, W.ninety + 2, f)) }],
+const s13 = sh("13-candy", CUT.s13, CUT.s14, "interior", [{ f: CUT.s13, cut: true, pos: (f) => lerp3([-1.12, 1.5, -2.05], [-0.74, 1.24, -2.72], ss(W.candy - 14, W.ninety + 2, f) * 0.94 + 0.06 * u01(f, CUT.s13, CUT.s14)), look: (f) => lerp3([-1.1, 1.14, -3.6], [-0.663, 1.02, -3.45], ss(W.candy - 14, W.ninety + 2, f)), fov: (f) => lerp(50, 42, ss(W.candy - 14, W.ninety + 2, f)) }],
   ({ f }) => { const tip = fingerAt(f), tap = 0.012 * Math.max(0, S((f - W.ninety) / 2.4)) * ss(W.ninety - 2, W.ninety, f) * (1 - ss(W.ninety + 14, W.ninety + 18, f)), dir = new THREE.Vector3(-0.32, 0.42, -0.85).normalize(), s = 1.2, L = 0.158 * s, w: V3 = [tip[0] - dir.x * (L + tap), tip[1] - dir.y * (L + tap), tip[2] - dir.z * (L + tap)];
     const h: FH = { side: -1, wrist: w, dir: [dir.x, dir.y, dir.z], palm: [-0.55, -0.75, -0.2], pose: POINT, s }, M = handM(h), X = new THREE.Vector3().setFromMatrixColumn(M, 0).normalize(), sl = new THREE.Matrix4().compose(new THREE.Vector3(...w).addScaledVector(X, -0.22), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), X), new THREE.Vector3(1, 1, 1));
     return (<><Checkout time="11:59" target={[-1, 1, -3.4]} size={3} /><CandyRack hot={ss(W.candy - 6, W.candy + 4, f)} bump={ss(W.ninety, W.ninety + 4, f) * (1 - ss(W.ninety + 6, W.ninety + 14, f))} /><Cashier a={cash(f, [[0, "deadpan"]], [30, -10])} />
@@ -68,8 +68,8 @@ const s15b = sh("15b-everything", CUT.s15b, CUT.s16a, "interior", C15.cam(CUT.s1
     const c = cardW(C15.at(0.3, 0.65, 0.47), C15.pos), wm = onWrist(HERO, a, [L, c.h], [0, 0, -1]), q = 10 * n * n, wp = new THREE.Vector3().setFromMatrixPosition(wm), gone = f >= POP, wr = new THREE.Matrix4().makeRotationY(Math.PI + n * 14).multiply(new THREE.Matrix4().makeRotationX(n * 9));
     return (<><Checkout time="11:59" target={[-0.3, 1, -2.8]} size={5} out /><Hero a={a} hands={[c.h, L]} /><Card matrix={c.m} v={1.07} glow={0.35} />{q < 3 ? <GoldWatchB matrix={gone ? new THREE.Matrix4().makeTranslation(wp.x + 0.1 * n, wp.y + q + 0.06 * ss(0, 0.1, n), wp.z - 0.12 * ss(0, 0.2, n)).multiply(wr) : wm} t={11.99} /> : null}</>); }, { dof: { blur: 1.5, focus: [-0.2, 1.4, -3.1] } });
 // ================================================================ s16, s17: ten seconds; buy it anyway
-const s16a = sh("16a-ten", CUT.s16a, CUT.s16b, "interior", move(CUT.s16a, CUT.s16b, [0.05, 1.95, -2.7], [-0.12, 2.1, -3.1], [-0.2, 2.34, -5.88], [-0.2, 2.38, -5.88], 45, 43),
-  ({ f }) => (<><Checkout time={ledAt(f)} pulse={Math.max(0, S(((f - W.ten) / 31) * Math.PI * 2))} /><Cashier a={cash(f)} /></>));
+const s16a = sh("16a-ten", CUT.s16a, CUT.s16b, "interior", move(CUT.s16a, CUT.s16b, [0.0, 1.92, -2.1], [-0.12, 2.0, -2.45], [-0.2, 2.34, -5.88], [-0.2, 2.38, -5.88], 45, 43),
+  ({ f }) => (<><Checkout time={ledAt(f)} pulse={Math.max(0, S(((f - W.ten) / 31) * Math.PI * 2))} /></>));
 const SLAM = W.buy2 + 3, SPOT: V3 = [-0.12, 0.966, -3.84];
 const s16b = sh("16b-buy", CUT.s16b, CUT.s17, "interior", move(CUT.s16b, CUT.s17, [-0.3, 1.42, -4.86], [-0.28, 1.4, -4.74], [-0.25, 1.03, -3.3], [-0.25, 1.01, -3.3], 57, 55),
   ({ f }) => { const d = ss(SLAM - 5, SLAM, f), n = Math.max(0, f - SLAM), j = 0.02 * Math.exp(-n / 3) * Math.abs(S(n / 1.4)) * (f > SLAM ? 1 : 0), a: Act = { pose: liveOn({ ...STAND, spine: [lerp(-4, 20, d), 0, 0], head: [lerp(-4, -14, d), 0, 0] }, f, 0.6), t: tt(f), position: [-0.2, 0, -3.02], rotationY: 180, ...e(f, [[0, "determined"], [SLAM, "shout"], [W.buy2 + 16, "grim"]]) };
