@@ -68,7 +68,7 @@ export const runPose = (t: number): PoseDef => { const p = (TAU * t) / 0.6, s = 
 export const hop = (f: number, per = 17, h = 0.2) => { const t = (((f % per) + per) % per) / per, j = 4 * t * (1 - t), crouch = Math.max(0, 1 - Math.min(t, 1 - t) * 8); return { y: h * j, pose: { ground: true, pelvis: [2, 0, 0], hipL: [-8 - 18 * crouch - 14 * j, 0, 6], hipR: [-8 - 18 * crouch - 4 * j, 0, -6], knL: 10 + 34 * crouch + 36 * j, knR: 10 + 34 * crouch + 14 * j, ftL: -6, ftR: -6, spine: [-6, 0, 4 * S(f / 5)], head: [-8, 0, 0], shL: [-10, 0, 150 + 10 * S(f / 3)], elL: -22, shR: [-10, 0, -150 - 10 * S(f / 3)], elR: -22 } as PoseDef }; };
 
 // ---------------------------------------------------------------- what the card shows
-const roll = (f: number, a: number, b: number, v0: number, v1: number) => (f < a ? v0 : f >= b ? v1 : Math.round((v0 + (v1 - v0) * even01((f - a) / (b - a))) / 10) * 10 + ((Math.floor(f / 2) * 7) % 10));
+const roll = (f: number, a: number, b: number, v0: number, v1: number) => (f < a ? v0 : f >= b ? v1 : Math.min(Math.max(v0, v1), Math.round((v0 + (v1 - v0) * even01((f - a) / (b - a))) / 10) * 10 + ((Math.floor(f / 2) * 7) % 10)));
 export const balance = (f: number) => {
   if (f >= CUT.s2a && f < CUT.s2b) return 0.01;
   if (f < CUT.s5b) return 1000000;
