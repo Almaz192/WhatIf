@@ -1,0 +1,437 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "could rewind",
+   "f0": 13,
+   "f1": 33
+  },
+  {
+   "text": "your life like",
+   "f0": 33,
+   "f1": 54
+  },
+  {
+   "text": "a racing game",
+   "f0": 54,
+   "f1": 81
+  },
+  {
+   "text": "all the way",
+   "f0": 97,
+   "f1": 108
+  },
+  {
+   "text": "back to",
+   "f0": 108,
+   "f1": 121
+  },
+  {
+   "text": "the day you",
+   "f0": 121,
+   "f1": 136
+  },
+  {
+   "text": "were born?",
+   "f0": 136,
+   "f1": 149
+  },
+  {
+   "text": "You spill coffee",
+   "f0": 169,
+   "f1": 187
+  },
+  {
+   "text": "on your boss",
+   "f0": 187,
+   "f1": 209
+  },
+  {
+   "text": "Rewind",
+   "f0": 223,
+   "f1": 234
+  },
+  {
+   "text": "You call",
+   "f0": 251,
+   "f1": 259
+  },
+  {
+   "text": "her Mom",
+   "f0": 259,
+   "f1": 272
+  },
+  {
+   "text": "Rewind",
+   "f0": 288,
+   "f1": 301
+  },
+  {
+   "text": "You see",
+   "f0": 319,
+   "f1": 328
+  },
+  {
+   "text": "the lottery numbers",
+   "f0": 328,
+   "f1": 358
+  },
+  {
+   "text": "Rewind one day",
+   "f0": 373,
+   "f1": 405
+  },
+  {
+   "text": "Now you",
+   "f0": 417,
+   "f1": 434
+  },
+  {
+   "text": "and your best",
+   "f0": 434,
+   "f1": 447
+  },
+  {
+   "text": "friend are rich",
+   "f0": 447,
+   "f1": 476
+  },
+  {
+   "text": "And you already",
+   "f0": 493,
+   "f1": 505
+  },
+  {
+   "text": "know which",
+   "f0": 505,
+   "f1": 526
+  },
+  {
+   "text": "moment you'd go",
+   "f0": 526,
+   "f1": 548
+  },
+  {
+   "text": "back to",
+   "f0": 548,
+   "f1": 564
+  },
+  {
+   "text": "So you hold",
+   "f0": 578,
+   "f1": 592
+  },
+  {
+   "text": "the button",
+   "f0": 592,
+   "f1": 606
+  },
+  {
+   "text": "a little",
+   "f0": 629,
+   "f1": 640
+  },
+  {
+   "text": "too long",
+   "f0": 640,
+   "f1": 660
+  },
+  {
+   "text": "Now you're",
+   "f0": 678,
+   "f1": 691
+  },
+  {
+   "text": "a baby",
+   "f0": 691,
+   "f1": 704
+  },
+  {
+   "text": "With a grown-up",
+   "f0": 717,
+   "f1": 733
+  },
+  {
+   "text": "brain",
+   "f0": 733,
+   "f1": 742
+  },
+  {
+   "text": "And there's",
+   "f0": 742,
+   "f1": 765
+  },
+  {
+   "text": "no fast-forward",
+   "f0": 765,
+   "f1": 790
+  },
+  {
+   "text": "So you do",
+   "f0": 809,
+   "f1": 829
+  },
+  {
+   "text": "it all again",
+   "f0": 829,
+   "f1": 859
+  },
+  {
+   "text": "But this time,",
+   "f0": 859,
+   "f1": 877
+  },
+  {
+   "text": "you fix everything",
+   "f0": 877,
+   "f1": 914
+  },
+  {
+   "text": "Every test",
+   "f0": 930,
+   "f1": 946
+  },
+  {
+   "text": "Every bad haircut",
+   "f0": 962,
+   "f1": 985
+  },
+  {
+   "text": "You even catch",
+   "f0": 1002,
+   "f1": 1015
+  },
+  {
+   "text": "the bus",
+   "f0": 1015,
+   "f1": 1027
+  },
+  {
+   "text": "you missed when",
+   "f0": 1027,
+   "f1": 1045
+  },
+  {
+   "text": "you were ten",
+   "f0": 1045,
+   "f1": 1060
+  },
+  {
+   "text": "At thirty,",
+   "f0": 1075,
+   "f1": 1087
+  },
+  {
+   "text": "your life",
+   "f0": 1101,
+   "f1": 1111
+  },
+  {
+   "text": "is perfect",
+   "f0": 1111,
+   "f1": 1136
+  },
+  {
+   "text": "Except your best",
+   "f0": 1157,
+   "f1": 1179
+  },
+  {
+   "text": "friend never",
+   "f0": 1179,
+   "f1": 1198
+  },
+  {
+   "text": "showed up",
+   "f0": 1198,
+   "f1": 1215
+  },
+  {
+   "text": "So you call",
+   "f0": 1232,
+   "f1": 1243
+  },
+  {
+   "text": "his number",
+   "f0": 1243,
+   "f1": 1256
+  },
+  {
+   "text": "Sorry",
+   "f0": 1278,
+   "f1": 1289
+  },
+  {
+   "text": "who is this?",
+   "f0": 1301,
+   "f1": 1321
+  },
+  {
+   "text": "Then it",
+   "f0": 1347,
+   "f1": 1365
+  },
+  {
+   "text": "hits you",
+   "f0": 1365,
+   "f1": 1381
+  },
+  {
+   "text": "You met",
+   "f0": 1396,
+   "f1": 1405
+  },
+  {
+   "text": "him at",
+   "f0": 1405,
+   "f1": 1416
+  },
+  {
+   "text": "that bus stop",
+   "f0": 1416,
+   "f1": 1437
+  },
+  {
+   "text": "The day you",
+   "f0": 1451,
+   "f1": 1465
+  },
+  {
+   "text": "missed the bus",
+   "f0": 1465,
+   "f1": 1486
+  },
+  {
+   "text": "So you rewind",
+   "f0": 1507,
+   "f1": 1530
+  },
+  {
+   "text": "twenty years",
+   "f0": 1530,
+   "f1": 1559
+  },
+  {
+   "text": "The house,",
+   "f0": 1572,
+   "f1": 1581
+  },
+  {
+   "text": "the money",
+   "f0": 1594,
+   "f1": 1604
+  },
+  {
+   "text": "gone",
+   "f0": 1621,
+   "f1": 1627
+  },
+  {
+   "text": "You're ten again",
+   "f0": 1647,
+   "f1": 1676
+  },
+  {
+   "text": "The bus",
+   "f0": 1676,
+   "f1": 1682
+  },
+  {
+   "text": "door opens",
+   "f0": 1682,
+   "f1": 1701
+  },
+  {
+   "text": "You getting on,",
+   "f0": 1717,
+   "f1": 1729
+  },
+  {
+   "text": "kid?",
+   "f0": 1729,
+   "f1": 1737
+  },
+  {
+   "text": "You look down",
+   "f0": 1755,
+   "f1": 1772
+  },
+  {
+   "text": "and slowly tie",
+   "f0": 1794,
+   "f1": 1821
+  },
+  {
+   "text": "your shoe",
+   "f0": 1821,
+   "f1": 1836
+  },
+  {
+   "text": "Then a boy",
+   "f0": 1886,
+   "f1": 1905
+  },
+  {
+   "text": "runs up,",
+   "f0": 1905,
+   "f1": 1918
+  },
+  {
+   "text": "out of breath",
+   "f0": 1918,
+   "f1": 1938
+  },
+  {
+   "text": "Aw, man",
+   "f0": 1953,
+   "f1": 1977
+  },
+  {
+   "text": "Did I",
+   "f0": 1977,
+   "f1": 1987
+  },
+  {
+   "text": "miss it?",
+   "f0": 1987,
+   "f1": 1999
+  },
+  {
+   "text": "You smile",
+   "f0": 2014,
+   "f1": 2024
+  },
+  {
+   "text": "Yeah",
+   "f0": 2043,
+   "f1": 2049
+  },
+  {
+   "text": "Me too",
+   "f0": 2060,
+   "f1": 2072
+  },
+  {
+   "text": "So",
+   "f0": 2089,
+   "f1": 2096
+  },
+  {
+   "text": "which mistake",
+   "f0": 2109,
+   "f1": 2122
+  },
+  {
+   "text": "would you keep?",
+   "f0": 2122,
+   "f1": 2141
+  }
+ ]
+}
