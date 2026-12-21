@@ -27,8 +27,8 @@ function parts(): Parts {
   box(P, "trim", [S.x0, S.x0 + 0.02], [0, 0.1], [S.z0 + 0.03, 2.6]); box(P, "trim", [S.x1 - 0.02, S.x1], [0, 0.1], [S.z0 + 0.03, 2.6]);
   // the window frame + mullions + sill
   const t = 0.06, zf: [number, number] = [S.z0 - 0.12, S.z0 + 0.04];
-  box(P, "trim", [w0 - t, w1 + t], [y0 - t, y0], zf); box(P, "trim", [w0 - t, w1 + t], [y1, y1 + t], zf);
-  box(P, "trim", [w0 - t, w0], [y0, y1], zf); box(P, "trim", [w1, w1 + t], [y0, y1], zf);
+  box(P, "trim", [w0 - t, w1 + t], [y0 - t, y0 + 0.006], zf); box(P, "trim", [w0 - t, w1 + t], [y1 - 0.006, y1 + t], zf);      // 6 mm inside the hole: never flush with the reveal
+  box(P, "trim", [w0 - t + 0.004, w0 + 0.006], [y0 + 0.003, y1 - 0.003], zf); box(P, "trim", [w1 - 0.006, w1 + t - 0.004], [y0 + 0.003, y1 - 0.003], zf);
   const mx = (w0 + w1) / 2; box(P, "trim", [mx - 0.02, mx + 0.02], [y0 + 0.005, y1 - 0.005], [S.z0 - 0.08, S.z0 - 0.05]); box(P, "trim", [w0 + 0.005, w1 - 0.005], [(y0 + y1) / 2 - 0.02, (y0 + y1) / 2 + 0.02], [S.z0 - 0.075, S.z0 - 0.045]);
   box(P, "trim", [w0 - 0.1, w1 + 0.1], [y0 - 0.12, y0 - 0.065], [S.z0 - 0.1, S.z0 + 0.14]);
   // curtains and a rod
@@ -133,7 +133,7 @@ export const LottoTv: React.FC<{ u: (i: number) => number; on?: boolean }> = ({ 
       {/* stand */}
       <mesh material={frame} position={[0, -SH / 2 - 0.07, -0.05]}><boxGeometry args={[0.07, 0.08, 0.04]} /></mesh>
       <mesh material={wood} position={[0, -SH / 2 - 0.135, -0.06]} castShadow receiveShadow><boxGeometry args={[0.7, 0.05, 0.24]} /></mesh>
-      {[-0.3, 0.3].map((x) => <mesh key={x} material={wood} position={[x, -SH / 2 - 0.36, -0.06]} castShadow><boxGeometry args={[0.04, 0.4, 0.2]} /></mesh>)}
+      {[-0.3, 0.3].map((x) => <mesh key={x} material={wood} position={[x, -SH / 2 - 0.43, -0.06]} castShadow><boxGeometry args={[0.04, 0.55, 0.2]} /></mesh>)}
     </group>
   );
 };

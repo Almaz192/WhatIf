@@ -2,4 +2,7 @@
 import type { Shot } from "./act";
 import { homeShots } from "../../world/rewind/b-home";
 import { partyShots } from "../../world/rewind/b-partyShots";
-export const shotsB = (): Shot[] => [...homeShots, ...partyShots];
+import { officeShots } from "../../world/rewind/b-office";
+import { babyShots } from "../../world/rewind/b-baby";
+import { schoolShots } from "../../world/rewind/b-school";
+export const shotsB = (): Shot[] => [...officeShots, ...homeShots, ...babyShots, ...schoolShots, ...partyShots];

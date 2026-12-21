@@ -38,7 +38,7 @@ const s5 = sh("s5", "interior", [{ f: CUT.s5, cut: true, pos: (f) => lerp3(lerp3
     const F1 = pinch({ side: -1, center: hr, up: [0.2, 1, 0], face: [0, 0, 1], size: [0.05, 0.05, 0.035], along: 0.01 });
     return (<>
       <LivingSet day={day} />
-      <group position={[lerp(-0.27, -0.36, toTicket(f)), lerp(0.76, 0.66, toTicket(f)), -0.72]} rotation={[0, 0.46, 0]} scale={0.84}><LottoTv u={(i) => t - (W.see + 2 + i * 6)} /></group>
+      <group position={[lerp(-0.27, -0.36, toTicket(f)), lerp(0.83, 0.66, toTicket(f)), -0.72]} rotation={[0, 0.46, 0]} scale={0.84}><LottoTv u={(i) => t - (W.see + 2 + i * 6)} /></group>
       <P s={HERO} a={a} hands={[th, L]} seed={8} />
       <P s={FRIEND} a={fr} hands={[F1]} seed={5} />
       <Popcorn p={bowl} />
@@ -55,7 +55,7 @@ const Popcorn: React.FC<{ p: V3 }> = ({ p }) => (
 );
 
 // ================================================================ s6: rich. The two of them hug and jump; the friend's face is the point
-const s6pos = (f: number) => { const u = u01(f, CUT.s6 + 4, W.friend6 - 6); return { pos: lerp3([0.02, 1.4, 2.0], [0.07, 1.46, 1.1], u), look: lerp3([0.0, 1.18, -0.6], [0.04, 1.4, -0.6], u) }; };
+const s6pos = (f: number) => { const u = u01(f, CUT.s6 + 4, W.friend6 - 6); return { pos: lerp3([0.02, 1.4, 2.0], [0.05, 1.46, 1.24], u), look: lerp3([0.0, 1.18, -0.6], [0.02, 1.39, -0.6], u) }; };
 const s6 = sh("s6", "interior", [{ f: CUT.s6, cut: true, pos: (f) => s6pos(f).pos, look: (f) => s6pos(f).look, fov: () => 44 }],
   ({ f }) => {
     const per = 16, j = hop(f + 4, per, lerp(0.15, 0.09, u01(f, CUT.s6 + 4, W.friend6))), y = j.y, t = (f - CUT.s6) / 30;

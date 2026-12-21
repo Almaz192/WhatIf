@@ -16,7 +16,7 @@ export const DRIVER_AT: V3 = [0.56, FLOOR, 0.98];
 /** the middle of seat row i (0 = the last row), side -1 curb / 1 street: the point on the floor under the sitter; the cushion top is SEAT_Y above the floor */
 export const SEAT_Y = 0.4;
 export const seatAt = (i: number, side: 1 | -1): V3 => [side * 0.66, FLOOR, REAR + 0.62 + i * 0.8];
-const Y0 = 0.46, SILL = 1.42, BELT = 2.2, EAVE = 2.5, RISE = 0.36, T = 0.06;
+const Y0 = 0.36, SILL = 1.42, BELT = 2.2, EAVE = 2.5, RISE = 0.36, T = 0.06;
 const YEL = "#ffbe0a", BLK = "#1b1c20";
 const mats = () => memo("rew:bus:mats", () => ({
   yellow: std(YEL, 0.38, 0.05), black: std(BLK, 0.55), roof: std("#fff3d6", 0.6), dark: std("#23252b", 0.8), floor: std("#5d6068", 0.9), step: std("#9aa0a8", 0.6, 0.3), inner: std("#e9dfc4", 0.85),
@@ -45,7 +45,7 @@ const build = (open: boolean): Parts => {
     const x: [number, number] = s < 0 ? [-HW, -HW + T] : [HW - T, HW], out = (d: number): [number, number] => (s < 0 ? [-HW - d, -HW + 0.01] : [HW - 0.01, HW + d]);
     const cuts: [number, number, number][] = [[ARCH[0], ARCH[1], 1.02], ...(s < 0 ? [[DOOR_Z[0], DOOR_Z[1], 9] as [number, number, number]] : [])];
     let z = REAR + T; for (const [a, b, top] of cuts) { box(P, "yellow", x, [Y0, SILL], [z, a]); if (top < SILL) box(P, "yellow", x, [top, SILL], [a, b]); z = b; } box(P, "yellow", x, [Y0, SILL], [z, FRONT - T]);
-    const rails = (a: number, b: number) => { for (const y of [0.78, 1.12, 1.36]) if (!(y < 1.02 && a < ARCH[1] && b > ARCH[0])) box(P, "black", out(0.018), [y, y + 0.055], [a, b]); };
+    const rails = (a: number, b: number) => { for (const y of [0.42, 0.78, 1.12, 1.36]) if (!(y < 1.02 && a < ARCH[1] && b > ARCH[0])) box(P, "black", out(0.018), [y, y + 0.055], [a, b]); };
     rails(REAR + 0.002, ARCH[0]); rails(ARCH[0] + 0.0, ARCH[1]); rails(ARCH[1], s < 0 ? DOOR_Z[0] - 0.05 : FRONT - 0.002);
     box(P, "black", out(0.018), [BELT + 0.0, BELT + 0.055], [REAR + 0.002, FRONT - 0.002]);
     // window pillars, the band above the windows
@@ -57,7 +57,7 @@ const build = (open: boolean): Parts => {
     box(P, "glass", s < 0 ? [-HW + 0.025, -HW + 0.03] : [HW - 0.03, HW - 0.025], [SILL, BELT], [REAR + T, s < 0 ? DOOR_Z[0] - 0.05 : FRONT - T]);
     box(P, "inner", s < 0 ? [-HW + T, -HW + T + 0.01] : [HW - T - 0.01, HW - T], [FLOOR, SILL - 0.01], [REAR + T, s < 0 ? DOOR_Z[0] : FRONT - T]);
     // rear wheel box and arch lip
-    box(P, "dark", s < 0 ? [-HW + 0.42, -HW + 0.44] : [HW - 0.44, HW - 0.42], [Y0 - 0.1, 1.02], ARCH);
+    box(P, "dark", s < 0 ? [-HW + 0.42, -HW + 0.44] : [HW - 0.44, HW - 0.42], [Y0 - 0.02, 1.02], ARCH);
     box(P, "black", out(0.03), [1.0, 1.06], [ARCH[0] - 0.04, ARCH[1] + 0.04]);
     // bonnet side: fender over the front wheel, a mirror on an arm
     rbox(P, "yellow", [s * 0.93, 1.04, WZ[1] - 0.03], [0.42, 0.24, 1.42], 0.11); rbox(P, "black", [s * 0.93, 0.915, WZ[1] - 0.03], [0.38, 0.03, 1.3], 0.012);
@@ -77,7 +77,7 @@ const build = (open: boolean): Parts => {
   rbox(P, "yellow", [0, 1.17, 2.93], [1.44, 0.78, 1.8], 0.16); rbox(P, "yellow", [0, 1.53, 2.7], [1.1, 0.1, 1.3], 0.045);
   rbox(P, "black", [0, 1.13, 3.81], [0.84, 0.5, 0.06], 0.025); for (let k = 0; k < 5; k++) rbox(P, "steel", [0, 0.95 + k * 0.09, 3.843], [0.76, 0.03, 0.02], 0.008);
   rbox(P, "black", [0, 0.62, 3.88], [2.2, 0.24, 0.14], 0.05); rbox(P, "black", [0, 0.6, REAR - 0.09], [2.26, 0.24, 0.16], 0.05);
-  box(P, "mud", [-0.8, 0.8], [0.3, Y0 + 0.02], [REAR + 0.3, 3.5]);
+  box(P, "mud", [-0.8, 0.8], [0.26, Y0 + 0.02], [REAR + 0.3, 3.5]);
   // floor (the step well is left open), ceiling lamps
   const well = -0.5; box(P, "floor", [-HW + T, HW - T], [FLOOR - 0.05, FLOOR], [REAR + T, DOOR_Z[0]]); box(P, "floor", [well, HW - T], [FLOOR - 0.05, FLOOR], [DOOR_Z[0], FRONT - T]); box(P, "floor", [-HW + T, well], [FLOOR - 0.05, FLOOR], [DOOR_Z[1], FRONT - T]);
   box(P, "step", [-HW + 0.02, -0.82], [0.24, 0.3], [DOOR_Z[0] + 0.02, DOOR_Z[1] - 0.02]); box(P, "step", [-0.84, well], [0.45, 0.51], [DOOR_Z[0] + 0.02, DOOR_Z[1] - 0.02]);
@@ -103,7 +103,7 @@ export const SchoolBus: React.FC<{ p?: V3; door?: number; roll?: number; steer?:
     <group position={p}>
       <group rotation={[0, 0, sway]}>
         <PartsB id={aisle ? "rew:busAisle" : "rew:bus"} build={() => build(aisle)} mats={M} noCast={["glass", "strip", "lamp"]} />
-        {[0, 1].map((i) => (<group key={i} position={[-HW + 0.03, 0, i ? DOOR_Z[1] - 0.005 : DOOR_Z[0] + 0.005]} rotation={[0, (i ? Math.PI : 0) + (i ? 2.8 : -1.42) * k, 0]}><PartsB id="rew:busLeaf" build={leafParts} mats={M} noCast={["glass"]} /></group>))}
+        {[0, 1].map((i) => (<group key={i} position={[-HW + 0.03, 0, i ? DOOR_Z[1] - 0.005 : DOOR_Z[0] + 0.005]} rotation={[0, (i ? Math.PI : 0) + (i ? 3.0 : -1.42) * k, 0]}><PartsB id="rew:busLeaf" build={leafParts} mats={M} noCast={["glass"]} /></group>))}
         <Sign p={[0, 2.62, FRONT + 0.004]} w={1.0} h={0.24} d={0.02} text="SCHOOL BUS" o={so} /><Sign p={[0, 2.62, REAR - 0.004]} r={[0, Math.PI, 0]} w={1.0} h={0.24} d={0.02} text="SCHOOL BUS" o={so} />
         <Sign p={[-HW - 0.004, 2.385, -1.7]} r={[0, -Math.PI / 2, 0]} w={2.5} h={0.24} d={0.016} text="SCHOOL BUS" o={so} /><Sign p={[HW + 0.004, 2.385, -1.7]} r={[0, Math.PI / 2, 0]} w={2.5} h={0.24} d={0.016} text="SCHOOL BUS" o={so} />
         <group position={[DRIVER_AT[0], 1.48, FRONT - 0.6]} rotation={[-0.6 + Math.PI / 2, 0, 0]}><mesh rotation={[0, 0, steer]} geometry={memo("rew:bus:sw", () => new THREE.TorusGeometry(0.21, 0.018, 10, 32))} material={M.black} layers={NOINK} castShadow /><mesh rotation={[0, 0, steer]} geometry={memo("rew:bus:swb", () => new THREE.BoxGeometry(0.4, 0.035, 0.02))} material={M.black} layers={NOINK} /></group>

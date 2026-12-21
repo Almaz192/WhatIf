@@ -5,8 +5,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { NOINK } from "../../engine/ink";
 import { taper } from "../../cast/toon";
 import type { YouSpec } from "../../cast/You";
-import { sh, W, CUT, P, Act, tt, liveOn, exprs, still, move, u01, lerp, lerp3, ss, clamp01, mtx, toW, V3, Ex, HAND, hnd } from "../../videos/rewind/act";
-import { HERO_PARTY, HERO15, HERO10, GUESTS, FRIEND_GREEN } from "../../videos/rewind/cast";
+import { sh, W, CUT, P, Act, tt, liveOn, exprs, still, move, u01, lerp, lerp3, ss, clamp01, mtx, toW, V3, Ex, HAND, hnd, says } from "../../videos/rewind/act";
+import { HERO_PARTY, HERO15, HERO10, GUESTS, FRIEND_GREEN, FRIEND_SHIRT } from "../../videos/rewind/cast";
 import { markAt } from "../../videos/rewind/ui";
 import { seatedK } from "../luck/kitB";
 import { Supercar } from "../ten/showroom";
@@ -15,6 +15,9 @@ import { Toon } from "../vault/props";
 import { rng } from "../usb/kitB";
 import { canvasTex, std, memo, Pic, onHead, pinch } from "./b-util";
 import { PartyYard, House, Strand, HZ } from "./b-party";
+import { FriendKitchen, FriendKitchenLight } from "./b-kitchen";
+import { RewButton } from "./button";
+import { pressHand } from "../../videos/rewind/shotsM";
 
 const e = (f: number, k: [number, Ex][]) => exprs(f, k);
 
@@ -41,7 +44,7 @@ const Cap: React.FC<{ m: THREE.Matrix4; color: string; pom: string; r?: number; 
 const digit = (d: string) => () => canvasTex(`rb:digit${d}`, 128, 192, (g) => { g.clearRect(0, 0, 128, 192); g.font = "900 190px 'Arial Black', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = "#7a1420"; g.strokeText(d, 64, 104); g.fillStyle = "#ff4a5a"; g.fillText(d, 64, 104); });
 const Cake30: React.FC<{ p: V3; f: number }> = ({ p, f }) => (
   <group position={p}>
-    {([["stand", "#e8e2d0", 0.17, 0.02, 0.01], ["sponge", "#f4d8a0", 0.15, 0.09, 0.065], ["jam", "#c8434a", 0.153, 0.016, 0.116], ["sponge2", "#f4d8a0", 0.15, 0.07, 0.159], ["frost", "#f6b6c8", 0.157, 0.02, 0.203]] as [string, string, number, number, number][]).map(([k, c, r, h, y]) => <mesh key={k} position={[0, y, 0]} material={memo(`rb:cake${k}`, () => std(c, 0.55))} castShadow><cylinderGeometry args={[r, r, h, 36]} /></mesh>)}
+    {([["stand", "#e8e2d0", 0.17, 0.02, 0.01], ["sponge", "#f4d8a0", 0.15, 0.094, 0.063], ["jam", "#c8434a", 0.158, 0.018, 0.112], ["sponge2", "#f4d8a0", 0.15, 0.07, 0.152], ["frost", "#f6b6c8", 0.162, 0.022, 0.19]] as [string, string, number, number, number][]).map(([k, c, r, h, y]) => <mesh key={k} position={[0, y, 0]} material={memo(`rb:cake${k}`, () => std(c, 0.55))} castShadow><cylinderGeometry args={[r, r, h, 36]} /></mesh>)}
     {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <mesh key={i} position={[0.12 * Math.cos(i * 0.785), 0.22, 0.12 * Math.sin(i * 0.785)]} material={memo("rb:cherry", () => std("#c4202c", 0.3))}><sphereGeometry args={[0.022, 10, 8]} /></mesh>)}
     {["3", "0"].map((d, i) => <React.Fragment key={d}>
       <Pic id={`d${d}`} tex={digit(d)} w={0.11} h={0.165} alpha position={[-0.06 + i * 0.12, 0.3, 0.02 + i * 0.002]} rotation={[-0.12, 0, 0]} />
@@ -134,7 +137,7 @@ const s19 = sh("s19", "golden", [{ ...ride[0], f: CUT.s19 }], ({ f }) => <PartyS
 
 // ================================================================ s20: he calls the number from memory, by a tree
 /** the right hand on the phone: thumb on the screen side, gripping the lower half */
-const holdPhone = (m: THREE.Matrix4) => {
+export const holdPhone = (m: THREE.Matrix4) => {
   const e_ = m.elements, c = new THREE.Vector3().setFromMatrixPosition(m), up = new THREE.Vector3(e_[4], e_[5], e_[6]), n = new THREE.Vector3(e_[8], e_[9], e_[10]);
   return pinch({ side: -1, center: [c.x, c.y, c.z], up: [up.x, up.y, up.z], face: [n.x, n.y, n.z], size: [PH.h, PH.w, PH.d], along: -0.055, roll: 1, pole: [-0.9, -0.5, -0.2] });
 };
@@ -149,14 +152,14 @@ const padTex = (n: number, call: boolean) => () => canvasTex(`rb:pad${n}:${call}
   g.strokeStyle = "#fff"; g.lineWidth = 16; g.lineCap = "round"; g.beginPath(); g.arc(200, 700, 46, 0.9, 2.25); g.stroke();
 });
 const PH = { w: 0.094, h: 0.19, d: 0.012 };
-const Phone: React.FC<{ m: THREE.Matrix4; n: number; call: boolean }> = ({ m, n, call }) => (
+export const Phone: React.FC<{ m: THREE.Matrix4; n: number; call: boolean }> = ({ m, n, call }) => (
   <group matrixAutoUpdate={false} matrix={m}>
-    <mesh position={[0.022, 0.064, -PH.d / 2 - 0.001]} rotation={[Math.PI / 2, 0, 0]} material={memo("rb:lens", () => std("#8a93a6", 0.25, 0.7))} layers={NOINK}><cylinderGeometry args={[0.012, 0.012, 0.003, 20]} /></mesh>
+    <mesh position={[0.022, 0.064, -PH.d / 2]} rotation={[Math.PI / 2, 0, 0]} material={memo("rb:lens", () => std("#8a93a6", 0.25, 0.7))} layers={NOINK}><cylinderGeometry args={[0.012, 0.012, 0.011, 20]} /></mesh>
     <mesh geometry={memo("rb:phoneG", () => new RoundedBoxGeometry(PH.w, PH.h, PH.d, 3, 0.006))} material={memo("rb:phoneM", () => std("#2a2c34", 0.4, 0.3))} layers={NOINK} castShadow />
     <Pic id={`pad${n}${call}`} tex={padTex(n, call)} w={PH.w - 0.01} h={PH.h - 0.012} position={[0, 0, PH.d / 2 + 0.0006]} k={1.0} />
   </group>
 );
-const lookM = (p: V3, to: V3, roll = 0) => { const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...to), new THREE.Vector3(...p), new THREE.Vector3(Math.sin(roll), Math.cos(roll), 0)); return m.setPosition(...p); };
+export const lookM = (p: V3, to: V3, roll = 0) => { const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...to), new THREE.Vector3(...p), new THREE.Vector3(Math.sin(roll), Math.cos(roll), 0)); return m.setPosition(...p); };
 const Tree: React.FC<{ p: V3 }> = ({ p }) => {
   const bark = "#7a5236";
   return (<>
@@ -187,7 +190,22 @@ const s20 = sh("s20", "golden", move(CUT.s20, CUT.s21, CAM20.pos, [-3.16, 1.52, 
       <pointLight position={lerp3(toW(a, [-0.1, 1.25, 0.55]), toW(a, [-0.35, 1.45, 0.3]), up)} color="#ffe8c8" intensity={0.9} distance={1.6} decay={1.4} />
     </>);
   }, { dof: { blur: 4, focus: [-2.5, 1.35, 1.6] } });
-function hand20(a: Act, w: V3): V3 { const r = (-a.rotationY * Math.PI) / 180, x = w[0] - a.position[0], z = w[2] - a.position[2]; return [x * Math.cos(r) + z * Math.sin(r), w[1] - a.position[1], -x * Math.sin(r) + z * Math.cos(r)]; }
+export function hand20(a: Act, w: V3): V3 { const r = (-a.rotationY * Math.PI) / 180, x = w[0] - a.position[0], z = w[2] - a.position[2]; return [x * Math.cos(r) + z * Math.sin(r), w[1] - a.position[1], -x * Math.sin(r) + z * Math.cos(r)]; }
+
+// ================================================================ s21: he does not know who this is
+const F21: V3 = [-0.08, 0, -0.85];
+const s21 = sh("s21", "interior", move(CUT.s21, CUT.s22, [-0.1, 1.53, 0.86], [-0.1, 1.53, 0.76], [-0.09, 1.38, -0.85], [-0.09, 1.39, -0.85], 40),
+  ({ f }) => {
+    const a: Act = { pose: liveOn({ spine: [1, 0, 0], head: [0, 0, 6], shL: [2, 0, 8], elL: -16, hipL: [0, 0, 3], hipR: [0, 0, -3] }, f, 0.6), t: tt(f), position: F21, rotationY: 6, look: [-4, 0],
+      ...says(f, f >= W.whoEnd + 4 ? "eyebrow" : "curious", [[W.sorry, W.sorry + 9], [W.who, W.whoEnd]]) };
+    const p = toW(a, [-0.215, 1.5, 0.07], FRIEND_SHIRT.height ?? 1), m = lookM(p, toW(a, [0.7, 1.48, -0.45], FRIEND_SHIRT.height ?? 1), -0.3);
+    return (<>
+      <FriendKitchen />
+      <FriendKitchenLight target={[-0.08, 1.3, -0.85]} />
+      <P s={FRIEND_SHIRT} a={a} hands={[holdPhone(m)]} seed={5} />
+      <Phone m={m} n={7} call={false} />
+    </>);
+  });
 
 // ================================================================ s22: it hits you
 const H22: V3 = [0.05, 0, 1.4];
@@ -195,8 +213,8 @@ const LIGHTS = [0, 1, 2, 3, 4].map((i) => CUT.s22 + 6 + i * 8);
 const s22 = sh("s22", "golden", move(CUT.s22, CUT.s23, [0.08, 1.49, 2.8], [0.06, 1.51, 2.5], [0.02, 1.45, 1.4], [0.02, 1.47, 1.4], 42, 40),
   ({ f }) => {
     const sl = u01(f, W.hits - 6, W.hits + 20), hit = u01(f, W.hits, W.hits + 3);
-    const a: Act = { pose: liveOn({ spine: [lerp(1, 6, sl), 0, 0], head: [lerp(0, 9, sl), 0, lerp(7, 0, sl)], hipL: [0, 0, 3], hipR: [0, 0, -3] }, f, 0.4 * (1 - hit)), t: tt(f), position: H22, rotationY: 4, look: [0, lerp(0, -5, sl)], ...e(f, [[0, "tense"], [W.hits - 2, "shock"], [W.hits + 18, "sad"]]) };
-    const p = lerp3(toW(a, [-0.2, 1.49, 0.07]), toW(a, [-0.13, 1.33, 0.25]), sl);
+    const a: Act = { pose: liveOn({ spine: [lerp(1, 6, sl), 0, 0], head: [lerp(0, 9, sl), 0, lerp(7, 0, sl)], hipL: [0, 0, 3], hipR: [0, 0, -3] }, f, 0.4 * (1 - hit)), t: tt(f), position: H22, rotationY: 4, look: [0, lerp(0, -5, sl)], ...e(f, [[0, "tense"], [W.hits - 2, "shock"], [W.hits + 14, "ohno"]]) };
+    const p = lerp3(toW(a, [-0.2, 1.49, 0.07]), toW(a, [-0.14, 1.31, 0.34]), sl);
     const m = lookM(p, lerp3(toW(a, [0.7, 1.47, -0.45]), toW(a, [0.5, 1.6, 1.2]), sl), lerp(-0.3, 0.45, sl));
     const off = (q: V3) => f >= LIGHTS[Math.max(0, Math.min(4, Math.floor((q[0] + 1.9) / 0.76)))];
     return (<>
@@ -224,6 +242,8 @@ const s26 = sh("s26", "golden", still(CUT.s26, [0, 1.6, 2.7], [0, 1.56, -3.3], 5
     const pop = since < 3 ? [1.12, 0.95, 1.02][since] : 1;
     const a: Act = { pose: liveOn({ spine: [-1, 0, 0], head: [-2, 0, 0], shL: [3, 0, 9], elL: -10, shR: [3, 0, -9], elR: -10, hipL: [0, 0, 3], hipR: [0, 0, -3] }, f, 0.5), t: tt(f), position: H26, rotationY: 0, ...e(f, [[0, "determined"]]) };
     const sc: YouSpec = { ...s, height: (s.height ?? 1) * pop };
+    // the button stays in his hand, the thumb down, where shot 25 left it (it shrinks its place with him)
+    const k = sc.height ?? 1, B: V3 = [-0.1 * k, 1.24 * k, H26[2] + 0.42 * k], want = mtx(B, [-0.12, 0.05, 0.12]);
     const back = Math.max(0, f - (CUT.s26 + 4)) / 30;
     return (<>
       <PartyYard strands={false} fenceDrop={u01(f, W.gone - 12, W.gone)} />
@@ -233,9 +253,10 @@ const s26 = sh("s26", "golden", still(CUT.s26, [0, 1.6, 2.7], [0, 1.56, -3.3], 5
         const u = Math.max(0, f - (W.money - 14) - b.t0) / 30, y = 0.05 + b.v * u * 2 + 5 * u * u, rise = Math.min(1, u * 5);
         return y > 7 ? null : <DollarBill key={i} seed={1 + (i % 4)} denom={100} crumple={0.25} scale={b.s} shadows={false} position={[b.x + 0.15 * Math.sin(b.spin + u * 7) * rise, y + 0.004 * (i % 5), b.z]} rotation={[rise * (1.2 + Math.sin(b.spin + u * 9) * 0.6), b.spin + u * 5, rise * Math.sin(u * 8 + b.spin) * 0.7]} />;
       })}
-      <P s={sc} a={a} seed={8} ground={0} />
+      <P s={sc} a={a} hands={[pressHand(want, { press: 1, s: 1.2 * (0.4 + 0.6 * k) })]} seed={8} ground={0} />
+      <RewButton matrix={want} press={1} ring={1} glow={1.3} />
     </>);
   });
 
-export const partyShots = [s18, s19, s20, s22, s26];
+export const partyShots = [s18, s19, s20, s21, s22, s26];
 void HZ; void ss; void clamp01; void HAND; void hnd;

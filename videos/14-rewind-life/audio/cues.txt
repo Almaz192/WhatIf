@@ -1,54 +1,54 @@
-mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the piano; effects 237
-  s1       0-94    voice over music  12.0 dB, over music + effects   8.4 | music  -28.9 | sfx  -27.3 | mix  -13.6
-  s2      94-166   voice over music  14.4 dB, over music + effects   8.5 | music  -28.0 | sfx  -25.4 | mix  -14.0
+mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the piano; effects 240
+  s1       0-94    voice over music  12.0 dB, over music + effects   8.4 | music  -28.9 | sfx  -27.2 | mix  -13.6
+  s2      94-166   voice over music  14.4 dB, over music + effects   8.5 | music  -28.0 | sfx  -25.4 | mix  -14.1
   s3     166-248   voice over music  17.1 dB, over music + effects   9.5 | music  -29.6 | sfx  -24.3 | mix  -13.1
   s4     248-316   voice over music  15.0 dB, over music + effects   9.9 | music  -29.8 | sfx  -25.7 | mix  -14.5
-  s5     316-414   voice over music  15.4 dB, over music + effects   8.4 | music  -30.6 | sfx  -26.7 | mix  -13.1
+  s5     316-414   voice over music  15.4 dB, over music + effects   8.4 | music  -30.6 | sfx  -26.6 | mix  -13.0
   s6     414-490   voice over music  14.1 dB, over music + effects   9.8 | music  -28.3 | sfx  -24.5 | mix  -13.1
-  s7     490-626   voice over music  16.4 dB, over music + effects  11.7 | music  -30.2 | sfx  -27.4 | mix  -14.8
-  s9     626-675   voice over music  12.0 dB, over music + effects   6.2 | music  -30.9 | sfx  -29.0 | mix  -15.5
-  s10    675-806   voice over music  98.6 dB, over music + effects   9.8 | music   -inf | sfx  -21.1 | mix  -14.5
-  s12    806-856   voice over music  18.2 dB, over music + effects   8.4 | music  -32.2 | sfx  -27.1 | mix  -14.7
-  s13    856-999   voice over music  14.6 dB, over music + effects   8.5 | music  -29.5 | sfx  -24.6 | mix  -14.1
-  s16    999-1072  voice over music  13.0 dB, over music + effects   8.4 | music  -29.3 | sfx  -25.1 | mix  -12.9
+  s7     490-626   voice over music  16.4 dB, over music + effects  11.7 | music  -30.2 | sfx  -27.2 | mix  -14.8
+  s9     626-675   voice over music  12.0 dB, over music + effects   6.2 | music  -30.9 | sfx  -29.0 | mix  -15.4
+  s10    675-806   voice over music  98.6 dB, over music + effects   9.8 | music   -inf | sfx  -21.1 | mix  -14.4
+  s12    806-856   voice over music  18.2 dB, over music + effects   8.3 | music  -32.2 | sfx  -26.1 | mix  -14.7
+  s13    856-999   voice over music  14.6 dB, over music + effects   8.4 | music  -29.5 | sfx  -24.5 | mix  -14.1
+  s16    999-1072  voice over music  13.0 dB, over music + effects   8.4 | music  -29.3 | sfx  -25.1 | mix  -13.1
   s18   1072-1154  voice over music  12.0 dB, over music + effects   8.5 | music  -28.4 | sfx  -29.4 | mix  -14.6
   s19   1154-1229  voice over music  12.0 dB, over music + effects  10.4 | music  -30.2 | sfx  -33.0 | mix  -13.7
-  s20   1229-1275  voice over music  20.2 dB, over music + effects  10.7 | music  -33.2 | sfx  -26.0 | mix  -13.0
-  s21   1275-1393  voice over music  96.6 dB, over music + effects  15.5 | music   -inf | sfx  -22.3 | mix  -13.2
+  s20   1229-1275  voice over music  20.2 dB, over music + effects  10.2 | music  -33.2 | sfx  -25.5 | mix  -12.9
+  s21   1275-1393  voice over music  96.6 dB, over music + effects  16.2 | music   -inf | sfx  -23.4 | mix  -13.3
   s23   1393-1504  voice over music  12.0 dB, over music + effects   8.5 | music  -30.8 | sfx  -32.2 | mix  -13.7
-  s25   1504-1644  voice over music  96.9 dB, over music + effects   8.4 | music   -inf | sfx  -22.9 | mix  -14.1
+  s25   1504-1644  voice over music  96.9 dB, over music + effects   8.5 | music   -inf | sfx  -22.7 | mix  -14.0
   s27   1644-1791  voice over music  16.6 dB, over music + effects  11.6 | music  -32.2 | sfx  -27.4 | mix  -14.5
-  s30   1791-1883  voice over music  14.4 dB, over music + effects   8.5 | music  -30.2 | sfx  -27.3 | mix  -13.5
-  s31   1883-2011  voice over music  21.8 dB, over music + effects  13.6 | music  -29.4 | sfx  -27.9 | mix  -13.8
-  s33   2011-2086  voice over music  12.0 dB, over music + effects   8.4 | music  -30.7 | sfx  -26.0 | mix  -15.1
-  s34   2086-2172  voice over music  12.3 dB, over music + effects   9.0 | music  -26.9 | sfx  -26.2 | mix  -13.0
+  s30   1791-1883  voice over music  14.4 dB, over music + effects   8.5 | music  -30.2 | sfx  -26.9 | mix  -13.5
+  s31   1883-2011  voice over music  21.8 dB, over music + effects  13.7 | music  -29.4 | sfx  -28.0 | mix  -13.7
+  s33   2011-2086  voice over music  12.0 dB, over music + effects   8.3 | music  -30.7 | sfx  -26.3 | mix  -15.0
+  s34   2086-2172  voice over music  12.3 dB, over music + effects   8.9 | music  -26.9 | sfx  -26.3 | mix  -13.0
 
    -0.8   -0.03s   -25.0  the first frame
-    0.0    0.00s   -30.0  bed: the kart to 42
+    0.0    0.00s   -30.0  bed: the kart to 32
     0.0    0.00s   -31.0  the kart roars by
     0.0    0.00s   -33.0  the stands
-    8.0    0.27s   -26.0  the tyres screech
-   32.3    1.08s   -23.0  tyres
-   40.0    1.33s   -21.0  into the tyre wall
-   44.0    1.47s   -24.0  a tyre bounces
-   45.0    1.50s   -30.0  the stands gasp
-   46.4    1.55s   -26.0  a tyre bounces
-   48.8    1.63s   -24.0  a tyre bounces
-   51.2    1.71s   -26.0  a tyre bounces
-   53.6    1.79s   -24.0  a tyre bounces
-   56.0    1.87s   -26.0  a tyre bounces
+    0.0    0.00s   -26.0  the tyres screech
+   22.3    0.74s   -23.0  tyres
+   30.0    1.00s   -21.0  into the tyre wall
+   34.0    1.13s   -24.0  a tyre bounces
+   35.0    1.17s   -30.0  the stands gasp
+   36.4    1.21s   -26.0  a tyre bounces
+   38.8    1.29s   -24.0  a tyre bounces
+   41.2    1.37s   -26.0  a tyre bounces
+   43.6    1.45s   -24.0  a tyre bounces
+   46.0    1.53s   -26.0  a tyre bounces
    58.0    1.93s   -31.0  the button clicks
    58.0    1.93s   -24.0  the button clicks
    58.5    1.95s   -21.0  the crash (backwards)
    59.0    1.97s   -29.0  the tape runs back
    69.0    2.30s   -26.0  the screech (backwards)
    94.0    3.13s   -31.0  bed: the kart in reverse to 139
-   97.3    3.24s   -31.0  whoosh
-  105.9    3.53s   -31.0  whoosh
-  107.5    3.58s   -23.0  younger
-  117.6    3.92s   -23.0  younger
-  122.0    4.07s   -31.0  whoosh
-  123.4    4.11s   -23.0  younger
+  103.3    3.44s   -31.0  whoosh
+  110.9    3.70s   -31.0  whoosh
+  113.5    3.78s   -23.0  younger
+  122.6    4.09s   -23.0  younger
+  123.0    4.10s   -31.0  whoosh
+  124.4    4.15s   -23.0  younger
   136.9    4.56s   -31.0  whoosh
   139.0    4.63s   -28.0  the tape stops
   140.7    4.69s   -23.0  younger
@@ -57,9 +57,9 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   155.3    5.18s   -30.0  whoosh on the cut
   155.9    5.20s   -31.0  he turns
   166.0    5.53s   -42.0  bed: the office to 316
-  173.0    5.77s   -30.0  his sleeve
-  175.6    5.85s   -20.0  coffee
-  182.0    6.07s   -27.0  she gasps
+  176.0    5.87s   -30.0  his sleeve
+  178.6    5.95s   -20.0  coffee
+  185.0    6.17s   -27.0  she gasps
   218.0    7.27s   -23.0  the coffee (backwards)
   223.0    7.43s   -31.0  the button clicks
   223.0    7.43s   -24.0  the button clicks
@@ -76,20 +76,20 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   289.0    9.63s   -25.0  the tape runs back
   303.9   10.13s   -31.0  whoosh on the cut
   314.0   10.47s   -28.0  the tape stops
-  316.0   10.53s   -32.0  a ball rolls
   316.0   10.53s   -36.0  bed: the TV to 374
-  318.9   10.63s   -26.0  a ball drops
-  322.0   10.73s   -32.0  a ball rolls
-  324.9   10.83s   -26.0  a ball drops
-  328.0   10.93s   -32.0  a ball rolls
-  330.9   11.03s   -26.0  a ball drops
-  334.0   11.13s   -32.0  a ball rolls
-  336.9   11.23s   -26.0  a ball drops
-  340.0   11.33s   -32.0  a ball rolls
-  342.9   11.43s   -26.0  a ball drops
-  346.0   11.53s   -32.0  a ball rolls
-  348.9   11.63s   -26.0  a ball drops
-  349.8   11.66s   -30.0  the numbers
+  330.0   11.00s   -32.0  a ball rolls
+  332.9   11.10s   -26.0  a ball drops
+  336.0   11.20s   -32.0  a ball rolls
+  338.9   11.30s   -26.0  a ball drops
+  342.0   11.40s   -32.0  a ball rolls
+  344.9   11.50s   -26.0  a ball drops
+  348.0   11.60s   -32.0  a ball rolls
+  350.9   11.70s   -26.0  a ball drops
+  354.0   11.80s   -32.0  a ball rolls
+  356.9   11.90s   -26.0  a ball drops
+  360.0   12.00s   -32.0  a ball rolls
+  362.9   12.10s   -26.0  a ball drops
+  363.8   12.13s   -30.0  the numbers
   373.0   12.43s   -31.0  the button clicks
   373.0   12.43s   -24.0  the button clicks
   374.0   12.47s   -25.0  the tape runs back
@@ -99,7 +99,7 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   384.4   12.81s   -27.0  a ball goes back (backwards)
   387.4   12.91s   -27.0  a ball goes back (backwards)
   390.4   13.01s   -27.0  a ball goes back (backwards)
-  398.0   13.27s   -25.0  the ticket fills in
+  394.0   13.13s   -25.0  the ticket fills in
   401.3   13.38s   -20.0  rich
   407.9   13.60s   -27.0  whoosh
   412.0   13.73s   -28.0  the tape stops
@@ -113,16 +113,16 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   474.0   15.80s   -27.0  they land
   487.9   16.26s   -31.0  everything slows down
   504.0   16.80s   -30.0  bed: heart to 587
-  547.0   18.23s   -30.0  he holds out the button
+  508.0   16.93s   -30.0  he holds out the button
   590.0   19.67s   -25.0  CLICK
   590.0   19.67s   -19.0  CLICK
   591.0   19.70s   -30.0  the button hums up
   595.0   19.83s   -28.0  the tape runs faster and faster
-  635.5   21.18s   -23.0  smaller
+  636.5   21.22s   -23.0  smaller
   638.0   21.27s   -27.0  the sweater gets too big
-  647.6   21.59s   -23.0  smaller
+  641.6   21.39s   -23.0  smaller
+  642.5   21.42s   -23.0  smaller
   652.4   21.75s   -23.0  down to zero
-  654.5   21.82s   -23.0  smaller
   669.0   22.30s   -32.0  whoosh on the cut
   674.8   22.49s   -19.0  BORN
   675.0   22.50s   -33.0  bed: the clock on the wall to 806
@@ -134,19 +134,19 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   765.9   25.53s   -20.0  a slap on the button
   766.0   25.53s   -26.0  the button is dead
   768.0   25.60s   -30.0  the bar bumps
-  776.9   25.90s   -20.0  a slap on the button
-  777.0   25.90s   -26.0  the button is dead
-  779.0   25.97s   -30.0  the bar bumps
-  782.9   26.10s   -20.0  a slap on the button
-  783.0   26.10s   -26.0  the button is dead
-  785.0   26.17s   -30.0  the bar bumps
+  770.9   25.70s   -20.0  a slap on the button
+  771.0   25.70s   -26.0  the button is dead
+  773.0   25.77s   -30.0  the bar bumps
+  784.9   26.16s   -20.0  a slap on the button
+  785.0   26.17s   -26.0  the button is dead
+  787.0   26.23s   -30.0  the bar bumps
   790.0   26.33s   -31.0  a sigh
-  808.6   26.95s   -27.0  older
-  809.0   26.97s   -21.0  a pencil mark on the wood
-  829.6   27.65s   -27.0  older
-  830.0   27.67s   -21.0  a pencil mark on the wood
-  840.6   28.02s   -27.0  older
-  846.0   28.20s   -21.0  a pencil mark on the wood
+  805.6   26.85s   -27.0  older
+  806.0   26.87s   -21.0  a pencil mark on the wood
+  834.6   27.82s   -27.0  older
+  835.0   27.83s   -21.0  a pencil mark on the wood
+  839.6   27.99s   -27.0  older
+  845.0   28.17s   -21.0  a pencil mark on the wood
   849.2   28.31s   -29.0  whoosh
   861.0   28.70s   -27.0  paper
   862.0   28.73s   -21.0  the list snaps open
@@ -155,7 +155,7 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   930.0   31.00s   -26.0  the sheet lands
   934.5   31.15s   -18.0  A+
   936.0   31.20s   -33.0  the class
-  947.0   31.57s   -24.0  a tick
+  950.0   31.67s   -24.0  a tick
   952.2   31.74s   -31.0  whoosh on the cut
   958.0   31.93s   -22.0  snip
   965.0   32.17s   -22.0  snip
@@ -169,7 +169,7 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   999.0   33.30s   -36.0  bed: an autumn morning to 1033
   999.0   33.30s   -33.0  bed: the bus to 1072
   999.0   33.30s   -23.0  he runs
- 1020.8   34.03s   -23.0  onto the step
+ 1019.8   33.99s   -23.0  onto the step
  1025.0   34.17s   -21.0  the doors fold shut
  1027.4   34.25s   -23.0  onto the back seat
  1036.0   34.53s   -25.0  the bus pulls away
@@ -185,23 +185,24 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
  1131.9   37.73s   -28.0  glasses
  1158.0   38.60s   -39.0  bed: the party far away to 1275
  1184.0   39.47s   -37.0  bed: wind to 1275
- 1186.0   39.53s   -28.0  the empty chair
- 1233.0   41.10s   -28.0  a key
- 1237.0   41.23s   -28.0  a key
- 1241.0   41.37s   -28.0  a key
- 1245.0   41.50s   -28.0  a key
- 1249.0   41.63s   -28.0  a key
- 1253.0   41.77s   -28.0  a key
+ 1184.0   39.47s   -28.0  the empty chair
+ 1232.0   41.07s   -28.0  a key
+ 1235.0   41.17s   -28.0  a key
+ 1238.0   41.27s   -28.0  a key
+ 1240.0   41.33s   -28.0  a key
+ 1243.0   41.43s   -28.0  a key
+ 1246.0   41.53s   -28.0  a key
+ 1248.0   41.60s   -28.0  a key
  1261.0   42.03s   -29.0  the phone to his ear
  1275.0   42.50s   -43.0  bed: a quiet kitchen to 1344
  1277.0   42.57s   -30.0  he picks up
+ 1343.0   44.77s   -29.0  a light goes out
+ 1351.0   45.03s   -29.0  a light goes out
  1356.3   45.21s   -20.0  it hits him
- 1365.0   45.50s   -29.0  a light goes out
- 1371.0   45.70s   -29.0  a light goes out
- 1377.0   45.90s   -29.0  a light goes out
+ 1359.0   45.30s   -29.0  a light goes out
+ 1367.0   45.57s   -29.0  a light goes out
+ 1375.0   45.83s   -29.0  a light goes out
  1377.7   45.92s   -25.0  heart
- 1383.0   46.10s   -29.0  a light goes out
- 1389.0   46.30s   -29.0  a light goes out
  1393.0   46.43s   -36.0  bed: leaves to 1504
  1395.0   46.50s   -26.0  two boys laugh
  1448.0   48.27s   -29.0  the bus leaves
@@ -212,51 +213,53 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
  1518.0   50.60s   -18.0  CLICK
  1520.0   50.67s   -23.0  the tape runs twenty years back
  1564.0   52.13s   -26.0  the car backs away (backwards)
- 1569.3   52.31s   -30.0  whoosh
- 1572.0   52.40s   -23.0  a piece of the house comes off
- 1574.9   52.50s   -30.0  whoosh
- 1583.1   52.77s   -24.0  a piece of the house comes off
+ 1567.3   52.24s   -30.0  whoosh
+ 1570.0   52.33s   -23.0  a piece of the house comes off
+ 1571.9   52.40s   -30.0  whoosh
+ 1580.1   52.67s   -24.0  a piece of the house comes off
+ 1583.0   52.77s   -30.0  whoosh
+ 1585.7   52.86s   -25.0  a piece of the house comes off
+ 1585.8   52.86s   -23.0  a piece of the house comes off
  1586.0   52.87s   -25.0  the money flies off (backwards)
- 1588.0   52.93s   -30.0  whoosh
- 1590.7   53.02s   -25.0  a piece of the house comes off
- 1593.8   53.13s   -23.0  a piece of the house comes off
+ 1588.9   52.96s   -30.0  whoosh
+ 1592.2   53.07s   -30.0  whoosh
+ 1595.8   53.19s   -24.0  a piece of the house comes off
+ 1596.3   53.21s   -30.0  whoosh
  1596.9   53.23s   -30.0  whoosh
  1598.0   53.27s   -26.0  gone
- 1601.2   53.37s   -30.0  whoosh
- 1604.8   53.49s   -24.0  a piece of the house comes off
- 1608.9   53.63s   -30.0  whoosh
- 1611.3   53.71s   -30.0  whoosh
- 1611.7   53.72s   -25.0  a piece of the house comes off
- 1614.6   53.82s   -23.0  a piece of the house comes off
- 1616.9   53.90s   -30.0  whoosh
+ 1598.9   53.30s   -30.0  whoosh
+ 1599.6   53.32s   -23.0  a piece of the house comes off
+ 1599.7   53.32s   -25.0  a piece of the house comes off
+ 1607.7   53.59s   -24.0  a piece of the house comes off
+ 1609.0   53.63s   -30.0  whoosh
+ 1611.5   53.72s   -25.0  a piece of the house comes off
  1618.0   53.93s   -33.0  bed: wind on an empty lawn to 1644
- 1625.7   54.19s   -24.0  a piece of the house comes off
  1644.0   54.80s   -40.0  bed: an autumn morning to 2172
  1644.0   54.80s   -40.0  bed: leaves to 2172
  1644.0   54.80s   -25.0  the bus pulls up
  1669.0   55.63s   -26.0  the air brake
- 1674.0   55.80s   -33.0  bed: the bus waits to 1824
- 1688.0   56.27s   -21.0  the doors fold open
+ 1674.0   55.80s   -33.0  bed: the bus waits to 1812
+ 1686.0   56.20s   -21.0  the doors fold open
  1716.0   57.20s   -30.0  the driver's seat creaks
- 1797.0   59.90s   -23.0  he pulls the lace
- 1798.0   59.93s   -23.0  the bow comes undone
- 1802.0   60.07s   -25.0  the lace
- 1808.0   60.27s   -23.0  the doors fold shut
- 1820.0   60.67s   -25.0  the lace
- 1822.0   60.73s   -28.0  the brake lets go
- 1824.0   60.80s   -23.0  the bus drives off without him
- 1830.0   61.00s   -25.0  the lace
+ 1794.0   59.80s   -23.0  he pulls the lace
+ 1795.0   59.83s   -23.0  the bow comes undone
+ 1799.0   59.97s   -23.0  the doors fold shut
+ 1810.0   60.33s   -28.0  the brake lets go
+ 1811.0   60.37s   -25.0  the lace
+ 1812.0   60.40s   -23.0  the bus drives off without him
+ 1817.0   60.57s   -25.0  the lace
+ 1828.0   60.93s   -25.0  the lace
  1883.0   62.77s   -27.0  running steps come closer
- 1909.0   63.63s   -23.0  he runs up
- 1927.0   64.23s   -25.0  he brakes
- 1931.0   64.37s   -25.0  out of breath
+ 1896.0   63.20s   -23.0  he runs up
+ 1920.0   64.00s   -25.0  he brakes
+ 1924.0   64.13s   -25.0  out of breath
  1950.0   65.00s   -37.0  the bus far away
  1976.0   65.87s   -29.0  out of breath
- 2055.0   68.50s   -27.0  he moves over, the bench creaks
- 2062.8   68.76s   -24.0  pat
- 2068.8   68.96s   -26.0  pat
+ 2041.0   68.03s   -27.0  he moves over, the bench creaks
+ 2048.8   68.29s   -24.0  pat
+ 2054.8   68.49s   -26.0  pat
  2078.0   69.27s   -28.0  the bench
  2078.0   69.27s   -25.0  the other boy sits down
  2094.0   69.80s   -31.0  two boys laugh
- 2099.5   69.98s   -19.0  the button drops into the bin
- 2104.0   70.13s   -27.0  it rattles
+ 2107.5   70.25s   -19.0  the button drops into the bin
+ 2112.0   70.40s   -27.0  it rattles

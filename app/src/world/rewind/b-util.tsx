@@ -7,6 +7,7 @@ import { gripStick } from "../usb/handC";
 import type { FH } from "../vault/extras";
 import { Act, placed } from "../death/actB";
 import { canvasTex, std } from "../ten/motelKit";
+import { clockFace } from "../sleep/nightsKit";
 import { memo } from "../util";
 
 export type V3 = [number, number, number];
@@ -40,4 +41,22 @@ export const pinch = (o: { side: 1 | -1; center: V3; up: V3; face: V3; size: V3;
   const B = new THREE.Matrix4().makeBasis(X, Y, Z), H = B.multiply(S.clone().transpose());
   const wrist = new THREE.Vector3(...o.center).sub(sp.applyMatrix4(H).multiplyScalar(k));
   return { side: o.side, wrist: v3(wrist), dir: v3(new THREE.Vector3(1, 0, 0).applyMatrix4(H)), palm: v3(new THREE.Vector3(0, 1, 0).applyMatrix4(H)), pose: G.pose, s: k, pole: o.pole ?? [o.side * 0.9, 0.2, -0.3] };
+};
+
+/** the wall clock of world/sleep/nightsKit, with the face standing clear of its back disc (the original is 1 mm off it and flickers when small) */
+export const Clock: React.FC<{ p: V3; h: number; m?: number; r?: number; rim?: string }> = ({ p, h, m = 0, r = 0.2, rim = "#2b2622" }) => {
+  const disc = memo("rb:clk:disc", () => new THREE.CylinderGeometry(1, 1, 1, 40)), torus = memo("rb:clk:rim", () => new THREE.TorusGeometry(1, 0.07, 8, 40));
+  const face = memo("rb:clk:face", () => new THREE.CircleGeometry(1, 40)), bar = memo("rb:clk:bar", () => new THREE.BoxGeometry(1, 1, 1));
+  const faceM = memo("rb:clk:faceM", () => new THREE.MeshStandardMaterial({ map: clockFace(), roughness: 0.6 })), rimM = memo(`rb:clk:rimM:${rim}`, () => std(rim, 0.45)), hand = memo("rb:clk:hand", () => std("#16120f", 0.5));
+  const a = (((h % 12) + m / 60) / 12) * Math.PI * 2, b = (m / 60) * Math.PI * 2;
+  return (
+    <group position={p} scale={r}>
+      <mesh geometry={disc} material={rimM} rotation={[Math.PI / 2, 0, 0]} scale={[1.02, 0.1, 1.02]} layers={NOINK} />
+      <mesh geometry={face} material={faceM} position={[0, 0, 0.11]} layers={NOINK} />
+      <mesh geometry={torus} material={rimM} position={[0, 0, 0.09]} layers={NOINK} />
+      <mesh geometry={bar} material={hand} position={[Math.sin(a) * 0.23, Math.cos(a) * 0.23, 0.16]} rotation={[0, 0, -a]} scale={[0.075, 0.5, 0.025]} layers={NOINK} />
+      <mesh geometry={bar} material={hand} position={[Math.sin(b) * 0.36, Math.cos(b) * 0.36, 0.21]} rotation={[0, 0, -b]} scale={[0.05, 0.76, 0.025]} layers={NOINK} />
+      <mesh geometry={disc} material={hand} position={[0, 0, 0.23]} rotation={[Math.PI / 2, 0, 0]} scale={[0.07, 0.05, 0.07]} layers={NOINK} />
+    </group>
+  );
 };

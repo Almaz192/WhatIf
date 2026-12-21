@@ -112,8 +112,8 @@ const Boxes: React.FC<{ list: Bx[] }> = ({ list }) => <>{list.map(([k, x, y, z],
 const win = (x0: number, x1: number, y0: number, y1: number, z: number, mu = 1): Bx[] => [
   ["glass", [x0, x1], [y0, y1], [z - 0.02, z + 0.015]],
   ["trim", [x0 - 0.08, x1 + 0.08], [y0 - 0.08, y0 + 0.005], [z - 0.04, z + 0.07]], ["trim", [x0 - 0.08, x1 + 0.08], [y1 - 0.005, y1 + 0.08], [z - 0.04, z + 0.07]],
-  ["trim", [x0 - 0.08, x0 + 0.005], [y0, y1], [z - 0.03, z + 0.06]], ["trim", [x1 - 0.005, x1 + 0.08], [y0, y1], [z - 0.03, z + 0.06]],
-  ...Array.from({ length: mu }, (_, i) => { const x = x0 + ((x1 - x0) * (i + 1)) / (mu + 1); return ["trim", [x - 0.035, x + 0.035], [y0, y1], [z - 0.01, z + 0.04]] as Bx; }),
+  ["trim", [x0 - 0.075, x0 + 0.005], [y0 + 0.004, y1 - 0.004], [z - 0.03, z + 0.06]], ["trim", [x1 - 0.005, x1 + 0.075], [y0 + 0.004, y1 - 0.004], [z - 0.03, z + 0.06]],
+  ...Array.from({ length: mu }, (_, i) => { const x = x0 + ((x1 - x0) * (i + 1)) / (mu + 1); return ["trim", [x - 0.035, x + 0.035], [y0 + 0.004, y1 - 0.004], [z - 0.01, z + 0.04]] as Bx; }),
 ];
 /** the parts of the house, in the order they come off; local z: 0 = the front */
 export const HOUSE_PARTS: { id: string; up: number; at: V3; list: Bx[] }[] = [

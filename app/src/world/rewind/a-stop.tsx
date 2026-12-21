@@ -7,7 +7,7 @@ import { NOINK } from "../../engine/ink";
 import { Parts, PartsB, cyl, rbox } from "../death/kitB";
 import { canvasTex, std } from "../ten/motelKit";
 import { memo } from "../util";
-import { Inst, V3, lerp, rng, setInst, setInstColor } from "../usb/kitB";
+import { Inst, V3, rng, setInst, setInstColor } from "../usb/kitB";
 import { NightStreet, skyModel } from "../sleep/street";
 import { StreetRig } from "../sleep/streetSky";
 import { Bench } from "../sleep/streetProps";
@@ -25,7 +25,7 @@ const POST = [-5.35, -5.2];
 export const gy = (x: number) => (x < -7.1 ? 0 : x < -5.7 ? WALK_Y : x < -4.58 ? 0 : x < -4.4 ? 0.12 : ROAD_Y);
 
 const norm = (v: V3): V3 => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l]; };
-const model = (warm: number) => memo(`rew:sky${warm}`, () => { const m = skyModel(1), dir = norm([0.42, 0.66, 0.72]); return { ...m, sunDir: dir, state: { ...m.state, sunDir: dir, zenith: warm ? "#6f9fd0" : "#4f8fdc", horizon: warm ? "#ffe9c4" : "#dcebf4", clouds: 0.45 }, fog: warm ? "#ffe6bf" : "#dfeaf0", key: { dir, color: warm ? "#ffdca0" : "#ffedcb", I: warm ? 3.3 : 3.2 }, hemi: { sky: warm ? "#ffe9cd" : "#d4e4f6", ground: warm ? "#b08a5c" : "#a08a66", I: 1.25 } }; });
+export const model = (warm: number) => memo(`rew:sky${warm}`, () => { const m = skyModel(1), dir = norm([0.42, 0.66, 0.72]); return { ...m, sunDir: dir, state: { ...m.state, sunDir: dir, zenith: warm ? "#6f9fd0" : "#4f8fdc", horizon: warm ? "#ffe9c4" : "#dcebf4", clouds: 0.45 }, fog: warm ? "#ffe6bf" : "#dfeaf0", key: { dir, color: warm ? "#ffdca0" : "#ffedcb", I: warm ? 3.3 : 3.2 }, hemi: { sky: warm ? "#ffe9cd" : "#d4e4f6", ground: warm ? "#b08a5c" : "#a08a66", I: 1.25 } }; });
 
 const trees = () => memo("rew:stop:trees", () => {
   const out: TreeI[] = [], r = rng(14);
@@ -44,7 +44,7 @@ const leafGeo = () => memo("rew:leafGeo", () => {
 });
 const leafMat = () => memo("rew:leafMat", () => std("#ffffff", 0.85, 0, { side: THREE.DoubleSide }));
 const GN = 1700;
-const ground = () => memo("rew:groundLeaves", () => { const r = rng(5); return Array.from({ length: GN }, (_, i) => { const q = r(); let x = q < 0.36 ? -5.7 + 1.1 * r() : q < 0.62 ? -7.1 - 4.5 * r() * r() - 0.02 : q < 0.74 ? -7.1 + 1.4 * r() : q < 0.9 ? -4.38 + 0.7 * r() * r() : -3.6 + 7.8 * r(); const z = 7.5 - 34 * r() ** 1.25; if (q >= 0.62 && q < 0.74 && r() < 0.5) x = -7.1 + 0.25 * r(); return { p: [x, gy(x) + 0.006 + (i % 9) * 0.0011, z] as V3, r: [(r() - 0.5) * 0.35, r() * 6.28, (r() - 0.5) * 0.35] as V3, s: 0.75 + r() * 0.65, c: LEAF[Math.floor(r() * 6)] }; }); });
+const ground = () => memo("rew:groundLeaves", () => { const r = rng(5); return Array.from({ length: GN }, (_, i) => { const q = r(); let x = q < 0.36 ? -5.7 + 1.1 * r() : q < 0.62 ? -7.1 - 4.5 * r() * r() - 0.02 : q < 0.74 ? -7.1 + 1.4 * r() : q < 0.9 ? -4.38 + 0.7 * r() * r() : -3.6 + 7.8 * r(); const z = 7.5 - 34 * r() ** 1.25; if (q >= 0.62 && q < 0.74 && r() < 0.5) x = -7.1 + 0.25 * r(); if (x > -5.7 && x < -4.6 && z > -2.6 && z < 0.4) x -= 4.2; return { p: [x, gy(x) + 0.006 + (i % 9) * 0.0011, z] as V3, r: [(r() - 0.5) * 0.35, r() * 6.28, (r() - 0.5) * 0.35] as V3, s: 0.75 + r() * 0.65, c: LEAF[Math.floor(r() * 6)] }; }); });
 const GroundLeaves: React.FC = () => <Inst geo={leafGeo()} mat={leafMat()} count={GN} receive fill={(im) => ground().forEach((l, i) => { setInst(im, i, l.p, l.r, l.s); setInstColor(im, i, l.c); })} />;
 /** leaves that drift down in front of the camera; f = scene time in frames */
 export const FallingLeaves: React.FC<{ f: number; n?: number; c?: V3; span?: V3; size?: number }> = ({ f, n = 20, c = [-5.6, 0, -4.2], span = [7, 3.8, 6], size = 1 }) => (
@@ -79,4 +79,3 @@ export const StopTown: React.FC<{ f: number; warm?: number; target?: V3; shadow?
     {children}
   </>
 );
-void lerp;
