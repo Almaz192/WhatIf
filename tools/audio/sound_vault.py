@@ -13,23 +13,31 @@ TOTAL = 1480
 N = ns(TOTAL / 30)
 SEG = dict(hook=0, rule=142, go=250, bar=374, five=503, cash=652, stuff=702, penguin=770, ten=818, rip=852, count=926, dive=1012, win=1096, pouch=1142, gems=1254, shock=1298, funny=1352)
 U.N, U.TOTAL, U.SEG, U.S = N, TOTAL, SEG, (lambda f: f / 30)
-U.TARGET = dict(hook=6.0, go=6.0, penguin=6.0, ten=6.0, rip=6.0, count=6.0, dive=6.0, win=6.0, gems=7.0, shock=7.0, funny=8.5)
+U.TARGET = {k: 11.0 for k in SEG}      # owner 2026-12-21: the music is a background, well under the voice and the effects
 CUES = U.CUES
 
 
 GEN = os.path.join(os.path.dirname(U.ROOT), "Generations", "assets")
-TRACK, LAST = os.path.join(GEN, "music", "50s_mix_jazz1.mp3"), 1446      # the frame of the final chord
+VAR = os.environ.get("MUSIC", "funkloop")    # which track: funkloop | protofunk | cfunk | jazz (draft 2)
+LIB = os.path.join(os.path.dirname(U.ROOT), "WhatIf", "videos", "11-bank-vault", "audio", "lib")   # Kevin MacLeod (incompetech.com), CC BY 4.0
+TRACKS = dict(funkloop=os.path.join(LIB, "funk_game_loop.mp3"), protofunk=os.path.join(LIB, "protofunk.mp3"),
+              cfunk=os.path.join(LIB, "c_funk.mp3"), jazz=os.path.join(GEN, "music", "50s_mix_jazz1.mp3"))
+TRACK, LAST = TRACKS[VAR], 1446      # LAST: the frame the track's last attack lands on
 
 
 def music():
+    """owner 2026-12-21: funk, and only as a BACKGROUND - the level is set later by auto_ride (well under the voice and the effects)"""
     x = st(U.load(TRACK)); h = ns(0.02)
     e = np.array([np.sqrt((x[:, i:i + h] ** 2).mean()) for i in range(0, x.shape[1] - h, h)]); t = len(e) * 0.02
-    d = np.diff(np.log(e + 1e-5)); tail = int((t - 8) / 0.02); loud = np.where(e > e.max() * 0.12)[0][-1]      # the last attack before the track dies away
-    k = max(range(max(tail, loud - 200), loud), key=lambda i: e[i + 2:i + 8].mean() - e[max(0, i - 6):i].mean()); print(f"track {t:.1f} s, last attack {k * 0.02:.2f} s, sounds until {loud * 0.02:.2f} s")
-    a = ns(k * 0.02) - ns(LAST / 30); y = x[:, a:a + N]; y = np.pad(y, ((0, 0), (0, N - y.shape[1])))
-    f = np.arange(N) / SR * 30; low = lp(y, 520)
-    w = np.interp(f, [0, 1010, 1018, 1058, 1064, 1142, 1156, 1246, 1254, TOTAL], [0, 0, 1, 1, 0, 0, 0.9, 0.9, 0, 0])      # 1 = heard "through the wall"
-    g = np.interp(f, [0, 8, 250, 818, 926, 1010, 1066, 1142, 1156, 1246, 1256, 1298, 1352, TOTAL], [-60, 0, 0, 0, 2.5, 3, 2, 0.5, -1, -1, 1, 3, 4.5, 4.5])
+    tail = int((t - 8) / 0.02); loud = np.where(e > e.max() * 0.12)[0][-1]      # the last attack before the track dies away
+    k = max(range(max(min(tail, loud - 50), loud - 200), loud), key=lambda i: e[i + 2:i + 8].mean() - e[max(0, i - 6):i].mean()); print(f"track {t:.1f} s, last attack {k * 0.02:.2f} s, sounds until {loud * 0.02:.2f} s")
+    a = ns(k * 0.02) - ns(LAST / 30)
+    if a < 0:                                    # a short loop: lay a second copy in front, joined on the loop point
+        x = np.concatenate([x, x], 1); a += x.shape[1] // 2
+    y = x[:, a:a + N]; y = np.pad(y, ((0, 0), (0, N - y.shape[1])))
+    f = np.arange(N) / SR * 30; low = lp(y, 600)
+    w = np.interp(f, [0, 250, 259, 1010, 1018, 1058, 1064, 1142, 1156, 1246, 1254, TOTAL], [0.9, 0.9, 0, 0, 1, 1, 0, 0, 0.9, 0.9, 0, 0])      # 1 = heard "through the wall": until GO, the dive, the pouch
+    g = np.interp(f, [0, 8, 250, 259, TOTAL], [-60, -2, -2, 0, 0])
     return fades((y * (1 - w) + low * 1.5 * w) * dbg(g), 0.02, 0.1)
 
 
@@ -184,13 +192,13 @@ def main():
     v = U.load(os.path.join(VID, "voice", "voice.wav")).mean(0); v = hp(np.pad(v, (0, max(0, N - len(v))))[:N], 75); v *= dbg(-15.0 - integrated(v))
     v = level(v); v *= dbg(-15.0 - integrated(v))                # the read gets quieter toward the end: ride it back, slowly
     act = U.activity(v); s, bed = effects(); m = music(); m *= dbg(U.MUS - integrated(m))
-    g, _ = U.auto_ride(m, v, act, s, bed, -20.0); m = m * g
-    write_wav(os.path.join(AUD, "music.wav"), m); write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
+    g, _ = U.auto_ride(m, v, act, s, bed, -25.0); m = m * g
+    write_wav(os.path.join(AUD, f"music_{VAR}.wav"), m); write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
     md, sd, bd = U.duck(m, act, 2.5, 4.5), U.duck(s, act, 1.5, 4.0), U.duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd; mix *= dbg(-14.0 - integrated(mix))
     for _ in range(3):
         mix = mix * dbg(-14.0 - integrated(U.limiter(mix, -1.3)))
-    y = U.limiter(mix, -1.3); write_wav(os.path.join(AUD, "mix.wav"), y)
+    y = U.limiter(mix, -1.3); write_wav(os.path.join(AUD, f"mix_{VAR}.wav"), y)
     sb = lambda x: bp(st(x), 300, 5000); ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("", TOTAL)]
     lines = [f"mix {integrated(y):.1f} LUFS, true peak {true_peak(y):.2f} dBTP, {N / SR:.3f} s"]
     for (k, a), (_, b) in zip(ks, ks[1:]):

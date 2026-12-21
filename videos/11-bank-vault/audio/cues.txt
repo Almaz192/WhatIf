@@ -1,21 +1,21 @@
 mix -14.0 LUFS, true peak -1.30 dBTP, 49.333 s
-  hook        0-142   voice over bed   4.3 dB | music  -20.9 | sfx  -25.8 | mix  -13.9
-  rule      142-250   voice over bed   7.1 dB | music  -20.6 | sfx  -26.9 | mix  -14.6
-  go        250-374   voice over bed   5.6 dB | music  -20.0 | sfx  -22.6 | mix  -13.5
-  bar       374-503   voice over bed   6.3 dB | music  -21.1 | sfx  -25.3 | mix  -13.8
-  five      503-652   voice over bed   4.1 dB | music  -21.5 | sfx  -22.1 | mix  -13.9
-  cash      652-702   voice over bed   4.6 dB | music  -22.0 | sfx  -22.4 | mix  -12.6
-  stuff     702-770   voice over bed   5.5 dB | music  -22.7 | sfx  -23.2 | mix  -13.1
-  penguin   770-818   voice over bed   7.9 dB | music  -20.0 | sfx  -19.6 | mix  -13.2
-  ten       818-852   voice over bed   3.8 dB | music  -21.4 | sfx  -19.9 | mix  -13.1
-  rip       852-926   voice over bed   3.8 dB | music  -20.4 | sfx  -18.4 | mix  -12.7
-  count     926-1012  voice over bed   3.0 dB | music  -20.5 | sfx  -19.1 | mix  -13.7
-  dive     1012-1096  voice over bed   6.1 dB | music  -20.0 | sfx  -19.0 | mix  -12.8
-  win      1096-1142  voice over bed   6.8 dB | music  -20.0 | sfx  -26.1 | mix  -12.8
-  pouch    1142-1254  voice over bed   7.9 dB | music  -20.0 | sfx  -25.2 | mix  -14.8
-  gems     1254-1298  voice over bed   5.7 dB | music  -22.4 | sfx  -24.0 | mix  -15.5
-  shock    1298-1352  voice over bed   2.8 dB | music  -26.4 | sfx  -21.6 | mix  -15.8
-  funny    1352-1480  voice over bed   8.2 dB | music  -26.1 | sfx  -24.1 | mix  -16.3
+  hook        0-142   voice over bed  10.0 dB | music  -25.0 | sfx  -25.8 | mix  -14.0
+  rule      142-250   voice over bed  13.0 dB | music  -25.0 | sfx  -26.9 | mix  -14.6
+  go        250-374   voice over bed   7.1 dB | music  -25.0 | sfx  -22.6 | mix  -13.6
+  bar       374-503   voice over bed   7.8 dB | music  -25.0 | sfx  -25.3 | mix  -13.7
+  five      503-652   voice over bed   5.1 dB | music  -25.0 | sfx  -22.1 | mix  -13.9
+  cash      652-702   voice over bed   4.8 dB | music  -25.0 | sfx  -22.4 | mix  -12.3
+  stuff     702-770   voice over bed   7.1 dB | music  -25.0 | sfx  -23.2 | mix  -12.9
+  penguin   770-818   voice over bed  10.0 dB | music  -24.9 | sfx  -19.6 | mix  -13.2
+  ten       818-852   voice over bed   4.3 dB | music  -25.8 | sfx  -19.9 | mix  -12.8
+  rip       852-926   voice over bed   4.8 dB | music  -24.9 | sfx  -18.4 | mix  -12.7
+  count     926-1012  voice over bed   3.8 dB | music  -25.0 | sfx  -19.1 | mix  -13.8
+  dive     1012-1096  voice over bed   7.1 dB | music  -25.0 | sfx  -19.0 | mix  -12.9
+  win      1096-1142  voice over bed   8.6 dB | music  -25.2 | sfx  -26.1 | mix  -12.8
+  pouch    1142-1254  voice over bed  10.3 dB | music  -24.9 | sfx  -25.2 | mix  -15.3
+  gems     1254-1298  voice over bed   7.0 dB | music  -25.8 | sfx  -24.0 | mix  -15.5
+  shock    1298-1352  voice over bed   2.9 dB | music  -26.2 | sfx  -21.6 | mix  -15.3
+  funny    1352-1480  voice over bed   9.1 dB | music  -24.9 | sfx  -24.1 | mix  -16.3
 
     0.0    0.00s   -40.0  bed: the vault's air to 1480
     0.0    0.00s   -21.0  title hit

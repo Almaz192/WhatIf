@@ -599,6 +599,17 @@
 - **Черновик 2**: `videos/11-bank-vault/out/WhatIf11_BankVault_draft2.mp4`, телефон — `whatif11_draft2_phone.mp4`. Ждёт отзыва. Частично: табло
   на миг закрывает голова (10 и 22 с), охранник ухмыляется, но не подмигивает; при поцелуе слиток закрывает рот. Звук проверен только измерениями.
 
+### Ролик 11, музыка после черновика 2 (2026-12-21, отзыв Devokrite)
+- «Музыка не подходит по сценарию, не даёт интенсивности»; два трека библиотеки (`20s_mix_majid`, `toon_mix_holiday`) тоже
+  «не очень». Образец, который нравится: **Funky Energy Loop** (Kevin MacLeod, FreePD). archive.org с этого компьютера не
+  открывается, FreePD закрыт → взяты похожие треки того же автора с incompetech.com: «Funk Game Loop» (выбран: фоновая
+  фанк-петля, бас, орган, гитара, ударные), запасные «Protofunk» и «C-Funk» — `videos/11-bank-vault/audio/lib/`.
+  **Лицензия CC BY 4.0: в описание ролика строка «Music: "Funk Game Loop" by Kevin MacLeod (incompetech.com), CC BY 4.0».**
+- **Музыка — только фон** (все каналы): «не должна быть на одном уровне со звуковыми эффектами и с голосом». В
+  `sound_vault.py`: голос над музыкой+эффектами ≥ 11 дБ, музыка не громче −25 LUFS по сценам (было −17…−20).
+  Выбор трека: `MUSIC=funkloop|protofunk|cfunk python tools/audio/sound_vault.py` → `audio/mix_<трек>.wav`.
+- Видео: `out/whatif11_draft2_funk_phone.mp4`, полное — `out/WhatIf11_BankVault_draft2_funk.mp4`.
+
 ## Ролик 12 «What If You Had to Spend a Million Dollars by Midnight?» (2026-12-20, чат ролика)
 - **Голос**: Mike Mills, eleven_v4, один дубль, текст дословно → `voice/voice.wav`, 58,9 с; ролик ровно 60,0 с (1800 кадров), 34 плана.
 - **Сборка**: `app/src/videos/midnight/` (`WiMidnight.tsx`, `shotsA.tsx`, `shotsB.tsx`, `act.tsx`, `timeline.ts`, `cast.ts`), предметы
