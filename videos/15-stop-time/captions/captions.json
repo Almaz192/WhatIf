@@ -1,0 +1,417 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you",
+   "f0": 0,
+   "f1": 13
+  },
+  {
+   "text": "could stop time",
+   "f0": 13,
+   "f1": 47
+  },
+  {
+   "text": "but only while",
+   "f0": 64,
+   "f1": 85
+  },
+  {
+   "text": "you hold",
+   "f0": 85,
+   "f1": 97
+  },
+  {
+   "text": "your breath?",
+   "f0": 97,
+   "f1": 115
+  },
+  {
+   "text": "Breathe in",
+   "f0": 135,
+   "f1": 149
+  },
+  {
+   "text": "The world freezes",
+   "f0": 163,
+   "f1": 187
+  },
+  {
+   "text": "Breathe out",
+   "f0": 208,
+   "f1": 220
+  },
+  {
+   "text": "It starts again",
+   "f0": 235,
+   "f1": 255
+  },
+  {
+   "text": "Your record",
+   "f0": 268,
+   "f1": 280
+  },
+  {
+   "text": "is thirty-two seconds",
+   "f0": 280,
+   "f1": 319
+  },
+  {
+   "text": "So you skip",
+   "f0": 333,
+   "f1": 351
+  },
+  {
+   "text": "the coffee line",
+   "f0": 351,
+   "f1": 384
+  },
+  {
+   "text": "You win every",
+   "f0": 384,
+   "f1": 403
+  },
+  {
+   "text": "game of rock,",
+   "f0": 403,
+   "f1": 433
+  },
+  {
+   "text": "paper,",
+   "f0": 433,
+   "f1": 447
+  },
+  {
+   "text": "scissors",
+   "f0": 447,
+   "f1": 464
+  },
+  {
+   "text": "You even think",
+   "f0": 464,
+   "f1": 483
+  },
+  {
+   "text": "about a bank",
+   "f0": 483,
+   "f1": 516
+  },
+  {
+   "text": "But thirty-two",
+   "f0": 516,
+   "f1": 529
+  },
+  {
+   "text": "seconds won't even",
+   "f0": 529,
+   "f1": 565
+  },
+  {
+   "text": "open the vault",
+   "f0": 565,
+   "f1": 590
+  },
+  {
+   "text": "And there's",
+   "f0": 607,
+   "f1": 615
+  },
+  {
+   "text": "one problem",
+   "f0": 615,
+   "f1": 636
+  },
+  {
+   "text": "To everyone else,",
+   "f0": 649,
+   "f1": 671
+  },
+  {
+   "text": "you're teleporting",
+   "f0": 683,
+   "f1": 717
+  },
+  {
+   "text": "So you always",
+   "f0": 717,
+   "f1": 743
+  },
+  {
+   "text": "check for cameras",
+   "f0": 743,
+   "f1": 769
+  },
+  {
+   "text": "Until a kid",
+   "f0": 785,
+   "f1": 804
+  },
+  {
+   "text": "chases a ball",
+   "f0": 804,
+   "f1": 829
+  },
+  {
+   "text": "into the street",
+   "f0": 829,
+   "f1": 864
+  },
+  {
+   "text": "And a truck",
+   "f0": 864,
+   "f1": 876
+  },
+  {
+   "text": "is coming",
+   "f0": 876,
+   "f1": 901
+  },
+  {
+   "text": "No time",
+   "f0": 901,
+   "f1": 912
+  },
+  {
+   "text": "to check",
+   "f0": 912,
+   "f1": 934
+  },
+  {
+   "text": "You breathe in",
+   "f0": 934,
+   "f1": 964
+  },
+  {
+   "text": "He's heavier than",
+   "f0": 964,
+   "f1": 983
+  },
+  {
+   "text": "he looks",
+   "f0": 983,
+   "f1": 994
+  },
+  {
+   "text": "Twenty seconds",
+   "f0": 1006,
+   "f1": 1036
+  },
+  {
+   "text": "Thirty",
+   "f0": 1036,
+   "f1": 1046
+  },
+  {
+   "text": "Your lungs are",
+   "f0": 1059,
+   "f1": 1080
+  },
+  {
+   "text": "on fire",
+   "f0": 1080,
+   "f1": 1100
+  },
+  {
+   "text": "You make it",
+   "f0": 1112,
+   "f1": 1123
+  },
+  {
+   "text": "to the sidewalk",
+   "f0": 1123,
+   "f1": 1139
+  },
+  {
+   "text": "and gasp",
+   "f0": 1164,
+   "f1": 1177
+  },
+  {
+   "text": "And somebody",
+   "f0": 1197,
+   "f1": 1210
+  },
+  {
+   "text": "was filming",
+   "f0": 1210,
+   "f1": 1230
+  },
+  {
+   "text": "By morning,",
+   "f0": 1245,
+   "f1": 1262
+  },
+  {
+   "text": "you're on every",
+   "f0": 1262,
+   "f1": 1279
+  },
+  {
+   "text": "news channel,",
+   "f0": 1279,
+   "f1": 1302
+  },
+  {
+   "text": "and scientists are",
+   "f0": 1302,
+   "f1": 1336
+  },
+  {
+   "text": "watching it",
+   "f0": 1336,
+   "f1": 1351
+  },
+  {
+   "text": "frame by frame",
+   "f0": 1351,
+   "f1": 1389
+  },
+  {
+   "text": "By noon,",
+   "f0": 1389,
+   "f1": 1407
+  },
+  {
+   "text": "black cars are",
+   "f0": 1407,
+   "f1": 1434
+  },
+  {
+   "text": "all over",
+   "f0": 1434,
+   "f1": 1452
+  },
+  {
+   "text": "your city",
+   "f0": 1452,
+   "f1": 1467
+  },
+  {
+   "text": "Then,",
+   "f0": 1482,
+   "f1": 1499
+  },
+  {
+   "text": "a knock",
+   "f0": 1499,
+   "f1": 1506
+  },
+  {
+   "text": "on your door",
+   "f0": 1506,
+   "f1": 1524
+  },
+  {
+   "text": "A woman",
+   "f0": 1539,
+   "f1": 1547
+  },
+  {
+   "text": "in a suit",
+   "f0": 1547,
+   "f1": 1575
+  },
+  {
+   "text": "She's out",
+   "f0": 1575,
+   "f1": 1584
+  },
+  {
+   "text": "of breath",
+   "f0": 1584,
+   "f1": 1596
+  },
+  {
+   "text": "Which is weird",
+   "f0": 1609,
+   "f1": 1625
+  },
+  {
+   "text": "You live on",
+   "f0": 1644,
+   "f1": 1654
+  },
+  {
+   "text": "the first floor",
+   "f0": 1654,
+   "f1": 1676
+  },
+  {
+   "text": "We just want",
+   "f0": 1691,
+   "f1": 1701
+  },
+  {
+   "text": "to talk",
+   "f0": 1701,
+   "f1": 1728
+  },
+  {
+   "text": "You breathe in",
+   "f0": 1728,
+   "f1": 1747
+  },
+  {
+   "text": "and run",
+   "f0": 1760,
+   "f1": 1773
+  },
+  {
+   "text": "The cars,",
+   "f0": 1785,
+   "f1": 1805
+  },
+  {
+   "text": "the agents,",
+   "f0": 1805,
+   "f1": 1830
+  },
+  {
+   "text": "even the rain",
+   "f0": 1830,
+   "f1": 1858
+  },
+  {
+   "text": "frozen",
+   "f0": 1858,
+   "f1": 1868
+  },
+  {
+   "text": "Ten seconds",
+   "f0": 1884,
+   "f1": 1895
+  },
+  {
+   "text": "Twenty",
+   "f0": 1912,
+   "f1": 1919
+  },
+  {
+   "text": "You look back",
+   "f0": 1942,
+   "f1": 1956
+  },
+  {
+   "text": "And she's walking",
+   "f0": 1977,
+   "f1": 1998
+  },
+  {
+   "text": "right behind you",
+   "f0": 1998,
+   "f1": 2037
+  },
+  {
+   "text": "with her cheeks",
+   "f0": 2058,
+   "f1": 2072
+  },
+  {
+   "text": "full of air",
+   "f0": 2072,
+   "f1": 2100
+  }
+ ]
+}

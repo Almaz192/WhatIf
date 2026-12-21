@@ -94,7 +94,7 @@ export type YouProps = {
   // ---- What If 06 "No Spacesuit" (all optional; left out = the model is unchanged)
   swell?: number;              // 0..1 hands / fingers puff up (~15 %) and the cheeks a little (vacuum swelling, cartoon-safe)
   belly?: number;              // 0..1 What If 06: the belly bulges out a little under the shirt (gas)
-  cheeks?: number;             // 0..1 puffed cheeks (holding the breath): two 3D cheek bulges (pair with expr "holdBreath")
+  cheeks?: number;             // 0..1 puffed cheeks (holding the breath): two 3D cheek bulges (pair with expr "holdBreath"); What If 15: up to 2.6 = comic size
   chest?: number;              // 0..1 the chest / torso swells (air expanding in the lungs)
   // ---- What If 07 "Black Hole" (optional; left out = the model is unchanged)
   noodle?: Noodle;             // rubber legs: each leg one continuous tube along a path in person space (rig.ts); trousers only
@@ -186,8 +186,10 @@ const HR = DIM.headR;
 /** the head: a rounded block (superellipsoid) narrowing to a squared jaw, seeded lumps, the hair mass bulging out a
  *  little above the hairline */
 /** `puff` (0..1, What If 06): the lower cheeks swell out (holding the breath); the nose / face paint stay put */
-const headGeo = (puff = 0) => geo(puff > 0 ? `you:headRetro:p${puff.toFixed(2)}` : "you:headRetro", () => {
-  const g = new THREE.SphereGeometry(1, 72, 54);
+/** puff 1..2.6 (What If 15): on top of that two round balloon cheeks grow out of the shell, wider than the head, the mouth squeezed between them */
+const headGeo = (puff0 = 0) => geo(puff0 > 0 ? `you:headRetro:p${puff0.toFixed(2)}` : "you:headRetro", () => {
+  const ball = Math.max(0, (puff0 - 1) / 1.6), puff = ball > 0 ? 1 - 0.75 * Math.min(1, ball * 1.6) : puff0;
+  const g = ball > 0 ? new THREE.SphereGeometry(1, 120, 90) : new THREE.SphereGeometry(1, 72, 54);
   const p = g.attributes.position as THREE.BufferAttribute, n = 2.7;
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
@@ -201,6 +203,11 @@ const headGeo = (puff = 0) => geo(puff > 0 ? `you:headRetro:p${puff.toFixed(2)}`
       cx = 1 + 0.2 * puff * w; cz = 1 + 0.12 * puff * w;
     }
     p.setXYZ(i, x * HR[0] * jaw * cx, y * HR[1], z * HR[2] * back * (y < 0 ? 1 - 0.1 * y * y : 1) * cz);
+    if (ball > 0) {   // the far side of a ball seen from the middle of the head, blended into the shell
+      const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), l = Math.hypot(X, Y, Z), C = [Math.sign(X || 1) * (0.092 + 0.032 * ball), -0.08, 0.062 + 0.012 * ball], r = 0.066 + 0.044 * Math.min(1.1, ball);
+      const b = (X * C[0] + Y * C[1] + Z * C[2]) / l, D = b * b - (C[0] ** 2 + C[1] ** 2 + C[2] ** 2) + r * r;
+      if (D > 0) { const h = b + Math.sqrt(D), k = 0.01, q = Math.max(0, k - Math.abs(h - l)) / k, m = Math.max(h, l) + q * q * k * 0.25; p.setXYZ(i, (X * m) / l, (Y * m) / l, (Z * m) / l); }
+    }
   }
   g.computeVertexNormals();
   lumpy(g, 0.005, 8, 3);
@@ -653,7 +660,7 @@ export const You: React.FC<YouProps> = (props) => {
     }
     faceExtras.push(<React.Fragment key="hpb">{part(tubePath("you:hpBand", [[-(HR[0] + 0.036), 0.02, -0.02], [-(HR[0] + 0.01), 0.14, -0.02], [0, HR[1] + 0.035, -0.02], [HR[0] + 0.01, 0.14, -0.02], [HR[0] + 0.036, 0.02, -0.02]], 0.014, 28), hp)}</React.Fragment>);
   }
-  const cheekK = Math.min(1, Math.max(Math.max(0, props.cheeks ?? 0), 0.55 * Math.min(1, Math.max(0, props.swell ?? 0))));
+  const cheekK = Math.min(2.6, Math.max(Math.max(0, props.cheeks ?? 0), 0.55 * Math.min(1, Math.max(0, props.swell ?? 0))));
   const headPuff = cheekK > 0.02 ? Math.round(cheekK * 10) / 10 : 0;   // What If 06: puffed cheeks = a swollen head shell
   const headKids = (
     <group position={[0, DIM.headC * (props.headOnly ? 1 : kidK), 0]} scale={kidK === 1 || props.headOnly ? undefined : kidK}>

@@ -1,0 +1,79 @@
+// What If 15 "Stop Time" (agent B): the corner coffee shop of shots 5 and 6. The plan of the diner (world/ten/diner.tsx: a long counter, a back counter with the machine, pendants),
+// built anew in green, brick and cream so that nobody knows it again. Metres, y up, floor y = 0.
+//   counter   along x [-3.4, 2.4], its front at z = 0, top 1.06; the till at TILL; the staff stand at z = -0.75
+//   back      wall z = -2.0: brick, the big COFFEE sign, shelves with cups, the espresso machine
+//   nook      wall x = 4 (right): a small round table and the score board (shot 6 looks at it from the room)
+import React from "react";
+import * as THREE from "three";
+import { LookRig } from "../../engine/rig";
+import { HDRI } from "../../engine/assets";
+import { NOINK } from "../../engine/ink";
+import { memo } from "../util";
+import { rng, V3 } from "../usb/kitB";
+import { Parts, PartsB, box, canvasTex, cyl, glow, rbox, std } from "../death/kitB";
+import { FUN, useTownFonts } from "../ten/townKit";
+
+export const CAFE = { till: [1.3, 1.06, -0.3] as V3, top: 1.06, z0: -2.0 };
+const brickT = () => canvasTex("v15brick", 1024, 1024, (g) => { g.fillStyle = "#e9dcc6"; g.fillRect(0, 0, 1024, 1024); const r = rng(3); for (let y = 0; y < 16; y++) for (let x = -1; x < 8; x++) { const c = ["#c4714f", "#b8623f", "#cf8160", "#bd6b4a", "#d08f6c"][Math.floor(r() * 5)]; g.fillStyle = c; g.fillRect(x * 128 + (y % 2) * 64 + 4, y * 64 + 4, 120, 56); g.fillStyle = "rgba(60,20,10,.10)"; g.fillRect(x * 128 + (y % 2) * 64 + 4, y * 64 + 46, 120, 14); } }, [0.62, 0.62]);
+const boardsT = () => canvasTex("v15cafeFloor", 1024, 1024, (g) => { const r = rng(9), w = 128; for (let i = 0; i < 8; i++) { let y = -r() * 300; while (y < 1024) { const h = 240 + r() * 260, c = 176 + r() * 30; g.fillStyle = `rgb(${c},${c * 0.8},${c * 0.6})`; g.fillRect(i * w, y, w, h); g.fillStyle = "rgba(80,50,26,.5)"; g.fillRect(i * w, y, w, 3); y += h; } g.fillStyle = "rgba(80,50,26,.5)"; g.fillRect(i * w, 0, 3, 1024); } }, [0.5, 0.5]);
+const signT = () => canvasTex("v15coffee", 1024, 320, (g) => { g.fillStyle = "#1f4a3d"; g.fillRect(0, 0, 1024, 320); g.strokeStyle = "#f3dfae"; g.lineWidth = 14; g.strokeRect(22, 22, 980, 276); g.fillStyle = "#fff4d6"; g.font = `900 200px ${FUN}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("COFFEE", 512, 172); });
+/** a menu with drawings of cups instead of words */
+const menuT = () => canvasTex("v15menuCups", 640, 420, (g) => { g.fillStyle = "#26302c"; g.fillRect(0, 0, 640, 420); for (let i = 0; i < 6; i++) { const x = 110 + (i % 3) * 210, y = 110 + Math.floor(i / 3) * 190, s = 0.7 + 0.15 * (i % 3); g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = "#f4ead2"; g.lineWidth = 7; g.fillStyle = ["#a8653a", "#d9a86a", "#6f4226", "#e8cfa0", "#8f5a34", "#c98a4e"][i]; g.beginPath(); g.moveTo(-50, -40); g.lineTo(-36, 50); g.lineTo(36, 50); g.lineTo(50, -40); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(56, 0, 22, -1.4, 1.4); g.stroke(); g.fillStyle = "#fff6e4"; g.beginPath(); g.ellipse(0, -42, 50, 13, 0, 0, 7); g.fill(); g.restore(); } });
+/** the score of rock-paper-scissors in sticks: a coral head with 14 strokes, a teal head with none */
+const scoreT = () => canvasTex("v15score", 640, 640, (g) => {
+  g.fillStyle = "#24382f"; g.fillRect(0, 0, 640, 640); const r = rng(15); for (let i = 0; i < 60; i++) { g.strokeStyle = "rgba(240,246,240,.05)"; g.lineWidth = 16; g.beginPath(); const x = r() * 640, y = r() * 640; g.moveTo(x, y); g.lineTo(x + 90, y + 20); g.stroke(); }
+  g.lineCap = "round"; g.strokeStyle = "#f4f1e4"; g.lineWidth = 8; g.beginPath(); g.moveTo(388, 40); g.lineTo(384, 604); g.stroke(); g.beginPath(); g.moveTo(34, 176); g.lineTo(606, 172); g.stroke();
+  const head = (x: number, c: string, hair: string, up: boolean) => { g.fillStyle = "#f4cda6"; g.beginPath(); g.ellipse(x, 104, 42, 46, 0, 0, 7); g.fill(); g.fillStyle = hair; g.beginPath(); g.ellipse(x, 74, 46, 24, 0, Math.PI, 0); g.fill(); g.fillStyle = c; g.fillRect(x - 44, 150, 88, 16); g.fillStyle = "#1d1512"; for (const s of [-1, 1]) { g.beginPath(); g.arc(x + s * 15, 100, 5, 0, 7); g.fill(); } g.strokeStyle = "#1d1512"; g.lineWidth = 5; g.beginPath(); if (up) g.arc(x, 112, 15, 0.3, 2.84); else g.arc(x, 134, 15, 3.5, 5.9); g.stroke(); };
+  head(200, "#e2704f", "#3a2722", true); head(500, "#2f8a83", "#1d1512", false);
+  g.strokeStyle = "#fffdf2"; g.lineWidth = 13; let n = 14; for (let row = 0; row < 3; row++) { const y = 212 + row * 134, k = Math.min(5, n); n -= k; const x0 = 90; for (let i = 0; i < Math.min(4, k); i++) { g.beginPath(); g.moveTo(x0 + i * 46 + 4 * (i % 2), y + 4 * (i % 3)); g.lineTo(x0 + i * 46 - 5, y + 98); g.stroke(); } if (k === 5) { g.beginPath(); g.moveTo(x0 - 34, y + 82); g.lineTo(x0 + 172, y + 20); g.stroke(); } }
+});
+const streetT = () => canvasTex("v15cafeOut", 1024, 512, (g) => { const q = g.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, "#a8d4f4"); q.addColorStop(1, "#e4f0ec"); g.fillStyle = q; g.fillRect(0, 0, 1024, 512); const r = rng(33), C = ["#d9956c", "#e6cfa4", "#9db4bd", "#c87a5c", "#b9c79c"]; for (let i = 0; i < 6; i++) { const x = i * 176 - 10, y = 60 + r() * 90; g.fillStyle = C[i % 5]; g.fillRect(x, y, 172, 460); for (let k = 0; k < 6; k++) { g.fillStyle = "#fdf6e6"; g.fillRect(x + 22 + (k % 2) * 76, y + 30 + Math.floor(k / 2) * 100, 52, 68); g.fillStyle = "#5e7f98"; g.fillRect(x + 28 + (k % 2) * 76, y + 36 + Math.floor(k / 2) * 100, 40, 56); } } g.fillStyle = "#6f9a52"; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(60 + i * 118, 372 + r() * 20, 58, 0, 7); g.fill(); } g.fillStyle = "#8a8f96"; g.fillRect(0, 430, 1024, 90); });
+
+const build = (): Parts => {
+  const P: Parts = {}, z0 = CAFE.z0, X0 = -5.5, X1 = 4, Z1 = 5, H = 3.1;
+  box(P, "floor", [X0, X1], [-0.1, 0], [z0, Z1]); box(P, "ceil", [X0, X1], [H, H + 0.1], [z0, Z1]);
+  box(P, "brick", [X0, X1], [0, H], [z0 - 0.15, z0]); box(P, "cream", [X1, X1 + 0.15], [1.05, H], [z0, Z1]); box(P, "green", [X1, X1 + 0.15], [0, 1.05], [z0, Z1]); box(P, "rail", [X1 - 0.025, X1 + 0.01], [1.03, 1.09], [z0 + 0.01, Z1]);
+  // left wall: the shop window onto the street
+  box(P, "green", [X0 - 0.15, X0], [0, 0.6], [z0, Z1]); box(P, "green", [X0 - 0.15, X0], [2.65, H], [z0, Z1]); for (const z of [z0 + 0.1, -0.2, 1.5, 3.2, Z1 - 0.1]) box(P, "rail", [X0 - 0.12, X0 + 0.02], [0.59, 2.66], [z - 0.05, z + 0.05]); box(P, "cream", [X0, X1], [0, H], [Z1, Z1 + 0.15]);
+  // the counter: green planks, a wooden top, a glass case with buns, cups, a jar
+  box(P, "green", [-3.4, 2.4], [0.08, 1.0], [-0.55, 0]); box(P, "kick", [-3.36, 2.36], [0, 0.09], [-0.52, -0.04]); rbox(P, "wood", [-0.5, 1.03, -0.28], [5.95, 0.06, 0.68], 0.018); for (let i = 0; i < 19; i++) box(P, "greenD", [-3.3 + i * 0.31, -3.285 + i * 0.31], [0.12, 0.98], [-0.004, 0.006]);
+  box(P, "greenD", [-1.75, -0.35], [1.055, 1.09], [-0.5, -0.06]); for (let i = 0; i < 7; i++) { const g = new THREE.SphereGeometry(0.075, 16, 10); g.scale(1, 0.6, 0.85); g.translate(-1.6 + i * 0.185, 1.13, -0.3 + 0.08 * (i % 2)); (P[i % 3 ? "bun" : "bunD"] ??= []).push(g.toNonIndexed()); } box(P, "metal", [-1.77, -0.33], [1.42, 1.445], [-0.52, -0.04]); for (const x of [-1.755, -0.345]) for (const z of [-0.505, -0.055]) box(P, "metal", [x - 0.009, x + 0.009], [1.06, 1.43], [z - 0.009, z + 0.009]);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 3 - (i % 2); k++) cyl(P, "cup", [-3.0 + i * 0.13, 1.06 + k * 0.045, -0.3], 0.032, 0.045, 0.1, 18);
+  // the till: a rounded body, a tilted screen seen from behind, a tip jar
+  rbox(P, "till", [CAFE.till[0], 1.12, CAFE.till[2]], [0.34, 0.12, 0.3], 0.03); rbox(P, "till", [CAFE.till[0], 1.31, CAFE.till[2] + 0.03], [0.32, 0.24, 0.035], 0.014); cyl(P, "jar", [CAFE.till[0] + 0.36, 1.06, -0.18], 0.05, 0.055, 0.14, 20); cyl(P, "coin", [CAFE.till[0] + 0.36, 1.062, -0.18], 0.044, 0.044, 0.05, 18);
+  // back counter: the espresso machine (chrome box, a red side, three groups), grinders, shelves with cups and bags
+  box(P, "greenD", [-3.4, 2.4], [0, 0.9], [z0, z0 + 0.5]); rbox(P, "wood", [-0.5, 0.925, z0 + 0.26], [5.9, 0.05, 0.56], 0.015);
+  rbox(P, "metal", [-0.6, 1.25, z0 + 0.28], [1.15, 0.5, 0.42], 0.05); rbox(P, "red", [-0.6, 1.36, z0 + 0.5], [1.05, 0.2, 0.05], 0.02); for (const x of [-0.95, -0.6, -0.25]) { cyl(P, "metalD", [x, 1.12, z0 + 0.52], 0.045, 0.05, 0.08, 18); rbox(P, "kick", [x, 1.12, z0 + 0.62], [0.03, 0.03, 0.14], 0.01); cyl(P, "cup", [x, 0.952, z0 + 0.5], 0.03, 0.042, 0.08, 16); } for (let i = 0; i < 8; i++) cyl(P, "cup", [-1.08 + i * 0.137, 1.501, z0 + 0.28], 0.045, 0.034, 0.085, 16);
+  for (const x of [0.35, 0.62]) { rbox(P, "metalD", [x, 1.1, z0 + 0.25], [0.17, 0.3, 0.22], 0.03); cyl(P, "bean", [x, 1.24, z0 + 0.25], 0.05, 0.09, 0.2, 18); }
+  for (const y of [1.78]) { box(P, "wood", [-3.3, -1.5], [y, y + 0.04], [z0 - 0.01, z0 + 0.26]); box(P, "wood", [0.9, 2.6], [y, y + 0.04], [z0 - 0.01, z0 + 0.26]); for (let i = 0; i < 8; i++) { rbox(P, ["bag1", "bag2", "bag3"][i % 3], [-3.15 + i * 0.215, y + 0.17, z0 + 0.13], [0.17, 0.26, 0.11], 0.02); cyl(P, i % 2 ? "cup" : "cupG", [1.05 + i * 0.2, y + 0.039, z0 + 0.13], 0.04, 0.055, 0.11, 18); } }
+  // pendants over the counter and the nook
+  for (const [x, z] of [[-2.6, -0.2], [-0.9, -0.2], [0.8, -0.2], [2.7, 1.9]]) { cyl(P, "kick", [x, 2.45, z], 0.008, 0.008, 0.66, 6); cyl(P, "shade", [x, 2.28, z], 0.19, 0.05, 0.17, 26); cyl(P, "bulb", [x, 2.255, z], 0.07, 0.09, 0.05, 18); }
+  // the nook: a round table, a plant
+  cyl(P, "wood", [2.75, 0.72, 1.9], 0.42, 0.42, 0.04, 40); cyl(P, "kick", [2.75, 0.02, 1.9], 0.035, 0.035, 0.71, 14); cyl(P, "kick", [2.75, 0, 1.9], 0.24, 0.22, 0.03, 30);
+  cyl(P, "pot", [3.62, 0, 0.35], 0.16, 0.2, 0.4, 26); for (let i = 0; i < 13; i++) { const g = new THREE.SphereGeometry(0.34, 10, 8); g.scale(0.26, 1.2, 0.09); g.translate(0, 0.34, 0); g.rotateZ(0.2 + (i % 4) * 0.2); g.rotateY((i / 13) * 6.283 * 2.6); g.translate(3.62, 0.44, 0.35); (P.leaf ??= []).push(g.toNonIndexed()); }
+  // small tables by the window
+  for (const z of [2.6, 4.0]) { cyl(P, "wood", [-4.6, 0.72, z], 0.36, 0.36, 0.04, 36); cyl(P, "kick", [-4.6, 0.02, z], 0.03, 0.03, 0.71, 12); cyl(P, "kick", [-4.6, 0, z], 0.2, 0.18, 0.03, 26); cyl(P, "cup", [-4.5, 0.759, z], 0.032, 0.045, 0.09, 18); }
+  return P;
+};
+export const Cafe: React.FC<{ target: V3; size?: number; sun?: V3 }> = ({ target, size = 4, sun = [-0.35, 0.75, 0.62] }) => {
+  const font = useTownFonts(); if (!font) return null;
+  const m: Record<string, THREE.Material> = memo("v15cafeM", () => ({ floor: new THREE.MeshStandardMaterial({ map: boardsT(), roughness: 0.6 }), ceil: std("#f3ead8", 0.95), brick: new THREE.MeshStandardMaterial({ map: brickT(), roughness: 0.95 }), cream: std("#f4e6c6", 0.95), green: std("#3d7a63", 0.7), greenD: std("#2f6350", 0.7), rail: std("#6b4630", 0.6), wood: std("#c08a55", 0.5), kick: std("#2a2c2c", 0.5, 0.4), metal: std("#d4dade", 0.25, 0.7), metalD: std("#8d979e", 0.35, 0.6), red: std("#cf3f34", 0.4), cup: std("#fffaf0", 0.35), cupG: std("#7fb7a0", 0.4), till: std("#f4efe2", 0.45), jar: std("#cfe6ea", 0.15, 0.1, { transparent: true, opacity: 0.45 }), coin: std("#ffcf3a", 0.3, 0.5), bun: std("#d9964a", 0.8), bunD: std("#7a4526", 0.8), bean: std("#5a3522", 0.6), bag1: std("#d9a441", 0.8), bag2: std("#b5503c", 0.8), bag3: std("#efe2c4", 0.8), shade: std("#e0a83e", 0.5, 0, { side: THREE.DoubleSide }), bulb: glow("#fff0c8", 1.8), pot: std("#c66f4c", 0.8), leaf: std("#4c8a4a", 0.8, 0, { side: THREE.DoubleSide }) }));
+  const pic = (k: string, t: THREE.Texture, p: V3, w: number, h: number, ry = 0) => <group key={k} position={p} rotation={[0, ry, 0]}><mesh material={m.rail} layers={NOINK} castShadow><boxGeometry args={[w + 0.09, h + 0.09, 0.04]} /></mesh><mesh position={[0, 0, 0.027]} material={memo(`v15pic${k}`, () => new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }))} layers={NOINK} receiveShadow><planeGeometry args={[w, h]} /></mesh></group>;
+  return (<>
+    <LookRig look="interior" sunWorld={sun} target={target} shadowSize={size} keyColor="#fff0d8" keyI={2.1} sky="#fff3e0" ground="#a08468" fillI={1.25} envI={0.3} />
+    <HDRI path="inv/store/small_empty_room_1_1k.hdr" intensity={0.3} rotation={40} />
+    <PartsB id="v15cafe" build={build} mats={m} noCast={["floor", "ceil", "brick", "cream", "bulb", "shade", "jar"]} noShadow={["bulb"]} />
+    {pic("sign", signT(), [-0.55, 2.52, CAFE.z0 + 0.045], 2.3, 0.72)}{pic("menu", menuT(), [1.72, 2.5, CAFE.z0 + 0.045], 1.0, 0.66)}{pic("score", scoreT(), [3.95, 1.78, 1.9], 0.92, 0.92, -Math.PI / 2)}
+    <mesh position={[-7.4, 1.7, 1.5]} rotation={[0, Math.PI / 2, 0]} material={memo("v15cafeOutM", () => new THREE.MeshBasicMaterial({ map: streetT() }))} layers={NOINK}><planeGeometry args={[11, 5]} /></mesh>
+    {[[-2.6, 2.2, 0.1], [0.8, 2.2, 0.1], [2.7, 2.15, 1.9]].map((p, i) => <pointLight key={i} position={p as V3} color="#ffd9a0" intensity={2.4} distance={4.5} decay={2} />)}
+  </>);
+};
+/** a glass coffee pot: origin = the grip of its handle, the spout toward -x, tipped by the matrix */
+export const Pot: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => { const g = memo("v15potG", () => new THREE.LatheGeometry(([[0.001, -0.11], [0.062, -0.11], [0.082, -0.07], [0.08, -0.02], [0.05, 0.05], [0.046, 0.075], [0.056, 0.095]] as [number, number][]).map(([a, b]) => new THREE.Vector2(a, b)), 32)), c = memo("v15potC", () => new THREE.LatheGeometry(([[0.001, -0.105], [0.058, -0.105], [0.077, -0.07], [0.073, -0.005], [0.001, -0.004]] as [number, number][]).map(([a, b]) => new THREE.Vector2(a, b)), 32)), B = memo("v15potB", () => std("#23272b", 0.5)); return (
+  <group matrixAutoUpdate={false} matrix={matrix}><group position={[-0.125, 0, 0]}>
+    <mesh geometry={c} material={memo("v15potCm", () => std("#5a2f18", 0.3))} layers={NOINK} castShadow /><mesh geometry={g} material={memo("v15potGm", () => new THREE.MeshPhysicalMaterial({ color: "#dff0f4", transparent: true, opacity: 0.32, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }))} layers={NOINK} renderOrder={4} />
+    <mesh position={[0, 0.095, 0]} rotation={[Math.PI / 2, 0, 0]} material={B} layers={NOINK} castShadow><torusGeometry args={[0.057, 0.009, 10, 36]} /></mesh><mesh position={[0, 0.02, 0]} rotation={[Math.PI / 2, 0, 0]} material={B} layers={NOINK}><torusGeometry args={[0.066, 0.008, 10, 36]} /></mesh>
+    {[0.075, -0.045].map((y) => <mesh key={y} position={[0.093, y, 0]} material={B} layers={NOINK}><boxGeometry args={[0.08, 0.02, 0.024]} /></mesh>)}<mesh position={[0.127, 0.015, 0]} material={B} layers={NOINK} castShadow><boxGeometry args={[0.022, 0.15, 0.03]} /></mesh>
+  </group></group>); };
+/** the coffee that hangs in the air between spout a and cup b, with loose drops */
+export const Stream: React.FC<{ a: V3; b: V3 }> = ({ a, b }) => { const mat = memo("v15strM", () => std("#6f3c1e", 0.2)), y = a[1] - b[1], geo = memo(`v15str${a.join()}${b.join()}`, () => { const pts = Array.from({ length: 14 }, (_, i) => { const u = i / 13; return new THREE.Vector3(a[0] + (b[0] - a[0]) * Math.sqrt(u), a[1] - y * u, a[2] + (b[2] - a[2]) * u); }), cv = new THREE.CatmullRomCurve3(pts), g = new THREE.TubeGeometry(cv, 40, 0.017, 12), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const v = Math.min(1, Math.floor(i / 13) / 40), c = cv.getPointAt(v), k = 1.25 - 0.6 * v + 0.3 * Math.sin(v * 22); p.setXYZ(i, c.x + (p.getX(i) - c.x) * k, c.y + (p.getY(i) - c.y) * k, c.z + (p.getZ(i) - c.z) * k); } g.computeVertexNormals(); return g; }); return (<><mesh geometry={geo} material={mat} layers={NOINK} castShadow />{[[0.03, 0.4, 0.02, 0.011], [-0.04, 0.62, 0.01, 0.009], [0.045, 0.78, -0.01, 0.012], [-0.055, 0.88, 0.02, 0.01], [0.02, 0.2, -0.02, 0.008]].map(([x, u, z, r], i) => <mesh key={i} position={[b[0] + x, a[1] - y * u, b[2] + z]} material={mat} layers={NOINK} castShadow><sphereGeometry args={[r, 14, 10]} /></mesh>)}</>); };

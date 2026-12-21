@@ -20,7 +20,9 @@ export const EXPR_NAMES = ["neutral", "curious", "wonder", "scared", "shout", "r
   // tongue out with crossed eyes, limp / unconscious, eyes squeezed shut bracing, one eye peeking, alarmed, groggy
   "panic", "holdBreath", "blowOut", "scream", "tongue", "limp", "braceShut", "peek", "alarm", "groggy", "holdPanic", "holdStrain", "embarrassed",
   // What If 06 v3 (additive): the cartoon "eyes pop out" gag: flat dark sockets, no eyes (pair with <SpringEyes>, world/space/fxMgags.tsx)
-  "noEyes", "blowOpen"] as const;
+  "noEyes", "blowOpen",
+  // What If 15 "Stop Time" (additive): the breath held with balloon cheeks (cheeks 1.6..2.6): sly, perfectly calm, wide-eyed, alarmed, hurting
+  "holdSmug", "holdCalm", "holdBig", "holdWide", "holdHurt"] as const;
 export type ExprName = (typeof EXPR_NAMES)[number];
 /** identity variations for the people built from the hero model: eyelashes, freckles; (What If 05, all optional)
  *  age 0..1 = under-eye bags, smile lines, crow's feet, jowls (0.35 ~ 48 years, 1 ~ 70); kid = a child's face (bigger,
@@ -37,7 +39,7 @@ const HEAVY = Math.PI * 0.7;                    // outlines heavier on the lower
 type Eye = "arch" | "half" | "heavy" | "kid" | "shock" | "closed" | "sadlid" | "happy" | "squeeze" | "socket";
 type Brow = "neutral" | "shock" | "worried" | "angry" | "curious" | "raise";
 type Mouth = "line" | "o" | "small" | "scream" | "smile" | "chatter" | "down" | "hmm" | "gasp" | "grin" | "set" | "wobble" | "tight" | "forced" | "halfsmile" | "wail"
-  | "press" | "blow" | "tongue" | "slack";
+  | "press" | "blow" | "tongue" | "slack" | "puff" | "puffsly";
 type Spec = { eye: Eye; brow: Brow; mouth: Mouth; blush: number; look?: Pt };
 export const EXPRS: Record<ExprName, Spec> = {
   neutral: { eye: "arch", brow: "neutral", mouth: "line", blush: 0.6 },
@@ -89,6 +91,11 @@ export const EXPRS: Record<ExprName, Spec> = {
   embarrassed: { eye: "shock", brow: "worried", mouth: "small", blush: 1.8 },            // caught out: wide eyes, tiny mouth, red cheeks
   holdStrain: { eye: "squeeze", brow: "worried", mouth: "press", blush: 1.6 },               // straining: eyes squeezed shut, lips pressed (it hurts)
   blowOpen: { eye: "kid", brow: "worried", mouth: "blow", blush: 0.6, look: [0.8, 0.8] },   // v3: blowing the air out with the eyes open
+  holdSmug: { eye: "arch", brow: "curious", mouth: "puffsly", blush: 1.2, look: [1.8, 0.2] },     // What If 15: holding the breath, sly, one eyebrow up
+  holdCalm: { eye: "half", brow: "neutral", mouth: "puff", blush: 0.8 },                 // What If 15: holding the breath without any effort
+  holdBig: { eye: "kid", brow: "curious", mouth: "puff", blush: 1.3, look: [0.4, 0.4] },    // What If 15: holding the breath, big eyes
+  holdWide: { eye: "shock", brow: "worried", mouth: "puff", blush: 1.5 },                  // What If 15: holding it, alarmed
+  holdHurt: { eye: "squeeze", brow: "worried", mouth: "puff", blush: 1.5 },                // What If 15: holding it, eyes squeezed shut
   noEyes: { eye: "socket", brow: "shock", mouth: "scream", blush: 0 },                  // v3: the eyes have sprung out on springs
 };
 
@@ -236,7 +243,8 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
   let n = 1;
   const sd = () => (n += 1.37) * 7.1;
   if (id.kid) { g.translate(0, 3); }                                   // a child's features sit lower on the head
-  if (S.blush > 0) { blush(g, -25, 13, 7.5, S.blush * (id.kid ? 1.5 : 1), sd); blush(g, 26, 12, 6.8, S.blush * (id.kid ? 1.5 : 1), sd); }
+  if (S.mouth === "puff" || S.mouth === "puffsly") { blush(g, -29, 17, 10, S.blush, sd); blush(g, 31, 16, 9.4, S.blush, sd); }
+  else if (S.blush > 0) { blush(g, -25, 13, 7.5, S.blush * (id.kid ? 1.5 : 1), sd); blush(g, 26, 12, 6.8, S.blush * (id.kid ? 1.5 : 1), sd); }
   if (id.freckles) for (const sx of [-1, 1]) for (const [fx, fy] of [[20, 6], [26, 9], [31, 5], [23, 13], [29, 14]]) dab(g, sx * fx + 1, fy, 0.9, 0.8, "#a0603e", sd());
   if (id.age && id.age > 0) ageLines(g, id.age, S.eye, sd);
   if (id.mask) domino(g, id.mask, skin, sd);
@@ -338,6 +346,11 @@ function drawFace(g: CanvasRenderingContext2D, e: ExprName, blink: number, skin:
       for (const sx of [-1, 1]) line(g, arcPts(x + sx * 24, y - 6, 9, 13, sx > 0 ? -Math.PI * 0.05 : Math.PI * 0.62, sx > 0 ? Math.PI * 0.38 : Math.PI * 1.05, 12), 2.4, sd(), [0.4, 0.4]);
       break;
     }
+    case "puff": case "puffsly": // What If 15: a tiny tight mouth squeezed between two balloon cheeks (sly: its corners tucked up), the inner edge of each cheek drawn
+      if (S.mouth === "puffsly") { line(g, [[x - 8, y - 5], [x - 4, y - 1.4], [x + 1, y - 0.6], [x + 6, y - 2], [x + 10, y - 7]], 3.6, sd(), [0.15, 0.2], { sharp: true, r: 4 }); line(g, [[x + 7.5, y - 8.5], [x + 12, y - 6.5]], 2.0, sd(), [0.4, 0.4]); }
+      else line(g, [[x - 6.5, y - 3], [x - 2.5, y - 1.6], [x + 1, y - 3], [x + 4.5, y - 1.6], [x + 8, y - 3]], 3.6, sd(), [0.15, 0.15], { sharp: true, r: 2.5 });
+      for (const sx of [-1, 1]) line(g, arcPts(x + sx * 28, y - 8, 15.5, 16.5, sx > 0 ? Math.PI * 0.72 : -Math.PI * 0.26, sx > 0 ? Math.PI * 1.26 : Math.PI * 0.28, 16), 2.7, sd(), [0.45, 0.45]);
+      break;
     case "blow": { // What If 06: lips rounded forward, a small dark O
       const P = hp([[x - 4, y - 3], [x + 4, y - 4], [x + 6, y + 3], [x + 1, y + 7], [x - 4, y + 4]], [3, 3, 4, 4, 3], sd(), 0.3);
       fill(g, P, C.mouth); fill(g, movePts(P, OFF[0], OFF[1]), C.mouth);
