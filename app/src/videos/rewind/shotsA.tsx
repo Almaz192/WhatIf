@@ -115,7 +115,8 @@ const s28 = sh("s28", "day", move(CUT.s28, CUT.s29, [-5.02, 1.18, DOOR[2] + 0.4]
 
 // ================================================================ 29: he looks down; the shoelace is tied
 const Q29 = { position: HC.position, rotationY: 90 };
-const s29 = sh("s29", "day", [{ f: CUT.s29, cut: true, pos: (f: number) => lerp3(toW(Q29, [0.02, 1.3, 1.15]), toW(Q29, [0.02, 1.36, 1.55]), u01(f, CUT.s29 + 3, CUT.s30)), look: (f: number) => lerp3(toW(Q29, [0, 1.0, 0]), toW(Q29, [0, 0.56, 0.05]), u01(f, CUT.s29 + 3, CUT.s30)), fov: (f: number) => lerp(56, 62, u01(f, CUT.s29 + 3, CUT.s30)) }],
+const G29 = (f: number) => clamp01((f - CUT.s29) / (CUT.s30 - CUT.s29));
+const s29 = sh("s29", "day", [{ f: CUT.s29, cut: true, pos: (f: number) => lerp3(toW(Q29, [0.02, 1.32, 1.36]), toW(Q29, [0.02, 1.36, 1.55]), G29(f)), look: (f: number) => lerp3(toW(Q29, [0, 0.82, 0]), toW(Q29, [0, 0.62, 0.05]), G29(f)), fov: () => 62 }],
   ({ f }) => {
     const d = ss(W.look - 4, W.down + 8, f), a: Act = { pose: liveOn({ ...STAND, spine: [lerp(0, 6, d), 0, 0], neck: [lerp(-4, 6, d), 0, 0], head: [lerp(-8, 8, d), 0, 0], hipR: [-17, 0, -5], knR: 6, ftR: 11, shL: [4, 0, 10], elL: -18, shR: [4, 0, -10], elR: -18 }, f, 1), t: tt(f), ...Q29, look: [lerp(-10, -4, d), lerp(4, 0, d)], ...e(f, [[0, "worried"], [W.down + 4, "tender"]]) };
     return (<StopTown f={f}><SchoolBus p={[BUS_X, ROAD_Y, BUS_STOP]} door={1} lit={2} /><Boy s={HERO10} a={a} ground={PAD} /></StopTown>);
@@ -140,8 +141,12 @@ const lace30 = (f: number) => {
   const R = mk(-1, VR), L = mk(1, VL); return { R, L, knot: 0.2 + 0.3 * g + 0.5 * t, hR: R.A, hL: L.A };
 };
 const bus30 = (f: number) => BUS_STOP + 3.4 * (Math.max(0, f - GO) / 30) ** 2;
-const up30 = (f: number) => u01(f, W.shoeEnd - 1, CUT.s31 - 5);
-const s30 = sh("s30", "day", [{ f: CUT.s30, cut: true, pos: (f: number) => lerp3([-5.44, 0.24, -0.53], [-5.3, 0.78, 0.42], up30(f)), look: (f: number) => lerp3([-5.0, 0.16, -0.87], [-4.78, 0.6, -1.05], up30(f)), fov: (f: number) => lerp(54, 46, up30(f)) }],
+const CUT30 = W.shoeEnd + 4;                            // the bow is tied: a hard cut to his face over the empty road (the tilt ran 50-100 px a frame)
+const up30 = (f: number) => (f >= CUT30 ? 1 : 0), G30 = (f: number) => clamp01((f - CUT30) / (CUT.s31 - CUT30));
+/** the bus must not throw its striped window shadow over the shoe while it leaves: it blinked */
+const noShade = (g: THREE.Group | null) => { g?.traverse((o) => { o.castShadow = false; }); };
+const s30 = sh("s30", "day", [{ f: CUT.s30, cut: true, pos: () => [-5.44, 0.24, -0.53], look: () => [-5.0, 0.16, -0.87], fov: () => 54 },
+  { f: CUT30, cut: true, pos: (f: number) => lerp3([-5.31, 0.8, 0.5], [-5.3, 0.82, 0.4], G30(f)), look: () => [-4.8, 0.66, -1.05], fov: () => 46 }],
   ({ f }) => {
     const a = A30(f), ft = footM(HERO10, a, "ftR"), l = lace30(f), wp = (p: V3): V3 => new THREE.Vector3(...p).applyMatrix4(ft).toArray() as V3, dw = (v: V3) => toW({ position: [0, 0, 0], rotationY: a.rotationY }, v);
     const knee = new THREE.Vector3().setFromMatrixPosition(youMats(placed(HERO10, a)).knR).toArray() as V3;
@@ -149,7 +154,7 @@ const s30 = sh("s30", "day", [{ f: CUT.s30, cut: true, pos: (f: number) => lerp3
     const rest = ss(TIGHT + 9, TIGHT + 20, f), offR = Math.max(rest, ss(PULL + 8, PULL + 11, f) * (1 - ss(OPEN - 3, OPEN + 1, f))), offL = Math.max(rest, 1 - ss(OPEN - 6, OPEN + 1, f));
     const mk = (s: 1 | -1, p: V3, off: number): FH => { const h = pinchH(s, wp(p), dw([-s * 0.3, -0.5, 0.75]), dw([-s, -0.25, 0]), { pole: [s * 1.1, 0.5, 0.1], pose: mixPose(PINCH, HAND.relaxed, rest) }), away = toW(a, [s < 0 ? -0.24 : 0.1, 0.4, 0.24], K10), q = { ...h, wrist: lerp3(h.wrist, away, off * (1 - rest) * 0.75) };
       const lap: V3 = [knee[0] + (s < 0 ? -0.02 : 0.05), knee[1] + (s < 0 ? 0.085 : 0.115), knee[2] - 0.07]; return rest > 0 ? { ...q, wrist: lerp3(q.wrist, lap, rest), dir: lerp3(q.dir, dw([-s * 0.45, -0.25, 1]), rest), palm: lerp3(q.palm, [0, -1, 0], rest) } : q; };
-    return (<StopTown f={f} bin={false} bench={false} target={[-4.9, 0.4, -1]} shadow={9}><SchoolBus p={[BUS_X, ROAD_Y, bus30(f)]} roll={bus30(f)} door={1 - ss(1799, 1810, f)} lit={1.8} /><Boy s={HERO10} a={a} hands={[mk(-1, l.hR, offR), mk(1, l.hL, offL)]} bow={{ L: l.L, R: l.R, knot: l.knot }} ground={PAD} /></StopTown>);
+    return (<StopTown f={f} bin={false} bench={false} target={[-4.9, 0.4, -1]} shadow={9}><group ref={(g) => noShade(g)}><SchoolBus p={[BUS_X, ROAD_Y, bus30(f)]} roll={bus30(f)} door={1 - ss(1799, 1810, f)} lit={1.8} /></group><Boy s={HERO10} a={a} hands={[mk(-1, l.hR, offR), mk(1, l.hL, offL)]} bow={{ L: l.L, R: l.R, knot: l.knot }} ground={PAD} /></StopTown>);
   }, { dof: { blur: (f: number) => 3 - 1.2 * up30(f), focus: (f: number) => lerp3([-5.04, 0.18, -0.85], [-4.95, 0.7, -0.95], up30(f)) } });
 
 // ================================================================ 31-33: the boy who missed it too
@@ -168,7 +173,7 @@ const s32 = sh("s32", "day", move(CUT.s32, CUT.s33, toW(B32, [-0.02, 1.04, 1.45]
     return (<StopTown f={f}><Boy s={sp} a={a} bag={TAN} ground={0} /></StopTown>);
   }, { dof: { blur: 2.5, focus: [F31[0], 1.05, F31[2] + 0.1] } });
 const SLIDE = (f: number) => lerp(-0.1, -0.54, ss(W.smile + 8, W.me, f));
-const s33 = sh("s33", "day", [{ f: CUT.s33, cut: true, pos: (f: number) => lerp3([-6.35, 1.03, 1.35], [-6.72, 1.1, 3.0], ss(W.smile + 3, W.yeah + 8, f)), look: (f: number) => lerp3([-6.6, 0.92, -0.3], [-6.68, 0.7, -0.3], ss(W.smile + 3, W.yeah + 8, f)), fov: () => 48 }],
+const s33 = sh("s33", "day", [{ f: CUT.s33, cut: true, pos: (f: number) => lerp3([-6.35, 1.03, 1.35], [-6.72, 1.1, 3.0], clamp01((f - CUT.s33) / 62)), look: (f: number) => lerp3([-6.6, 0.92, -0.3], [-6.68, 0.7, -0.3], clamp01((f - CUT.s33) / 62)), fov: () => 48 }],
   ({ f }) => {
     const x = SLIDE(f), sl = ss(W.smile + 8, W.me, f), pat = ss(W.yeah - 6, W.yeah + 2, f) * (1 - ss(W.too + 3, W.too + 9, f)), pb = pat * Math.abs(S((f - W.yeah) / 3.4)), yaw = lerp(10, 16, sl);
     const h: Act = { ...sitAct(x, K10, 1.0 + f / 14, yaw, f, { spine: [4, 0, 6 * S(Math.PI * sl)] }), look: [lerp(2, 12, sl), lerp(5, 6, sl)], ...says(f, "smile", [[W.yeah - 1, W.yeah + 5], [W.me, W.me + 3], [W.me + 5, W.too]]) };

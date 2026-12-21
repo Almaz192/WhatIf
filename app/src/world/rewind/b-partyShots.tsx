@@ -96,8 +96,8 @@ const Guest: React.FC<{ i: number; f: number; hush: number }> = ({ i, f, hush })
 // ================================================================ s18 + s19: one ride along the table
 type K = { f: number; p: V3; l: V3 };
 const KEYS: K[] = [
-  { f: CUT.s18, p: [-0.8, 2.22, 3.75], l: [-0.55, 1.08, -0.8] },
-  { f: W.perfect - 4, p: [0.62, 1.72, 3.2], l: [0.8, 1.2, -0.75] },
+  { f: CUT.s18 - 22, p: [-0.62, 2.16, 3.68], l: [-0.36, 1.1, -0.8] },
+  { f: CUT.s19 - 4, p: [0.62, 1.72, 3.2], l: [0.8, 1.2, -0.75] },
   { f: W.never + 2, p: [1.02, 2.02, 2.68], l: [1.04, 0.86, -0.1] },
 ];
 /** a smooth path through the keys: the speed never breaks (monotone tangents, still at both ends) */

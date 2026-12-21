@@ -1,27 +1,27 @@
 mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the piano; effects 240
   s1       0-94    voice over music  12.0 dB, over music + effects   8.4 | music  -28.9 | sfx  -27.2 | mix  -13.6
-  s2      94-166   voice over music  14.4 dB, over music + effects   8.5 | music  -28.0 | sfx  -25.4 | mix  -14.1
+  s2      94-166   voice over music  14.4 dB, over music + effects   8.5 | music  -28.0 | sfx  -25.4 | mix  -14.0
   s3     166-248   voice over music  17.1 dB, over music + effects   9.5 | music  -29.6 | sfx  -24.3 | mix  -13.1
   s4     248-316   voice over music  15.0 dB, over music + effects   9.9 | music  -29.8 | sfx  -25.7 | mix  -14.5
   s5     316-414   voice over music  15.4 dB, over music + effects   8.4 | music  -30.6 | sfx  -26.6 | mix  -13.0
-  s6     414-490   voice over music  14.1 dB, over music + effects   9.8 | music  -28.3 | sfx  -24.5 | mix  -13.1
+  s6     414-490   voice over music  14.1 dB, over music + effects   9.8 | music  -28.3 | sfx  -24.5 | mix  -13.0
   s7     490-626   voice over music  16.4 dB, over music + effects  11.7 | music  -30.2 | sfx  -27.2 | mix  -14.8
-  s9     626-675   voice over music  12.0 dB, over music + effects   6.2 | music  -30.9 | sfx  -29.0 | mix  -15.4
-  s10    675-806   voice over music  98.6 dB, over music + effects   9.8 | music   -inf | sfx  -21.1 | mix  -14.4
-  s12    806-856   voice over music  18.2 dB, over music + effects   8.3 | music  -32.2 | sfx  -26.1 | mix  -14.7
+  s9     626-675   voice over music  12.0 dB, over music + effects   8.1 | music  -30.9 | sfx  -31.9 | mix  -15.2
+  s10    675-806   voice over music  98.6 dB, over music + effects   9.2 | music   -inf | sfx  -21.0 | mix  -14.5
+  s12    806-856   voice over music  18.2 dB, over music + effects   8.3 | music  -32.2 | sfx  -26.1 | mix  -14.6
   s13    856-999   voice over music  14.6 dB, over music + effects   8.4 | music  -29.5 | sfx  -24.5 | mix  -14.1
   s16    999-1072  voice over music  13.0 dB, over music + effects   8.4 | music  -29.3 | sfx  -25.1 | mix  -13.1
-  s18   1072-1154  voice over music  12.0 dB, over music + effects   8.5 | music  -28.4 | sfx  -29.4 | mix  -14.6
-  s19   1154-1229  voice over music  12.0 dB, over music + effects  10.4 | music  -30.2 | sfx  -33.0 | mix  -13.7
+  s18   1072-1154  voice over music  12.0 dB, over music + effects   8.5 | music  -28.4 | sfx  -29.4 | mix  -14.5
+  s19   1154-1229  voice over music  12.0 dB, over music + effects  10.4 | music  -30.2 | sfx  -33.0 | mix  -13.6
   s20   1229-1275  voice over music  20.2 dB, over music + effects  10.2 | music  -33.2 | sfx  -25.5 | mix  -12.9
   s21   1275-1393  voice over music  96.6 dB, over music + effects  16.2 | music   -inf | sfx  -23.4 | mix  -13.3
   s23   1393-1504  voice over music  12.0 dB, over music + effects   8.5 | music  -30.8 | sfx  -32.2 | mix  -13.7
   s25   1504-1644  voice over music  96.9 dB, over music + effects   8.5 | music   -inf | sfx  -22.7 | mix  -14.0
   s27   1644-1791  voice over music  16.6 dB, over music + effects  11.6 | music  -32.2 | sfx  -27.4 | mix  -14.5
   s30   1791-1883  voice over music  14.4 dB, over music + effects   8.5 | music  -30.2 | sfx  -26.9 | mix  -13.5
-  s31   1883-2011  voice over music  21.8 dB, over music + effects  13.7 | music  -29.4 | sfx  -28.0 | mix  -13.7
+  s31   1883-2011  voice over music  21.8 dB, over music + effects  13.7 | music  -29.4 | sfx  -28.0 | mix  -13.6
   s33   2011-2086  voice over music  12.0 dB, over music + effects   8.3 | music  -30.7 | sfx  -26.3 | mix  -15.0
-  s34   2086-2172  voice over music  12.3 dB, over music + effects   8.9 | music  -26.9 | sfx  -26.3 | mix  -13.0
+  s34   2086-2172  voice over music  12.3 dB, over music + effects   9.0 | music  -26.9 | sfx  -26.4 | mix  -13.2
 
    -0.8   -0.03s   -25.0  the first frame
     0.0    0.00s   -30.0  bed: the kart to 32
@@ -128,9 +128,9 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
   675.0   22.50s   -33.0  bed: the clock on the wall to 806
   683.0   22.77s   -30.0  mum
   701.0   23.37s   -29.0  a baby sound
-  726.0   24.20s   -25.0  a block clacks
-  731.0   24.37s   -25.0  a block clacks
-  736.0   24.53s   -25.0  a block clacks
+  709.0   23.63s   -24.0  a block clacks
+  714.0   23.80s   -24.0  a block clacks
+  719.0   23.97s   -24.0  a block clacks
   765.9   25.53s   -20.0  a slap on the button
   766.0   25.53s   -26.0  the button is dead
   768.0   25.60s   -30.0  the bar bumps
@@ -261,5 +261,5 @@ mix -14.1 LUFS, true peak -1.40 dBTP, 72.400 s; the C chord at 119.84 s of the p
  2078.0   69.27s   -28.0  the bench
  2078.0   69.27s   -25.0  the other boy sits down
  2094.0   69.80s   -31.0  two boys laugh
- 2107.5   70.25s   -19.0  the button drops into the bin
- 2112.0   70.40s   -27.0  it rattles
+ 2113.5   70.45s   -19.0  the button drops into the bin
+ 2118.0   70.60s   -27.0  it rattles

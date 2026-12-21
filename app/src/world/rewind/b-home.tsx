@@ -17,7 +17,7 @@ const faceTo = (p: V3, eye: V3, roll = 0, s = 1) => { const m = new THREE.Matrix
 // ================================================================ s5: the numbers; rewind one day
 const HS: V3 = [0.0, 0, SOFA.z + 0.04], FS: V3 = [0.54, 0, SOFA.z + 0.02];
 const S5CAM = { a: [0.0, 1.44, 2.2] as V3, al: [0.02, 0.96, -1.2] as V3, b: [0.02, 1.32, 0.18] as V3, bl: [0.02, 1.02, -1.3] as V3 };
-const toTicket = (f: number) => u01(f, W.rw5 + 6, W.day5 + 6);
+const toTicket = (f: number) => u01(f, CUT.s5 + 28, CUT.s6 - 3);   // slow: the wall must not run faster than ~8 px a frame
 const heroLotto = (t: number, f: number): Act => {
   const back = f >= W.rw5 + 8;
   return { pose: liveOn(seatedK(0.46, 1, back ? 8 : lerp(6, 14, ss(W.lottery, W.numbers + 6, t)), { head: [0, 0, 0] }), t, 0.6), t: tt(t), position: HS, rotationY: -14,
@@ -55,7 +55,7 @@ const Popcorn: React.FC<{ p: V3 }> = ({ p }) => (
 );
 
 // ================================================================ s6: rich. The two of them hug and jump; the friend's face is the point
-const s6pos = (f: number) => { const u = u01(f, CUT.s6 + 4, W.friend6 - 6); return { pos: lerp3([0.02, 1.4, 2.0], [0.05, 1.46, 1.24], u), look: lerp3([0.0, 1.18, -0.6], [0.02, 1.39, -0.6], u) }; };
+const s6pos = (f: number) => { const u = clamp01((f - CUT.s6) / (CUT.s7 - CUT.s6)); return { pos: lerp3([0.03, 1.43, 1.66], [0.05, 1.46, 1.26], u), look: lerp3([0.01, 1.29, -0.6], [0.02, 1.38, -0.6], u) }; };
 const s6 = sh("s6", "interior", [{ f: CUT.s6, cut: true, pos: (f) => s6pos(f).pos, look: (f) => s6pos(f).look, fov: () => 44 }],
   ({ f }) => {
     const per = 16, j = hop(f + 4, per, lerp(0.15, 0.09, u01(f, CUT.s6 + 4, W.friend6))), y = j.y, t = (f - CUT.s6) / 30;
@@ -118,8 +118,8 @@ const BigSweater: React.FC<{ s: YouSpec; a: Act; over: number }> = ({ s, a, over
     })}
   </>);
 };
-const s9cam = (f: number) => u01(f, CUT.s9, W.long + 8);
-const s9 = sh("s9", "interior", [{ f: CUT.s9, cut: true, pos: (f) => lerp3([0, 1.42, 2.15], [0, 1.15, 1.85], s9cam(f)), look: (f) => lerp3([0, 1.2, -0.3], [0, 0.85, -0.3], s9cam(f)), fov: () => 42 }],
+const s9cam = (f: number) => clamp01((f - CUT.s9) / (CUT.s10 - CUT.s9));
+const s9 = sh("s9", "interior", [{ f: CUT.s9, cut: true, pos: (f) => lerp3([0, 1.34, 2.1], [0, 1.22, 1.88], s9cam(f)), look: (f) => lerp3([0, 1.06, -0.3], [0, 0.9, -0.3], s9cam(f)), fov: () => 42 }],
   ({ f }) => {
     const age = ageAt9(f), { s, over } = shrunk(age), k = s.height ?? 1, p = f >= W.little + 14;
     const a: Act = { pose: liveOn({ spine: [p ? -3 : 2, 0, 0], head: [p ? 2 : 4, 0, p ? 4 * Math.sin(f / 2.2) : 0], shL: [3, 0, 11 + 6 * over], elL: -12, shR: [3, 0, -11], elR: -16, hipL: [0, 0, 3], hipR: [0, 0, -3] }, f, 0.8), t: tt(f), position: [0, 0, -0.3], rotationY: 0, ...e(f, [[0, "smirk"], [W.little + 12, "panic"]]) };

@@ -17,7 +17,7 @@ export const FRIEND: YouSpec = spec({ ...F, top: "sweat", hoodie: FRIEND_GREEN, 
 export const FRIEND10: YouSpec = spec({ ...F, top: "sweat", hoodie: FRIEND_GREEN, jeans: "#56663a", shoe: "#fdf7ea", sole: "#dfe6cf", ...KID10, height: 0.8 });
 export const FRIEND_SHIRT: YouSpec = spec({ ...F, top: "jacket", hoodie: "#3f8a45", top2: "#e9f0d8", jeans: "#56663a", height: 1.02 });
 /** the boss (shot 3 in her WHITE jacket, shot 4 at the end of the table) */
-export const BOSS: YouSpec = spec({ skin: "#c98f68", hair: "#2b1a14", hairStyle: "bun", lashes: true, top: "jacket", hoodie: "#fbf6ea", top2: "#8a3a63", jeans: "#33304a", shoe: "#33304a", build: 0.96, height: 1.0 });
+export const BOSS: YouSpec = spec({ skin: "#c98f68", hair: "#2b1a14", hairStyle: "long", lashes: true, top: "jacket", hoodie: "#fbf6ea", top2: "#8a3a63", jeans: "#33304a", shoe: "#33304a", build: 0.96, height: 1.0 });
 export const COLLEAGUES: YouSpec[] = [
   spec({ skin: "#8a5a3c", hair: "#16100c", hairStyle: "buzz", beard: "#16100c", top: "jacket", hoodie: "#41557a", top2: "#f4efe2", tie: "#d9a63a", jeans: "#2f3550", build: 1.05 }),
   spec({ skin: "#f0c4a2", hair: "#d9b27a", hairStyle: "ponytail", lashes: true, top: "sweat", hoodie: "#8a6bb0", jeans: "#33304a", build: 0.94, height: 0.97 }),

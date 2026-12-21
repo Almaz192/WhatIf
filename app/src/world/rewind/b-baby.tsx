@@ -11,7 +11,7 @@ import { sblob, ring, taper } from "../../cast/toon";
 import { Parts, V3, box, rbox, cyl, std, canvasTex, StaticParts, paperTex } from "../sleep/nightsKit";
 import { Toon } from "../vault/props";
 import { HandC, HAND, mixPose } from "../usb/handC";
-import { sh, W, CUT, P, Act, tt, liveOn, exprs, move, u01, lerp, lerp3, mtx, Ex, STAND } from "../../videos/rewind/act";
+import { sh, W, CUT, P, Act, tt, liveOn, exprs, move, u01, lerp, lerp3, mtx, Ex, STAND, clamp01 } from "../../videos/rewind/act";
 import { HERO, MUM } from "../../videos/rewind/cast";
 import { memo, rng } from "../util";
 import { RewButton } from "./button";
@@ -89,8 +89,10 @@ const Blocks: React.FC = () => (
     })}
   </>
 );
-const s10u = (f: number) => u01(f, W.baby + 12, W.brain - 2);
-const s10 = sh("s10", "interior", [{ f: CUT.s10, cut: true, pos: (f) => lerp3([0, 2.12, 0.86], [0, 2.04, 0.34], s10u(f)), look: (f) => lerp3([0, 0.95, -0.85], [0, 0.66, -0.46], s10u(f)), fov: (f) => lerp(42, 38, s10u(f)) }],
+const CUT10 = CUT.s10 + 33;                       // a hard cut to the blocks (the tilt ran 47 px a frame)
+const s10u = (f: number) => (f >= CUT10 ? 1 : 0), near10 = (f: number) => clamp01((f - CUT10) / (CUT.s11 - CUT10)), far10 = (f: number) => clamp01((f - CUT.s10) / (CUT10 - CUT.s10));
+const s10 = sh("s10", "interior", [{ f: CUT.s10, cut: true, pos: (f) => lerp3([0, 2.12, 0.86], [0, 2.1, 0.78], far10(f)), look: () => [0, 0.95, -0.85], fov: () => 42 },
+  { f: CUT10, cut: true, pos: (f) => lerp3([0, 2.08, 0.36], [0, 2.02, 0.33], near10(f)), look: () => [0, 0.66, -0.46], fov: () => 38 }],
   ({ f }) => {
     const open = [0, 1].includes(Math.floor((f - CUT.s10 + 6) / 13) % 3) ? u01((f - CUT.s10 + 6) % 13, 0, 4) : 1 - u01((f - CUT.s10 + 6) % 13, 0, 4);
     const k = Math.floor((f - CUT.s10) / 16) % 2 ? u01((f - CUT.s10) % 16, 0, 5) : 1 - u01((f - CUT.s10) % 16, 0, 5);

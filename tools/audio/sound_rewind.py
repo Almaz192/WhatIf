@@ -171,7 +171,7 @@ def effects():
     hit(KM("impactSoft_heavy_002"), C["s10"], -19, "BORN")
     # ================ 10-12: the baby
     loop(L("sfx_sleep", "clock_tick_loop.mp3"), C["s10"], C["s12"], -33, "the clock on the wall"); put(L("sfx_sleep", "woman_laugh.mp3"), C["s10"] + 8, -30, "mum", dur=1.2, fout=0.4); put(RW("baby2", 25.6, 27.2), C["s10"] + 26, -29, "a baby sound", dur=0.8, fout=0.2)
-    for i in range(3): put(L("sfx_ten", f"k_impactWood_light_00{i}.ogg"), W["brain"] - 8 + 5 * i, -25, "a block clacks", rate=1.2)
+    for i in range(3): put(L("sfx_ten", f"k_impactWood_light_00{i}.ogg"), C["s10"] + 34 + 5 * i, -24, "a block clacks", rate=1.2)
     for i, f in enumerate(E("slaps", [W["no"], W["no"] + 11, W["ff"] + 12])): hit(KM(f"impactSoft_heavy_00{i}"), f, -20, "a slap on the button", rate=1.5); put(KM("impactPlate_light_001"), f, -26, "the button is dead", rate=0.8); put(KM("impactWood_medium_002"), f + 2, -30, "the bar bumps")
     put(L("sfx_space", "breath_hold_blowout.mp3", 0.5, 1.4), C["s12"] - 16, -31, "a sigh", dur=0.6, fout=0.3)
     for i, f in enumerate(E("marks", [C["s12"] + 3, C["s12"] + 24, C["s12"] + 40])): put(RW("pencil1", 2.9, 3.6), f, -21, "a pencil mark on the wood", dur=0.4, fout=0.08); hit(pop[i], f, -27, "older", rate=1.2 - 0.1 * i, dur=0.4)
@@ -226,7 +226,7 @@ def level(v, most=5.0):
     k = np.hanning(21); g = np.convolve(np.pad(g, 10, mode="edge"), k / k.sum(), "valid"); return v * dbg(np.interp(np.arange(len(v)), np.arange(len(g)) * h, g))
 
 
-def clear(v, act, m, s, bed, want=8.5, most=7.0):
+def clear(v, act, m, s, bed, want=8.5, most=10.0):
     """under the words (only there) the effects of a scene step back until the voice is `want` dB over everything in the speech band; the music likewise to 12 dB"""
     B = lambda x: bp(st(x), 300, 5000); V, M, S = B(v), B(m), B(s + bed); ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("", TOTAL)]; cs, cm = np.zeros(N), np.zeros(N)
     for (k, a), (_, b) in zip(ks, ks[1:]):
