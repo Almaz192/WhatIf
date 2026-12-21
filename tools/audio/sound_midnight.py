@@ -148,7 +148,7 @@ def effects():
     put(PX("money_counter_machine_6"), 562, -29, "the balance runs", dur=0.5, fout=0.15); kaching(574, 3, -21, "two hundred more", 1.6)
     # ---- nine p.m.
     loop(PX("night_ambience_city_3"), 590, 773, -37, "the evening street", 0.05, 0.05)
-    hit(PX("church_bell_0"), 593, -22, "nine", dur=2.2, fout=1.0, rev=0.3)
+    hit(PX("church_bell_0"), 593, -26, "nine", dur=2.2, fout=1.0, rev=0.3)
     put(run_a, 616, -25, "he runs", dur=0.4, fout=0.1)
     hit(PX("lights_turning_off_3"), 630, -22, "the shop lights go out", dur=1.2, fout=0.4)
     put(KM("impactWood_light_001.ogg"), 638, -24, "the sign flips: CLOSED"); put(KM("impactWood_light_003.ogg"), 643, -28, "it rattles")
@@ -162,7 +162,7 @@ def effects():
     for i in range(7):
         for j in range(3):
             hit(stamp, TVT(i, j), -30 - j, "TV SOLD", dur=0.3, fout=0.1, p=0.3 * (i - 3) / 3, rate=1.0 + 0.04 * j + 0.02 * i)
-        kaching(TVT(i, 0) + 1, i, -26, "a column of TVs: cha-ching", 0.55)
+        kaching(TVT(i, 0) + 1, i, -28, "a column of TVs: cha-ching", 0.55)
     for i in range(9):
         hit(stamp, RIDET(i), -28, "ride SOLD", dur=0.3, fout=0.1, p=0.3 * (i - 4) / 4, rate=1.05 + 0.03 * (i % 4))
         kaching(RIDET(i) + 1, i + 2, -27, "a ride: cha-ching", 0.5)
@@ -190,10 +190,10 @@ def effects():
         put(KM("impactPlate_light_003.ogg"), f, -26, "he taps 99 cents", rate=1.35)
     hit(pop[2], 1177, -26, "$1.07 - $0.99"); hit(PX("ding_3"), 1199, -25, "8 cents left", dur=1.4, fout=0.5); hit(coin, 1203, -29, "8 cents")
     # ---- everything goes
-    hit(PX("whoosh_3"), 1244, -24, "the car leaves the ground", dur=1.6, fout=0.4); hit(PX("whistle_1"), 1246, -30, "up it goes", dur=1.0, fout=0.3)
+    hit(PX("whoosh_3"), 1244, -27, "the car leaves the ground", dur=1.6, fout=0.4); hit(PX("whistle_1"), 1246, -30, "up it goes", dur=1.0, fout=0.3)
     put(KM("impactMetal_medium_001.ogg"), 1243, -24, "metal", rate=0.65)
-    hit(pop[3], 1276, -21, "the watch pops off"); hit(PX("fast_whoosh_5"), 1279, -24, "the watch flies")
-    hit(PX("boom_impact_4"), 1297, -25, "everything", dur=2.0, fout=0.8); hit(PX("lights_turning_off_3"), 1300, -28, "the lights of the dream go down", dur=1.2, fout=0.4)
+    hit(pop[3], 1276, -24, "the watch pops off"); hit(PX("fast_whoosh_5"), 1279, -24, "the watch flies")
+    hit(PX("boom_impact_4"), 1312, -27, "everything", dur=1.2, fout=0.5); hit(PX("lights_turning_off_3"), 1314, -28, "the lights of the dream go down", dur=1.2, fout=0.4)
     # ---- ten seconds
     hit(PX("cinematic_impact_7"), 1320, -22, "ten seconds", dur=1.8, fout=0.7, rev=0.3)
     loop(PX("clock_ticking_2"), 1322, 1479, -24, "ten seconds tick", 0.05, 0.01)
@@ -240,13 +240,13 @@ def main():
     act = U.activity(v); s, bed = effects(); s = s * dbg(3.0); m = music(); m *= dbg(U.MUS - integrated(m))      # draft 3: the effects up front (owner: "not enough SFX")
     g, _ = U.auto_ride(m, v, act, s, bed, -20.0); m = m * g
     # the ride evens the scenes out; put the story's shape back: the spree on top, the race to midnight starting low and climbing
-    OFF = dict(give=-1.5, house=-1.5, nine=-1.5, shock=-7.0, run=-6.0, candy=-6.0, math=-5.0, lose=-3.0, ten=-1.5)
+    OFF = dict(hook=-3.0, give=-3.0, house=-3.0, car=-2.0, watch=-2.0, nine=-2.5, store=-1.5, buy=-1.0, two=-1.0, shock=-7.0, run=-6.0, candy=-6.0, math=-5.0, lose=-4.0, ten=-2.5, eyes=-2.5, cashier=-2.5, zero=-1.5, joy=-1.5, loop=-2.0)      # draft 4 (owner: "the music is louder than the speaker")
     ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("", TOTAL)]; xs, ys = [], []
     for (k, a), (_, b) in zip(ks, ks[1:]):
         xs += [a / 30 + (0.3 if a else 0), b / 30 - 0.3]; ys += [OFF.get(k, 0.0)] * 2
     m = m * dbg(np.interp(np.arange(N) / SR, xs, ys))[None]
     write_wav(os.path.join(AUD, "music.wav"), m); write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
-    md, sd, bd = U.duck(m, act, 2.5, 4.5), U.duck(s, act, 2.0, 3.5), U.duck(bed, act, 2.0, 2.0)
+    md, sd, bd = U.duck(m, act, 5.0, 6.0), U.duck(s, act, 2.0, 3.5), U.duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd; mix *= dbg(-14.0 - integrated(mix))
     for _ in range(3):
         mix = mix * dbg(-14.0 - integrated(U.limiter(mix, -1.3)))
