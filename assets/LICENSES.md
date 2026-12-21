@@ -158,3 +158,8 @@
 | Ассет | Источник (URL) | Автор | Лицензия |
 |---|---|---|---|
 | curly_teddy_natural (1k: diff, nor_gl, arm) — мех огромного плюшевого медведя в зале | Poly Haven, https://polyhaven.com/a/curly_teddy_natural (копия из `Generations/assets/polyhaven/curly_teddy_natural`) | colormass (фото), Rico Cilliers (обработка) | CC0 |
+
+## Ролик 12 «Million by Midnight», черновик 3 (2026-12-21) — папка assets/sfx_mid
+| Файлы | Источник | Лицензия |
+|---|---|---|
+| `px_*.mp3` (103 звука: касса, монеты, карта, чек, счётная машинка, вжухи, удары, райзеры, часы, колокол, сердце, шаги, ткань, бумага, мотор, неон, свет, двери, штамп, падение тела, толпа, смех, вдох, свисток, искры; фоны: ночной город, утренние птицы, супермаркет) | Pixabay Sound Effects, https://pixabay.com/sound-effects/ — откуда каждый файл: `assets/sfx_mid/SOURCES.txt` (страница звука и ссылка на файл) | Pixabay Content License (https://pixabay.com/service/license-summary/): бесплатно, в том числе для коммерции и YouTube, указывать автора не нужно; нельзя продавать звук отдельно, без изменений |

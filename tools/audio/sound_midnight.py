@@ -13,7 +13,7 @@ TOTAL = 1800
 N = ns(TOTAL / 30)
 SEG = dict(hook=0, give=185, house=304, car=433, watch=529, nine=590, store=710, buy=773, two=878, shock=952, run=1027, candy=1070, math=1171, lose=1238, ten=1319, eyes=1383, cashier=1421, tax=1478, receipt=1538, zero=1598, joy=1654, loop=1720)
 U.N, U.TOTAL, U.SEG, U.S = N, TOTAL, SEG, (lambda f: f / 30)
-U.TARGET = dict(hook=6.0, give=6.5, house=6.5, car=5.5, watch=5.5, nine=7.0, store=5.6, buy=4.2, two=8.0, shock=10.0, run=9.0, candy=9.5, math=9.0, lose=7.5, ten=6.5, eyes=5.5, cashier=5.5, tax=10.0, receipt=8.0, zero=7.0, joy=5.0, loop=6.0)
+U.TARGET = dict(hook=6.0, give=6.5, house=6.5, car=5.5, watch=5.5, nine=7.0, store=5.6, buy=5.0, two=8.0, shock=10.0, run=9.0, candy=9.5, math=9.0, lose=7.5, ten=6.5, eyes=6.5, cashier=6.5, tax=10.0, receipt=8.0, zero=7.0, joy=5.0, loop=6.0)
 CUES = U.CUES
 SLAM = 1351
 
@@ -92,129 +92,134 @@ def effects():
         y = fades(y[:, :n], fin, fout); place(bed, y * dbg(lufs - integrated(y)), f0 / 30); CUES.append((f0, f"bed: {name} to {f1}", lufs))
 
     NA = lambda n: load(os.path.join(GEN, "sfx", "natural", n + ".mp3"))
-    tk = trim(st(L("sfx_sleep", "clock_tick_loop.mp3"))); e = np.abs(tk).max(0); i0 = int(np.argmax(e[: ns(1.2)])); tick = tk[:, max(0, i0 - ns(0.01)): i0 + ns(0.12)]      # one real tick
-    horn = L("sfx_last", "plant_alarm_horn.mp3"); blip = L("sfx_space", "airlock_alarm.mp3")
-    def whoosh(d=0.6, *_): return NA("A_02_whoosh")
-    def bar(f, lufs, name, pit=1.0, p=0.0):                      # gold on stone: a heavy clank, a dumbbell, a soft thud under it
-        put(KM("impactMetal_heavy_001.ogg"), f, lufs, name, rev=0.25, p=p, rate=0.8 * pit); put(L("sfx_sleep", "dumbbell_clank.mp3"), f, lufs - 4, name, p=p, dur=0.6, fout=0.25, rate=0.85 * pit); put(KM("impactSoft_heavy_000.ogg"), f, lufs - 3, name, rate=0.8)
-    def boom(f, lufs, name): put(NA("A_06_thud"), f, lufs, name, rev=0.35, rate=0.7); put(KM("impactMetal_heavy_004.ogg"), f, lufs - 5, name, rev=0.4, rate=0.6)
-    sneaker = lambda i: KM(f"footstep_concrete_00{i % 5}.ogg")
+    # draft 3 (owner, 2026-12-21): real recorded sounds from Pixabay (assets/sfx_mid/px_*.mp3, see assets/LICENSES.md), many more of them,
+    # one for every event: a cha-ching on every purchase, a whoosh on the moving cuts (not every cut), a hit on every contact
+    PX = lambda n: load(os.path.join(U.AS, "sfx_mid", "px_" + n + ".mp3"))
+    from spree_frames import TVT, RIDET, COUCHT, EXTRAT, HIT, ROLL0
+
+    def peak_s(x):
+        e = np.abs(st(trim(st(np.asarray(x, float))))).max(0); k = ns(0.01); e = np.convolve(e, np.ones(k) / k, "same"); return float(np.argmax(e)) / SR
+
+    def hit(x, f, lufs, name, **k):                              # the loudest instant of x lands on frame f
+        put(x, f - peak_s(x[:, : ns(k["dur"])] if "dur" in k else x) * 30, lufs, name, **k)
+
+    WH = ["swoosh_transition_0", "fast_whoosh_0", "swoosh_transition_3", "whoosh_1", "swoosh_transition_4", "fast_whoosh_5", "swoosh_transition_7", "swoosh_transition_1"]
+    WHX = {n: PX(n) for n in WH}
+    def whoosh(f, i, lufs=-28.0, name="whoosh on the cut"):
+        hit(WHX[WH[i % len(WH)]], f - 1, lufs, name, p=0.3 * (-1) ** i, dur=0.9, fout=0.25)
+    KA = [PX("cash_register_kaching_0"), PX("cash_register_kaching_2"), PX("cash_register_kaching_6"), PX("purchase_2")]
+    def kaching(f, i, lufs, name="cha-ching", dur=1.0):
+        hit(KA[i % len(KA)], f, lufs, name, dur=dur, fout=0.3, p=0.2 * ((i % 3) - 1), rate=1.0 + 0.03 * ((i * 7) % 5 - 2))
+    stamp = PX("stamp_0"); coin = PX("coins_drop_0"); pop = [PX("bubble_pop_0"), PX("bubble_pop_2"), PX("bubble_pop_3"), PX("pop_7")]
+    run_a, run_b, cloth = PX("running_footsteps_1"), PX("running_footsteps_3"), PX("cloth_rustle_0")
+    for i, c in enumerate((66, 95, 127, 185, 245, 304, 345, 433, 479, 529, 590, 710, 773, 814, 844, 914, 1027, 1070, 1171, 1238, 1319, 1383, 1421, 1598, 1654)):
+        whoosh(c, i, -28.0 - (i % 3))
 
     # ---- the hook: the card, the clock, one cent, everything goes up
-    loop(L("sfx_last", "night_wind_owl_loop.mp3"), 0, 185, -40, "night street", 0.05, 0.05)
-    put(L("sfx_ten", "title_whoosh_hit.mp3"), 0, -21, "title hit", fout=0.3, dur=1.2); put(L("sfx_luck", "coin_magic_shimmer.mp3"), 4, -30, "the card glows", dur=1.2, fout=0.5)
-    put(KM("impactMetal_heavy_003.ogg"), 23, -25, "$1,000,000", rev=0.3)
-    for i, f in enumerate((66, 68.5, 71, 73.5, 76, 78)):
-        put(tick, f, -25, "the hands race", t=False, rate=1.15)
-    put(KM("impactBell_heavy_001.ogg"), 80, -19, "midnight", rev=0.5, rate=0.7, dur=1.6, fout=0.9)
-    put(KR("metalClick.ogg"), 95, -26, "one cent"); put(NA("A_09_fail"), 112, -30, "one cent left", dur=0.8, fout=0.3)
+    loop(PX("night_ambience_city_3"), 0, 187, -37, "night city", 0.05, 0.05)
+    hit(PX("cinematic_impact_5"), 1, -21, "the first frame", dur=2.0, fout=0.8); put(PX("magic_sparkle_1"), 4, -29, "the card glows", dur=1.6, fout=0.6)
+    hit(PX("cash_register_kaching_1"), 24, -23, "$1,000,000", dur=1.6, fout=0.4); put(PX("bag_of_coins_2"), 27, -30, "coins", dur=1.0, fout=0.4)
+    put(PX("clock_ticking_1"), 66, -26, "the hands race", dur=0.5, fout=0.08, rate=1.6)
+    hit(PX("church_bell_6"), 82, -24, "midnight", dur=2.6, fout=1.2, rev=0.3)
+    hit(coin, 104, -24, "one cent", dur=1.2, fout=0.4); hit(PX("bell_ding_5"), 118, -31, "the cent glints")
+    hit(PX("whistle_1"), 146, -29, "up it all goes", dur=1.0, fout=0.3)
     for i, o in enumerate((2, 1, 0, 3, 4, 5, 6)):
-        put(NA("A_02_whoosh"), 143 + o * 4.2, -25 - (i % 2), "a thing is yanked up", rate=0.85 + 0.07 * o, p=0.25 * (-1) ** i, dur=0.5, fout=0.2)
-    put(KM("impactMetal_medium_001.ogg"), 168, -23, "the car leaves the ground", rate=0.7)
-    # ---- the stranger
-    loop(L("sfx_last", "city_morning_birds_loop.mp3"), 185, 433, -38, "a sunny morning", 0.05, 0.05)
-    put(KR("cloth2.ogg"), 190, -28, "his sleeve"); put(NA("A_05_paper"), 214, -27, "the card changes hands", dur=0.3, fout=0.1); put(NA("A_08_success"), 246, -27, "one million", dur=1.0, fout=0.4)
-    put(L("sfx_inv", "whistle.mp3"), 287, -27, "GO", dur=0.35, fout=0.1); put(NA("A_02_whoosh"), 291, -23, "he dashes off")
-    for i, f in enumerate((292, 297, 302)):
-        put(sneaker(i), f, -24, "sneakers")
+        whoosh(143 + o * 4.2 + 4, i + 3, -26 - (i % 2), "a thing is yanked up")
+    put(KM("impactMetal_medium_001.ogg"), 168, -24, "the car leaves the ground", rate=0.7); hit(PX("boom_impact_4"), 179, -23, "everything", dur=2.0, fout=0.8)
+    # ---- the stranger (morning)
+    loop(PX("morning_birds_4"), 185, 433, -36, "a sunny morning", 0.05, 0.05)
+    put(cloth, 190, -30, "his sleeve", dur=0.6, fout=0.2); hit(PX("credit_card_swipe_0"), 216, -26, "the card changes hands"); hit(pop[3], 224, -30, "the card")
+    put(PX("magic_sparkle_7"), 247, -27, "the balance shows", dur=1.4, fout=0.5); kaching(284, 1, -23, "one million", 1.1)
+    hit(PX("whistle_2"), 288, -24, "GO", dur=0.7, fout=0.2); hit(PX("fast_whoosh_0"), 292, -22, "he dashes off")
+    put(run_a, 293, -26, "sneakers", dur=0.35, fout=0.1)
     # ---- the house
-    for i, f in enumerate((305, 311, 317, 323)):
-        put(sneaker(i + 1), f, -25, "he runs up")
-    put(KR("handleSmallLeather.ogg"), 347, -31, "her folder")
-    put(NA("A_02_whoosh"), 362, -26, "the paperwork falls", rate=0.8); put(KM("impactSoft_heavy_001.ogg"), 370, -17, "THUD"); put(L("sfx_ten", "paper_rustle.mp3"), 370, -22, "paper", dur=0.8, fout=0.3)
-    put(NA("A_05_paper"), 384, -27, "more sheets", dur=0.4, fout=0.1); put(NA("A_02_whoosh"), 403, -21, "he throws it all away"); put(L("sfx_inv", "banknotes_rustle.mp3"), 404, -20, "flying paper", dur=1.0, fout=0.4)
+    put(run_b, 305, -26, "he runs up", dur=0.6, fout=0.2)
+    put(cloth, 347, -31, "her folder", dur=0.5, fout=0.2)
+    put(PX("papers_flying_7"), 360, -27, "the paperwork falls", dur=0.9, fout=0.3)
+    hit(PX("paper_stack_drop_0"), 371, -18, "THUD"); hit(PX("body_fall_3"), 371, -24, "THUD body")
+    put(PX("papers_flying_2"), 384, -27, "more sheets", dur=0.8, fout=0.3)
+    hit(PX("record_scratch_1"), 409, -27, "nope", dur=0.6, fout=0.2)
+    hit(PX("whoosh_3"), 403, -21, "he throws it all away", dur=1.4, fout=0.4); put(PX("papers_flying_7"), 404, -22, "flying paper", dur=1.2, fout=0.4)
     # ---- the car, the watch
-    loop(L("sfx_ten", "museum_crowd_walla_loop.mp3"), 433, 590, -44, "the showroom", 0.05, 0.05)
-    put(L("sfx_ten", "sports_car_start.mp3"), 436, -24, "the engine", dur=1.5, fout=0.5)
-    for i, f in enumerate((449, 464)):
-        put(sneaker(i), f, -26, "he hops")
-    for i in range(7):
-        put(KR("metalClick.ogg"), 494 + 3 * i, -31, "the balance runs", rate=1.2)
-    put(L("sfx_inv", "cash_register.mp3"), 513, -20, "three hundred thousand", dur=1.1, fout=0.3)
-    put(KR("clothBelt.ogg"), 530, -28, "the strap"); put(L("sfx_luck", "coin_magic_shimmer.mp3"), 534, -25, "gold", dur=1.0, fout=0.4)
-    put(L("sfx_inv", "cash_register.mp3"), 572, -20, "two hundred more", dur=0.6, fout=0.2, rate=1.06)
+    loop(PX("supermarket_ambience_3"), 433, 590, -44, "the showroom", 0.05, 0.05)
+    put(PX("sports_car_engine_start_2"), 436, -23, "the engine", dur=2.0, fout=0.6); put(PX("car_door_close_0"), 466, -25, "he hops in")
+    put(PX("money_counter_machine_1"), 484, -28, "the balance runs down", dur=0.9, fout=0.2); kaching(515, 2, -21, "three hundred thousand", 1.3)
+    put(cloth, 530, -30, "the strap", dur=0.5, fout=0.2); put(PX("magic_sparkle_1"), 534, -26, "gold", dur=1.2, fout=0.5)
+    put(PX("money_counter_machine_6"), 562, -29, "the balance runs", dur=0.5, fout=0.15); kaching(574, 3, -21, "two hundred more", 1.6)
     # ---- nine p.m.
-    loop(L("sfx_luck", "amb_wet_night_street.mp3"), 590, 773, -39, "the evening street", 0.05, 0.05)
-    put(KM("impactBell_heavy_001.ogg"), 592, -22, "nine", rev=0.4, rate=0.8, dur=0.9, fout=0.5)
-    for i, f in enumerate((616, 622, 628)):
-        put(sneaker(i), f, -24, "he runs")
-    put(L("sfx_last", "breakers_trip.mp3"), 629, -22, "the shop lights go out", dur=0.5, fout=0.15); put(KM("impactWood_light_001.ogg"), 638, -24, "the sign flips: CLOSED"); put(KM("impactWood_light_003.ogg"), 643, -28, "it rattles")
-    put(KR("cloth2.ogg"), 655, -28, "he turns"); put(L("sfx_inv", "nervous_gulp.mp3"), 692, -28, "gulp", dur=0.5, fout=0.1)
+    loop(PX("night_ambience_city_3"), 590, 773, -37, "the evening street", 0.05, 0.05)
+    hit(PX("church_bell_0"), 593, -22, "nine", dur=2.2, fout=1.0, rev=0.3)
+    put(run_a, 616, -25, "he runs", dur=0.4, fout=0.1)
+    hit(PX("lights_turning_off_3"), 630, -22, "the shop lights go out", dur=1.2, fout=0.4)
+    put(KM("impactWood_light_001.ogg"), 638, -24, "the sign flips: CLOSED"); put(KM("impactWood_light_003.ogg"), 643, -28, "it rattles")
+    put(cloth, 655, -29, "he turns", dur=0.5, fout=0.2); hit(PX("gulp_3"), 693, -26, "gulp")
     # ---- open all night
-    put(L("sfx_last", "sodium_lamp_on.mp3"), 711, -27, "the big sign buzzes", dur=1.0, fout=0.4); put(NA("A_08_success"), 716, -25, "open!", dur=1.0, fout=0.4)
-    for i, f in enumerate((733, 739, 745, 751, 757)):
-        put(sneaker(i), f, -23 - 0.6 * i, "he runs in")
-    put(L("sfx_inv", "sliding_doors.mp3"), 746, -24, "the doors slide", dur=0.9, fout=0.3)
-    loop(L("sfx_space", "lab60s_loop.mp3"), 773, 1654, -42, "the store's hum", 0.05, 0.05)
-    # the spree: one sticker = one purchase (the same frames as videos/midnight/spree.ts); a stamp on each, a scanner beep and coins per column
-    stamp = L("sfx_ten", "rubber_stamp_thud.mp3"); beep = NA("EL18_scanner_beeps94")
-    be = np.abs(st(beep)).max(0); bi = int(np.argmax(be > be.max() * 0.5)); one_beep = st(beep)[:, max(0, bi - ns(0.005)): bi + ns(0.12)]
-    coin = L("sfx_luck", "coin_clink.mp3")
+    put(PX("neon_sign_buzz_1"), 710, -27, "the big sign buzzes on", dur=1.6, fout=0.6); hit(PX("ding_0"), 717, -27, "open!", dur=1.4, fout=0.6)
+    put(run_b, 733, -25, "he runs in", dur=0.8, fout=0.25); hit(PX("automatic_sliding_door_7"), 748, -23, "the doors slide", dur=1.6, fout=0.4)
+    # ---- the spree: one sticker = one purchase (frames from videos/midnight/spree.ts); every column / ride / couch rings the till
+    loop(PX("supermarket_ambience_0"), 773, 1482, -40, "the store", 0.05, 0.08)
+    put(PX("money_counter_machine_0"), 778, -37, "the HUD counter whirs", dur=3.3, fout=0.4)
     for i in range(7):
         for j in range(3):
-            put(stamp, 779 + i * 4.4 + (2 - j) * 1.6, -27 - j, "TV SOLD", dur=0.18, fout=0.06, p=0.3 * (i - 3) / 3, rate=1.0 + 0.05 * j + 0.02 * i)
-        put(one_beep, 779 + i * 4.4 + 1.6, -27, "beep", t=False, p=0.3 * (i - 3) / 3, rate=1.0 + 0.03 * (i % 3))
-        put(coin, 781 + i * 4.4, -30, "coins", dur=0.35, fout=0.15, rate=1.0 + 0.06 * (i % 3))
+            hit(stamp, TVT(i, j), -30 - j, "TV SOLD", dur=0.3, fout=0.1, p=0.3 * (i - 3) / 3, rate=1.0 + 0.04 * j + 0.02 * i)
+        kaching(TVT(i, 0) + 1, i, -26, "a column of TVs: cha-ching", 0.55)
     for i in range(9):
-        put(stamp, 816 + abs(i - 3) * 3.2, -24 - 0.4 * abs(i - 3), "ride SOLD", dur=0.2, fout=0.07, p=0.3 * (i - 4) / 4, rate=1.08 + 0.03 * (i % 4))
-        put(one_beep, 817 + abs(i - 3) * 3.2, -29, "beep", t=False, p=0.3 * (i - 4) / 4, rate=1.05 + 0.04 * (i % 3))
-    put(KM("impactSoft_heavy_002.ogg"), 853, -17, "he lands on the couch"); put(KR("cloth3.ogg"), 854, -23, "cushions"); put(KR("creak1.ogg"), 856, -27, "springs")
-    for k, f in enumerate((853, 858, 860)):
-        put(stamp, f, -21, "couch SOLD", dur=0.22, fout=0.08); put(L("sfx_inv", "cash_register.mp3"), f + 1, -25 - k, "cha-ching", dur=0.45, fout=0.2, rate=1.0 + 0.05 * k)
+        hit(stamp, RIDET(i), -28, "ride SOLD", dur=0.3, fout=0.1, p=0.3 * (i - 4) / 4, rate=1.05 + 0.03 * (i % 4))
+        kaching(RIDET(i) + 1, i + 2, -27, "a ride: cha-ching", 0.5)
+    hit(PX("bicycle_bell_1"), RIDET(3) + 3, -28, "the penny-farthing's bell", dur=0.6, fout=0.2)
+    hit(PX("body_fall_1"), HIT, -19, "he lands on the couch", dur=1.0, fout=0.3); put(KR("cloth3.ogg"), HIT + 1, -23, "cushions"); put(KR("creak1.ogg"), HIT + 3, -27, "springs")
+    for k in range(3):
+        hit(stamp, COUCHT(k), -22, "couch SOLD", dur=0.3, fout=0.1); kaching(COUCHT(k) + 1, k, -23 - k, "a couch: cha-ching", 0.7)
     for k in range(4):
-        put(stamp, 862 + 2 * k, -23, "extra SOLD", dur=0.18, fout=0.06, rate=1.15 + 0.05 * k, p=0.25 * (-1) ** k); put(one_beep, 862 + 2 * k, -28, "beep", t=False, rate=1.1 + 0.05 * k)
-    put(L("sfx_luck", "case_cash_spill.mp3"), 869, -24, "the rest pours out", dur=0.4, fout=0.12)
-    for k in range(6):
-        put(one_beep, 871 + 1.2 * k, -29 + 0.5 * k, "beep beep beep", t=False, rate=1.15 + 0.06 * k)
+        hit(stamp, EXTRAT(k), -24, "extra SOLD", dur=0.3, fout=0.1, rate=1.1 + 0.05 * k, p=0.25 * (-1) ** k); hit(pop[k], EXTRAT(k) + 1, -28, "pop")
+    put(PX("slot_machine_win_0"), ROLL0, -25, "the rest pours out", dur=0.95, fout=0.3)
     # ---- 11:58
-    put(KM("impactMetal_heavy_003.ogg"), 883, -21, "11:58", rev=0.45, rate=0.8); put(KR("metalClick.ogg"), 883, -25, "the digits jump")
-    for f in (895, 925, 955, 985, 1015):
-        put(tick, f, -28, "clock", rev=0.2, t=False)
-    put(KR("cloth1.ogg"), 916, -28, "the card out of the pocket"); boom(953, -20, "$1.07"); put(KM("impactGlass_light_001.ogg"), 971, -29, "seven cents", rev=0.3)
-    h = lp(L("sfx_space", "heartbeat_inside.mp3", 0.15, 0.9), 900)
-    for f in (978, 1002):
-        put(h, f, -25, "heart", t=False)
-    for i in range(6):
-        put(sneaker(i), 1029 + 6 * i, -24 + 0.6 * i, "he runs to the register")
+    hit(PX("cinematic_impact_7"), 879, -20, "11:58", dur=2.0, fout=0.8, rev=0.3)
+    loop(PX("clock_ticking_0"), 884, 952, -27, "the clock", 0.2, 0.05)
+    put(cloth, 916, -28, "the card out of the pocket", dur=0.5, fout=0.2); hit(pop[0], 930, -30, "the card")
+    hit(PX("cinematic_impact_2"), 953, -19, "$1.07", dur=2.0, fout=0.8, rev=0.35); hit(PX("gasp_5"), 958, -27, "gasp")
+    hit(coin, 1013, -26, "seven cents", dur=1.0, fout=0.3)
+    put(PX("heartbeat_1"), 966, -27, "heart", dur=2.0, fout=0.4)
+    # ---- run, candy, math
+    put(run_a, 1029, -24, "he runs to the register", dur=1.1, fout=0.3)
     put(L("sfx_inv", "court_sneakers.mp3"), 1062, -26, "he brakes", dur=0.3, fout=0.1)
-    # ---- the price tags
     for i, f in enumerate((1068, 1078, 1088)):
         put(KM(f"impactPlate_light_00{i}.ogg"), f, -27, "a finger on a price tag", rate=1.3)
-    put(L("sfx_luck", "coin_magic_shimmer.mp3"), 1096, -28, "the cheapest", dur=0.9, fout=0.4)
-    for f in (1133, 1140, 1148):
+    put(PX("magic_sparkle_7"), 1097, -28, "the cheapest", dur=1.2, fout=0.4); hit(pop[1], 1134, -27, "99 cents")
+    for f in (1140, 1148):
         put(KM("impactPlate_light_003.ogg"), f, -26, "he taps 99 cents", rate=1.35)
-    put(KR("metalClick.ogg"), 1176, -24, "$1.07 - $0.99"); put(KM("impactMetal_heavy_000.ogg"), 1198, -22, "8 cents left", rev=0.35)
+    hit(pop[2], 1177, -26, "$1.07 - $0.99"); hit(PX("ding_3"), 1199, -25, "8 cents left", dur=1.4, fout=0.5); hit(coin, 1203, -29, "8 cents")
     # ---- everything goes
-    put(KM("impactMetal_medium_001.ogg"), 1243, -20, "the car leaves the ground", rate=0.65); put(NA("A_02_whoosh"), 1244, -22, "up it goes", rate=0.7)
-    put(NA("A_03_pop"), 1276, -20, "the watch pops off"); put(NA("A_02_whoosh"), 1277, -25, "the watch flies", rate=1.2); put(KM("impactMetal_light_003.ogg"), 1278, -26, "gold", rate=1.2)
-    boom(1294, -24, "everything"); put(L("sfx_last", "pump_hall_winddown.mp3"), 1296, -27, "the lights of the dream go down", dur=0.9, fout=0.4)
+    hit(PX("whoosh_3"), 1244, -24, "the car leaves the ground", dur=1.6, fout=0.4); hit(PX("whistle_1"), 1246, -30, "up it goes", dur=1.0, fout=0.3)
+    put(KM("impactMetal_medium_001.ogg"), 1243, -24, "metal", rate=0.65)
+    hit(pop[3], 1276, -21, "the watch pops off"); hit(PX("fast_whoosh_5"), 1279, -24, "the watch flies")
+    hit(PX("boom_impact_4"), 1297, -25, "everything", dur=2.0, fout=0.8); hit(PX("lights_turning_off_3"), 1300, -28, "the lights of the dream go down", dur=1.2, fout=0.4)
     # ---- ten seconds
-    put(KM("impactMetal_heavy_003.ogg"), 1319, -22, "ten seconds", rev=0.4)
-    for i, f in enumerate(range(1319, 1640, 31)):
-        if not 1480 < f < 1536:
-            put(tick, f, -21, f"second {i}", rev=0.25, t=False, rate=0.85)
-    for f in range(1335, 1478, 24):
-        put(h, f, -25, "heart", t=False)
-    put(KM("impactSoft_heavy_000.ogg"), SLAM, -16, "candy and card on the counter"); put(KM("impactWood_medium_001.ogg"), SLAM, -18, "the counter"); put(NA("A_05_paper"), SLAM, -24, "the wrapper", dur=0.3, fout=0.1)
+    hit(PX("cinematic_impact_7"), 1320, -22, "ten seconds", dur=1.8, fout=0.7, rev=0.3)
+    loop(PX("clock_ticking_2"), 1322, 1479, -24, "ten seconds tick", 0.05, 0.01)
+    loop(PX("heartbeat_1"), 1336, 1479, -28, "heart", 0.3, 0.01)
+    put(KM("impactSoft_heavy_000.ogg"), SLAM, -16, "candy and card on the counter"); put(KM("impactWood_medium_001.ogg"), SLAM, -18, "the counter"); put(PX("papers_flying_2"), SLAM, -26, "the wrapper", dur=0.3, fout=0.1)
     put(L("sfx_space", "breath_hold_blowout.mp3", 0.0, 0.5), 1390, -29, "he holds his breath", dur=0.5, fout=0.2)
-    put(KR("cloth2.ogg"), 1428, -31, "the cashier looks up")
-    # (silence from 1480: two words) ---- the receipt
-    put(KR("metalClick.ogg"), 1530, -27, "a key"); put(L("sfx_inv", "cash_register.mp3"), 1538, -20, "the till", dur=1.0, fout=0.3)
-    for i in range(12):
-        put(KR("metalClick.ogg"), 1541 + 3.4 * i, -27, "the receipt prints", rate=1.5 + 0.1 * (i % 2)); put(NA("A_05_paper"), 1541 + 3.4 * i, -31, "paper", dur=0.1, fout=0.04, rate=1.3)
+    put(cloth, 1428, -31, "the cashier looks up", dur=0.5, fout=0.2)
+    rz = st(PX("riser_1")); rz = trim(rz)[:, -ns(1.7):]; put(rz, 1478 - 1.7 * 30, -27, "a riser into the silence", t=False, fin=0.3, fout=0.01)
+    # (silence 1479-1530: two words) ---- the receipt
+    hit(PX("card_payment_beep_6"), 1531, -28, "the card terminal", dur=0.6, fout=0.2)
+    put(PX("receipt_printer_5"), 1538, -22, "the till and the receipt", dur=4.0, fout=0.5); put(PX("receipt_printer_0"), 1552, -28, "the receipt prints", dur=1.6, fout=0.4)
+    loop(PX("supermarket_ambience_0"), 1536, 1654, -42, "the store", 0.4, 0.05)
     for f in (1606, 1624):
-        put(h, f, -20, "heart", t=False)
-    put(L("sfx_inv", "cash_register.mp3"), 1638, -17, "ZERO", dur=1.2, fout=0.3); put(L("sfx_luck", "coin_magic_shimmer.mp3"), 1642, -22, "green light", dur=1.2, fout=0.5, rev=0.3); put(NA("A_08_success"), 1644, -23, "he made it", dur=1.2, fout=0.4)
+        hit(PX("heartbeat_5"), f, -21, "heart")
+    hit(PX("cash_register_kaching_1"), 1639, -16, "ZERO", dur=1.8, fout=0.4); put(PX("magic_sparkle_1"), 1641, -23, "green light", dur=1.6, fout=0.6, rev=0.3)
+    put(PX("slot_machine_win_0"), 1646, -28, "coins", dur=1.2, fout=0.5)
     # ---- everything comes back
-    loop(L("sfx_last", "night_wind_owl_loop.mp3"), 1654, TOTAL, -40, "night street", 0.05, 0.02)
+    loop(PX("night_ambience_city_3"), 1654, TOTAL, -38, "night street", 0.05, 0.02)
     for i, o in enumerate((0, 1, 2, 4, 5, 3, -3)):
-        f = 1654 + 11 + o * 4
-        put(KM(f"impactSoft_heavy_00{i % 4}.ogg"), max(1656, f), -20, "the loot lands", p=0.25 * (-1) ** i, rate=0.85 + 0.05 * i); put(KM(f"impactMetal_light_00{i % 4}.ogg"), max(1656, f), -26, "the loot lands")
-    put(L("sfx_luck", "confetti_cheer.mp3"), 1656, -27, "joy", dur=2.0, fout=0.7); put(L("sfx_sleep", "man_laugh.mp3"), 1664, -28, "he laughs", dur=0.9, fout=0.3)
-    put(NA("A_05_paper"), 1722, -27, "he hugs the receipt", dur=0.4, fout=0.1)
-    put(NA("A_02_whoosh"), 1762, -27, "the camera finds the stranger", rate=0.7)
-    for i in range(5):
-        put(KR("metalClick.ogg"), 1783 + 3 * i, -30, "the card fills up again", rate=1.2)
+        f = max(1656, 1654 + 11 + o * 4)
+        put(KM(f"impactSoft_heavy_00{i % 4}.ogg"), f, -23, "the loot lands", p=0.25 * (-1) ** i, rate=0.85 + 0.05 * i); put(KM(f"impactMetal_light_00{i % 4}.ogg"), f, -29, "the loot lands")
+    hit(PX("body_fall_1"), 1665 + 8, -22, "the couch lands", dur=0.8, fout=0.3)
+    put(PX("crowd_cheer_0"), 1656, -30, "joy", dur=2.4, fout=0.8); put(PX("man_laughing_4"), 1664, -29, "he laughs", dur=1.4, fout=0.4)
+    put(PX("papers_flying_2"), 1722, -28, "he hugs the receipt", dur=0.5, fout=0.2)
+    hit(PX("whoosh_2"), 1764, -27, "the camera finds the stranger", dur=1.4, fout=0.4)
+    put(PX("money_counter_machine_6"), 1781, -30, "the card fills up again", dur=0.55, fout=0.15); put(PX("magic_sparkle_7"), 1786, -30, "the card shines", dur=0.4, fout=0.1)
     sfx = buf + convolve_st(wet, make_ir(1.7, 21)) * 0.8
     cut = ns((TOTAL - 3) / 30); sfx[:, cut:] *= ramp(N - cut)[::-1]      # the room tone runs on through the loop
     return hp(sfx, 35), hp(bed, 35)
@@ -232,7 +237,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace"); os.makedirs(AUD, exist_ok=True)
     v = U.load(os.path.join(VID, "voice", "voice.wav")).mean(0); v = hp(np.pad(v, (0, max(0, N - len(v))))[:N], 75); v *= dbg(-15.0 - integrated(v))
     v = level(v); v *= dbg(-15.0 - integrated(v))                # the read gets quieter toward the end: ride it back, slowly
-    act = U.activity(v); s, bed = effects(); m = music(); m *= dbg(U.MUS - integrated(m))
+    act = U.activity(v); s, bed = effects(); s = s * dbg(3.0); m = music(); m *= dbg(U.MUS - integrated(m))      # draft 3: the effects up front (owner: "not enough SFX")
     g, _ = U.auto_ride(m, v, act, s, bed, -20.0); m = m * g
     # the ride evens the scenes out; put the story's shape back: the spree on top, the race to midnight starting low and climbing
     OFF = dict(give=-1.5, house=-1.5, nine=-1.5, shock=-7.0, run=-6.0, candy=-6.0, math=-5.0, lose=-3.0, ten=-1.5)
@@ -241,7 +246,7 @@ def main():
         xs += [a / 30 + (0.3 if a else 0), b / 30 - 0.3]; ys += [OFF.get(k, 0.0)] * 2
     m = m * dbg(np.interp(np.arange(N) / SR, xs, ys))[None]
     write_wav(os.path.join(AUD, "music.wav"), m); write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
-    md, sd, bd = U.duck(m, act, 2.5, 4.5), U.duck(s, act, 3.5, 6.0), U.duck(bed, act, 2.0, 2.0)
+    md, sd, bd = U.duck(m, act, 2.5, 4.5), U.duck(s, act, 2.0, 3.5), U.duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd; mix *= dbg(-14.0 - integrated(mix))
     for _ in range(3):
         mix = mix * dbg(-14.0 - integrated(U.limiter(mix, -1.3)))
