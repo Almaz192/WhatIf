@@ -1,5 +1,5 @@
-# What If 12 "Million by Midnight": music + effects + mix. Music = a library track (Generations/assets/music/00s_mix_rockchic.mp3, a light pop-rock groove), laid so that its OWN
-# last chord lands on "taxes"; it goes behind a low-pass when the clock shows 11:58 and stops dead before the cashier's two words. Effects = recordings only (BUILD_RULES 6).
+# What If 12 "Million by Midnight": music + effects + mix. Music = two library tracks (Generations/assets/music): toon_mix_smiling (comic brass) for the
+# spending and the joy, 20s_mix_majid (dark bass groove) for the hook and the race to midnight; see music(). Effects = recordings only (BUILD_RULES 6).
 #   python tools/audio/sound_midnight.py   -> videos/12-million-midnight/audio/{music,sfx,mix}.wav, cues.txt (-14 LUFS, peak <= -1.2 dBTP)
 import os
 import sys
@@ -13,25 +13,53 @@ TOTAL = 1800
 N = ns(TOTAL / 30)
 SEG = dict(hook=0, give=185, house=304, car=433, watch=529, nine=590, store=710, buy=773, two=878, shock=952, run=1027, candy=1070, math=1171, lose=1238, ten=1319, eyes=1383, cashier=1421, tax=1478, receipt=1538, zero=1598, joy=1654, loop=1720)
 U.N, U.TOTAL, U.SEG, U.S = N, TOTAL, SEG, (lambda f: f / 30)
-U.TARGET = dict(hook=6.0, car=6.0, watch=6.0, buy=5.5, shock=7.5, ten=7.5, eyes=8.5, cashier=9.0, tax=10.0, receipt=8.0, zero=7.0, joy=6.0, loop=7.0)
+U.TARGET = dict(hook=6.0, give=6.5, house=6.5, car=5.5, watch=5.5, nine=7.0, store=5.6, buy=4.2, two=8.0, shock=10.0, run=9.0, candy=9.5, math=9.0, lose=7.5, ten=6.5, eyes=5.5, cashier=5.5, tax=10.0, receipt=8.0, zero=7.0, joy=5.0, loop=6.0)
 CUES = U.CUES
 SLAM = 1351
 
 
 GEN = os.path.join(os.path.dirname(U.ROOT), "Generations", "assets")
-TRACK, LAST = os.path.join(GEN, "music", "00s_mix_rockchic.mp3"), 1752      # the frame of the final chord: "taxes"
+MUS = lambda n: os.path.join(GEN, "music", n + ".mp3")
+LAST = 1752                                                     # the frame of the joy track's final chord: "taxes"
+
+
+def seg(x, src_s, f0, f1, fin=0.03, fout=0.05):
+    """the part of track x from src_s seconds, laid at video frames f0..f1"""
+    a, n = ns(src_s), ns((f1 - f0) / 30); y = x[:, a:a + n]; y = np.pad(y, ((0, 0), (0, n - y.shape[1])))
+    out = np.zeros((2, N)); out[:, ns(f0 / 30): ns(f0 / 30) + n] = fades(y, fin, fout)[:, : N - ns(f0 / 30)]; return out
+
+
+def tapestop(y, f0, dur=0.45):
+    """from frame f0 the music slows to a halt like a stopped tape (a resampled ramp), then silence"""
+    from scipy import signal
+    i = ns(f0 / 30); n = ns(dur); src = y[:, i:i + n * 2]; t = np.arange(n) / n; pos = np.cumsum(1 - t) ; pos = pos / pos[-1] * min(src.shape[1] - 1, n * 1.0)
+    z = np.stack([np.interp(pos, np.arange(src.shape[1]), src[c]) for c in range(2)]) * (1 - t) ** 0.6
+    y = y.copy(); y[:, i:i + n] = z; y[:, i + n:] = 0; return y
 
 
 def music():
-    x = st(U.load(TRACK)); h = ns(0.02)
-    e = np.array([np.sqrt((x[:, i:i + h] ** 2).mean()) for i in range(0, x.shape[1] - h, h)]); t = len(e) * 0.02
-    d = np.diff(np.log(e + 1e-5)); tail = int((t - 8) / 0.02); loud = np.where(e > e.max() * 0.12)[0][-1]      # the last attack before the track dies away
-    k = max(range(max(tail, loud - 200), loud), key=lambda i: e[i + 2:i + 8].mean() - e[max(0, i - 6):i].mean()); print(f"track {t:.1f} s, last attack {k * 0.02:.2f} s, sounds until {loud * 0.02:.2f} s")
-    a = ns(k * 0.02) - ns(LAST / 30); y = x[:, a:a + N]; y = np.pad(y, ((0, 0), (0, N - y.shape[1])))
-    f = np.arange(N) / SR * 30; low = lp(y, 520)
-    w = np.interp(f, [0, 874, 884, 1022, 1030, 1316, 1326, 1474, 1534, 1634, 1640, TOTAL], [0, 0, 0.85, 0.85, 0, 0, 0.9, 1, 1, 0.8, 0, 0])      # 1 = heard "through the wall"
-    g = np.interp(f, [0, 6, 185, 874, 952, 1022, 1030, 1238, 1290, 1316, 1383, 1421, 1470, 1480, 1530, 1540, 1600, 1634, 1640, 1720, TOTAL], [-60, 0, 0, 1, 0, 0, 1, 1, -3, 0, -2, -5, -9, -60, -60, -8, -5, -4, 2.5, 2.5, 2.5])
-    return fades((y * (1 - w) + low * 1.5 * w) * dbg(g), 0.02, 0.1)
+    """intensity follows the story: a dark bass groove under the hook, the comic brass from the card to the spree
+    (building, full in the all-night store), a tape-stop at 11:58, the dark groove again for the run to the register
+    (opening up and rising to 'close your eyes'), silence for the two words, the brass's own last chord on 'taxes'."""
+    sm, mj = st(U.load(MUS("toon_mix_smiling"))), st(U.load(MUS("20s_mix_majid")))
+    f = np.arange(N) / SR * 30
+    # the comic brass: video 185 -> track 50.5 s, so the spree (773-878) sits in its loudest part (68-74 s)
+    b = seg(sm, 50.5, 185, 892, 0.02, 0.02)
+    gb = np.interp(f, [185, 200, 590, 600, 700, 712, 724, 878, 892], [-4, -1, -1, -3.5, -3.5, 0, 2.5, 2.5, 2.5])
+    b = tapestop(b * dbg(gb), 879, 0.45)
+    # the dark groove: the hook, and from the card check to the two words
+    hk = seg(mj, 0.0, 0, 187, 0.25, 0.08) * dbg(np.interp(f, [0, 80, 120, 185], [-2, -2, 0, 0]))
+    tn = seg(mj, 48.0, 940, 1479, 0.6, 0.01)
+    k = np.interp(f, [940, 1030, 1238, 1319, 1421, 1478], [0.0, 0.25, 0.45, 0.75, 1.0, 1.0])            # 0 = behind a wall, 1 = in the room
+    tn = lp(tn, 380) * (1 - k) * 1.5 + tn * k
+    tn = tn * dbg(np.interp(f, [940, 1030, 1238, 1319, 1383, 1421, 1470, 1478], [-6, -4, -2, -1, 0, 1, 1.5, 1.5]))
+    # joy: the brass's own last chord on "taxes"
+    h = ns(0.02); x = sm; e = np.array([np.sqrt((x[:, i:i + h] ** 2).mean()) for i in range(0, x.shape[1] - h, h)]); t = len(e) * 0.02
+    loud = np.where(e > e.max() * 0.12)[0][-1]; tail = int((t - 8) / 0.02)
+    kk = max(range(max(tail, loud - 200), loud), key=lambda i: e[i + 2:i + 8].mean() - e[max(0, i - 6):i].mean())
+    jy = seg(sm, kk * 0.02 - (LAST - 1636) / 30, 1636, TOTAL, 0.02, 0.3) * dbg(np.interp(f, [1636, 1650, 1720, TOTAL], [1.5, 1.5, 1.5, -1]))
+    print(f"joy: last attack {kk * 0.02:.2f} s of the brass on frame {LAST}")
+    return hp(b + hk + tn + jy, 30)
 
 
 def effects():
@@ -118,15 +146,26 @@ def effects():
         put(sneaker(i), f, -23 - 0.6 * i, "he runs in")
     put(L("sfx_inv", "sliding_doors.mp3"), 746, -24, "the doors slide", dur=0.9, fout=0.3)
     loop(L("sfx_space", "lab60s_loop.mp3"), 773, 1654, -42, "the store's hum", 0.05, 0.05)
+    # the spree: one sticker = one purchase (the same frames as videos/midnight/spree.ts); a stamp on each, a scanner beep and coins per column
+    stamp = L("sfx_ten", "rubber_stamp_thud.mp3"); beep = NA("EL18_scanner_beeps94")
+    be = np.abs(st(beep)).max(0); bi = int(np.argmax(be > be.max() * 0.5)); one_beep = st(beep)[:, max(0, bi - ns(0.005)): bi + ns(0.12)]
+    coin = L("sfx_luck", "coin_clink.mp3")
     for i in range(7):
-        put(L("sfx_ten", "rubber_stamp_thud.mp3"), 779 + 4.4 * i, -19 - (i % 2), "SOLD", dur=0.22, fout=0.08, p=0.25 * (-1) ** i, rate=1.0 + 0.04 * i)
-    put(L("sfx_inv", "cash_register.mp3"), 800, -24, "every TV", dur=0.5, fout=0.2)
-    for i in range(6):
-        put(L("sfx_ten", "rubber_stamp_thud.mp3"), 816 + 3.2 * i, -20, "SOLD", dur=0.2, fout=0.08, p=0.25 * (-1) ** i, rate=1.1 + 0.03 * i)
-    put(L("sfx_inv", "cash_register.mp3"), 830, -25, "every bike", dur=0.45, fout=0.2)
+        for j in range(3):
+            put(stamp, 779 + i * 4.4 + (2 - j) * 1.6, -27 - j, "TV SOLD", dur=0.18, fout=0.06, p=0.3 * (i - 3) / 3, rate=1.0 + 0.05 * j + 0.02 * i)
+        put(one_beep, 779 + i * 4.4 + 1.6, -27, "beep", t=False, p=0.3 * (i - 3) / 3, rate=1.0 + 0.03 * (i % 3))
+        put(coin, 781 + i * 4.4, -30, "coins", dur=0.35, fout=0.15, rate=1.0 + 0.06 * (i % 3))
+    for i in range(9):
+        put(stamp, 816 + abs(i - 3) * 3.2, -24 - 0.4 * abs(i - 3), "ride SOLD", dur=0.2, fout=0.07, p=0.3 * (i - 4) / 4, rate=1.08 + 0.03 * (i % 4))
+        put(one_beep, 817 + abs(i - 3) * 3.2, -29, "beep", t=False, p=0.3 * (i - 4) / 4, rate=1.05 + 0.04 * (i % 3))
     put(KM("impactSoft_heavy_002.ogg"), 853, -17, "he lands on the couch"); put(KR("cloth3.ogg"), 854, -23, "cushions"); put(KR("creak1.ogg"), 856, -27, "springs")
-    for f in (853, 858, 859):
-        put(L("sfx_ten", "rubber_stamp_thud.mp3"), f, -20, "SOLD", dur=0.22, fout=0.08)
+    for k, f in enumerate((853, 858, 860)):
+        put(stamp, f, -21, "couch SOLD", dur=0.22, fout=0.08); put(L("sfx_inv", "cash_register.mp3"), f + 1, -25 - k, "cha-ching", dur=0.45, fout=0.2, rate=1.0 + 0.05 * k)
+    for k in range(4):
+        put(stamp, 862 + 2 * k, -23, "extra SOLD", dur=0.18, fout=0.06, rate=1.15 + 0.05 * k, p=0.25 * (-1) ** k); put(one_beep, 862 + 2 * k, -28, "beep", t=False, rate=1.1 + 0.05 * k)
+    put(L("sfx_luck", "case_cash_spill.mp3"), 869, -24, "the rest pours out", dur=0.4, fout=0.12)
+    for k in range(6):
+        put(one_beep, 871 + 1.2 * k, -29 + 0.5 * k, "beep beep beep", t=False, rate=1.15 + 0.06 * k)
     # ---- 11:58
     put(KM("impactMetal_heavy_003.ogg"), 883, -21, "11:58", rev=0.45, rate=0.8); put(KR("metalClick.ogg"), 883, -25, "the digits jump")
     for f in (895, 925, 955, 985, 1015):
@@ -195,6 +234,12 @@ def main():
     v = level(v); v *= dbg(-15.0 - integrated(v))                # the read gets quieter toward the end: ride it back, slowly
     act = U.activity(v); s, bed = effects(); m = music(); m *= dbg(U.MUS - integrated(m))
     g, _ = U.auto_ride(m, v, act, s, bed, -20.0); m = m * g
+    # the ride evens the scenes out; put the story's shape back: the spree on top, the race to midnight starting low and climbing
+    OFF = dict(give=-1.5, house=-1.5, nine=-1.5, shock=-7.0, run=-6.0, candy=-6.0, math=-5.0, lose=-3.0, ten=-1.5)
+    ks = sorted(SEG.items(), key=lambda kv: kv[1]) + [("", TOTAL)]; xs, ys = [], []
+    for (k, a), (_, b) in zip(ks, ks[1:]):
+        xs += [a / 30 + (0.3 if a else 0), b / 30 - 0.3]; ys += [OFF.get(k, 0.0)] * 2
+    m = m * dbg(np.interp(np.arange(N) / SR, xs, ys))[None]
     write_wav(os.path.join(AUD, "music.wav"), m); write_wav(os.path.join(AUD, "sfx.wav"), s + bed)
     md, sd, bd = U.duck(m, act, 2.5, 4.5), U.duck(s, act, 3.5, 6.0), U.duck(bed, act, 2.0, 2.0)
     mix = st(v) + md + sd + bd; mix *= dbg(-14.0 - integrated(mix))

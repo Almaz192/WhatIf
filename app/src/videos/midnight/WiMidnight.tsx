@@ -8,6 +8,7 @@ import { shotsA } from "./shotsA";
 import { shotsB } from "./shotsB";
 import { CUT } from "./act";
 import { useCoplanarQA } from "./coplanarQA";
+import { hudAt, hudTime, ROLL0 } from "./spree";
 import { TOTAL, W } from "./timeline";
 import { PAL, Slam, useTitleFont } from "../tenmil/titles";
 import CAPS from "../../../../videos/12-million-midnight/captions/captions.json";
@@ -40,6 +41,25 @@ export const WiMidnightCaptions: React.FC = () => {
     </AbsoluteFill>
   );
 };
+/** the spree counter: what he spends and what is left, top of the frame, from the first TV to the last couch */
+const H0 = CUT.s9a, H1 = CUT.s10a;
+const Hud: React.FC = () => {
+  const f = useCurrentFrame(); if (f < H0 || f >= H1) return null;
+  const [sp, left] = hudAt(f), [sp1] = hudAt(f - 1), hit = sp - sp1 > 1 && f <= ROLL0, inK = Math.min(1, (f - H0 + 1) / 5), drop = (1 - inK) * -60;
+  const row = (label: string, v: number, c: string, big: number, bump: number) => (
+    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 26, transform: `scale(${1 + bump})`, transformOrigin: "right center" }}>
+      <span style={{ fontSize: big * 0.5, letterSpacing: 3, color: "#ffffff", opacity: 0.92 }}>{label}</span>
+      <span style={{ fontSize: big, color: c, fontVariantNumeric: "tabular-nums" }}>{"$" + Math.round(v).toLocaleString("en-US")}</span>
+    </div>);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top: 64 + drop, left: "50%", transform: "translateX(-50%) rotate(-1.5deg)", opacity: inK, padding: "14px 34px 16px", borderRadius: 30, background: "linear-gradient(180deg, rgba(14,16,30,0.86), rgba(30,10,20,0.82))", border: "5px solid #ffd52e", boxShadow: "0 10px 26px rgba(0,0,0,.55)", fontFamily: FAMILY, fontWeight: 900, lineHeight: 1.08, minWidth: 560, WebkitTextStroke: "4px #000", paintOrder: "stroke fill", textShadow: "3px 4px 0 rgba(0,0,0,.6)" }}>
+        <div style={{ textAlign: "center", fontSize: 58, letterSpacing: 6, color: "#ff3b30", textShadow: "0 0 18px rgba(255,40,30,.8), 3px 4px 0 rgba(0,0,0,.6)", marginBottom: 4 }}>{hudTime(f)} PM</div>
+        {row("SPENT", sp, "#ff4a3a", 66, hit ? 0.06 : 0)}
+        {row("LEFT", left, "#4dff8a", 80, hit ? 0.04 : 0)}
+      </div>
+    </AbsoluteFill>);
+};
 const Titles: React.FC = () => {
   const ready = useTitleFont();
   if (!ready) return null;
@@ -59,6 +79,7 @@ export const WiMidnight: React.FC<{ voice?: boolean; captions?: boolean; titles?
     <Shots shots={MAIN} />
     <Dark />
     {titles ? <Titles /> : null}
+    {titles ? <Hud /> : null}
     {captions ? <WiMidnightCaptions /> : null}
     {voice ? <Audio src={staticFile("audio/midnight/voice.wav")} /> : null}
   </AbsoluteFill>

@@ -166,17 +166,42 @@ export const Sign: React.FC<{ matrix?: THREE.Matrix4; p?: V3; r?: V3; w: number;
     </group>
   );
 };
-const soldTex = () => canvasTex("v12sold", 512, 512, (g) => {
-  g.clearRect(0, 0, 512, 512); g.beginPath();
-  for (let i = 0; i < 48; i++) { const a = (i / 48) * TAU, r = i % 2 ? 226 : 250; g.lineTo(256 + Math.cos(a) * r, 256 + Math.sin(a) * r); }
-  g.closePath(); g.fillStyle = "#e3261c"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 14; g.beginPath(); g.arc(256, 256, 200, 0, 7); g.stroke();
-  g.fillStyle = "#fff"; g.font = `900 142px ${FUN}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SOLD", 256, 268);
+const soldTex = () => canvasTex("v12sold2", 768, 448, (g) => {
+  g.clearRect(0, 0, 768, 448);
+  const rr = (x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  // the die-cut white sticker edge with a soft drop shadow, then the red face
+  g.save(); g.shadowColor = "rgba(30,0,0,.55)"; g.shadowBlur = 26; g.shadowOffsetY = 14; rr(34, 30, 700, 368, 92); g.fillStyle = "#fbf7ee"; g.fill(); g.restore();
+  rr(58, 54, 652, 320, 72); const bg = g.createLinearGradient(0, 54, 0, 374); bg.addColorStop(0, "#ff4a36"); bg.addColorStop(0.55, "#e01f1f"); bg.addColorStop(1, "#a90f1b"); g.fillStyle = bg; g.fill();
+  g.save(); rr(58, 54, 652, 320, 72); g.clip();
+  g.fillStyle = "rgba(255,255,255,.16)"; g.beginPath(); g.moveTo(140, 54); g.lineTo(290, 54); g.lineTo(150, 374); g.lineTo(0, 374); g.closePath(); g.fill();      // a shine band
+  g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.moveTo(320, 54); g.lineTo(360, 54); g.lineTo(220, 374); g.lineTo(180, 374); g.closePath(); g.fill();
+  g.strokeStyle = "rgba(255,220,120,.9)"; g.lineWidth = 7; g.setLineDash([22, 14]); rr(80, 76, 608, 276, 56); g.stroke(); g.setLineDash([]); g.restore();
+  // the word: yellow with a dark outline and a hard shadow
+  g.font = `900 206px ${FUN}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  g.fillStyle = "#5a0710"; g.fillText("SOLD!", 392, 234); g.strokeStyle = "#3d0409"; g.lineWidth = 30; g.strokeText("SOLD!", 384, 222);
+  const tg = g.createLinearGradient(0, 130, 0, 310); tg.addColorStop(0, "#fff6a8"); tg.addColorStop(0.45, "#ffd52e"); tg.addColorStop(1, "#ff9d00"); g.fillStyle = tg; g.fillText("SOLD!", 384, 222);
+  // two little stars
+  const star = (x: number, y: number, r: number) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU - Math.PI / 2, q = i % 2 ? r * 0.42 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = "#fff3b0"; g.fill(); g.strokeStyle = "#3d0409"; g.lineWidth = 5; g.stroke(); };
+  star(104, 92, 34); star(676, 344, 28);
 });
-/** the red round SOLD sticker that pops on (t = frames since it lands) */
-export const Sold: React.FC<{ matrix: THREE.Matrix4; t: number; s?: number }> = ({ matrix, t, s = 0.4 }) => {
-  const font = useTownFonts(); if (!font || t < 0) return null;
-  const k = ([1.7, 1.25, 0.92, 1.04][Math.floor(t)] ?? 1) * s, x = soldTex();
-  return <group matrixAutoUpdate={false} matrix={matrix}><mesh scale={[k, k, 1]} rotation={[0, 0, 0.16]} layers={NOINK} renderOrder={4} material={M1("soldM", () => new THREE.MeshStandardMaterial({ map: x, emissiveMap: x, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.45, transparent: true, alphaTest: 0.4, roughness: 0.6, side: THREE.DoubleSide }))}><planeGeometry args={[1, 1]} /></mesh></group>;
+const popTex = (txt: string) => canvasTex(`v12pop${txt}`, 640, 200, (g) => {
+  g.clearRect(0, 0, 640, 200); g.font = `900 132px ${FUN}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  g.strokeStyle = "#ffffff"; g.lineWidth = 30; g.strokeText(txt, 320, 104); g.strokeStyle = "#4a0508"; g.lineWidth = 12; g.strokeText(txt, 320, 104); g.fillStyle = "#ff2a22"; g.fillText(txt, 320, 104);
+});
+const sparkTex = () => canvasTex("v12spark", 128, 128, (g) => { g.clearRect(0, 0, 128, 128); g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU, q = i % 2 ? 14 : 60; g.lineTo(64 + Math.cos(a) * q, 64 + Math.sin(a) * q); } g.closePath(); g.fillStyle = "#ffe46a"; g.fill(); });
+const flat = (key: string, map: THREE.Texture, c = "#efefef") => M1(key, () => new THREE.MeshBasicMaterial({ map, color: new THREE.Color(c), transparent: true, alphaTest: 0.03, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+/** the SOLD! sticker: slams on with a spin and a squash (t = frames since it lands), sparks fly out; `price` = a red "-$3,999" rises from it */
+export const Sold: React.FC<{ matrix: THREE.Matrix4; t: number; s?: number; price?: number; tilt?: number; pop?: number }> = ({ matrix, t, s = 0.4, price, tilt = 0.12, pop = s }) => {
+  const font = useTownFonts(); if (!font || t < -3) return null;
+  const pre = t < 0 ? 1 + 3 + t : 0, kx = t < 0 ? 2.6 - 0.45 * pre : ([1.32, 0.9, 1.07, 0.98][Math.floor(t)] ?? 1), ky = t < 0 ? kx : ([0.78, 1.12, 0.96, 1.01][Math.floor(t)] ?? 1);
+  const rot = tilt + (t < 0 ? -0.9 + 0.3 * pre : 0.06 * Math.exp(-t / 3) * Math.cos(t * 1.7)), w = s * 1.71, h = s;
+  const sp = t >= 0 && t < 9 ? t / 9 : -1, q = price ? clamp01((t - 2) / 22) : 0, pa = price ? (t < 2 ? 0 : t < 16 ? 1 : Math.max(0, 1 - (t - 16) / 10)) : 0;
+  const sm = flat("soldM2", soldTex(), "#f2f2f2"), km = flat("sparkM", sparkTex(), "#ffffff");
+  return (<group matrixAutoUpdate={false} matrix={matrix}>
+    <mesh scale={[w * kx, h * ky, 1]} rotation={[0, 0, rot]} layers={NOINK} renderOrder={5} material={sm}><planeGeometry args={[1, 1]} /></mesh>
+    {sp >= 0 ? Array.from({ length: 7 }, (_, i) => { const a = (i / 7) * TAU + 0.4, d = s * (0.75 + 0.55 * sp), z = s * 0.22 * (1 - sp); return <mesh key={i} position={[Math.cos(a) * d * 1.25, Math.sin(a) * d * 0.8, 0.004]} rotation={[0, 0, a + sp * 2]} scale={[z, z, 1]} layers={NOINK} renderOrder={6} material={km}><planeGeometry args={[1, 1]} /></mesh>; }) : null}
+    {price && pa > 0 ? <mesh position={[0, h * 0.55 + pop * 0.28 + pop * 0.7 * (1 - (1 - q) ** 2), 0.01]} scale={[pop * 1.5 * (0.7 + 0.3 * Math.min(1, t / 4)), pop * 0.47 * (0.7 + 0.3 * Math.min(1, t / 4)), 1]} layers={NOINK} renderOrder={7} material={M1(`popM${price}:${Math.round(pa * 10)}`, () => new THREE.MeshBasicMaterial({ map: popTex("-" + money(price)), transparent: true, opacity: pa, alphaTest: 0.03, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }))}><planeGeometry args={[1, 1]} /></mesh> : null}
+  </group>);
 };
 
 // ---------------------------------------------------------------- the receipt, the candy bar

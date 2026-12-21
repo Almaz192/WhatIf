@@ -22,6 +22,7 @@ import { Inst, rng, setInst, setInstColor, V3 } from "../usb/kitB";
 import { Parts, PartsB, box, cyl, rbox } from "../death/kitB";
 import { CandyBar, G1, GoldWatchB, LedClock, M1, Sign, StreetClock } from "./kit";
 import { Couch, Tv } from "./loot";
+import { HallExtras, Ride, RIDE_X } from "./rides";
 const TAU = Math.PI * 2, HDR = "inv/store/small_empty_room_1_1k.hdr";
 
 // ================================================================ the main street, day and night
@@ -158,13 +159,13 @@ const hallParts = (): Parts => { const P: Parts = {}, H = HALL;
 const boxLabel = () => canvasTex("v12boxes", 256, 256, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256); g.fillStyle = "rgba(0,0,0,.14)"; g.fillRect(0, 116, 256, 22); g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(28, 30, 92, 12); g.fillRect(28, 52, 64, 9); g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 7; g.strokeRect(172, 170, 56, 56); g.beginPath(); g.moveTo(200, 214); g.lineTo(200, 182); g.moveTo(188, 194); g.lineTo(200, 182); g.lineTo(212, 194); g.stroke(); });
 const boxList = () => memo("v12:boxlist", () => { const r = rng(31), L: [V3, V3, string][] = []; for (const s of [-1, 1]) for (let z = HALL.z0 + 0.7; z < HALL.z1 - 1; z += 2.2) for (const y of [0.2, 1.3, 2.4]) { let q = z + 0.06; while (q < z + 1.6) { const w = 0.34 + r() * 0.3, h = 0.36 + r() * 0.5; if (q + w > z + 2.05) break; L.push([[s > 0 ? HALL.x1 - 0.42 : HALL.x0 + 0.42, y + h / 2, q + w / 2], [0.56, h, w], ["#c98d52", "#d9a566", "#4f86c6", "#c8473c", "#3f9c82", "#e8e0cc"][Math.floor(r() * 6)]]); q += w + 0.05; } } return L; });
 export const TV_AT = (i: number, j: number): V3 => [-4.0 + i * 1.34, 0.86 + j * 0.9, HALL.z0 + 0.2];
-export const BIKE_X = (i: number) => -4.4 + i * 1.1;
+export const BIKE_X = RIDE_X;                                   // the ride row lives in rides.tsx: slot 4 = this city bike, the others all different rides
 const BIKE_COL = ["#d8443a", "#2f7fd0", "#37a46a", "#e88a2a", "#8a4fc0", "#22b0b0", "#e8467c", "#3b4fb8", "#c8d23a"];
 const bikeState = (p: V3, yaw: number) => { const s = bikeAt(ridePath([[0, 0, 0], [0, 0, 4]], "v12still"), 1, 0); return { ...s, pos: p, yaw, lean: 0, steer: 0.22, wheel: 0.4, crank: 1.2 }; };
 export const BikeAt: React.FC<{ p: V3; yaw: number; i?: number }> = ({ p, yaw, i = 0 }) => <Bike state={bikeState(p, yaw)} color={BIKE_COL[i % BIKE_COL.length]} />;
 export const COUCHES: [V3, number, string, string][] = [[[-3.4, 0, 1.6], 0.12, "#2f8a9c", "#f3ead2"], [[0, 0, 2.2], 0, "#d8573f", "#ffe1b8"], [[3.4, 0, 1.6], -0.12, "#7a58b0", "#f0e4ff"], [[-2.2, 0, 4.6], 0.1, "#3f8f5a", "#f3ead2"], [[2.6, 0, 4.7], -0.1, "#d48f2f", "#fff3d8"]];
 /** the hall; `flick` moves the pictures on, `couches` hides the ones a shot places itself */
-export const Hall: React.FC<{ time: string; flick?: number; target?: V3; size?: number; skip?: number[]; tvs?: boolean; bikes?: boolean; led?: boolean }> = ({ time, flick = 0, target = [0, 1, -3], size = 8, skip = [], tvs = true, bikes = true, led = true }) => {
+export const Hall: React.FC<{ time: string; flick?: number; target?: V3; size?: number; skip?: number[]; tvs?: boolean; bikes?: boolean; led?: boolean; extras?: boolean }> = ({ time, flick = 0, target = [0, 1, -3], size = 8, skip = [], tvs = true, bikes = true, led = true, extras = true }) => {
   const plaster = usePBR({ albedo: "inv/store/tex/painted_plaster_wall/color.jpg", normal: "inv/store/tex/painted_plaster_wall/normal_gl.jpg", repeat: [1, 1], color: "#f4ead8", roughnessValue: 0.9, metalness: 0, normalScale: 0.6 });
   const L = boxList(), mats = useMemo(() => ({ floor: M1("hfloor", () => new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.26, envMapIntensity: 0.9 })), ceil: M1("hceil", () => new THREE.MeshStandardMaterial({ map: ceilingTexture(), roughness: 0.95 })), band: M1("hband", () => std("#2f8a83", 0.6)), trof: M1("htrof", () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#f2f6ff").multiplyScalar(1.6) })), trofF: M1("htrofF", () => std("#d6d6d2", 0.5, 0.3)), tvwall: M1("htv", () => std("#2a3560", 0.8)), ledge: M1("hledge", () => std("#1f2748", 0.6)), steel: M1("hsteel", () => std("#3f6f9c", 0.5, 0.4)), stage: M1("hstage", () => std("#d9cfbd", 0.6)), edge: M1("hedge", () => std("#d3322c", 0.5)) }), []);
   if (!plaster) return null;
@@ -177,7 +178,8 @@ export const Hall: React.FC<{ time: string; flick?: number; target?: V3; size?: 
     <Sign p={[-5.9, 3.0, -2.2]} r={[0, 0.5, 0]} w={1.7} h={0.52} text="BIKES" o={{ bg: "#d3322c", fg: "#fff", font: FUN, size: 0.72 }} back /><Sign p={[5.9, 3.0, 2.6]} r={[0, -0.5, 0]} w={2.1} h={0.52} text="COUCHES" o={{ bg: "#1f7f78", fg: "#fff", font: FUN, size: 0.72 }} back />
     {[[-5.9, -2.2], [5.9, 2.6]].map(([x, z]) => [-0.6, 0.6].map((d) => <mesh key={`${x}${d}`} position={[x + d * 0.88, (HALL.h + 3.26) / 2, z - Math.sign(x) * -0.29 * d]} layers={NOINK} material={M1("wireM", () => std("#8a94a8", 0.4, 0.6))}><cylinderGeometry args={[0.009, 0.009, HALL.h - 3.26, 8]} /></mesh>))}
     {bikes ? <><mesh position={[0, 0.08, -2.45]} layers={NOINK} castShadow receiveShadow material={mats.stage}><boxGeometry args={[10.4, 0.16, 1.9]} /></mesh><mesh position={[0, 0.13, -1.49]} layers={NOINK} material={mats.edge}><boxGeometry args={[10.42, 0.07, 0.03]} /></mesh></> : null}
-    {bikes ? Array.from({ length: 9 }, (_, i) => <BikeAt key={i} i={i} p={[BIKE_X(i), 0.16, -2.5]} yaw={0.5} />) : null}
+    {bikes ? Array.from({ length: 9 }, (_, i) => (i === 4 ? <BikeAt key={i} i={i} p={[BIKE_X(i), 0.16, -2.5]} yaw={0.5} /> : <Ride key={i} i={i} />)) : null}
+    {extras ? <HallExtras f={flick} /> : null}
     {COUCHES.map(([p, y, c, q], i) => (skip.includes(i) ? null : <Couch key={i} matrix={mtx(p, [0, y, 0])} color={c} pillow={q} />))}
   </>);
 };

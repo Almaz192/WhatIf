@@ -153,3 +153,8 @@
 |---|---|---|
 | net_swish, rain_downpour_street, confetti_cheer, claw_machine, coin_clink, magnifier_drop, amb_wet_night_street, boys_laugh_rain, arena_hush (.mp3) | ElevenLabs Sound Effects v3, сгенерировано для ролика (17 кредитов каждый) | условия аккаунта ElevenLabs (бесплатный тариф — без коммерческих прав, см. DECISIONS) |
 | coin_magic_shimmer, bus_pull_away, case_cash_spill (.mp3), черновик 3 | ElevenLabs Sound Effects v3, сгенерировано для ролика (17 кредитов каждый) | то же |
+
+## Ролик 12 «Million by Midnight», зал магазина (2026-12-21): копии из Generations (`app/public/assets/midnight/`)
+| Ассет | Источник (URL) | Автор | Лицензия |
+|---|---|---|---|
+| curly_teddy_natural (1k: diff, nor_gl, arm) — мех огромного плюшевого медведя в зале | Poly Haven, https://polyhaven.com/a/curly_teddy_natural (копия из `Generations/assets/polyhaven/curly_teddy_natural`) | colormass (фото), Rico Cilliers (обработка) | CC0 |

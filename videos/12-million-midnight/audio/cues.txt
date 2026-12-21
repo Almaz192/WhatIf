@@ -1,26 +1,26 @@
 mix -14.0 LUFS, true peak -1.30 dBTP, 60.000 s
-  hook        0-185   voice over bed   6.4 dB | music  -23.8 | sfx  -26.7 | mix  -14.6
-  give      185-304   voice over bed   7.3 dB | music  -22.1 | sfx  -31.9 | mix  -14.4
-  house     304-433   voice over bed   8.0 dB | music  -22.9 | sfx  -25.9 | mix  -14.4
-  car       433-529   voice over bed   6.6 dB | music  -20.0 | sfx  -29.1 | mix  -13.4
-  watch     529-590   voice over bed   8.2 dB | music  -20.1 | sfx  -28.8 | mix  -13.6
-  nine      590-710   voice over bed   6.5 dB | music  -24.9 | sfx  -27.2 | mix  -14.4
-  store     710-773   voice over bed   7.9 dB | music  -23.4 | sfx  -26.2 | mix  -14.0
-  buy       773-878   voice over bed   6.6 dB | music  -21.4 | sfx  -20.8 | mix  -13.0
-  two       878-952   voice over bed   7.2 dB | music  -23.5 | sfx  -29.0 | mix  -16.4
-  shock     952-1027  voice over bed   6.1 dB | music  -25.3 | sfx  -26.8 | mix  -13.2
-  run      1027-1070  voice over bed   4.8 dB | music  -24.0 | sfx  -23.0 | mix  -13.7
-  candy    1070-1171  voice over bed   6.0 dB | music  -21.8 | sfx  -31.6 | mix  -13.0
-  math     1171-1238  voice over bed   6.2 dB | music  -25.9 | sfx  -29.2 | mix  -13.8
-  lose     1238-1319  voice over bed   4.7 dB | music  -27.6 | sfx  -28.1 | mix  -15.9
-  ten      1319-1383  voice over bed   6.2 dB | music  -22.8 | sfx  -22.4 | mix  -13.3
-  eyes     1383-1421  voice over bed   4.7 dB | music  -27.5 | sfx  -27.5 | mix  -14.8
-  cashier  1421-1478  voice over bed   8.1 dB | music  -26.0 | sfx  -27.6 | mix  -12.5
-  tax      1478-1538  voice over bed  14.3 dB | music  -38.4 | sfx  -37.2 | mix  -16.4
-  receipt  1538-1598  voice over bed   8.9 dB | music  -24.2 | sfx  -24.2 | mix  -12.3
-  zero     1598-1654  voice over bed   6.5 dB | music  -24.0 | sfx  -22.1 | mix  -13.1
-  joy      1654-1720  voice over bed   4.8 dB | music  -21.4 | sfx  -19.6 | mix  -13.1
-  loop     1720-1800  voice over bed   7.5 dB | music  -20.0 | sfx  -29.4 | mix  -15.1
+  hook        0-185   voice over bed   6.0 dB | music  -23.6 | sfx  -26.7 | mix  -14.4
+  give      185-304   voice over bed   7.4 dB | music  -26.0 | sfx  -31.9 | mix  -14.6
+  house     304-433   voice over bed   7.4 dB | music  -25.6 | sfx  -25.9 | mix  -14.6
+  car       433-529   voice over bed   5.5 dB | music  -22.1 | sfx  -29.1 | mix  -13.7
+  watch     529-590   voice over bed   5.0 dB | music  -21.7 | sfx  -28.8 | mix  -13.6
+  nine      590-710   voice over bed   7.5 dB | music  -29.1 | sfx  -27.2 | mix  -14.6
+  store     710-773   voice over bed   4.8 dB | music  -25.0 | sfx  -26.2 | mix  -13.9
+  buy       773-878   voice over bed   4.2 dB | music  -23.5 | sfx  -21.3 | mix  -13.2
+  two       878-952   voice over bed   8.7 dB | music  -26.2 | sfx  -29.0 | mix  -16.6
+  shock     952-1027  voice over bed   8.7 dB | music  -26.9 | sfx  -26.8 | mix  -13.1
+  run      1027-1070  voice over bed   6.7 dB | music  -26.0 | sfx  -23.0 | mix  -13.8
+  candy    1070-1171  voice over bed  14.4 dB | music  -26.0 | sfx  -31.6 | mix  -13.3
+  math     1171-1238  voice over bed  11.8 dB | music  -25.0 | sfx  -29.2 | mix  -13.7
+  lose     1238-1319  voice over bed   5.5 dB | music  -23.8 | sfx  -28.1 | mix  -15.6
+  ten      1319-1383  voice over bed   8.1 dB | music  -21.6 | sfx  -22.4 | mix  -13.2
+  eyes     1383-1421  voice over bed   4.7 dB | music  -25.3 | sfx  -27.5 | mix  -14.5
+  cashier  1421-1478  voice over bed   4.8 dB | music  -21.6 | sfx  -27.6 | mix  -12.1
+  tax      1478-1538  voice over bed  13.3 dB | music  -32.1 | sfx  -37.2 | mix  -16.3
+  receipt  1538-1598  voice over bed  12.9 dB | music   -inf | sfx  -24.2 | mix  -12.5
+  zero     1598-1654  voice over bed   7.3 dB | music  -24.5 | sfx  -22.1 | mix  -13.2
+  joy      1654-1720  voice over bed   5.0 dB | music  -19.9 | sfx  -19.6 | mix  -12.8
+  loop     1720-1800  voice over bed   8.2 dB | music  -20.0 | sfx  -29.4 | mix  -15.2
 
     0.0    0.00s   -40.0  bed: night street to 185
     0.0    0.00s   -21.0  title hit
@@ -97,27 +97,83 @@ mix -14.0 LUFS, true peak -1.30 dBTP, 60.000 s
   751.0   25.03s   -24.8  he runs in
   757.0   25.23s   -25.4  he runs in
   773.0   25.77s   -42.0  bed: the store's hum to 1654
-  779.0   25.97s   -19.0  SOLD
-  783.4   26.11s   -20.0  SOLD
-  787.8   26.26s   -19.0  SOLD
-  792.2   26.41s   -20.0  SOLD
-  796.6   26.55s   -19.0  SOLD
-  800.0   26.67s   -24.0  every TV
-  801.0   26.70s   -20.0  SOLD
-  805.4   26.85s   -19.0  SOLD
-  816.0   27.20s   -20.0  SOLD
-  819.2   27.31s   -20.0  SOLD
-  822.4   27.41s   -20.0  SOLD
-  825.6   27.52s   -20.0  SOLD
-  828.8   27.63s   -20.0  SOLD
-  830.0   27.67s   -25.0  every bike
-  832.0   27.73s   -20.0  SOLD
-  853.0   28.43s   -20.0  SOLD
+  779.0   25.97s   -29.0  TV SOLD
+  780.6   26.02s   -28.0  TV SOLD
+  780.6   26.02s   -27.0  beep
+  781.0   26.03s   -30.0  coins
+  782.2   26.07s   -27.0  TV SOLD
+  783.4   26.11s   -29.0  TV SOLD
+  785.0   26.17s   -28.0  TV SOLD
+  785.0   26.17s   -27.0  beep
+  785.4   26.18s   -30.0  coins
+  786.6   26.22s   -27.0  TV SOLD
+  787.8   26.26s   -29.0  TV SOLD
+  789.4   26.31s   -28.0  TV SOLD
+  789.4   26.31s   -27.0  beep
+  789.8   26.33s   -30.0  coins
+  791.0   26.37s   -27.0  TV SOLD
+  792.2   26.41s   -29.0  TV SOLD
+  793.8   26.46s   -28.0  TV SOLD
+  793.8   26.46s   -27.0  beep
+  794.2   26.47s   -30.0  coins
+  795.4   26.51s   -27.0  TV SOLD
+  796.6   26.55s   -29.0  TV SOLD
+  798.2   26.61s   -28.0  TV SOLD
+  798.2   26.61s   -27.0  beep
+  798.6   26.62s   -30.0  coins
+  799.8   26.66s   -27.0  TV SOLD
+  801.0   26.70s   -29.0  TV SOLD
+  802.6   26.75s   -28.0  TV SOLD
+  802.6   26.75s   -27.0  beep
+  803.0   26.77s   -30.0  coins
+  804.2   26.81s   -27.0  TV SOLD
+  805.4   26.85s   -29.0  TV SOLD
+  807.0   26.90s   -28.0  TV SOLD
+  807.0   26.90s   -27.0  beep
+  807.4   26.91s   -30.0  coins
+  808.6   26.95s   -27.0  TV SOLD
+  816.0   27.20s   -24.0  ride SOLD
+  817.0   27.23s   -29.0  beep
+  819.2   27.31s   -24.4  ride SOLD
+  819.2   27.31s   -24.4  ride SOLD
+  820.2   27.34s   -29.0  beep
+  820.2   27.34s   -29.0  beep
+  822.4   27.41s   -24.8  ride SOLD
+  822.4   27.41s   -24.8  ride SOLD
+  823.4   27.45s   -29.0  beep
+  823.4   27.45s   -29.0  beep
+  825.6   27.52s   -25.2  ride SOLD
+  825.6   27.52s   -25.2  ride SOLD
+  826.6   27.55s   -29.0  beep
+  826.6   27.55s   -29.0  beep
+  828.8   27.63s   -25.6  ride SOLD
+  829.8   27.66s   -29.0  beep
+  832.0   27.73s   -26.0  ride SOLD
+  833.0   27.77s   -29.0  beep
+  853.0   28.43s   -21.0  couch SOLD
   853.0   28.43s   -17.0  he lands on the couch
+  854.0   28.47s   -25.0  cha-ching
   854.0   28.47s   -23.0  cushions
   856.0   28.53s   -27.0  springs
-  858.0   28.60s   -20.0  SOLD
-  859.0   28.63s   -20.0  SOLD
+  858.0   28.60s   -21.0  couch SOLD
+  859.0   28.63s   -26.0  cha-ching
+  860.0   28.67s   -21.0  couch SOLD
+  861.0   28.70s   -27.0  cha-ching
+  862.0   28.73s   -28.0  beep
+  862.0   28.73s   -23.0  extra SOLD
+  864.0   28.80s   -28.0  beep
+  864.0   28.80s   -23.0  extra SOLD
+  866.0   28.87s   -28.0  beep
+  866.0   28.87s   -23.0  extra SOLD
+  868.0   28.93s   -28.0  beep
+  868.0   28.93s   -23.0  extra SOLD
+  869.0   28.97s   -24.0  the rest pours out
+  871.0   29.03s   -29.0  beep beep beep
+  872.2   29.07s   -28.5  beep beep beep
+  873.4   29.11s   -28.0  beep beep beep
+  874.6   29.15s   -27.5  beep beep beep
+  875.8   29.19s   -27.0  beep beep beep
+  877.0   29.23s   -26.5  beep beep beep
   883.0   29.43s   -21.0  11:58
   883.0   29.43s   -25.0  the digits jump
   895.0   29.83s   -28.0  clock
