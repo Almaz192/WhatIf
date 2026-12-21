@@ -66,7 +66,7 @@ export const shotsRain = (): Shot[] => {
       return (<><RainStreet target={[HX3 - 4, 0.5, 0]} f={f} tunnel={runTunnel([-40, RZ], [HX3 + 3, RZ])} area={{ x: [HX3 - 26, HX3 + 1], y: [ROAD, 5.5], z: [-6, 6] }} density={11} />
         <Agents f={f} list={SQ31} /><Man s={WOMAN} a={w} ground={ROAD} cheeks={PUFF} chest={0.8} /><Hero f={f} a={a} ground={ROAD} red={0.45} /></>);
     }),
-    sh("s31b", CUT.s31b, CUT.end, "day", [{ f: CUT.s31b, cut: true, pos: (f: number) => lerp3([far.pos[0], 1.2, RZ + 0.25], end.pos, ss(CUT.s31b - 14, CUT.end - 24, f)), look: (f: number) => { const k = ss(CUT.s31b - 2, W.cheeks + 7, f); return [end.look[0], lerp(1.12, end.look[1], k), RZ] as V3; }, fov: 40 }], ({ f }) => {
+    sh("s31b", CUT.s31b, CUT.end, "day", [{ f: CUT.s31b, cut: true, pos: (f: number) => lerp3([far.pos[0], 1.2, RZ + 0.25], end.pos, ss(CUT.s31b - 14, CUT.end - 24, f)), look: (f: number) => { const k = ss(CUT.s31b - 10, W.cheeks + 20, f); return [end.look[0], lerp(1.12, end.look[1], k), RZ] as V3; }, fov: 40 }], ({ f }) => {
       const p = FA(f), st = 1 - ss(CUT.s31b + 30, CUT.s31b + 48, f), a: Act = { pose: [STAND, { pose: calm(f), w: st }], position: p, rotationY: 90, t: tt(f), look: [0, 0, 0], ...exprs(f, [[0, "holdCalm"]]), blink: f > 2106 && f < 2112 ? (f === 2107 || f === 2110 ? 0.5 : f === 2108 || f === 2109 ? 1 : 0) : 0 };
       return (<><RainStreet target={[X31, 0.5, 0]} f={f} tunnel={runTunnel([-40, RZ], [X31 + 5, RZ])} area={{ x: [X31 - 26, X31 + 1], y: [ROAD, 5.5], z: [-6, 6] }} density={11} bright={1.12} />
         <Agents f={f} list={SQ31.map((q) => ({ ...q, p: [q.p[0] - 3.4, q.p[1]] as [number, number] })).slice(1)} /><Man s={WOMAN} a={a} ground={ROAD} cheeks={PUFF} chest={0.8} /></>);

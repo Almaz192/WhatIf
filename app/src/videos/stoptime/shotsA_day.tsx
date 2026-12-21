@@ -68,9 +68,9 @@ const Grandpa: React.FC<{ f: number; rot: number; look: [number, number, number?
 const CAMP: V3 = [-5.32, 2.62, -8.6];
 
 export const shotsDay = (): Shot[] => {
-  const pull = (f: number) => 1 - (1 - clamp01((f - 3) / 46)) ** 2.6 + 0.0009 * f, c1 = (f: number) => faceCam(H, HR, 1.28 * pull(f));
+  const pull = (f: number) => 1 - (1 - clamp01(f / 58)) ** 2 + 0.0009 * f, c1 = (f: number) => faceCam(H, HR, 1.28 * pull(f));
   const w0 = (f: number) => { const p = 1 - (1 - clamp01((f - CUT.s1b) / 26)) ** 1.5; return toW({ position: H, rotationY: HR }, [0, 0, 0.75 * p]); };
-  const HB = toW({ position: H, rotationY: HR }, [0, 0, 0.75]), b = { position: HB, rotationY: HR }, kb = (f: number) => ss(CUT.s1b, W.breath1 + 4, f);
+  const HB = toW({ position: H, rotationY: HR }, [0, 0, 0.75]), b = { position: HB, rotationY: HR }, kb = (f: number) => { const t = clamp01((f - CUT.s1b) / 66); return lerp(t, ss(0, 1, t), 0.35); };
   const POKE = 85, far10: V3 = [17, 0, -7.25], near10: V3 = [22.75, 0, -8.02];
   return [
     sh("s1a", CUT.s1a, CUT.s1b, "day", [{ f: 0, cut: true, pos: (f: number) => c1(f).pos, look: (f: number) => { const l = c1(f).look, k = clamp01(pull(f)); return [l[0], lerp(l[1], 1.3, k), l[2]] as V3; }, fov: 40 }], ({ f }) => {
@@ -94,7 +94,7 @@ export const shotsDay = (): Shot[] => {
     }),
     sh("s7", CUT.s7, CUT.s8, "day", move(CUT.s7, CUT.s8, [-11.0, 1.2, 8.55], [-11.08, 1.3, 8.45], [-11.27, 1.38, 5.6], [-11.32, 1.8, 5.6], 42), ({ f }) => {
       const k = ss(W.bank - 6, W.bank + 6, f), a: Act = { pose: { ...STAND, hipL: [-4, 0, 6], spine: [1, -6, 0] }, position: [-11.4, 0, 5.75], rotationY: lerp(62, 40, k), t: tt(f), look: [lerp(24, -8, k), lerp(6, 0, k), 0], ...exprs(f, [[0, "neutral"], [W.bank, "eyebrow"]]) }, c = holdV(a, -1, [-0.17, 1.02, 0.36], { r: 0.034 });
-      return (<><SunTown target={[-11, 1, 5]} size={9} skip={[8]} />{[[-13.5, -7.2, 95, 0.2, MUM], [-7.6, -6.6, 268, 0.7, CURLY]].map(([x, z, r, ph, s], i) => <Man key={i} s={s as YouSpec} seed={60 + i} a={{ pose: stride((ph as number) + f / 36), position: [(x as number) + (i ? -1 : 1) * (f - CUT.s7) / 28, 0, z as number], rotationY: r as number, t: tt(f), expr: "neutral" }} />)}<Hero f={f} a={a} hands={[c.h]} /><CoffeeCup matrix={cupM(c.m)} /></>);
+      return (<><SunTown target={[-11, 1, 5]} size={9} skip={[8]} />{[[-13.5, -7.2, 95, 0.2, MUM], [-7.6, -6.6, 268, 0.7, CURLY]].map(([x, z, r, ph, s], i) => <Man key={i} s={s as YouSpec} seed={60 + i} a={{ pose: stride((ph as number) + f / 36), position: [(x as number) + (i ? -1 : 1) * (f - CUT.s7) / 28, 0, z as number], rotationY: r as number, t: tt(f), expr: "neutral" }} />)}<Hero f={f} a={a} hands={[c.h]} gain={1.45} /><CoffeeCup matrix={cupM(c.m)} /></>);
     }),
     sh("s9", CUT.s9, CUT.s10, "day", move(CUT.s9, CUT.s10, [23.74, 1.36, -2.6], [23.76, 1.36, -2.85], [23.67, 1.14, -6], [23.69, 1.15, -6], 44), ({ f }) => {
       const sip = 1 - ss(CUT.s9 + 7, CUT.s9 + 15, f), see = ss(W.problem - 10, W.problem - 3, f), a: Act = { pose: { ...STAND, spine: [-2 * sip, 0, 0] }, position: [23.3, 0, -5.55], rotationY: 14, t: tt(f), look: [lerp(0, 42, see), 5 * sip, 0], ...exprs(f, [[0, "relieved"], [CUT.s9 + 9, "smile"], [W.problem - 5, "wary"]]) }, c = holdV(a, -1, lerp3([-0.18, 1.04, 0.36], [-0.07, 1.23, 0.3], sip), { r: 0.034, lean: [-38 * sip, 0], pole: [-0.9, 0.5, 0.1] });

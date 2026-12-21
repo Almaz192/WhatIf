@@ -21,16 +21,16 @@ const frost = (l: LookName): GradeParams => { const g = GRADES[l]; return { ky: 
 export const sh = (id: string, from: number, to: number, look: LookName, cam: Shot["cam"], scene: (c: ShotCtx) => React.ReactNode, o: Partial<Shot> = {}): Shot => sh12(id, from, to, look, cam, scene, { grade: (f: number) => ({ from: look, to: frost(look), t: fz(f) }), ...o });
 
 /** a person with free hands (real fingers), puffed cheeks, a filled chest and contact shadows. ground = the floor height under him */
-export const Man: React.FC<{ s: YouSpec; a: Act; hands?: FH[]; seed?: number; ground?: number; cheeks?: number; chest?: number; shadow?: boolean }> = ({ s, a: a0, hands = [], seed = 8, ground = 0, cheeks = 0, chest = 0, shadow = true }) => {
-  const a = hands.length ? withHands(s, a0, hands) : a0, you = <You {...placed(s, a)} expr={a.expr} blink={a.blink} seed={seed} light={{ gain: 1, tint: 0.25 }} cheeks={cheeks} chest={chest} />;
+export const Man: React.FC<{ s: YouSpec; a: Act; hands?: FH[]; seed?: number; ground?: number; cheeks?: number; chest?: number; shadow?: boolean; gain?: number }> = ({ s, a: a0, hands = [], seed = 8, ground = 0, cheeks = 0, chest = 0, shadow = true, gain = 1 }) => {
+  const a = hands.length ? withHands(s, a0, hands) : a0, you = <You {...placed(s, a)} expr={a.expr} blink={a.blink} seed={seed} light={{ gain, tint: 0.25 }} cheeks={cheeks} chest={chest} />;
   const M = hands.length ? youMats(placed(s, a)) : null;
   return (<>
     {hands.length ? <HideHands key={a.t} left={hands.some((h) => h.side > 0)} right={hands.some((h) => h.side < 0)}>{you}</HideHands> : you}
-    {hands.map((h, i) => { const m = handM(h), e = new THREE.Vector3().setFromMatrixPosition(M![h.side > 0 ? "elL" : "elR"]), q = e.applyMatrix4(m.clone().invert()).normalize(); return <HandC key={i} matrix={m} pose={h.pose} skin={s.skin} side={h.side} fore={[q.x, q.y, q.z]} gain={1} tint={0.3} res={0.0015} />; })}
+    {hands.map((h, i) => { const m = handM(h), e = new THREE.Vector3().setFromMatrixPosition(M![h.side > 0 ? "elL" : "elR"]), q = e.applyMatrix4(m.clone().invert()).normalize(); return <HandC key={i} matrix={m} pose={h.pose} skin={s.skin} side={h.side} fore={[q.x, q.y, q.z]} gain={gain} tint={0.3} res={0.0015} />; })}
     {shadow ? <group position={[0, ground, 0]}><Grounded s={s} a={ground ? { ...a, position: [a.position[0], a.position[1] - ground, a.position[2]] } : a} /></group> : null}
   </>);
 };
 /** the hero at video frame f: cheeks, chest and vivid colours follow time.ts; red 0..1 = the air runs out. While he holds, use only the faces holdBreath / holdPanic / holdStrain / holdSmug (lips pressed). */
-export const Hero: React.FC<{ f: number; a: Act; hands?: FH[]; ground?: number; red?: number; cheeks?: number; shadow?: boolean }> = ({ f, a, hands, ground, red = 0, cheeks, shadow }) => { const b = breath(f); return <Man s={flushed(vivid(HERO, fz(f)), red)} a={a} hands={hands} ground={ground} cheeks={cheeks ?? b.cheeks} chest={b.chest} shadow={shadow} />; };
+export const Hero: React.FC<{ f: number; a: Act; hands?: FH[]; ground?: number; red?: number; cheeks?: number; shadow?: boolean; gain?: number }> = ({ f, a, hands, ground, red = 0, cheeks, shadow, gain }) => { const b = breath(f); return <Man s={flushed(vivid(HERO, fz(f)), red)} a={a} hands={hands} ground={ground} cheeks={cheeks ?? b.cheeks} chest={b.chest} shadow={shadow} gain={gain} />; };
 /** anybody else at WORLD frame w: stands perfectly still when time stands (no breathing, no blink) */
 export const wt = (f: number) => 100 + wf(f) / 30;

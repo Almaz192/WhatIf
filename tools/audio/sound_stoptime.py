@@ -163,7 +163,7 @@ def effects():
         put(KR("cloth1.ogg"), f, -33, "he counts on his fingers"); hit(pops[i], f, -31, "a finger", rate=1.2)
     hit(PX("ding_0"), 289, -24, "32", dur=1.0, fout=0.4); hit(PX("squeak"), 292, -27, "to bursting", dur=0.5, fout=0.1); hit(PX("squeak"), 322, -25, "to bursting", dur=0.4, fout=0.08, rate=1.25)
     # ================ 5 the coffee line
-    whoosh(331, 3, -29); loop(PX("cafe"), 331, 381, -26, "the cafe"); walk((334, 341, 349, 357, 365, 374), -25, "a dull step along the line", low=1200); hit(pops[2], 371, -29, "a sly nod", rate=1.4); hit(PX("ding_3"), 372, -32, "a sly nod", dur=0.6, fout=0.3)
+    whoosh(331, 3, -29); loop(PX("cafe"), 331, 381, -26, "the cafe"); walk((333, 348, 364, 374), -25, "a dull step along the line", low=1200); hit(pops[2], 371, -29, "a sly nod", rate=1.4); hit(PX("ding_3"), 372, -32, "a sly nod", dur=0.6, fout=0.3)
     # ================ 6 rock, paper, scissors
     whoosh(381, 4, -30); beats(386, 418, 14, 13, -28, -27); put(cloth, 383, -30, "he leans in", dur=0.6, fout=0.2); hit(PX("squeak"), 394, -29, "cheeks squeak", dur=0.4, fout=0.1); put(cloth, 419, -30, "he cocks his fist", dur=0.3, fout=0.1); loop(PX("supermarket_ambience_3"), 381, 461, -40, "the room")
     go(423, -26, breath=False); hit(PX("punch"), 427, -18, "ROCK", dur=0.5, fout=0.2); put(thud[1], 427, -20, "rock on scissors"); put(PX("exhale_dramatic"), 430, -29, "he lets it out", dur=0.7, fout=0.3)

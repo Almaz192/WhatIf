@@ -37,7 +37,7 @@ const LINE: YouSpec[] = [
   spec({ skin: "#c98c5d", hair: "#2e2420", hairStyle: "cap", cap: "#2f6fb0", beard: "#2e2420", top: "sweat", hoodie: "#4f9a86", jeans: "#33394a", shoe: "#e9dcc0", build: 1.1, height: 1.05 }),
   spec({ skin: "#f1c6a2", hair: "#2a1c18", hairStyle: "curly", glasses: "#2b1e18", top: "tee", hoodie: "#d8d2c0", top2: "#c2502e", jeans: "#7a5a40", shoe: "#2b1e18", height: 1.02 }),
 ];
-const X5 = (f: number) => { const u = u01(f, CUT.s5 - 6, CUT.s6a - 8); return lerp(-0.6, 0.46, u); }, BP: V3 = [0.92, 0, -0.98], CUP: V3 = [0.64, 1.13, -0.55];
+const X5 = (f: number) => { const u = u01(f, CUT.s5 - 6, CUT.s6a - 8); return lerp(-0.34, 0.46, u); }, BP: V3 = [0.92, 0, -0.98], CUP: V3 = [0.64, 1.13, -0.55];
 const walk = (d: number): PoseDef => { const p = (d / 1.22) * 6.283, s = S(p), c = Math.cos(p); return { root: [0, -0.012 + 0.012 * Math.cos(2 * p), 0], spine: [3, -7 * s, 0], pelvis: [2, 6 * s, 0], head: [-2, 2 * s, 0], hipL: [-23 * s, 0, 2], knL: 5 + 44 * Math.max(0, c) ** 1.6, hipR: [23 * s, 0, -2], knR: 5 + 44 * Math.max(0, -c) ** 1.6, shL: [24 * s, 0, 9], elL: -24, shR: [-24 * s, 0, -9], elR: -24 }; };
 const Phone: React.FC<{ m: THREE.Matrix4 }> = ({ m }) => <Toon geo={rbox(0.075, 0.15, 0.012, 0.012)} color="#2b3140" matrix={m} hull={0.6} seed={41} />;
 const Barista: React.FC = () => { const a: Act = { pose: { ...STAND, spine: [6, 8, 0], head: [8, 0, 0] }, position: BP, rotationY: -8, t: 100, look: [10, -10, 0], expr: "smile", blink: 0 }, pot = mtx([0.24, 1.41, -0.6], [0, Math.PI, 0.95]);
@@ -50,7 +50,7 @@ const Queue: React.FC = () => (<>
   <Phone m={mtx([-1.2, 1.2, 0.78], [-0.5, -1.1, 0])} />
   {still(LINE[3], 4, [-2.35, 0, 0.6], 80, { ...STAND, shL: [-60, 0, 20], elL: -80, hipL: [-14, 0, 4], knL: 14 }, "deadpan", undefined, [-20, 0, 0])}{still(LINE[4], 5, [-3.15, 0, 0.6], 80, { ...STAND, spine: [0, 0, 6], head: [0, 0, 8] }, "chew", undefined, [-10, 0, 0])}
 </>);
-const s5 = sh("5-coffee-line", CUT.s5, CUT.s6a, "interior", move(CUT.s5, CUT.s6a, [1.25, 1.5, 3.65], [1.72, 1.48, 3.65], [-0.5, 1.18, 0.35], [0.5, 1.2, 0.35], 48, 48),
+const s5 = sh("5-coffee-line", CUT.s5, CUT.s6a, "interior", move(CUT.s5, CUT.s6a, [1.34, 1.5, 3.65], [1.68, 1.48, 3.65], [-0.2, 1.18, 0.35], [0.44, 1.2, 0.35], 48, 48),
   ({ f }) => { const x = X5(f), st = ss(CUT.s6a - 16, CUT.s6a - 7, f), wink = Math.max(0, 1 - Math.abs(f - (CUT.s6a - 9)) / 3.2), a: Act = { pose: [{ pose: walk(x + 0.6) }, { pose: { ...STAND, spine: [3, 0, 0], shR: [-20, 0, -12], elR: -30 }, w: st }], position: [x, 0, 1.34], rotationY: 66, t: tt(f), look: [lerp(-14, 6, ss(CUT.s6a - 22, CUT.s6a - 12, f)), -5 * wink, 7 * wink], expr: "holdSmug", blink: 0 };
     return (<><Cafe target={[0, 0.9, 0.6]} size={3.6} /><Queue /><Barista /><Hero f={f} a={a} /></>); }, { dof: { blur: 0.8, focus: [0.2, 1.3, 1.4] } });
 

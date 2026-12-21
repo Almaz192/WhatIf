@@ -1,9 +1,9 @@
-mix -14.1 LUFS, true peak -1.30 dBTP, 71.500 s, 334 cues
+mix -14.1 LUFS, true peak -1.30 dBTP, 71.500 s, 332 cues
   s1       0-132   voice-music  12.5 dB | voice-sfx  10.0 dB | music  -32.7 | sfx  -26.4 | mix  -14.4
   s2     132-205   voice-music  13.2 dB | voice-sfx  10.1 dB | music  -30.8 | sfx  -24.7 | mix  -14.0
   s3     205-265   voice-music  12.5 dB | voice-sfx  10.8 dB | music  -30.0 | sfx  -23.2 | mix  -14.3
   s4     265-331   voice-music  16.0 dB | voice-sfx  13.7 dB | music  -31.8 | sfx  -24.3 | mix  -13.6
-  s5     331-381   voice-music  18.1 dB | voice-sfx  12.1 dB | music  -29.9 | sfx  -26.2 | mix  -13.3
+  s5     331-381   voice-music  18.1 dB | voice-sfx  13.5 dB | music  -29.9 | sfx  -27.4 | mix  -13.0
   s6     381-461   voice-music  12.6 dB | voice-sfx  12.1 dB | music  -30.3 | sfx  -25.0 | mix  -14.0
   s7     461-513   voice-music  13.7 dB | voice-sfx  16.3 dB | music  -29.8 | sfx  -29.0 | mix  -14.3
   s8     513-604   voice-music  13.6 dB | voice-sfx   8.6 dB | music  -30.9 | sfx  -21.8 | mix  -13.5
@@ -19,9 +19,9 @@ mix -14.1 LUFS, true peak -1.30 dBTP, 71.500 s, 334 cues
   s18   1109-1194  voice-music  13.5 dB | voice-sfx   7.9 dB | music  -31.5 | sfx  -19.6 | mix  -13.2
   s19   1194-1242  voice-music  16.0 dB | voice-sfx   7.6 dB | music  -33.6 | sfx  -23.5 | mix  -13.1
   s20   1242-1299  voice-music  15.3 dB | voice-sfx  13.6 dB | music  -29.7 | sfx  -28.0 | mix  -13.8
-  s21   1299-1386  voice-music  13.4 dB | voice-sfx  11.5 dB | music  -29.3 | sfx  -26.3 | mix  -13.3
+  s21   1299-1386  voice-music  13.4 dB | voice-sfx  11.5 dB | music  -29.3 | sfx  -26.3 | mix  -13.4
   s22   1386-1479  voice-music  17.1 dB | voice-sfx  11.9 dB | music  -29.8 | sfx  -27.5 | mix  -13.9
-  s23   1479-1536  voice-music  23.1 dB | voice-sfx  10.3 dB | music  -33.1 | sfx  -20.2 | mix  -15.3
+  s23   1479-1536  voice-music  23.1 dB | voice-sfx  10.3 dB | music  -33.1 | sfx  -20.2 | mix  -15.4
   s24   1536-1606  voice-music  18.6 dB | voice-sfx  12.4 dB | music  -33.6 | sfx  -30.3 | mix  -13.1
   s25   1606-1688  voice-music  19.3 dB | voice-sfx  10.1 dB | music  -34.1 | sfx  -30.4 | mix  -14.6
   s26   1688-1725  voice-music  28.0 dB | voice-sfx  14.3 dB | music  -34.5 | sfx  -32.0 | mix  -14.0
@@ -88,11 +88,9 @@ mix -14.1 LUFS, true peak -1.30 dBTP, 71.500 s, 334 cues
   310.9   10.36s   -25.0  to bursting
   326.9   10.90s   -29.0  whoosh on the cut
   331.0   11.03s   -26.0  bed: the cafe to 381
-  334.0   11.13s   -25.0  a dull step along the line
-  341.0   11.37s   -26.0  a dull step along the line
-  349.0   11.63s   -25.0  a dull step along the line
-  357.0   11.90s   -26.0  a dull step along the line
-  365.0   12.17s   -25.0  a dull step along the line
+  333.0   11.10s   -25.0  a dull step along the line
+  348.0   11.60s   -26.0  a dull step along the line
+  364.0   12.13s   -25.0  a dull step along the line
   367.2   12.24s   -29.0  a sly nod
   371.2   12.37s   -32.0  a sly nod
   374.0   12.47s   -26.0  a dull step along the line

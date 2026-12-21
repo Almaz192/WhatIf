@@ -30,7 +30,7 @@ const woman = (f: number, k: number, x: Partial<Act> = {}): Act => { const b = p
 /** one wet strand of hair on her forehead */
 const Strand: React.FC<{ a: Act }> = ({ a }) => { const m = youMats(placed(WOMAN, a)).head; return <Toon geo={tubePath("v15strand", [[0.012, 0.345, 0.12], [0.03, 0.31, 0.166], [0.052, 0.27, 0.181], [0.052, 0.235, 0.184], [0.04, 0.205, 0.186]], 0.0062)} color={WOMAN.hair} matrix={m.clone().multiply(mtx([0, 0, 0.004]))} hull={0.35} seed={3} shadows={false} />; };
 const Woman: React.FC<{ f: number; a: Act; k: number }> = ({ f, a, k }) => <><Man s={WOMAN} a={a} seed={5} chest={0.62 * pant(f) * k} /><Strand a={a} /></>;
-const s24 = sh("24-woman", CUT.s24, CUT.s25a, "bank", [{ f: CUT.s24, cut: true, pos: (f) => lerp3([0.42, 1.12, -1.55], [0.3, 1.42, -2.2], u01(f, CUT.s24, CUT.s25a)), look: (f) => lerp3([0.02, 1.0, -3.9], [0.0, 1.38, -3.9], u01(f, CUT.s24, CUT.s25a)), fov: (f) => lerp(45, 41, u01(f, CUT.s24, CUT.s25a)) }],
+const s24 = sh("24-woman", CUT.s24, CUT.s25a, "bank", [{ f: CUT.s24, cut: true, pos: (f) => lerp3([0.38, 1.24, -1.72], [0.3, 1.4, -2.2], u01(f, CUT.s24, CUT.s25a)), look: (f) => lerp3([0.02, 1.12, -3.9], [0.0, 1.36, -3.9], u01(f, CUT.s24, CUT.s25a)), fov: (f) => lerp(45, 41, u01(f, CUT.s24, CUT.s25a)) }],
   ({ f }) => { const a = woman(f, 1, { look: [4, 1], ...exprs(f, [[0, "neutral"], [W.suit + 2, "smile"]]) }); return (<><Apt w={wf(f)} door={ss(CUT.s24 - 6, CUT.s24 + 8, f)} target={[0, 1, -3.6]} size={3} sofa={false} /><Woman f={f} a={a} k={1} /></>); }, { dof: { blur: 1.6, focus: [0, 1.3, -3.8] } });
 
 // ================================================================ s25: which is weird
