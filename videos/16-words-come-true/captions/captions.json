@@ -1,0 +1,322 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if everything",
+   "f0": 0,
+   "f1": 26
+  },
+  {
+   "text": "you said",
+   "f0": 26,
+   "f1": 43
+  },
+  {
+   "text": "came true?",
+   "f0": 43,
+   "f1": 66
+  },
+  {
+   "text": "You don't know it yet",
+   "f0": 81,
+   "f1": 114
+  },
+  {
+   "text": "You just look",
+   "f0": 114,
+   "f1": 129
+  },
+  {
+   "text": "out the window",
+   "f0": 129,
+   "f1": 157
+  },
+  {
+   "text": "Wow",
+   "f0": 157,
+   "f1": 178
+  },
+  {
+   "text": "It's raining",
+   "f0": 178,
+   "f1": 191
+  },
+  {
+   "text": "cats and dogs",
+   "f0": 191,
+   "f1": 225
+  },
+  {
+   "text": "A cat lands",
+   "f0": 243,
+   "f1": 263
+  },
+  {
+   "text": "on your car",
+   "f0": 263,
+   "f1": 291
+  },
+  {
+   "text": "Then a dog",
+   "f0": 291,
+   "f1": 328
+  },
+  {
+   "text": "On tiny umbrellas",
+   "f0": 328,
+   "f1": 375
+  },
+  {
+   "text": "You run",
+   "f0": 375,
+   "f1": 387
+  },
+  {
+   "text": "to your room",
+   "f0": 387,
+   "f1": 413
+  },
+  {
+   "text": "Okay",
+   "f0": 413,
+   "f1": 432
+  },
+  {
+   "text": "I want a million dollars",
+   "f0": 432,
+   "f1": 478
+  },
+  {
+   "text": "Boom",
+   "f0": 490,
+   "f1": 507
+  },
+  {
+   "text": "It's on your bed",
+   "f0": 507,
+   "f1": 536
+  },
+  {
+   "text": "I'm six foot five",
+   "f0": 536,
+   "f1": 575
+  },
+  {
+   "text": "You are",
+   "f0": 575,
+   "f1": 598
+  },
+  {
+   "text": "I can fly",
+   "f0": 598,
+   "f1": 634
+  },
+  {
+   "text": "You can",
+   "f0": 634,
+   "f1": 662
+  },
+  {
+   "text": "My homework is done",
+   "f0": 662,
+   "f1": 707
+  },
+  {
+   "text": "For once, it is",
+   "f0": 707,
+   "f1": 758
+  },
+  {
+   "text": "Best day",
+   "f0": 758,
+   "f1": 774
+  },
+  {
+   "text": "of your life",
+   "f0": 774,
+   "f1": 809
+  },
+  {
+   "text": "Until you say",
+   "f0": 809,
+   "f1": 829
+  },
+  {
+   "text": "something you",
+   "f0": 829,
+   "f1": 846
+  },
+  {
+   "text": "don't mean",
+   "f0": 846,
+   "f1": 865
+  },
+  {
+   "text": "Your friend calls",
+   "f0": 879,
+   "f1": 912
+  },
+  {
+   "text": "Wanna get lunch?",
+   "f0": 912,
+   "f1": 940
+  },
+  {
+   "text": "Yeah,",
+   "f0": 940,
+   "f1": 954
+  },
+  {
+   "text": "I could eat",
+   "f0": 954,
+   "f1": 967
+  },
+  {
+   "text": "a horse",
+   "f0": 967,
+   "f1": 981
+  },
+  {
+   "text": "There's a horse",
+   "f0": 1007,
+   "f1": 1024
+  },
+  {
+   "text": "in your kitchen",
+   "f0": 1024,
+   "f1": 1050
+  },
+  {
+   "text": "It's holding a fork",
+   "f0": 1050,
+   "f1": 1085
+  },
+  {
+   "text": "No, no, no!",
+   "f0": 1085,
+   "f1": 1126
+  },
+  {
+   "text": "This is driving me",
+   "f0": 1126,
+   "f1": 1153
+  },
+  {
+   "text": "up the wall!",
+   "f0": 1153,
+   "f1": 1175
+  },
+  {
+   "text": "Now you're in a car",
+   "f0": 1196,
+   "f1": 1233
+  },
+  {
+   "text": "On the wall",
+   "f0": 1233,
+   "f1": 1259
+  },
+  {
+   "text": "You cover your mouth",
+   "f0": 1259,
+   "f1": 1292
+  },
+  {
+   "text": "No more talking",
+   "f0": 1292,
+   "f1": 1321
+  },
+  {
+   "text": "Not one word",
+   "f0": 1321,
+   "f1": 1349
+  },
+  {
+   "text": "Then Mom walks in",
+   "f0": 1362,
+   "f1": 1405
+  },
+  {
+   "text": "She sees the cats",
+   "f0": 1405,
+   "f1": 1431
+  },
+  {
+   "text": "The horse",
+   "f0": 1443,
+   "f1": 1467
+  },
+  {
+   "text": "The car",
+   "f0": 1467,
+   "f1": 1482
+  },
+  {
+   "text": "What is going on here?",
+   "f0": 1495,
+   "f1": 1544
+  },
+  {
+   "text": "You want to explain",
+   "f0": 1544,
+   "f1": 1571
+  },
+  {
+   "text": "Don't say it",
+   "f0": 1583,
+   "f1": 1610
+  },
+  {
+   "text": "Don't say it",
+   "f0": 1610,
+   "f1": 1646
+  },
+  {
+   "text": "Ugh",
+   "f0": 1688,
+   "f1": 1700
+  },
+  {
+   "text": "forget it",
+   "f0": 1712,
+   "f1": 1729
+  },
+  {
+   "text": "And everybody does",
+   "f0": 1768,
+   "f1": 1799
+  },
+  {
+   "text": "Even you",
+   "f0": 1814,
+   "f1": 1831
+  },
+  {
+   "text": "You look",
+   "f0": 1858,
+   "f1": 1866
+  },
+  {
+   "text": "out the window",
+   "f0": 1866,
+   "f1": 1894
+  },
+  {
+   "text": "Wow",
+   "f0": 1894,
+   "f1": 1913
+  },
+  {
+   "text": "It's raining",
+   "f0": 1913,
+   "f1": 1926
+  },
+  {
+   "text": "cats and dogs",
+   "f0": 1926,
+   "f1": 1958
+  }
+ ]
+}
