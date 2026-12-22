@@ -2,33 +2,23 @@
 
 > **Чаты открывай не в этой папке, а в `../Generations`** — там менеджер, общие правила и установка (скилл `setup`).
 
-Второй канал владельца (первый: Generations — `../Generations`; Glitch History закрыт 2026-12-22; папки
-каналов лежат рядом в одной папке `<ROOT>`, у владельца `<ROOT>` = `G:\`). На YouTube канал
-сейчас называется **Jacob's Clips** (@JacobClips9), оформление — синий фон, жёлтые комиксовые буквы с синим объёмом
-(`reference/channel/channel_art.png`). Вертикальные шортсы 9:16 «What if …?»: любопытство, напряжение, поворот в конце,
-простые слова для всех возрастов. Общайся с владельцем **по-русски**.
+Канал «Jacob's Clips» (@JacobClips9): вертикальные шортсы «What if …?» — любопытство, напряжение, поворот в конце, простые слова. С людьми — **по-русски**.
 
-## С чего начинать
-0. Правила владельца для всех каналов — `../Generations/docs/OWNER_RULES.md`: прочитай перед работой.
-1. [docs/DECISIONS.md](docs/DECISIONS.md) — решения и вкусы владельца по этому каналу.
-2. Агентам — [docs/BRIEF.md](docs/BRIEF.md).
-3. Перед отправкой черновика — общий чек-лист всех каналов `../Generations/docs/QA_CHECKLIST.md`
-   (ошибки, которые владелец уже ловил: мерцание, руки сквозь голову, пустой мир, улыбки, мотивы).
-4. Окружение: из папки WhatIf `source tools/env.sh` (общие ffmpeg/Blender и временная папка `$STUDIO_TMP` =
-   `<ROOT>/remotion-tmp` — из `../Generations/tools/env.sh`).
+## Что читать (и ничего сверх этого)
+| Кто | Файлы |
+|---|---|
+| Чат ролика | `../Generations/docs/OWNER_RULES.md`, `../Generations/docs/BUILD_RULES.md`, [docs/DECISIONS.md](docs/DECISIONS.md), [docs/PACK.md](docs/PACK.md); перед черновиком `../Generations/docs/QA_CHECKLIST.md` |
+| Агент | [docs/BRIEF.md](docs/BRIEF.md) + его задание |
+| Движок, проверки кадров, склейка рендера | ещё [docs/ENGINE_NOTES.md](docs/ENGINE_NOTES.md) |
+
+`docs/archive/` — старая история, не читать. Куда записывать новое — таблица в конце `../Generations/docs/OWNER_RULES.md` (история одного ролика — в `videos/<NN-slug>/README.md`).
+Порядок работы — как в скилле `generations-short` (`../Generations/.claude/skills/generations-short/SKILL.md`), кроме стиля героев.
 
 ## Карта папок
 | Папка | Что внутри |
 |---|---|
-| `docs/` | `DECISIONS.md`, `BRIEF.md` |
-| `reference/` | оформление канала, лист стиля «Ретро-модерн» `retro.png` (из Generations/saved) |
-| `app/` | свой проект Remotion: `src/engine` (форк движка Glitch History), `src/cast` (3D-люди и существа), `src/world`, `src/videos/<id>` |
-| `videos/<NN-slug>/` | сценарий, раскадровка, голос, звук, субтитры, рендеры |
-| `tools/` | `env.sh`; голос/субтитры/QA/распознавание — общие из `../Generations/tools` (`voice/`, `captions/`, `qa/`, `asr/`), звук — по образцу `../GlitchHistory/tools/audio` |
-
-## Правила канала
-- Каждый ролик начинается с «What if …?» (и название, и первая фраза диктора).
-- Голос: Mike Mills — Warm, Confident (`OjjbeZ9fYwwQS6wNbJCJ`).
-- Стиль людей — «Ретро-модерн» (`reference/retro.png`, заморожен в Generations/saved) в 3D: угловатые формы, клиновидный нос, заливка со сдвигом от линии, полутоновые точки в тенях.
-  Мир — реалистичное макро (документалка через макро-объектив). Модели можно брать из других каналов, переодевая.
-- Новые решения владельца сразу записывай в `docs/DECISIONS.md` с датой.
+| `app/` | проект Remotion: `src/engine`, `src/cast` (3D-люди и существа), `src/world`, `src/videos/<id>`, `scripts/` |
+| `videos/<NN-slug>/` | сценарий, раскадровка, голос, звук, рендеры, история ролика |
+| `reference/` | лист стиля и оформление канала (картинки только на компьютере Алмаза; образец людей — `app/src/cast/`) |
+| `assets/` | записи звуков `sfx*`, модели, `LICENSES.md` |
+| `tools/` | `env.sh` (`source tools/env.sh` перед рендером), `audio/`, `qa/`; голос, субтитры и распознавание — в `../Generations/tools` |
