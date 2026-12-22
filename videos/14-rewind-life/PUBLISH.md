@@ -6,6 +6,9 @@
 `thumb/wi14_thumb_tunnel_top.png`: «WHAT IF YOU COULD / REWIND LIFE?». Стиль — прошлые обложки канала (Bitcoin USB, Faked Death, Sleep, Spacesuit,
 Luck). Верх букв на 15 %. Без `_top` — исходник от модели.
 
+Ещё два варианта (2026-12-22, верх букв на 15 %, выбор за владельцем): `thumb/wi14_thumb_baby.png` (герой-малыш с кнопкой, советую) и
+`thumb/wi14_thumb_friend.png` (друг исчезает; сцена намекает на развязку).
+
 ## Title
 ```
 What If You Could Rewind Your Life?
