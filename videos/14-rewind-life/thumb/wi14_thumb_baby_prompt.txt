@@ -1,0 +1,16 @@
+Vertical 9:16 YouTube Shorts thumbnail for the cartoon channel "What If".
+
+STYLE REFERENCES: the first 5 attached images are earlier thumbnails of this channel (cropped at top and bottom). Match them exactly: the same clean bold-outline cartoon drawing, the same hero (young man with messy short dark-brown hair with one spiky tuft, big ears, big round white eyes with small pupils, freckles on the cheeks, plain coral-orange sweater, blue jeans, white sneakers), the same painted cinematic background, the same lighting and the same title typography. Do not copy their titles or scenes. The remaining images are frames from this video: use them only for what objects and people look like, not for the drawing style.
+
+TITLE, centered, exactly two lines tightly stacked:
+Line 1: "WHAT IF YOU COULD"
+Line 2: "REWIND LIFE?"
+Font exactly as in the references: one tall, narrow, condensed ultra-bold sans-serif in capital letters. Line 2 is much bigger, about 85% of the frame width. Line 1 is smaller. Line 1 and the word "LIFE?" are clean solid warm white, the word "REWIND" is bright electric cyan blue, the same blue as the glowing button. Only a soft dark shadow. High contrast: the picture behind the title is dark and calm. The top 14% of the image contains ONLY dark background with no letters. The top of Line 1 starts at 15% of the height, and the title ends by about 34%. Every letter is fully visible and at least 6% away from the side edges. No other text, letters or numbers anywhere.
+
+SCENE: He rewound too far. The hero is now a tiny baby sitting in a wooden crib, with the same dark-brown hair and spiky tuft, big ears and freckles, but with a very tired, deadpan grown-up look: half-closed eyes and one raised eyebrow. He is almost drowning in his own huge coral-orange adult sweater with long empty sleeves pooling around him, and he holds the big glowing round blue button with a white rewind symbol (two triangles pointing left) in both small hands. Behind the crib, darker and softer, his smiling young mother in a yellow sweater leans over with open arms. A dim cosy night nursery in deep brown and plum tones, a moon mobile, toy blocks without letters, and swirling blue rewind light streaks curling around the crib from the button.
+
+COMPOSITION: one big baby hero in the center, his face between 44% and 66% of the height, clearly below the title and never touching it, readable on a small phone; the mother's face is smaller, beside him and also below the title. Strong rim light, dark vignette at the edges, background softer and darker than the characters. Keep the bottom 10% free of faces.
+
+Avoid: any other text, clocks, numbers, logos, brand names, watermarks, cropped letters, extra fingers, extra arms or hands, a duplicated hero, split screen, panels, gore, real people, flat or empty background.
+
+MODEL: gemini-3.1-flash-image 2K. После генерации без новой оплаты: закрашен лишний текст на кубиках и два лишних рукава, заголовок опущен до 15 % (thumb.py fix_top).

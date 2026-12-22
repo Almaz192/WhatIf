@@ -1,0 +1,16 @@
+Vertical 9:16 YouTube Shorts thumbnail for the cartoon channel "What If".
+
+STYLE REFERENCES: the first 5 attached images are earlier thumbnails of this channel (cropped at top and bottom). Match them exactly: the same clean bold-outline cartoon drawing, the same hero (young man with messy short dark-brown hair with one spiky tuft, big ears, big round white eyes with small pupils, freckles on the cheeks, plain coral-orange sweater, blue jeans, white sneakers), the same painted cinematic background, the same lighting and the same title typography. Do not copy their titles or scenes. The remaining images are frames from this video: use them only for what objects and people look like, not for the drawing style.
+
+TITLE, centered, exactly two lines tightly stacked:
+Line 1: "WHAT IF YOU COULD"
+Line 2: "REWIND LIFE?"
+Font exactly as in the references: one tall, narrow, condensed ultra-bold sans-serif in capital letters. Line 2 is much bigger, about 85% of the frame width. Line 1 is smaller. Line 1 and the word "LIFE?" are clean solid warm white, the word "REWIND" is bright golden yellow. Only a soft dark shadow. High contrast: the picture behind the title is dark and calm. The top 14% of the image contains ONLY dark background with no letters. The top of Line 1 starts at 15% of the height, and the title ends by about 34%. Every letter is fully visible and at least 6% away from the side edges. No other text, letters or numbers anywhere.
+
+SCENE: Dark blue evening at a school bus stop: glowing orange autumn trees, a wooden bench, a yellow school bus far behind. The shocked hero, eyes wide and mouth open, holds a glowing round blue button with a white rewind symbol (two triangles pointing left) in one hand and reaches out with the other hand to his best friend: curly red hair, round black glasses, freckles, green sweater. The friend looks back at him with a kind smile, unaware, while his far side dissolves into glowing blue particles that stream away to the left like a tape being rewound. His face is still whole and clear. Orange leaves hang in the blue light streaks.
+
+COMPOSITION: the hero is big on the right side of the center, the vanishing friend is almost as big next to him on the left, both faces between 40% and 62% of the height, clearly below the title and never touching it, readable on a small phone. Strong rim light, dark vignette at the edges, background softer and darker than the characters. Keep the bottom 10% free of faces.
+
+Avoid: any other text, clocks, numbers, logos, brand names, watermarks, cropped letters, extra fingers, extra arms or hands, a duplicated hero, split screen, panels, gore, real people, flat or empty background.
+
+MODEL: gemini-3.1-flash-image 2K. После генерации без новой оплаты: закрашен лишний текст на автобусе, заголовок опущен до 15 % (thumb.py fix_top).
