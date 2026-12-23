@@ -265,11 +265,11 @@ def effects():
 
     # ---------------- 15. tiptoe out (1135-1184)
     ev(1137, "ki:impactWood_medium_000", 0, 0.3, -25, "the mop leans on the counter", low=4000)
-    for i, f in enumerate((1140, 1153, 1166, 1178.5)):
+    for i, f in enumerate((1140, 1159, 1177.5)):
         step(f, -26, "tiptoe", i, p=0.3 - 0.15 * i, rate=1.3, low=4000)
         cloth(f + 5, -30, "the empty bag flaps", i, p=0.2 - 0.12 * i, low=5000)
     ev(1161, "say:floor_creak", 0.3, 0.7, -25, "a board creaks", low=4500, fout=0.05)
-    ev(1173, "un:floor_creak", 0.05, 0.45, -28, "another one", low=4000, fin=0.02, fout=0.05)
+    ev(1170, "un:floor_creak", 0.05, 0.45, -28, "another one", low=4000, fin=0.02, fout=0.05)
 
     # ---------------- 16. he freezes (1184-1214). GLASS on 1218
     ev(1185, "ki:impactPlank_medium_002", 0, 0.25, -27, "a shoe on the sill", low=3000)

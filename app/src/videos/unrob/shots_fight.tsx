@@ -21,8 +21,8 @@ const since = (f: number) => (f - BREAK) / 30;
 
 // ================================================================ s15: on tiptoe to the window with the empty bag
 const tip = (t: number): PoseDef => { const p = t * Math.PI * 2, s = S(p), c = Math.cos(p), up = (x: number) => Math.max(0, x); return { root: [0, 0, 0], pelvis: [6, 5 * s, 0], spine: [10, -7 * s, 0], neck: [-4, 0, 0], head: [-8, 0, 0], hipL: [-16 - 30 * s, 0, 5], knL: 18 + 58 * up(c), ftL: 26, hipR: [-16 + 30 * s, 0, -5], knR: 18 + 58 * up(-c), ftR: 26, shL: [-34, 0, 34], elL: -74, shR: [-34, 0, -34], elR: -74, ground: true }; };
-const s15 = sh("15-almost", CUT.s15, CUT.s16a, "night", move(CUT.s15, CUT.s16a, [-0.55, 1.22, -4.05], [-0.66, 1.22, -3.95], [-1.6, 1.02, -1.1], [-2.35, 1.05, -1.5], 56, 55),
-  ({ f }) => { const u = u01(f, CUT.s15 - 14, CUT.s16a + 4), P0: V3 = [-0.7, 0, -0.62], P1: V3 = [-2.38, 0, -1.72], p = lerp3(P0, P1, u), a: Act = { pose: tip(u * 2.62), t: tt(f), position: p, rotationY: -124, look: [20 * S((f - CUT.s15) / 9), 0], ...exprs(f, [[0, "wary"], [W.out - 6, "smirk"]]) };
+const s15 = sh("15-almost", CUT.s15, CUT.s16a, "night", move(CUT.s15, CUT.s16a, [-0.55, 1.22, -4.05], [-0.62, 1.22, -3.98], [-1.885, 1.03, -1.25], [-2.353, 1.05, -1.41], 56, 55),
+  ({ f }) => { const u = u01(f, CUT.s15 - 14, CUT.s16a + 4), P0: V3 = [-1.25, 0, -0.95], P1: V3 = [-2.38, 0, -1.72], p = lerp3(P0, P1, u), a: Act = { pose: tip(u * 1.79 + 0.242), t: tt(f), position: p, rotationY: -124, look: [20 * S((f - CUT.s15) / 9), 0], ...exprs(f, [[0, "wary"], [W.out - 6, "smirk"]]) };
     return (<><BankLight f={f} target={[-1.8, 0.8, -1.4]} size={3.2} keyDir={[0.45, 0.95, -0.75]} keyI={1.9} vault={0.55} /><Bank open={104} full={1} sash={1} skip={["B", "V"]} near={0.06} far={160} vaultLight={0.55} /><Outside /><Loaded s={HERO_NIGHT} a={a} fill={0.05} /><LeanMop /></>); }, { dof: { blur: 0.9, focus: [-1.8, 1.2, -1.4] } });
 
 const BASE = { position: [-3.02, 0, -1.92] as V3, rotationY: 58 };

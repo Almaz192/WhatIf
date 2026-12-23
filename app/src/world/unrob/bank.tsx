@@ -242,7 +242,7 @@ const posterTex = (k: number) => canvasTex(`w17Poster${k}`, 512, 720, (g) => {
   else { g.fillStyle = "#fff6e2"; g.beginPath(); g.moveTo(256, 180); g.lineTo(420, 270); g.lineTo(92, 270); g.fill(); for (let i = 0; i < 4; i++) g.fillRect(118 + i * 80, 288, 38, 170); g.fillRect(92, 470, 328, 34); g.fillStyle = "#23474a"; g.font = `900 58px ${F}`; g.fillText("SAFE", 256, 100); g.font = `900 44px ${F}`; g.fillText("SINCE 1911", 256, 590); }
 });
 const Frame: React.FC<{ p: V3; ry: number; k: number }> = ({ p, ry, k }) => (<group position={p} rotation={[0, ry, 0]}><mesh geometry={G("pframe", () => new THREE.BoxGeometry(0.72, 0.98, 0.04))} material={M().woodD} castShadow receiveShadow layers={NOINK} /><mesh position={[0, 0, 0.024]} scale={[0.62, 0.875, 1]} geometry={unitPlane()} material={Mt(`poster${k}`, () => std("#ffffff", 0.7, 0, { map: posterTex(k) }))} receiveShadow layers={NOINK} /></group>);
-export const Clock3: React.FC = () => (<group position={[-1.18, 3.62, -HALL.z + 0.09]}><mesh rotation={[Math.PI / 2, 0, 0]} geometry={G("clockB", () => new THREE.CylinderGeometry(0.36, 0.38, 0.12, 48))} material={M().brass} castShadow layers={NOINK} /><group position={[0, 0, 0.066]}><Dial r={0.31} t={3} glow={0.75} /></group></group>);
+export const Clock3: React.FC<{ t?: number }> = ({ t = 3 }) => (<group position={[-1.18, 3.62, -HALL.z + 0.09]}><mesh rotation={[Math.PI / 2, 0, 0]} geometry={G("clockB", () => new THREE.CylinderGeometry(0.36, 0.38, 0.12, 48))} material={M().brass} castShadow layers={NOINK} /><group position={[0, 0, 0.066]}><Dial r={0.31} t={t} glow={0.75} /></group></group>);
 
 // ================================================================ the ceiling lamps
 const LAMPS: V3[] = [[-1.4, 3.25, -1.9], [-1.4, 3.25, 1.5], [1.0, 3.25, -0.2]];
@@ -266,16 +266,16 @@ export const BankLight: React.FC<{ f: number; target: V3; size?: number; vault?:
 };
 
 // ================================================================ the whole place
-export type BankProps = { open?: number; spin?: number; full?: number; empty?: number[]; sash?: number; sashShake?: number; lamps?: number; broken?: number | null; doors?: number; rope?: boolean; skip?: string[]; furn?: boolean; near?: number; far?: number; vaultLight?: number };
+export type BankProps = { open?: number; spin?: number; full?: number; empty?: number[]; sash?: number; sashShake?: number; lamps?: number; broken?: number | null; doors?: number; rope?: boolean; skip?: string[]; furn?: boolean; near?: number; far?: number; vaultLight?: number; clock?: number };
 /** skip: "L" "R" "F" "B" walls, "C" ceiling, "W" window lining, "K" counter, "N" bench + palm, "D" desk, "S" steps, "V" the whole vault room, "VB" "VL" "VR" "VF" its walls */
-export const Bank: React.FC<BankProps> = ({ open = 0, spin = 0, full = 0, empty, sash = 0, sashShake, lamps = 0, broken = null, doors = broken !== null && broken > 0.95 ? 1 : 0, rope = true, skip = [], near = 0.05, far = 90, vaultLight }) => {
+export const Bank: React.FC<BankProps> = ({ open = 0, spin = 0, full = 0, empty, sash = 0, sashShake, lamps = 0, broken = null, doors = broken !== null && broken > 0.95 ? 1 : 0, rope = true, skip = [], near = 0.05, far = 90, vaultLight, clock }) => {
   useCamRange(near, far);
   const has = (k: string) => !skip.includes(k), vk = vaultLight ?? clamp01(open / 40), floor = Mt("floor", () => std("#ffffff", 0.34, 0.05, { map: marble() }));
   return (<>
     <Merged id="hall" make={buildHall} skip={skip} /><Merged id="furn" make={buildFurn} skip={skip} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} layers={NOINK} receiveShadow material={floor} geometry={G("floor", () => { const g = new THREE.PlaneGeometry(6.5, 9.5), uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6.5, uv.getY(i) * 9.5); return g; })} />
     {has("V") ? <><Merged id="vault" make={buildVault} skip={skip} /><mesh rotation={[-Math.PI / 2, 0, 0]} position={[VC[0], VAULT.y - 0.004, -6.42]} layers={NOINK} receiveShadow material={Mt("vfloor", () => std("#ffffff", 0.4, 0.05, { map: vaultTiles() }))} geometry={G("vfloor", () => { const g = new THREE.PlaneGeometry(3.9, 3.1), uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 3.9, uv.getY(i) * 3.1); return g; })} /><Money full={full} skip={empty} /></> : null}
-    {has("B") ? <><Leaf deg={open} spin={spin} /><Sign p={[VC[0], 3.5, -HALL.z + 0.06]} w={1.7} h={0.42} text="VAULT" o={{ bg: "#2a2f3c", fg: "#ffcf62", border: "#e0a53a", glow: 0.55 }} d={0.05} /><Clock3 /></> : null}
+    {has("B") ? <><Leaf deg={open} spin={spin} /><Sign p={[VC[0], 3.5, -HALL.z + 0.06]} w={1.7} h={0.42} text="VAULT" o={{ bg: "#2a2f3c", fg: "#ffcf62", border: "#e0a53a", glow: 0.55 }} d={0.05} /><Clock3 t={clock} /></> : null}
     {has("W") ? <Sashes sash={sash} shake={sashShake} /> : null}
     {has("F") ? <Entrance broken={broken} doors={doors} /> : broken !== null ? <Shards t={broken} /> : null}
     {has("K") ? <><DeskLamp z={-0.45} /><DeskLamp z={2.3} /></> : null}
