@@ -237,7 +237,6 @@ def effects():
     ev(970.5, "un:bag_drop", 1.45, 1.95, -18, "the bag lands on him", at="peak", low=4500, fout=0.2)
     ev(971, "stop:grunt2", 1.24, 1.65, -23, "oof", low=3500, fout=0.1)
     notes(974, -26, "bundles", 2)
-    ev(978, "un:window_cr1", 1.74, 2.3, -26, "the window drops shut behind him", low=4000, fout=0.2)
     cloth(983, -28, "he gets up", 5)
 
     # ---------------- 12. the vault (989-1022): wheel, bolts, the heavy door; then the shelves (1022-1058)
@@ -316,10 +315,10 @@ def effects():
         step(f, -28, "the masks jump", i, p=0.4 * (-1) ** i, rate=0.9)
     ev(1401, "oga:100_cc0_metal_and_wood_sfx/metal_falling_02.ogg", 0, 0.7, -25, "a flashlight hits the floor", p=0.4, low=6000, fout=0.2)
     ev(1413, "mid:fast_whoosh_0", 0.32, 0.8, -26, "his arm shoots out", high=200, low=6000, fout=0.12)
-    ev(1418, "ki:impactWood_heavy_003", 0, 0.3, -20, "he grabs the mop", low=4000)
-    ev(1418, "oga:58_random_sound_effects/hand_clap_01.mp3", 0, 0.12, -24, "his palm on the handle", low=5000)
-    ev(1424, "judy:swooshes_cu_stick_small_swishes_x4", 0, 0.7, -21, "the mop swings up", low=6000, fout=0.1)
-    ev(1431, "un:mop_long", 6.0, 6.3, -28, "wet strands whip", low=5000, fin=0.03, fout=0.08)
+    ev(1423, "ki:impactWood_heavy_003", 0, 0.3, -20, "he grabs the mop", low=4000)
+    ev(1423, "oga:58_random_sound_effects/hand_clap_01.mp3", 0, 0.12, -24, "his palm on the handle", low=5000)
+    ev(1427, "judy:swooshes_cu_stick_small_swishes_x4", 0, 0.7, -21, "the mop swings up", low=6000, fout=0.1)
+    ev(1434, "un:mop_long", 6.0, 6.3, -28, "wet strands whip", low=5000, fin=0.03, fout=0.08)
     ev(1440, "ki:footstep_concrete_002", 0, 0.25, -24, "he plants his foot", rate=0.8, low=3000)
 
     # ---------------- 20. he flies at them (1447-1492), the cloud (1492-1530)

@@ -1,4 +1,5 @@
 // What If 17 "Un-rob a Bank": shots + captions + titles + the voice (previews only). makeUnrob(shots) so that every agent can bundle only his own shots.
+import { useTownMats } from "../../world/ten/townKit";
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { useThree } from "@react-three/fiber";
@@ -47,8 +48,11 @@ export const UnrobCaptions: React.FC = () => {
 export type UnrobProps = { voice?: boolean; captions?: boolean; titles?: boolean; cam?: { pos: [number, number, number]; look: [number, number, number]; fov?: number } };
 export const makeUnrob = (raw: Shot[]): React.FC<UnrobProps> => {
   const MAIN = fillGaps(raw);
+  /** Grandma's kitchen (textures, fonts) loads with the very first frame of a browser tab: loaded on its own cut, its first frame came out without the kitchen */
+  const Warm: React.FC = () => { useTownMats(); return null; };
   const Film: React.FC<UnrobProps> = ({ voice = true, captions = true, titles = true, cam }) => (
     <AbsoluteFill style={{ background: "#000" }}>
+      <Warm />
       <Shots shots={cam ? MAIN.map((s) => ({ ...s, dof: undefined, cam: [{ f: s.from, cut: true, pos: cam.pos, look: cam.look, fov: cam.fov ?? 45 }] })) : MAIN} />
       {titles ? <Hud /> : null}
       {captions ? <UnrobCaptions /> : null}

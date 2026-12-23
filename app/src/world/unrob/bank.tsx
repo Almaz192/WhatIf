@@ -76,7 +76,7 @@ const Merged: React.FC<{ id: string; make: () => Parts; skip?: string[] }> = ({ 
 const buildHall = (): Parts => {
   const P: Parts = {}, { x: X, z: Z, h } = HALL;
   // left wall with THE window
-  wallWithHoles(P, "L|plaster", "x", [-X - 0.25, -X], [-Z, Z], h, [{ a: [WIN.z0, WIN.z1], y: [WIN.y0, WIN.y1] }], 1);
+  wallWithHoles(P, "L|plaster", "x", [-X - 0.25, -X], [-Z, Z], h, [{ a: [WIN.z0, WIN.z1], y: [WIN.y0 - 0.03, WIN.y1] }], 1);
   wallWithHoles(P, "R|plaster", "x", [X, X + 0.25], [-Z, Z], h, [], 1);
   // front wall: the entrance and two tall windows
   wallWithHoles(P, "F|plaster", "z", [Z, Z + 0.25], [-X - 0.25, X + 0.25], h, [{ a: [-ENT.x, ENT.x], y: [0, ENT.h] }, { a: [-2.55, -1.6], y: [0.95, 3.1] }, { a: [1.6, 2.55], y: [0.95, 3.1] }], 1);
@@ -93,7 +93,7 @@ const buildHall = (): Parts => {
   for (const z of [-3.55, -0.35, 2.55]) pil("L", -1, z); for (const z of [-3.55, 3.55]) pil("R", 1, z);
   // the window: a deep wooden lining, casing and sill on the inside
   const { z0, z1, y0, y1 } = WIN;
-  box(P, "W|woodD", [-X - 0.36, -X + 0.02], [y0 - 0.045, y0], [z0 - 0.12, z1 + 0.12]); box(P, "W|woodD", [-X - 0.02, -X + 0.15], [y0 - 0.05, y0 - 0.006], [z0 - 0.15, z1 + 0.15]);
+  box(P, "W|woodD", [-X - 0.36, -X + 0.02], [y0 - 0.045, y0], [z0 - 0.12, z1 + 0.12]); box(P, "W|woodD", [-X - 0.02, -X + 0.15], [y0 - 0.05, y0 - 0.006], [z0 - 0.15, z1 + 0.15]); box(P, "W|woodD", [-X - 0.02, -X + 0.1], [0.95, y0 - 0.04], [z0 - 0.14, z1 + 0.14]);
   for (const [a, b] of [[z0 - 0.13, z0 + 0.012], [z1 - 0.012, z1 + 0.13]]) box(P, "W|wood", [-X - 0.27, -X + 0.045], [y0 + 0.002, y1 + 0.02], [a, b]);
   box(P, "W|wood", [-X - 0.27, -X + 0.06], [y1 - 0.012, y1 + 0.15], [z0 - 0.17, z1 + 0.17]);
   // ceiling with coffers
@@ -117,7 +117,7 @@ const buildVault = (): Parts => {
   const P: Parts = {}, V = VAULT;
   box(P, "VL|vwall", [V.x0 - 0.1, V.x0], [V.y, V.h], [V.z0, V.z1]); box(P, "VR|vwall", [V.x1, V.x1 + 0.1], [V.y, V.h], [V.z0, V.z1]); box(P, "VB|vwall", [V.x0 - 0.1, V.x1 + 0.1], [V.y, V.h], [V.z0 - 0.1, V.z0]); box(P, "VC|vceil", [V.x0, V.x1], [V.h, V.h + 0.08], [V.z0, V.z1]);
   // the inside of the door wall (seen when the camera looks out of the vault): a plate with the same round hole
-  const s = new THREE.Shape(); s.moveTo(V.x0, V.y - 0.3); s.lineTo(V.x1, V.y - 0.3); s.lineTo(V.x1, V.h); s.lineTo(V.x0, V.h); s.closePath(); const h = new THREE.Path(); h.absarc(VC[0], VC[1], VR + 0.004, 0, TAU, true); s.holes.push(h);
+  const s = new THREE.Shape(); s.moveTo(V.x0, V.y - 0.3); s.lineTo(V.x1, V.y - 0.3); s.lineTo(V.x1, V.h); s.lineTo(V.x0, V.h); s.closePath(); const h = new THREE.Path(); h.absarc(VC[0], VC[1], VR + 0.014, 0, TAU, true); s.holes.push(h);
   const g = ext(s, 0.08, 72); g.translate(0, 0, V.z1 - 0.03); add(P, "VF|vwall", g);
   { const t = new THREE.TorusGeometry(VR + 0.06, 0.045, 12, 96); t.translate(VC[0], VC[1], V.z1 - 0.035); add(P, "VF|brass", t); for (let i = 0; i < 20; i++) { const a = ((i + 0.5) / 20) * TAU, b = new THREE.SphereGeometry(0.022, 10, 8); b.translate(VC[0] + Math.cos(a) * (VR + 0.17), VC[1] + Math.sin(a) * (VR + 0.17), V.z1 - 0.032); add(P, "VF|steel", b); } }
   // the back shelves and the side shelves, an LED strip under every board
@@ -172,7 +172,7 @@ const buildLeaf = (): Parts => {
   tr("steel", [[0, 0.1], [0.62, 0.1], [0.66, 0.13], [0.78, 0.13], [0.82, 0.1], [1.14, 0.1], [1.2, 0.05], [1.2, -0.16]]); tr("steelD", [[1.2, -0.16], [1.1, -0.2], [1.1, -0.32], [0.92, -0.36], [0, -0.36]]);
   for (const [r, t, z] of [[1.0, 0.022, 0.1], [0.72, 0.016, 0.135], [0.7, 0.02, -0.36]]) { const g = new THREE.TorusGeometry(r, t, 10, 80); g.translate(0, 0, z); add(P, "brass", g); }
   for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU, g = new THREE.CylinderGeometry(0.028, 0.032, 0.04, 6); g.rotateX(Math.PI / 2); g.translate(Math.cos(a) * 0.91, Math.sin(a) * 0.91, 0.115); add(P, "brass", g); }
-  for (let i = 0; i < 12; i++) { const a = ((i + 0.5) / 12) * TAU, g = new THREE.CylinderGeometry(0.045, 0.045, 0.2, 20); g.rotateZ(Math.PI / 2); g.translate(1.13, 0, -0.26); g.rotateZ(a); add(P, "steel", g); const c = new THREE.BoxGeometry(0.62, 0.05, 0.05); c.translate(0.62, 0, -0.385); c.rotateZ(a); add(P, "brass", c); }
+  for (let i = 0; i < 12; i++) { const a = ((i + 0.5) / 12) * TAU, g = new THREE.CylinderGeometry(0.045, 0.045, 0.2, 20); g.rotateZ(Math.PI / 2); g.translate(1.13, 0, -0.26); g.rotateZ(a); add(P, "steel", g); const c = new THREE.BoxGeometry(0.62, 0.05, 0.05); c.translate(0.62, 0, -0.38); c.rotateZ(a); add(P, "brass", c); }
   { const g = new THREE.CylinderGeometry(0.2, 0.24, 0.1, 40); g.rotateX(Math.PI / 2); g.translate(0, 0, -0.4); add(P, "steel", g); const h = new THREE.CylinderGeometry(0.1, 0.15, 0.12, 32); h.rotateX(Math.PI / 2); h.translate(0, 0, 0.15); add(P, "steelD", h); }
   for (const y of [-0.62, 0.62]) { rbox(P, "steelD", [-1.22, y, 0.02], [0.44, 0.2, 0.12], 0.03); const g = new THREE.CylinderGeometry(0.055, 0.055, 0.32, 20); g.translate(-LEAF_H, y, 0.02); add(P, "brass", g); }
   return P;

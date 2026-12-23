@@ -66,7 +66,7 @@ const s3 = sh("03-nobody", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [-0.
 const BUZZ: [number, number][] = [[W.phone - 6, 268], [276, 294], [299, 320]];
 const buzz = (f: number) => BUZZ.reduce((v, [a, b]) => Math.max(v, ss(a, a + 2, f) * (1 - ss(b - 3, b, f))), 0);
 const crawl = (f: number) => BUZZ.reduce((v, [a, b]) => v + clamp01((f - a) / (b - a)), 0) / 2.4;
-const s4 = sh("04-rings", CUT.s4, CUT.s5a, "interior", [{ f: CUT.s4, cut: true, pos: (f) => { const u = ss(252, 298, f), v = u01(f, CUT.s4, CUT.s5a); return lerp3(lerp3([-0.09, 1.13, 0.2], [-0.1, 1.11, 0.23], v), [-0.158, 0.83, 0.63], u); }, look: (f) => lerp3([-0.08, 0.42, 0.91], [-0.162, 0.42, 0.842], ss(250, 296, f)), fov: 41 }],
+const s4 = sh("04-rings", CUT.s4, CUT.s5a, "interior", [{ f: CUT.s4, cut: true, pos: (f) => { const u = ss(234, 306, f), v = u01(f, CUT.s4, CUT.s5a); return lerp3(lerp3([-0.09, 1.13, 0.2], [-0.1, 1.11, 0.23], v), [-0.15, 0.9, 0.545], u); }, look: (f) => lerp3([-0.08, 0.42, 0.91], [-0.162, 0.42, 0.842], ss(234, 306, f)), fov: 41 }],
   ({ f }) => {
     const b = buzz(f), q = Math.floor(f / 2) % 2 ? 1 : -1, on = f >= W.phone - 7, c = crawl(f), p0 = TABLE.phone.p;
     const p: V3 = [p0[0] + 0.004 * c + 0.0011 * b * q, p0[1] + 0.0008 * b, p0[2] + 0.016 * c], yaw = TABLE.phone.yaw - 0.09 * c + 0.009 * b * q;

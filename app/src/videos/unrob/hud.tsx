@@ -10,6 +10,6 @@ export const Hud: React.FC = () => {
     <Slam at={-8} until={CUT.s2 - 6} y={468} size={104} pal={PAL.white} rot={-3} text="A BANK?" />
     <Slam at={W.ten - 1} until={CUT.s3 - 6} y={240} size={148} pal={PAL.money} rot={-3} text="$10,000,000" />
     <Slam at={W.three1 - 1} until={CUT.s8b - 6} y={240} size={190} pal={PAL.yellow} rot={-3} text="3:00 AM" />
-    <Slam at={W.ten2 - 1} until={CUT.s22 - 8} y={236} size={106} pal={PAL.yellow} rot={-3} text="10 MINUTES LATER" />
+    <Slam at={W.ten2 - 1} until={CUT.s22 - 8} y={192} size={94} pal={PAL.yellow} rot={-3} text="10 MINUTES LATER" />
   </>);
 };
