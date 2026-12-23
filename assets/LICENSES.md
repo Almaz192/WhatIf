@@ -175,3 +175,54 @@
 | Файлы | Источник | Лицензия |
 |---|---|---|
 | `px_*.mp3` (57 записей: коты, собаки, лошадь и копыта, зонтики, вилки и тарелка, звонок, лампа, кровать, шаги, карандаш, страницы, мягкие исчезновения) | Pixabay, страница каждой записи — в `assets/sfx_say/SOURCES.txt` | Pixabay Content License (бесплатно, в том числе в коммерческих роликах; отдельно как звуки не раздавать) |
+
+## Ролик 17 «Un-rob a Bank», звук (2026-12-24) — папка assets/sfx_unrob
+| Файл | Источник (страница записи) | Автор на Pixabay | Лицензия |
+|---|---|---|---|
+| `px_glass_break1.mp3` | https://pixabay.com/sound-effects/film-special-effects-glass-shatter-7-95202/ | freesound_community | Pixabay Content License |
+| `px_glass_break4.mp3` | https://pixabay.com/sound-effects/household-glass-broken-43626/ | freesound_community | Pixabay Content License |
+| `px_glass_break6.mp3` | https://pixabay.com/sound-effects/film-special-effects-glassbreakingcollision-sound-428667/ | PWLPL | Pixabay Content License |
+| `px_glass_stand.mp3` | https://pixabay.com/sound-effects/film-special-effects-standing-on-broken-glass-67303/ | freesound_community | Pixabay Content License |
+| `px_glass_walk.mp3` | https://pixabay.com/sound-effects/film-special-effects-walking-on-broken-glass-211815/ | Alex_Jauk | Pixabay Content License |
+| `px_glass_steps.mp3` | https://pixabay.com/sound-effects/household-footsteps-on-glass-shards-459109/ | OxidVideos | Pixabay Content License |
+| `px_vault_big3.mp3` | https://pixabay.com/sound-effects/film-special-effects-closing-large-metal-door-003-369393/ | AudioPapkin | Pixabay Content License |
+| `px_vault_dep.mp3` | https://pixabay.com/sound-effects/film-special-effects-closing-a-commercial-vault-deposit-facility-644951/ | spinopel | Pixabay Content License |
+| `px_dial_clicks.mp3` | https://pixabay.com/sound-effects/film-special-effects-clicking-dial-on-toy-76265/ | freesound_community | Pixabay Content License |
+| `px_mop_tile.mp3` | https://pixabay.com/sound-effects/household-swiffer-mopping-tile-floor-27759/ | freesound_community | Pixabay Content License |
+| `px_mop_long.mp3` | https://pixabay.com/sound-effects/household-mopping-19936/ | freesound_community | Pixabay Content License |
+| `px_siren_roof.mp3` | https://pixabay.com/sound-effects/city-180521-police-siren-distant-good-reflections-roof-fireworks-ms-26089/ | freesound_community | Pixabay Content License |
+| `px_police_radio.mp3` | https://pixabay.com/sound-effects/film-special-effects-police-radio-chatter-30048/ | freesound_community | Pixabay Content License |
+| `px_rope_stretch.mp3` | https://pixabay.com/sound-effects/film-special-effects-rope-tighten-and-stretch-1-171531/ | floraphonic | Pixabay Content License |
+| `px_rope_knot1.mp3` | https://pixabay.com/sound-effects/film-special-effects-rope-tighten-knot-1-199793/ | floraphonic | Pixabay Content License |
+| `px_rope_knot9.mp3` | https://pixabay.com/sound-effects/film-special-effects-rope-tighten-knot-9-199795/ | floraphonic | Pixabay Content License |
+| `px_rope_knot14.mp3` | https://pixabay.com/sound-effects/film-special-effects-rope-tighten-knot-14-199797/ | floraphonic | Pixabay Content License |
+| `px_torch1.mp3` | https://pixabay.com/sound-effects/film-special-effects-flashlight-clicking-on-105809/ | freesound_community | Pixabay Content License |
+| `px_torch3.mp3` | https://pixabay.com/sound-effects/film-special-effects-flashlight-102291/ | freesound_community | Pixabay Content License |
+| `px_torch4.mp3` | https://pixabay.com/sound-effects/film-special-effects-flashlight-clicking-on-and-off-71252/ | freesound_community | Pixabay Content License |
+| `px_wow_whoo.mp3` | https://pixabay.com/sound-effects/people-whooo-105751/ | freesound_community | Pixabay Content License |
+| `px_strain1.mp3` | https://pixabay.com/sound-effects/people-man-grunt-struggling-2-68927/ | freesound_community | Pixabay Content License |
+| `px_grunt1.mp3` | https://pixabay.com/sound-effects/people-grunt-1-85280/ | freesound_community | Pixabay Content License |
+| `px_grunt_heavy.mp3` | https://pixabay.com/sound-effects/people-heavy-grunt-6969/ | freesound_community | Pixabay Content License |
+| `px_toon_punch.mp3` | https://pixabay.com/sound-effects/film-special-effects-cartoon-punch-404407/ | u_xg7ssi08yr | Pixabay Content License |
+| `px_toon_slap1.mp3` | https://pixabay.com/sound-effects/film-special-effects-cartoon-slap-1-189830/ | floraphonic | Pixabay Content License |
+| `px_toon_slap2.mp3` | https://pixabay.com/sound-effects/film-special-effects-cartoon-slap-2-189831/ | floraphonic | Pixabay Content License |
+| `px_punch1.mp3` | https://pixabay.com/sound-effects/film-special-effects-punch-1-166694/ | floraphonic | Pixabay Content License |
+| `px_dog_far1.mp3` | https://pixabay.com/sound-effects/nature-dog-barking-in-the-distance-94397/ | freesound_community | Pixabay Content License |
+| `px_dog_far2.mp3` | https://pixabay.com/sound-effects/nature-077766-dog-barking-distance-43345/ | freesound_community | Pixabay Content License |
+| `px_window_cr1.mp3` | https://pixabay.com/sound-effects/film-special-effects-creaking-old-window-001-420861/ | AudioPapkin | Pixabay Content License |
+| `px_window_cr3.mp3` | https://pixabay.com/sound-effects/film-special-effects-creaking-old-window-003-420865/ | AudioPapkin | Pixabay Content License |
+| `px_window_cr6.mp3` | https://pixabay.com/sound-effects/film-special-effects-creaking-old-window-006-420866/ | AudioPapkin | Pixabay Content License |
+| `px_window_open.mp3` | https://pixabay.com/sound-effects/film-special-effects-window-opening-100430/ | freesound_community | Pixabay Content License |
+| `px_bag_drop.mp3` | https://pixabay.com/sound-effects/film-special-effects-dropping-bag-95101/ | freesound_community | Pixabay Content License |
+| `px_backpack.mp3` | https://pixabay.com/sound-effects/film-special-effects-backpack-34942/ | freesound_community | Pixabay Content License |
+| `px_cry_soft.mp3` | https://pixabay.com/sound-effects/people-woman-crying-softly-268484/ | FreeEverythingxx | Pixabay Content License |
+| `px_cry_adult2.mp3` | https://pixabay.com/sound-effects/people-crying-adult-woman-2-186733/ | floraphonic | Pixabay Content License |
+| `px_sniff.mp3` | https://pixabay.com/sound-effects/people-sniff-371049/ | 51124243 | Pixabay Content License |
+| `px_floor_creak.mp3` | https://pixabay.com/sound-effects/film-special-effects-creaking-floor-owi-83462/ | freesound_community | Pixabay Content License |
+| `px_boots_man.mp3` | https://pixabay.com/sound-effects/film-special-effects-footsteps-tall-man-flat-sole-hard-floor-535011/ | MattiaMarcelli | Pixabay Content License |
+
+Pixabay Content License: бесплатно, в том числе в коммерческих роликах, автора указывать не обязательно; отдельно как звуки не раздавать.
+
+Повторно, без копирования (всё записи, ничего не синтезировано): `assets/sfx_mid`, `assets/sfx_say`, `assets/sfx_stop` (файлы `px_*`, Pixabay, страницы в их `SOURCES.txt`); `Generations/assets/sfx/natural` (`A_01_tap`, `A_03_pop`, `PX22_*`, `PX23_*`, `PX26_*`, `PX27_*`, описаны в `Generations/assets/sfx/index.json`); `Generations/assets/sfx_library` (judy и oga, CC0); Kenney «Impact Sounds» и «RPG Audio» из `GlitchHistory/assets/sfx/kenney` (CC0). Точный список файлов и секунд — `videos/17-unrob-bank/audio/cues.txt`.
+
+Музыка, `Generations/assets/music`: `50s_mix_jazz1` (https://assets.mixkit.co/music/639/639.mp3), `theme_mix_discover` (https://assets.mixkit.co/music/587/587.mp3), `toon_mix_holiday` (https://assets.mixkit.co/music/508/508.mp3), `toon_mix_smiling` (https://assets.mixkit.co/music/15/15.mp3) — Mixkit Stock Music Free License (коммерция и YouTube можно, автора не указываем, в Content ID не регистрировать); `50s_ace_2` — своё, ACE-Step 1.5 (MIT), готовый файл библиотеки.
