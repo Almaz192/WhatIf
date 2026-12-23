@@ -18,8 +18,9 @@
 | `midnight` | `midnight` | ночная улица, магазин часов, зал электроники, набор мелочей |
 | `rewind` | `rewind` | перемотка жизни: гонка, автобус и остановка, гостиная, кухня, офис, праздник, школа, детская |
 | `stop` | `stoptime` | квартира, кафе, лаборатория, парк, дождливая улица, грузовик, дверь хранилища; остановленное время: отдельные часы мира `app/src/videos/stoptime/time.ts` |
+| `say` | `saytrue` | дом с антресолью: гостиная, кухня, лестница, входная дверь, большое окно с дождём (`home.tsx`, `Home16`), машина на стене и салон `CarCabin`; детская `room.tsx` с миллионом на кровати, тетрадь и карандаш; улица под дождём `yard.tsx`; кафе — в `shots_out.tsx` |
 
 Люди и существа — `app/src/cast/`: герой `<You>` (есть `invisible`, щёки `cheeks`, маска, возраст, ребёнок), прохожие `<Person>`, `<DogWalker>`, `<Dog>`; муравьи `<Ant>` и `<AntLine>`, `<Antlion>`, `<Centipede>`, `<Bee>`, `<Spider>`,
-`<Ladybug>`, инопланетяне `aliens.tsx`, олень `deer.tsx`. Титры — `app/src/videos/invisible/titles.tsx`, `app/src/videos/tenmil/titles.tsx`.
+`<Ladybug>`, инопланетяне `aliens.tsx`, олень `deer.tsx`; `cast/say/`: кот `<Cat>`, пёс `<PetDog>`, лошадь `<Horse>`, зонтик для зверей, звери на зонтиках `<Floater>`. Титры — `app/src/videos/invisible/titles.tsx`, `app/src/videos/tenmil/titles.tsx`.
 Записанные звуки — `assets/sfx*` (ищет `python ../Generations/tools/audio/find_sfx.py <слова>`). Быстрые стоп-кадры — `app/scripts/vaultStills.mjs`.
 Новый голос под готовую картинку без переанимации — `app/src/videos/usb/retime.ts` или `EXT`/`locate` в `app/src/videos/luck/timeline.ts` + `Retimed` в `WiLuck.tsx`.
