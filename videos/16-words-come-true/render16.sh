@@ -16,7 +16,7 @@ part)
   echo "{\"voice\":false,\"post\":{\"ssaa\":${SSAA:-2}}}" > "$W/props.json"; S=${CHUNK:-60}
   for ((a=A; a<B; a+=S)); do b=$((a+S)); [ $b -gt $B ] && b=$B; F=$(printf '%05d-%05d' $a $b); [ -s "$W/$F.mp4" ] && continue
     while fort; do sleep 60; done; until mkdir "$L" 2>/dev/null; do sleep 3; done; trap 'rm -rf "$L"' EXIT; echo "render $F $(date +%H:%M:%S)" > "$L/who"; s=$(date +%s)
-    ( cd app && npx remotion render "$BD" V "$W/$F.tmp.mp4" --frames=$a-$((b-1)) --props="$W/props.json" --concurrency=1 --gl=angle --codec=h264 --crf=16 --scale=${SCALE:-1} --image-format=jpeg --jpeg-quality=96 --muted --timeout=180000 --log=error ) && mv "$W/$F.tmp.mp4" "$W/$F.mp4"
+    ( cd app && npx remotion render "$BD" V "$W/$F.tmp.mp4" --frames=$a-$((b-1)) --props="$W/props.json" --concurrency=1 --gl=angle --codec=h264 --crf=16 --scale=${SCALE:-1} --image-format=jpeg --jpeg-quality=96 --muted --timeout=180000 --log=error > "$W/$F.log" 2>&1 ) && mv "$W/$F.tmp.mp4" "$W/$F.mp4"
     rm -rf "$L"; trap - EXIT; echo "$F $(( $(date +%s)-s )) s, $(date +%H:%M:%S)"; sleep ${PAUSE:-15}
   done; echo "PART DONE $A-$B";;
 drop) for c in $(chunks); do a=$((10#${c:0:5})); b=$((10#${c:6:5})); if [ $a -lt $3 ] && [ $b -gt $2 ]; then rm "$W/$c"; echo "dropped $c"; fi; done;;
