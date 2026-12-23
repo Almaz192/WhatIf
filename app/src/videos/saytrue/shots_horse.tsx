@@ -47,7 +47,7 @@ const s15 = sh("15-phone", CUT.s15, CUT.s16, LOOK, move(CUT.s15, CUT.s16, [-2.9,
     const g = pinch({ side: -1, center: c, up: [e[0 + 4], e[5], e[6]], face: [e[8], e[9], e[10]], size: [PHONE.h * PK, PHONE.w * PK, PHONE.d * PK], along: -0.045, roll: 0, open: 1 - ss(TAKE - 5, TAKE, f), pole: [-0.9, 0.7, -0.3] });
     const off = 1 - near, hand: FH = { ...g, wrist: plus(g.wrist, [0.26 * off, 0.16 * off, 0.02 * off]) };
     const a: Act = { pose: { ...STAND, pelvis: [2, 0, 0], spine: [5 - 3 * up, -14, 0], head: [-8, 0, 0] }, t: 100, position: [-2.84, 0, 0.21], rotationY: -96, look: [0, 0], expr: "neutral", blink: 0 };
-    return (<><Home16 f={f} target={[-3.2, 0.9, 0]} size={2.4} front /><Hero a={a} hands={[hand]} /><CallPhone m={m} f={f} call /><pointLight position={[c[0] + 0.05, c[1] + 0.2, c[2]]} color="#8fd6dc" intensity={0.22 + 0.1 * b * sg} distance={0.9} decay={1.6} /></>);
+    return (<><Home16 f={f} target={[-3.2, 0.9, 0]} size={2.4} front /><Hero a={a} hands={[hand]} /><CallPhone m={m} f={f} call /><pointLight position={[c[0] + 0.05, c[1] + 0.2, c[2]]} color="#8fd6dc" intensity={0.24} distance={0.9} decay={1.6} /></>);
   }, { dof: { blur: 5, focus: (f: number) => lerp3(P15, [-3.05, 1.2, -0.08], ss(TAKE, CUT.s16, f)) } as Shot["dof"] });
 
 // ================================================================ s17: "Yeah, I could eat a horse": the phone at his ear; behind him hooves and a fork
