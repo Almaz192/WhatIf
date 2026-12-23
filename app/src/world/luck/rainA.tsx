@@ -16,11 +16,11 @@ const rainMat = () => new THREE.ShaderMaterial({
   uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
     uT: { value: 0 }, uAmt: { value: 1 }, uBox: { value: new THREE.Vector3(8, 6, 8) }, uC: { value: new THREE.Vector3() },
     uWind: { value: new THREE.Vector2(0.12, 0.04) }, uSpeed: { value: 9 }, uCol: { value: new THREE.Vector3(0.7, 0.75, 0.8) },
-    uFlash: { value: 0 }, uFlashCol: { value: new THREE.Vector3(1, 1, 1) }, uFollow: { value: 1 },
+    uFlash: { value: 0 }, uFlashCol: { value: new THREE.Vector3(1, 1, 1) }, uFollow: { value: 1 }, uOcc: { value: 0 },
   }]),
   vertexShader: /* glsl */ `
     #include <fog_pars_vertex>
-    attribute vec4 aR; uniform float uT, uSpeed, uFollow; uniform vec3 uBox, uC; uniform vec2 uWind;
+    attribute vec4 aR; uniform float uT, uSpeed, uFollow, uOcc; uniform vec3 uBox, uC; uniform vec2 uWind;
     varying float vA; varying float vU; varying float vX;
     const vec2 RES = vec2(1080.0, 1920.0);
     void main() {
@@ -44,7 +44,7 @@ const rainMat = () => new THREE.ShaderMaterial({
       float t = position.y * 0.5 + 0.5;
       vec2 px = mix(a, b, t) + nr * position.x * (W * 0.5 + 0.75);
       float z = mix(c0.z / c0.w, c1.z / c1.w, t);
-      gl_Position = off ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(px / RES * 2.0 - 1.0, z, 1.0);
+      gl_Position = off ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(px / RES * 2.0 - 1.0, z, 1.0) * (uOcc > 0.5 ? max(dz, 0.1) : 1.0);
       vec4 mvPosition = v1;
       vA = min(1.0, wpx / 1.2) * smoothstep(0.4, 1.5, dz) * (0.55 + 0.45 * aR.w)
          * (1.0 - smoothstep(0.75, 1.0, max(abs(c.x - uC.x) / uBox.x, abs(c.z - uC.z) / uBox.z)));
@@ -73,6 +73,7 @@ export type RainProps = {
   speed?: number;           // m/s (default 9)
   color?: string;           // streak colour (default a cool grey lit by the street lamps)
   seed?: number;
+  occlude?: boolean;        // true: walls and people hide the rain behind them (the log depth buffer needs the real w); default false = the look of the finished videos
 };
 /** see header */
 export const Rain: React.FC<RainProps> = (p) => {
@@ -96,7 +97,7 @@ export const Rain: React.FC<RainProps> = (p) => {
   u.uT.value = (p.f ?? st.f) / 30; u.uAmt.value = p.amount ?? 1; u.uSpeed.value = p.speed ?? 9;
   (u.uBox.value as THREE.Vector3).set(...(fixed ? fixed.size : (p.area as V3 | undefined) ?? [8, 6, 8]));
   (u.uC.value as THREE.Vector3).set(...(fixed ? fixed.center : st.cam.pos));
-  u.uFollow.value = fixed ? 0 : 1;
+  u.uFollow.value = fixed ? 0 : 1; u.uOcc.value = p.occlude ? 1 : 0;
   (u.uWind.value as THREE.Vector2).set(...(p.wind ?? [0.12, 0.04]));
   lin3(p.color ?? "#b8c2cf", u.uCol.value); u.uFlash.value = 0;
   mesh.visible = (p.amount ?? 1) > 0.005;
