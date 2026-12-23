@@ -1,0 +1,367 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you had",
+   "f0": 0,
+   "f1": 21
+  },
+  {
+   "text": "to un-rob a bank?",
+   "f0": 21,
+   "f1": 67
+  },
+  {
+   "text": "You did it",
+   "f0": 79,
+   "f1": 103
+  },
+  {
+   "text": "You stole",
+   "f0": 103,
+   "f1": 115
+  },
+  {
+   "text": "ten million dollars",
+   "f0": 115,
+   "f1": 165
+  },
+  {
+   "text": "Nobody saw you",
+   "f0": 165,
+   "f1": 196
+  },
+  {
+   "text": "Nobody knows",
+   "f0": 196,
+   "f1": 219
+  },
+  {
+   "text": "Then your phone",
+   "f0": 242,
+   "f1": 257
+  },
+  {
+   "text": "rings",
+   "f0": 257,
+   "f1": 270
+  },
+  {
+   "text": "It's Grandma",
+   "f0": 282,
+   "f1": 308
+  },
+  {
+   "text": "She's crying",
+   "f0": 308,
+   "f1": 326
+  },
+  {
+   "text": "Somebody robbed",
+   "f0": 339,
+   "f1": 363
+  },
+  {
+   "text": "my bank",
+   "f0": 363,
+   "f1": 391
+  },
+  {
+   "text": "All my money's",
+   "f0": 391,
+   "f1": 416
+  },
+  {
+   "text": "gone",
+   "f0": 416,
+   "f1": 427
+  },
+  {
+   "text": "You look",
+   "f0": 451,
+   "f1": 468
+  },
+  {
+   "text": "at the bag",
+   "f0": 468,
+   "f1": 490
+  },
+  {
+   "text": "You have to",
+   "f0": 512,
+   "f1": 542
+  },
+  {
+   "text": "put it back",
+   "f0": 542,
+   "f1": 567
+  },
+  {
+   "text": "Before the bank",
+   "f0": 567,
+   "f1": 587
+  },
+  {
+   "text": "opens",
+   "f0": 587,
+   "f1": 600
+  },
+  {
+   "text": "So at three",
+   "f0": 619,
+   "f1": 638
+  },
+  {
+   "text": "in the morning,",
+   "f0": 638,
+   "f1": 660
+  },
+  {
+   "text": "you break into",
+   "f0": 660,
+   "f1": 680
+  },
+  {
+   "text": "the same bank",
+   "f0": 680,
+   "f1": 719
+  },
+  {
+   "text": "Again",
+   "f0": 719,
+   "f1": 741
+  },
+  {
+   "text": "You climb through",
+   "f0": 741,
+   "f1": 760
+  },
+  {
+   "text": "the same window",
+   "f0": 760,
+   "f1": 786
+  },
+  {
+   "text": "But this time,",
+   "f0": 786,
+   "f1": 820
+  },
+  {
+   "text": "the bag is full",
+   "f0": 820,
+   "f1": 854
+  },
+  {
+   "text": "And you're stuck",
+   "f0": 880,
+   "f1": 905
+  },
+  {
+   "text": "You wiggle",
+   "f0": 927,
+   "f1": 944
+  },
+  {
+   "text": "until you fall in",
+   "f0": 944,
+   "f1": 979
+  },
+  {
+   "text": "You open",
+   "f0": 979,
+   "f1": 992
+  },
+  {
+   "text": "the vault,",
+   "f0": 992,
+   "f1": 1012
+  },
+  {
+   "text": "and you put it",
+   "f0": 1012,
+   "f1": 1028
+  },
+  {
+   "text": "all back",
+   "f0": 1028,
+   "f1": 1058
+  },
+  {
+   "text": "One stack",
+   "f0": 1058,
+   "f1": 1076
+  },
+  {
+   "text": "at a time",
+   "f0": 1076,
+   "f1": 1097
+  },
+  {
+   "text": "You even sweep",
+   "f0": 1097,
+   "f1": 1117
+  },
+  {
+   "text": "the floor",
+   "f0": 1117,
+   "f1": 1136
+  },
+  {
+   "text": "You're almost out",
+   "f0": 1136,
+   "f1": 1167
+  },
+  {
+   "text": "Then you hear",
+   "f0": 1179,
+   "f1": 1204
+  },
+  {
+   "text": "glass break",
+   "f0": 1204,
+   "f1": 1228
+  },
+  {
+   "text": "Three guys",
+   "f0": 1243,
+   "f1": 1260
+  },
+  {
+   "text": "in masks",
+   "f0": 1260,
+   "f1": 1280
+  },
+  {
+   "text": "walk in",
+   "f0": 1280,
+   "f1": 1303
+  },
+  {
+   "text": "They look",
+   "f0": 1303,
+   "f1": 1313
+  },
+  {
+   "text": "at the vault",
+   "f0": 1313,
+   "f1": 1329
+  },
+  {
+   "text": "It's full!",
+   "f0": 1357,
+   "f1": 1375
+  },
+  {
+   "text": "NO!",
+   "f0": 1387,
+   "f1": 1409
+  },
+  {
+   "text": "You grab",
+   "f0": 1409,
+   "f1": 1424
+  },
+  {
+   "text": "the mop",
+   "f0": 1424,
+   "f1": 1445
+  },
+  {
+   "text": "I JUST PUT",
+   "f0": 1445,
+   "f1": 1467
+  },
+  {
+   "text": "THAT BACK!",
+   "f0": 1467,
+   "f1": 1487
+  },
+  {
+   "text": "Ten minutes later,",
+   "f0": 1529,
+   "f1": 1560
+  },
+  {
+   "text": "all three of them",
+   "f0": 1560,
+   "f1": 1584
+  },
+  {
+   "text": "are tied up",
+   "f0": 1584,
+   "f1": 1608
+  },
+  {
+   "text": "The police come",
+   "f0": 1608,
+   "f1": 1638
+  },
+  {
+   "text": "You're a hero",
+   "f0": 1638,
+   "f1": 1662
+  },
+  {
+   "text": "Grandma's crying",
+   "f0": 1662,
+   "f1": 1696
+  },
+  {
+   "text": "again,",
+   "f0": 1696,
+   "f1": 1716
+  },
+  {
+   "text": "but now",
+   "f0": 1716,
+   "f1": 1725
+  },
+  {
+   "text": "she's happy",
+   "f0": 1725,
+   "f1": 1744
+  },
+  {
+   "text": "Then one cop",
+   "f0": 1760,
+   "f1": 1780
+  },
+  {
+   "text": "stops writing",
+   "f0": 1780,
+   "f1": 1813
+  },
+  {
+   "text": "He looks at you",
+   "f0": 1813,
+   "f1": 1838
+  },
+  {
+   "text": "One question",
+   "f0": 1862,
+   "f1": 1876
+  },
+  {
+   "text": "What were you",
+   "f0": 1897,
+   "f1": 1910
+  },
+  {
+   "text": "doing in the bank",
+   "f0": 1910,
+   "f1": 1936
+  },
+  {
+   "text": "at three",
+   "f0": 1936,
+   "f1": 1951
+  },
+  {
+   "text": "in the morning?",
+   "f0": 1951,
+   "f1": 1966
+  }
+ ]
+}
