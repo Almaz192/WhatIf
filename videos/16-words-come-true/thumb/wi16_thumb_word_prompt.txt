@@ -1,0 +1,18 @@
+Vertical 9:16 YouTube Shorts thumbnail for the cartoon channel "What If".
+
+STYLE REFERENCES: the first 4 attached images are earlier thumbnails of this channel. Match them exactly: the same clean bold-outline cartoon drawing, the same hero (young man with messy short dark-brown hair with one spiky tuft, big ears, big round white eyes with small pupils, freckles on the cheeks, plain coral-orange sweater without any print, blue jeans, white sneakers), the same painted cinematic background, the same lighting and the same title typography. Do not copy their titles or scenes. The remaining images are frames from this video: use them only for what the objects, animals and rooms look like, not for the drawing style.
+
+TITLE, centered, exactly two lines tightly stacked:
+Line 1: "DON'T SAY"
+Line 2: "A WORD!"
+Font exactly as in the references: one tall, narrow, condensed ultra-bold sans-serif in capital letters. Line 2 is much bigger, about 85% of the frame width. Line 1 is smaller. Letters are clean solid warm white, and line 2 is warm golden yellow. Only a soft dark shadow. High contrast: the picture behind the title is dark and calm. The top 13% of the image contains ONLY dark background with no letters. The top of Line 1 starts at about 14% of the height, and the title ends by about 35%. Every letter is fully visible and at least 6% away from the side edges. No other text, letters or numbers anywhere.
+
+SCENE: The hero stands in his cozy living room and clamps both hands over his own mouth in panic: huge wide eyes, puffed red cheeks, sweat drops. He has exactly two hands and both are on his mouth. Everything he said has literally come true around him. On the left, a big polite brown horse with a white blaze and a red-and-white checkered napkin around its neck sits at the kitchen table, holding a fork in its hoof and looking at him. On the right, a red car is parked vertically on the blue wall, nose up, all four wheels on the wall, headlights glowing. In front, an orange cat and a brown-and-white puppy each hang from a tiny colorful umbrella, floating gently down. A few dollar bills flutter in the air. Warm lamp light, rainy window in the back.
+
+COMPOSITION: one big hero in the center, readable on a small phone, his face between 42% and 65% of the height, clearly below the title and never touching it. Strong warm glow and rim light right behind him, soft light rays, dark vignette at the edges, background softer and darker than the hero but its funny objects are easy to recognize. Keep the bottom 10% free of faces. Friendly and funny, nothing scary.
+
+Avoid: any other text, logos, brand names, license plates with text, watermarks, cropped letters, extra fingers, extra hands, a second copy of the hero, real people, flat or empty background.
+
+STYLE REFS: What If 15 rain, 15 rescue, 12 card, 14 tunnel
+FRAMES: c1674 c1076 c1256 c372
+MODEL: flash 2K
