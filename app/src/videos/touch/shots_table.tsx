@@ -160,8 +160,8 @@ const OnTable = () => <><Pizza p={PZ} yaw={0.6} gone={7} /><Plates n={5} /></>;
 const B1 = { hit: W.touched, go: W.touched + 4 };
 const b1 = sh("b1-touched", CUT.b1, CUT.b2, "interior", move(CUT.b1, CUT.b2, [-0.74, 1.36, 0.98], [-0.69, 1.35, 0.84], [-0.49, 1.055, -0.25], [-0.49, 1.055, -0.25], 46, 45),
   ({ f, cam }) => {
-    const d = ss(B1.hit - 2, B1.hit + 14, f), t = ss(CUT.b1, B1.hit, f), B = heldB(f), a = heroAct(f, { spine: [3 - 3 * ss(B1.go, B1.go + 8, f), 0, 0] }, { look: [0, lerp(-13, -11, d), 0], ...exprs(f, [[0, "smile"], [B1.hit + 3, "worried"], [B1.go + 14, "alarm"]]) }, 0.6), h = headOf(a);
-    return (<><Dark f={f} d={d} book={topOf(B)} head={h} size={1.1} /><Guests f={f} dim={d} /><HeroSeated f={f} a={a} hands={[spineHand(B), fingerOn(B, 0.035 * (1 - t))]} /><Book kind="note" matrix={B} glow={0.8 * d} /><OnTable /><Storm f={f} from={B1.go} B={B} a={a} n={64} r={0.5} h={0.95} near={2} eye={cam.pos} /></>);
+    const d = ss(B1.hit - 2, B1.hit + 14, f), t = ss(CUT.b1, B1.hit, f), B = heldB(f), a = heroAct(f, { spine: [3 - 3 * ss(B1.go, B1.go + 8, f), 0, 0] }, { look: [0, lerp(-13, -11, d), 0], ...(f < B1.hit ? { expr: "smile" as const, blink: 0 } : exprs(f, [[0, "smile"], [B1.hit + 3, "worried"], [B1.go + 14, "alarm"]])) }, 0.6), h = headOf(a);
+    return (<><Dark f={f} d={d} book={topOf(B)} head={h} size={1.1} k={0.6} /><Guests f={f} dim={d} /><HeroSeated f={f} a={a} hands={[spineHand(B), fingerOn(B, 0.035 * (1 - t))]} /><Book kind="note" matrix={B} glow={0.8 * d} /><OnTable /><Storm f={f} from={B1.go} B={B} a={a} n={64} r={0.5} h={0.95} near={2} eye={cam.pos} light={0.55} /></>);
   }, { dof: { blur: 3, focus: [-0.5, 1.15, -0.2] }, bloom: 0.55 });
 
 // ================================================================ b2: "And it's in Italian": over his shoulder

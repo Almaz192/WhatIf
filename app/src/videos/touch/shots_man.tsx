@@ -21,7 +21,7 @@ import { beats, CUT, W } from "./timeline";
 const FACES = {
   mCalm: { eye: "half", brow: "neutral", mouth: "line", blush: 0.3, look: [0, 1] }, mTalk: { eye: "half", brow: "neutral", mouth: "o", blush: 0.3, look: [0, 1] },
   mHalf: { eye: "half", brow: "neutral", mouth: "halfsmile", blush: 0.3, look: [0, 1] }, mSmile: { eye: "half", brow: "neutral", mouth: "smile", blush: 0.3, look: [0, 1] },
-  mFlat: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [0, 1] }, mSide: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [-8, 2] }, mSideTalk: { eye: "half", brow: "neutral", mouth: "o", blush: 0.3, look: [-8, 2] }, mStare: { eye: "half", brow: "neutral", mouth: "set", blush: 0.2, look: [0, 0] },
+  mFlat: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [0, 1] }, mSide: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [-8, 2] }, mSideTalk: { eye: "half", brow: "neutral", mouth: "slack", blush: 0.3, look: [-8, 2] }, mStare: { eye: "half", brow: "neutral", mouth: "set", blush: 0.2, look: [0, 0] },
   hStill: { eye: "shock", brow: "worried", mouth: "tight", blush: 0.2, look: [0, 0] }, hLow: { eye: "kid", brow: "worried", mouth: "tight", blush: 0.3, look: [0, 5] }, hUp: { eye: "shock", brow: "worried", mouth: "tight", blush: 0.1, look: [0, -4] },
   hPlain: { eye: "kid", brow: "worried", mouth: "set", blush: 0.4, look: [0, -1] }, hTalk: { eye: "kid", brow: "worried", mouth: "o", blush: 0.4, look: [0, -1] },
   hFlat: { eye: "kid", brow: "neutral", mouth: "tight", blush: 0.5, look: [0, 0] }, hFlatTalk: { eye: "kid", brow: "neutral", mouth: "o", blush: 0.5, look: [0, 0] },
@@ -77,7 +77,7 @@ const Set: React.FC<TrattoriaProps & { guests?: number[] }> = ({ guests = [0, 1,
 
 // ================================================================ c1: the shadow comes over the table and over him; he raises his eyes slowly
 /** his shadow on the table cloth: the real key light does the hero, but the lamp over the table washes it out on the cloth; the same light (slope SL), the same outline */
-const SL = 0.46, shadeTex = () => canvasTex("w19manShade", 512, 1024, (g) => { g.clearRect(0, 0, 512, 1024); g.filter = "blur(9px)"; g.fillStyle = "#1a0b10"; const y = (h: number) => 1024 * (1 - h / 2), x = (v: number) => 256 + v * 512; g.beginPath(); g.ellipse(x(0), y(1.6), 0.18 * 512, 0.215 * 512, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(x(-0.29), y(1.41), 0.58 * 512, 1100, 60); g.fill(); g.fillRect(x(-0.07), y(1.5), 0.14 * 512, 120); });
+const SL = 0.52, shadeTex = () => canvasTex("w19manShade", 512, 1024, (g) => { g.clearRect(0, 0, 512, 1024); g.filter = "blur(9px)"; g.fillStyle = "#1a0b10"; const y = (h: number) => 1024 * (1 - h / 2), x = (v: number) => 256 + v * 512; g.beginPath(); g.ellipse(x(0), y(1.6), 0.18 * 512, 0.215 * 512, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(x(-0.29), y(1.41), 0.58 * 512, 1100, 60); g.fill(); g.fillRect(x(-0.07), y(1.5), 0.14 * 512, 120); });
 const TableShade: React.FC<{ z: number }> = ({ z }) => { const t = shadeTex(), geo = memo("w19manShadeG", () => { const g = new THREE.CircleGeometry(0.417, 64), q = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < q.count; i++) uv.setXY(i, TR.table[0] + q.getX(i) + 0.42 + 0.5, (TR.top + SL * -(TR.table[2] - q.getY(i))) / 2); return g; });
   const m = memo("w19manShadeM", () => new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.offset.set(0, (SL * z) / 2); return <mesh geometry={geo} material={m} position={[TR.table[0], TR.top + 0.006, TR.table[2]]} rotation={[-Math.PI / 2, 0, 0]} layers={NOINK} renderOrder={2} />; };
 const noteLow = (f: number) => noteM([-0.5, 0.86 + 0.002 * S(f / 9), -0.06], [0, 0.93, 0.36], [0, 0, -1]);
@@ -126,7 +126,7 @@ const g1 = sh("g1-smile", CUT.g1, CUT.g2, "interior", move(CUT.g1, CUT.g2, [-0.3
     return (<><Set f={f} target={[-1, 1.3, 0.5]} size={2} keyDir={[0.8, 0.75, -0.35]} keyI={2.3} fillI={0.6} /><Boss f={f} a={a} /></>); }, { dof: { blur: 1.4, focus: [-1.1, 1.58, 0.5] } });
 
 // ================================================================ g2: he takes the notebook. For a moment it does not come
-const g2 = sh("g2-takes", CUT.g2, CUT.g3, "interior", move(CUT.g2, CUT.g3, [0.16, 1.26, 0.5], [0.1, 1.26, 0.52], [-0.69, 0.94, 0.11], [-0.79, 0.98, 0.16], 37, 37),
+const g2 = sh("g2-takes", CUT.g2, CUT.g3, "interior", move(CUT.g2, CUT.g3, [0.16, 1.26, 0.5], [0.1, 1.26, 0.52], [-0.69, 0.92, 0.11], [-0.79, 0.94, 0.16], 36, 36),
   ({ f }) => { const grab = ss(CUT.g2 - 6, W.takes + 2, f), tug = ss(W.takes + 3, W.takes + 8, f) * (1 - 0.5 * ss(W.takes + 10, W.takes + 13, f)), go = ss(W.notebook2 - 1, CUT.g3 + 10, f);
     const c0: V3 = [-0.63, 0.97, 0.1], c: V3 = add(add(c0, [-0.02, 0.006, 0.02], tug), [-0.2, 0.12, 0.16], go), m = noteM(c, [0.25, 0.9, 0.3], [0.45, 0, -0.9]), hold = noteM(add(c0, [-0.02, 0.006, 0.02], tug), [0.25, 0.9, 0.3], [0.45, 0, -0.9]);
     const rel = ss(W.notebook2 - 2, W.notebook2 + 5, f), hh = twoHands(hold).map((h) => ({ ...h, wrist: add(h.wrist, [0.04, -0.05, -0.1], rel), pose: mixPose(h.pose, HAND.open, rel) }));
@@ -156,8 +156,8 @@ const s1 = sh("s1-stops", CUT.s1, CUT.s2, "interior", move(CUT.s1, CUT.s2, [0.5,
 
 // ================================================================ the glass: doubles at their real places, mirrored for real
 const S2AT: V3 = [1.5, 0, 2.2];
-const s2 = sh("s2-glass", CUT.s2, CUT.s3, "interior", move(CUT.s2, CUT.s3, [2.17, 1.6, 1.46], [2.15, 1.6, 1.5], [1.42, 1.36, 3.2], [1.42, 1.36, 3.2], 50, 49),
-  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.0} fillI={1.0} /><Boss f={f} a={a} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
+const s2 = sh("s2-glass", CUT.s2, CUT.s3, "interior", move(CUT.s2, CUT.s3, [2.17, 1.58, 1.46], [2.15, 1.58, 1.5], [1.46, 1.33, 3.2], [1.46, 1.33, 3.2], 44, 43),
+  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.8} fillI={1.6} /><Boss f={f} a={a} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
 
 // ================================================================ s3, s4: from the street, through the glass
 const s3 = sh("s3-street", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [1.98, 1.56, 4.75], [1.94, 1.57, 4.5], [1.33, 1.44, 2.7], [1.33, 1.45, 2.7], 40, 39),
@@ -171,7 +171,7 @@ const s5 = sh("s5-look", CUT.s5, CUT.s6, "interior", move(CUT.s5, CUT.s6, [0.72,
   ({ f }) => { const eyes = CUT.s5 + 13, d = ss(CUT.s5 + 18, CUT.s5 + 40, f); return (<><Set f={f} target={[-0.3, 0.7, 0]} size={2.3} keyDir={[0.75, 0.9, 0.7]} keyI={2.4} /><Hero f={f} a={easy(f, d, faces(f, [[0, "hRelax"], [eyes, "hDown1"], [eyes + 4, "hDown2"]], [CUT.s5 + 5]))} hands={[]} /></>); }, { dof: { blur: 0.8, focus: [-0.4, 1.0, -0.15] } });
 
 // ================================================================ s6: the glass again. He looks at his shoe. The man looks at him
-const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.574, 1.245, 3.2], [1.574, 1.245, 3.2], 45, 44.4),
-  ({ f }) => { const a = bossDoor(f, { look: [0, 0], ...faces(f, [[0, "mStare"]]) }, {}, [1.45, 0, 2.25]); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.0} fillI={1.0} /><DoorReflection f={f} flip><Hero f={f} a={easy(f, 1)} hands={[]} /><Boss f={f} a={{ ...a, rotationY: yawTo([1.45, 0, 2.25], [2.1, 0, 4.46]) }} /></DoorReflection></>); }, { dof: { blur: 0.2, focus: [1.2, 1.5, 4.4] } });
+const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.566, 1.25, 3.2], [1.566, 1.25, 3.2], 41.5, 41),
+  ({ f }) => { const a = bossDoor(f, { look: [0, -5], ...faces(f, [[0, "mStare"]]) }, {}, [1.45, 0, 2.25]); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={3.4} fillI={1.9} /><DoorReflection f={f} flip><Hero f={f} a={easy(f, 1, { look: [22, -26, 0] })} hands={[]} /><Boss f={f} a={{ ...a, rotationY: yawTo([1.45, 0, 2.25], [2.1, 0, 4.46]) }} /></DoorReflection></>); }, { dof: { blur: 0.2, focus: [1.2, 1.5, 4.4] } });
 void dirW; void handM;
 export const shots_man = (): Shot[] => [c1, c2, c3, c4, c5, c6, c7, g1, g2, g3, g4, s1, s2, s3, s4, s5, s6];
