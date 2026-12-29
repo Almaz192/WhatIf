@@ -157,7 +157,7 @@ const s1 = sh("s1-stops", CUT.s1, CUT.s2, "interior", move(CUT.s1, CUT.s2, [0.5,
 // ================================================================ the glass: doubles at their real places, mirrored for real
 const S2AT: V3 = [1.5, 0, 2.2];
 const s2 = sh("s2-glass", CUT.s2, CUT.s3, "interior", move(CUT.s2, CUT.s3, [2.17, 1.58, 1.46], [2.15, 1.58, 1.5], [1.46, 1.33, 3.2], [1.46, 1.33, 3.2], 44, 43),
-  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.8} fillI={1.6} /><Boss f={f} a={{ ...a, position: [1.41, 0, S2AT[2]] }} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
+  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.8} fillI={1.6} /><Boss f={f} a={{ ...a, position: [1.465, 0, S2AT[2]] }} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
 
 // ================================================================ s3, s4: from the street, through the glass
 const s3 = sh("s3-street", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [1.98, 1.56, 4.75], [1.94, 1.57, 4.5], [1.33, 1.44, 2.7], [1.33, 1.45, 2.7], 40, 39),
@@ -171,7 +171,7 @@ const s5 = sh("s5-look", CUT.s5, CUT.s6, "interior", move(CUT.s5, CUT.s6, [0.72,
   ({ f }) => { const eyes = CUT.s5 + 13, d = ss(CUT.s5 + 18, CUT.s5 + 40, f); return (<><Set f={f} target={[-0.3, 0.7, 0]} size={2.3} keyDir={[0.75, 0.9, 0.7]} keyI={2.4} /><Hero f={f} a={easy(f, d, faces(f, [[0, "hRelax"], [eyes, "hDown1"], [eyes + 4, "hDown2"]], [CUT.s5 + 5]))} hands={[]} /></>); }, { dof: { blur: 0.8, focus: [-0.4, 1.0, -0.15] } });
 
 // ================================================================ s6: the glass again. He looks at his shoe. The man looks at him
-const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.566, 1.225, 3.2], [1.566, 1.225, 3.2], 41.5, 41),
+const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.585, 1.225, 3.2], [1.585, 1.225, 3.2], 41.5, 41),
   ({ f }) => { const a = bossDoor(f, { look: [0, -5], ...faces(f, [[0, "mStare"]]) }, {}, [1.45, 0, 2.25]); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={3.4} fillI={1.9} /><DoorReflection f={f} flip><Hero f={f} a={easy(f, 1, { look: [22, -26, 0] })} hands={[]} /><Boss f={f} a={{ ...a, rotationY: yawTo([1.45, 0, 2.25], [2.1, 0, 4.46]) }} /></DoorReflection></>); }, { dof: { blur: 0.2, focus: [1.2, 1.5, 4.4] } });
 void dirW; void handM;
 export const shots_man = (): Shot[] => [c1, c2, c3, c4, c5, c6, c7, g1, g2, g3, g4, s1, s2, s3, s4, s5, s6];
