@@ -126,12 +126,12 @@ const g1 = sh("g1-smile", CUT.g1, CUT.g2, "interior", move(CUT.g1, CUT.g2, [-0.3
     return (<><Set f={f} target={[-1, 1.3, 0.5]} size={2} keyDir={[0.8, 0.75, -0.35]} keyI={2.3} fillI={0.6} /><Boss f={f} a={a} /></>); }, { dof: { blur: 1.4, focus: [-1.1, 1.58, 0.5] } });
 
 // ================================================================ g2: he takes the notebook. For a moment it does not come
-const g2 = sh("g2-takes", CUT.g2, CUT.g3, "interior", move(CUT.g2, CUT.g3, [0.16, 1.26, 0.5], [0.1, 1.26, 0.52], [-0.68, 0.89, 0.1], [-0.72, 0.91, 0.12], 41, 41),
-  ({ f }) => { const grab = ss(CUT.g2 - 6, W.takes + 2, f), tug = ss(W.takes + 3, W.takes + 8, f) * (1 - 0.5 * ss(W.takes + 10, W.takes + 13, f)), go = ss(W.notebook2 - 1, W.notebook2 + 16, f);
-    const c0: V3 = [-0.63, 0.97, 0.1], c: V3 = add(add(c0, [-0.02, 0.006, 0.02], tug), [-0.3, 0.16, 0.26], go), m = noteM(c, [0.25, 0.9, 0.3], [0.45, 0, -0.9]), hold = noteM(add(c0, [-0.02, 0.006, 0.02], tug), [0.25, 0.9, 0.3], [0.45, 0, -0.9]);
+const g2 = sh("g2-takes", CUT.g2, CUT.g3, "interior", move(CUT.g2, CUT.g3, [0.16, 1.26, 0.5], [0.1, 1.26, 0.52], [-0.69, 0.94, 0.11], [-0.79, 0.98, 0.16], 37, 37),
+  ({ f }) => { const grab = ss(CUT.g2 - 6, W.takes + 2, f), tug = ss(W.takes + 3, W.takes + 8, f) * (1 - 0.5 * ss(W.takes + 10, W.takes + 13, f)), go = ss(W.notebook2 - 1, CUT.g3 + 10, f);
+    const c0: V3 = [-0.63, 0.97, 0.1], c: V3 = add(add(c0, [-0.02, 0.006, 0.02], tug), [-0.2, 0.12, 0.16], go), m = noteM(c, [0.25, 0.9, 0.3], [0.45, 0, -0.9]), hold = noteM(add(c0, [-0.02, 0.006, 0.02], tug), [0.25, 0.9, 0.3], [0.45, 0, -0.9]);
     const rel = ss(W.notebook2 - 2, W.notebook2 + 5, f), hh = twoHands(hold).map((h) => ({ ...h, wrist: add(h.wrist, [0.04, -0.05, -0.1], rel), pose: mixPose(h.pose, HAND.open, rel) }));
     const a = manA(f, [-1.0, 0, 0.56], SIDE_YAW, { look: [0, -14] }, { spine: [20 - 8 * go, 0, 0], pelvis: [10, 0, 0], hipL: [-10, 0, 4], hipR: [-10, 0, -4] }), t = holdEdge(-1, onNote(m, 0, -0.34), ax(m, 2, 1), ax(m, 1), BOOK.note.t + 0.004, { pole: [-0.6, -0.6, -0.4], s: 1.16 }), T = { ...t, wrist: add(t.wrist, [-0.16, 0.1, 0.14], 1 - grab), pose: mixPose(HAND.open, t.pose, clamp01(grab * 1.6 - 0.6)) };
-    return (<><Set f={f} guests={[0]} target={[-0.6, 0.9, 0.1]} size={2} keyDir={[0.75, 0.85, 0.6]} keyI={2.3} /><Hero f={f} a={heroA(f, { look: [-20, -2], ...faces(f, [[0, "hStill"]]) }, { spine: [10, -8, 0] }, 0.25)} hands={hh} /><Book kind="note" matrix={m} /><Boss f={f} a={a} hands={[T]} /></>); }, { dof: { blur: 0.9, focus: [-0.6, 1.0, 0.05] } });
+    return (<><Set f={f} guests={[]} target={[-0.6, 0.9, 0.1]} size={2} keyDir={[0.75, 0.85, 0.6]} keyI={2.3} /><Hero f={f} a={heroA(f, { look: [-20, -2], ...faces(f, [[0, "hStill"]]) }, { spine: [10, -8, 0] }, 0.25)} hands={hh} /><Book kind="note" matrix={m} /><Boss f={f} a={a} hands={[T]} /></>); }, { dof: { blur: 0.9, focus: [-0.6, 1.0, 0.05] } });
 
 // ================================================================ g3: he walks to the door
 const G3: V3[] = [[0.1, 0, 1.12], [0.72, 0, 1.5], [1.5, 0, 2.68]];
@@ -171,7 +171,7 @@ const s5 = sh("s5-look", CUT.s5, CUT.s6, "interior", move(CUT.s5, CUT.s6, [0.72,
   ({ f }) => { const eyes = CUT.s5 + 13, d = ss(CUT.s5 + 18, CUT.s5 + 40, f); return (<><Set f={f} target={[-0.3, 0.7, 0]} size={2.3} keyDir={[0.75, 0.9, 0.7]} keyI={2.4} /><Hero f={f} a={easy(f, d, faces(f, [[0, "hRelax"], [eyes, "hDown1"], [eyes + 4, "hDown2"]], [CUT.s5 + 5]))} hands={[]} /></>); }, { dof: { blur: 0.8, focus: [-0.4, 1.0, -0.15] } });
 
 // ================================================================ s6: the glass again. He looks at his shoe. The man looks at him
-const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.574, 1.29, 3.2], [1.574, 1.29, 3.2], 45, 44.4),
+const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.574, 1.245, 3.2], [1.574, 1.245, 3.2], 45, 44.4),
   ({ f }) => { const a = bossDoor(f, { look: [0, 0], ...faces(f, [[0, "mStare"]]) }, {}, [1.45, 0, 2.25]); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.0} fillI={1.0} /><DoorReflection f={f} flip><Hero f={f} a={easy(f, 1)} hands={[]} /><Boss f={f} a={{ ...a, rotationY: yawTo([1.45, 0, 2.25], [2.1, 0, 4.46]) }} /></DoorReflection></>); }, { dof: { blur: 0.2, focus: [1.2, 1.5, 4.4] } });
 void dirW; void handM;
 export const shots_man = (): Shot[] => [c1, c2, c3, c4, c5, c6, c7, g1, g2, g3, g4, s1, s2, s3, s4, s5, s6];
