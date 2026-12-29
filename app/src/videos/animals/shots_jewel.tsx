@@ -14,7 +14,7 @@ import { Halo } from "../../world/unrob/bank";
 import { PHONE } from "../../world/last/phone";
 import { pinch } from "../../world/rewind/b-util";
 import { canvasTex, std } from "../../world/ten/motelKit";
-import { SANS } from "../../world/ten/townKit";
+import { SANS, useTownMats } from "../../world/ten/townKit";
 import { memo } from "../../world/util";
 import { rbox } from "../../cast/toon";
 import { Cop, gripPole, Man } from "../unrob/bankact";
@@ -44,13 +44,18 @@ const smearTex = () => canvasTex("a18s2smear", 1024, 512, (g) => { g.clearRect(0
 const smearM = () => memo("a18s2:smearM", () => new THREE.MeshBasicMaterial({ map: smearTex(), transparent: true, depthWrite: false, depthTest: false }));
 /** a sheet of dark in front of the lens: the lights go down */
 const Dim: React.FC<{ at: V3; k: number }> = ({ at, k }) => { const q = Math.round(k * 20) / 20; return q <= 0 ? null : <sprite position={at} scale={[2, 2, 1]} renderOrder={90} layers={NOINK} material={memo(`a18s2:dim${q}`, () => new THREE.SpriteMaterial({ color: "#05030c", transparent: true, opacity: q, depthTest: false, depthWrite: false }))} />; };
-const S2C = { a: [-0.1, 1.39, -11.5] as V3, b: [-0.17, 1.36, -11.7] as V3, la: [-0.315, 1.268, -12.6] as V3, lb: [-0.32, 1.266, -12.6] as V3, fov: 31 };
+/** the store without its big name card (jewel.tsx stands it at CARD); this shot has a small price card instead */
+const CARD: V3 = [-0.3, 1.005, -12.4];
+const NoCard: React.FC<{ children: React.ReactNode }> = ({ children }) => { if (!useTownMats()) return null; return <group ref={(g: THREE.Group | null) => { g?.traverse((o) => { if ((o as THREE.Group).isGroup && Math.abs(o.position.x - CARD[0]) + Math.abs(o.position.y - CARD[1]) + Math.abs(o.position.z - CARD[2]) < 1e-3) o.visible = false; }); }}>{children}</group>; };
+const priceTex = () => canvasTex("a18s2price", 1024, 340, (g) => { g.fillStyle = "#fbf3e0"; g.fillRect(0, 0, 1024, 340); g.strokeStyle = "#b98a34"; g.lineWidth = 14; g.strokeRect(20, 20, 984, 300); g.fillStyle = "#1c1420"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `900 168px ${SANS}`; g.fillText("$2,000,000", 512, 180, 910); });
+const Price: React.FC = () => (<group position={[-0.31, 1.013, -12.526]} rotation={[-0.2, 0, 0]} scale={0.85}><mesh position={[0, 0.036, -0.005]} geometry={memo("a18s2:priceB", () => new THREE.BoxGeometry(0.202, 0.072, 0.008))} material={memo("a18s2:priceG", () => std("#e8b44a", 0.3, 0.7, { emissive: new THREE.Color("#8a560c"), emissiveIntensity: 0.4 }))} castShadow layers={NOINK} /><mesh position={[0, 0.036, 0.004]} geometry={memo("a18s2:priceF", () => new THREE.PlaneGeometry(0.192, 0.0638))} material={memo("a18s2:priceM", () => std("#ffffff", 0.8, 0, { map: priceTex(), emissiveMap: priceTex(), emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.25 }))} layers={NOINK} /></group>);
+const S2C = { a: [-0.1, 1.39, -11.5] as V3, b: [-0.16, 1.37, -11.6] as V3, la: [-0.315, 1.268, -12.6] as V3, lb: [-0.32, 1.266, -12.6] as V3, fov: 31 };
 const s2 = sh("02-necklace", CUT.s2, CUT.s3, "golden", move(CUT.s2, CUT.s3, S2C.a, S2C.b, S2C.la, S2C.lb, S2C.fov),
   ({ f, cam }) => {
     const there = f < DARK0 + 3, k = f < DARK0 || f >= DARK1 ? 0 : [0.4, 0.54, 0.58, 0.52, 0.32][f - DARK0], u = (f - DARK0 + 0.6) / 5, trail = ss(DARK1 - 1, DARK1 + 2, f) * (1 - 0.72 * ss(DARK1 + 6, CUT.s3 + 6, f));
     const eye = cam.pos as V3, look = cam.look as V3, sm = scr(eye, look, S2C.fov, 1.35 - 1.75 * u, 0.56 - 0.1 * S(Math.PI * clamp01(u)), 0.62);
     return (<>
-      <JewelShop f={f} target={BUST.chest} size={1.5} keyDir={KEY_FRONT} street={false} keyI={k ? 1.2 : 2.5} fillI={k ? 0.35 : 0.6} />
+      <NoCard><JewelShop f={f} target={BUST.chest} size={1.5} keyDir={KEY_FRONT} street={false} keyI={k ? 1.2 : 2.5} fillI={k ? 0.35 : 0.6} /></NoCard><Price />
       {there ? <><FullBust /><Necklace f={f} /></> : null}
       {there && !k ? <Halo p={[-0.3, 1.2, -12.55]} s={0.4} c="#dff2ff" k={0.15} /> : null}
       {trail > 0 ? <><Halo p={[-0.3, 1.2, -12.56]} s={0.3} c="#cfe6ff" k={0.4 * trail} />{Array.from({ length: 9 }, (_, i) => { const a = (f - DARK1 + 1) / 30, life = 0.5 + 0.09 * (i % 4), q = clamp01(a / life), st = STONES[(i * 5 + 2) % 24]; return q >= 1 ? null : <Gem key={i} position={[st.p[0] + 0.03 * S(i * 2.1) * q, st.p[1] - 0.08 * q * q - 0.01 * i * q, st.p[2] + 0.05 + 0.03 * q]} size={0.003} star={9 * (1 - q)} seed={i} />; })}</> : null}
@@ -77,14 +82,15 @@ const Stool: React.FC<{ p: V3; h: number; r?: number }> = ({ p, h, r = 0.13 }) =
   <mesh geometry={cyl(r * 0.86, r * 0.9, 0.03)} position={[0, h - 0.045, 0]} material={m.leg} castShadow receiveShadow layers={NOINK} />
   {[0, 1, 2, 3].map((i) => { const a = i * (TAU / 4) + 0.6; return <mesh key={i} geometry={cyl(0.013, 0.016, 1)} scale={[1, h - 0.05, 1]} position={[S(a) * r * 0.76, (h - 0.05) / 2, Math.cos(a) * r * 0.76]} material={m.leg} castShadow layers={NOINK} />; })}
 </group>); };
-const SEAT = { dog: [-0.175, 0.1, 0.36] as V3, cat: [0.19, 0.1, 0.36] as V3, catH: 0.34, fish: [-0.118, 0, 0.98] as V3, fishH: 0.32, bird: [0.168, 0, 0.93] as V3, birdH: 0.2 };
-const s3 = sh("03-lineup", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [0.0, 0.84, 3.05], [0.0, 0.82, 2.86], [0.0, 0.555, 0], [0.0, 0.555, 0], 30),
+const SEAT = { dog: [-0.165, 0.125, 0.36] as V3, cat: [0.19, 0.1, 0.36] as V3, catH: 0.34, fish: [-0.118, 0, 0.98] as V3, fishH: 0.285, bird: [0.168, 0, 0.93] as V3, birdH: 0.2 };
+const s3 = sh("03-lineup", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [0.0, 0.84, 3.07], [0.0, 0.83, 2.95], [0.0, 0.555, 0], [0.0, 0.555, 0], 30),
   ({ f }) => {
     const m = M3(), t = f / 30, away = ss(W.witnesses + 4, W.witnesses + 18, f), bl = (a: number) => (f >= W.four + a && f < W.four + a + 5 ? [0.5, 1, 1, 0.8, 0.3][f - W.four - a] : 0), side = ss(W.animals2 + 5, W.animals2 + 10, f) * (1 - ss(CUT.s4 - 6, CUT.s4 - 1, f)), chew = 0.42 * Math.max(0, S(f / 2.1)) * (1 - ss(W.four - 4, W.four, f)), gulp = pulse(f, W.four + 8, W.four + 18);
     return (<>
       <LookRig look="interior" sunWorld={[-0.42, 0.95, 0.85]} target={[0, 0.5, 0.4]} shadowSize={1.6} keyColor="#ffe6bf" keyI={3} fillI={0.8} sky="#efeae2" ground="#7a5a44" envI={0.3} />
       <Box p={[0, 0.9, -0.07]} s={[1.84, 1.84, 0.1]} m={m.side} /><mesh position={[0, 0.9, 0.003]} material={m.wall} receiveShadow layers={NOINK}><planeGeometry args={[1.8, 1.8]} /></mesh>
       <Box p={[0, -0.05, 1.4]} s={[3, 0.1, 3]} m={m.floor} /><Box p={[0, 0.045, 0.36]} s={[1.7, 0.09, 0.66]} m={m.step} /><Box p={[0, 0.092, 0.36]} s={[1.72, 0.016, 0.7]} m={m.stepT} />
+      <Box p={[-0.165, 0.107, 0.33]} s={[0.38, 0.034, 0.5]} m={m.seat} />
       <Scruff position={SEAT.dog} rotationY={3} t={t} pose="sit" mood={["honest", "happy", 0.62]} mouth={0.1} tail={1.1} look={[34 * side, 3]} blink={bl(0)} headTilt={5} />
       <Stool p={SEAT.cat} h={SEAT.catH} r={0.135} /><Madame position={plus(SEAT.cat, [0, SEAT.catH, 0])} rotationY={-3} t={t} look={[lerp(0, 58, away), lerp(0, 12, away)]} lids={lerp(0.36, 0.5, away)} mood="bored" blink={bl(12)} tail={1} />
       <Stool p={SEAT.fish} h={SEAT.fishH} r={0.12} /><FishBowl position={plus(SEAT.fish, [0, SEAT.fishH, 0])} rotationY={4} scale={1.12} t={t} mood="blank" blink={bl(4)} mouth={0.18 + 0.12 * S(f / 6)} bubbles={0.35} />
@@ -127,9 +133,25 @@ const Mats13: React.FC = () => (<>
   <Box p={[0.5455, 0.995, -12.615]} s={[0.809, 0.02, 0.57]} m={memo("a18s13:mat", () => std("#6e1a2e", 1))} cast={false} />
   <Stool p={[DOG13[0], 0, DOG13[2] - 0.02]} h={DOG13[1]} r={0.2} />
 </>);
+/** the pier between the shop window and the door (its inner face z -9.35), seen behind the dog: a framed drawing of a diamond under a warm lamp */
+const PIER: V3 = [1.27, 1.52, -9.35];
+const drawTex = () => canvasTex("a18s13draw", 512, 680, (g) => {
+  g.fillStyle = "#f6e8c8"; g.fillRect(0, 0, 512, 680); g.strokeStyle = "#d8bf8c"; g.lineWidth = 6; g.strokeRect(34, 34, 444, 612);
+  const T = 190, G = 285, B = 500, top = [156, 222, 290, 356], gird = [92, 190, 322, 420], poly = (c: string, p: [number, number][]) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.stroke(); };
+  g.strokeStyle = "#2b4a63"; g.lineWidth = 9; g.lineJoin = "round";
+  for (let i = 0; i < 3; i++) { poly(["#a9dcea", "#e6f7fa", "#8fcfe2"][i], [[top[i], T], [top[i + 1], T], [gird[i + 1], G], [gird[i], G]]); poly(["#7fc3da", "#c9ecf4", "#5fa9c6"][i], [[gird[i], G], [gird[i + 1], G], [256, B]]); }
+  g.strokeStyle = "#c98f2e"; g.lineWidth = 10; g.lineCap = "round"; for (const a of [-60, -30, 0, 30, 60]) { const r = (a * Math.PI) / 180; g.beginPath(); g.moveTo(256 + 200 * Math.sin(r), 270 - 160 * Math.cos(r)); g.lineTo(256 + 235 * Math.sin(r), 270 - 195 * Math.cos(r)); g.stroke(); }
+});
+const WallDecor: React.FC = () => { const [x, y, z] = PIER, gold = memo("a18s13:gold", () => std("#d9a648", 0.35, 0.6, { emissive: new THREE.Color("#7a4c10"), emissiveIntensity: 0.5 })), pic = memo("a18s13:draw", () => std("#ffffff", 0.9, 0, { map: drawTex(), emissiveMap: drawTex(), emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.22 })), shade = memo("a18s13:shade", () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd79a").multiplyScalar(2.6) })), ly = y + 0.6; return (<>
+  <Box p={[x, y, z - 0.012]} s={[0.46, 0.6, 0.05]} m={gold} /><mesh position={[x, y, z - 0.043]} rotation={[0, Math.PI, 0]} material={pic} receiveShadow layers={NOINK}><planeGeometry args={[0.39, 0.518]} /></mesh>
+  <Box p={[x, ly - 0.06, z - 0.012]} s={[0.1, 0.17, 0.05]} m={gold} /><Box p={[x, ly - 0.09, z - 0.07]} s={[0.026, 0.026, 0.13]} m={gold} /><mesh position={[x, ly - 0.055, z - 0.13]} geometry={cyl(0.02, 0.05, 0.06)} material={gold} castShadow layers={NOINK} /><mesh position={[x, ly + 0.055, z - 0.13]} geometry={cyl(0.06, 0.085, 0.16)} material={shade} layers={NOINK} />
+  <Halo p={[x, ly + 0.05, z - 0.25]} s={0.95} c="#ffcf86" k={0.5} /><pointLight position={[x, ly + 0.05, z - 0.4]} color="#ffc87e" intensity={3.2} distance={3} decay={1.6} />
+</>); };
 type Bend = { bend?: number; look: [number, number]; ex: [number, Act["expr"]][]; f: number };
 /** the hero bent over the counter; his right hand holds the leash */
 const bent = ({ f, bend = 24, look, ex }: Bend): Act => ({ pose: liveOn({ ...STAND, pelvis: [6, 0, 0], spine: [bend, 0, 0], neck: [-3, 0, 0], head: [-8, 0, 0], hipL: [-14, 0, 4], hipR: [-14, 0, -4], knL: 9, knR: 9, ground: true }, f, 0.6), t: tt(f), position: YOU13, rotationY: 180, look, ...exprs(f, ex as [number, NonNullable<Act["expr"]>][]) });
+/** the store whose house casts no shadow: the main lamp of s13 / s15 stands behind the counter, and the upper floors of the street front kept the faces in the dark */
+const NoRoof: React.FC<{ children: React.ReactNode }> = ({ children }) => { if (!useTownMats()) return null; return <group ref={(g: THREE.Group | null) => { g?.traverse((o) => { if ((o as THREE.Mesh).isMesh && !(o as THREE.InstancedMesh).isInstancedMesh) o.castShadow = false; }); }}>{children}</group>; };
 const HOLD: V3 = [0.34, 0.86, -12.02];
 const Two: React.FC<{ f: number; a: Act; dog: Partial<React.ComponentProps<typeof Scruff>> }> = ({ f, a, dog }) => {
   const right = gripPole(-1, HOLD, [0, 1, 0.1], [0.9, 0, -0.3], { pole: [-0.9, -0.2, -0.4] }), left = hnd(a, 1, [0.23, 1.03, 0.34], [-0.2, -0.05, 1], [0, -1, 0], HAND.rest, { pole: [0.9, 0.1, -0.3] });
@@ -137,13 +159,13 @@ const Two: React.FC<{ f: number; a: Act; dog: Partial<React.ComponentProps<typeo
 };
 const s13 = sh("13-goldfish", CUT.s13, CUT.s14, "golden", move(CUT.s13, CUT.s14, [0.06, 1.43, -14.32], [0.08, 1.4, -14.16], [0.225, 1.23, -12.1], [0.235, 1.23, -12.1], 42),
   ({ f }) => {
-    const down = ss(CUT.s13 - 8, CUT.s13 + 16, f), a = bent({ f, bend: lerp(12, 25, down), look: [2, -10], ex: [[0, "neutral"], [W.goldfish + 4, "eyebrow"]] });
-    return (<><JewelShop f={f} target={[0.2, 1.1, -12.1]} size={2} keyDir={KEY_BACK} keyI={3.7} fillI={0.75} /><Mats13 />
+    const down = ss(CUT.s13 - 8, CUT.s13 + 16, f), a = bent({ f, bend: lerp(11, 19, down), look: [2, -10], ex: [[0, "neutral"], [W.goldfish + 4, "eyebrow"]] });
+    return (<><NoRoof><JewelShop f={f} target={[0.2, 1.1, -12.1]} size={2} keyDir={KEY_BACK} keyI={2.7} fillI={0.7} /></NoRoof><Mats13 /><WallDecor />
       <FishBowl position={FB} rotationY={0} t={f / 30 + T0} mood="excited" wiggle={0.3 * ss(W.goldfish, W.goldfish + 8, f)} look={[20 * S(f / 8), 0]} bubbles={0.5} />
       <Two f={f} a={a} dog={{ mood: ["honest", "worried", ss(W.goldfish - 4, W.goldfish + 8, f)], look: [32, -6] }} /></>);
   }, { dof: { blur: 1.4, focus: [0.12, 1.3, -12.1] } });
 
-const S14C = { a: [0.115, 1.175, -11.78] as V3, b: [0.105, 1.168, -11.86] as V3, la: [0.1, 1.138, -12.4] as V3, lb: [0.1, 1.14, -12.4] as V3 };
+const S14C = { a: [-0.0, 1.175, -11.79] as V3, b: [-0.01, 1.168, -11.87] as V3, la: [0.1, 1.138, -12.4] as V3, lb: [0.1, 1.14, -12.4] as V3 };
 const s14 = sh("14-everything", CUT.s14, CUT.s15, "golden", move(CUT.s14, CUT.s15, S14C.a, S14C.b, S14C.la, S14C.lb, 24),
   ({ f }) => {
     const stop = f >= W.aEnd, w = stop ? 0 : 0.45 + 0.55 * pulse(f, W.everything - 4, W.everythingEnd + 6), side = ss(W.itWasA - 3, W.itWasA + 4, f) * (stop ? 0 : 1);
@@ -151,10 +173,10 @@ const s14 = sh("14-everything", CUT.s14, CUT.s15, "golden", move(CUT.s14, CUT.s1
       <FishBowl position={FB} t={f / 30 + T0} mood={stop ? "blank" : "excited"} mouth={stop ? 0.3 : 0.12 + 0.88 * jaw(f, W.i1, W.aEnd)} wiggle={w} look={stop ? [0, 0] : [10 * S(f / 4.5) * (1 - side) + 30 * side, 5]} bubbles={1} blink={stop ? 0 : undefined} /></>);
   }, { dof: { blur: 2.2, focus: [0.1, 1.14, -12.36] } });
 
-const s15 = sh("15-around", CUT.s15, CUT.s16, "golden", move(CUT.s15, CUT.s16, [0.05, 1.35, -13.64], [0.06, 1.35, -13.56], [0.22, 1.26, -12.0], [0.22, 1.26, -12.0], 48),
+const s15 = sh("15-around", CUT.s15, CUT.s16, "golden", move(CUT.s15, CUT.s16, [0.05, 1.42, -13.68], [0.06, 1.42, -13.6], [0.22, 1.27, -12.0], [0.22, 1.27, -12.0], 48),
   ({ f }) => {
-    const p = fishW(f), dx = p[0] - FB[0], dz = p[2] - FB[2], done = ss(LAP1 - 6, LAP1, f), a = bent({ f, bend: 25, look: [-300 * dx, -9 - 70 * dz * 0.5 + 3 * done], ex: [[0, "wonder"], [LAP0 + 16, "eyebrow"], [LAP1 - 2, "wary"]] });
-    return (<><JewelShop f={f} target={[0.2, 1.1, -12.1]} size={2} keyDir={KEY_BACK} keyI={3.7} fillI={0.75} /><Mats13 />
+    const p = fishW(f), dx = p[0] - FB[0], dz = p[2] - FB[2], done = ss(LAP1 - 6, LAP1, f), a = bent({ f, bend: 17, look: [-300 * dx, -8 - 70 * dz * 0.5 + 3 * done], ex: [[0, "wonder"], [LAP0 + 16, "eyebrow"], [LAP1 - 2, "wary"]] });
+    return (<><NoRoof><JewelShop f={f} target={[0.2, 1.1, -12.1]} size={2} keyDir={KEY_BACK} keyI={2.7} fillI={0.7} /></NoRoof><Mats13 /><WallDecor />
       <FishBowl position={FB} t={f / 30 + T0} lap={lapAt(f)} mood="blank" bubbles={0.4} />
       <Two f={f} a={a} dog={{ mood: "worried", look: [30 - 120 * dx, -4], tail: 0 }} /></>);
   }, { dof: { blur: 1.2, focus: [0.12, 1.35, -12.0] } });
@@ -163,7 +185,7 @@ const s16 = sh("16-hi", CUT.s16, CUT.s17, "golden", move(CUT.s16, CUT.s17, [0.02
   ({ f }) => {
     const hiEnd = W.hi + 8, gap = f >= hiEnd && f < W.who1 - 1, tilt = ss(W.who1 - 2, W.who1 + 3, f);
     return (<><JewelShop f={f} target={[0, 1.1, -12.5]} size={1.4} keyDir={KEY_FRONT} street={false} />
-      <FishBowl position={FB} t={f / 30 + T0} mood={gap ? "blank" : "happy"} mouth={gap ? 0.15 : jaw(f, W.hi, W.youQ)} wiggle={gap ? 0 : 0.35 * pulse(f, CUT.s16 - 3, hiEnd)} look={gap ? [0, 0] : [-8 + 6 * tilt, 4]} blink={gap ? 0 : undefined} bubbles={0.6} /></>);
+      <FishBowl position={FB} t={f / 30 + T0} mood={gap ? "blank" : "happy"} mouth={gap ? 0.15 : jaw(f, W.hi, W.youQ)} wiggle={gap ? 0 : 0.35 * pulse(f, CUT.s16 - 3, hiEnd)} look={gap ? [0, 0] : [-8 + 6 * tilt, 4]} blink={gap || f < W.hi + 14 ? 0 : undefined} bubbles={0.6} /></>);
   }, { dof: { blur: 2.2, focus: [0.1, 1.14, -12.36] } });
 
 export const shots_jewel = (): Shot[] => [s2, s3, s4, s13, s14, s15, s16];

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { useThree } from "@react-three/fiber";
 import { Shots, Shot } from "../../engine/Stage";
-import { useSceneState } from "../../engine/assets";
+import { loadHDR, useAsset, useSceneState } from "../../engine/assets";
 import { useCoplanarQA } from "../midnight/coplanarQA";
 import { CUT, TOTAL } from "./timeline";
 import { Hud } from "./hud";
@@ -23,6 +23,8 @@ const fillGaps = (raw: Shot[]): Shot[] => {
   }
   return MAIN;
 };
+/** the lighting pictures of all places: loaded before the first frame of a tab (without it one frame of the bookshop came out without its ambient light) */
+const HDRS = ["world/hdri/kloofendal_overcast_puresky_2k.hdr", "inv/store/small_empty_room_1_1k.hdr"];
 const FAMILY = "WiCaption";
 let loaded: Promise<void> | null = null;
 const loadFont = () => loaded ??= new FontFace(FAMILY, `url(${staticFile("fonts/Montserrat-Variable.ttf")})`, { weight: "100 900" })
@@ -49,7 +51,7 @@ export type AnimalsProps = { voice?: boolean; captions?: boolean; titles?: boole
 export const makeAnimals = (raw: Shot[]): React.FC<AnimalsProps> => {
   const MAIN = fillGaps(raw);
   /** the town's textures and fonts load with the very first frame of a browser tab */
-  const Warm: React.FC = () => { useTownMats(); return null; };
+  const Warm: React.FC = () => { useTownMats(); useAsset(`hdr:${HDRS[0]}`, () => loadHDR(HDRS[0])); useAsset(`hdr:${HDRS[1]}`, () => loadHDR(HDRS[1])); return null; };
   const Film: React.FC<AnimalsProps> = ({ voice = true, captions = true, titles = true, cam }) => (
     <AbsoluteFill style={{ background: "#000" }}>
       <Warm />

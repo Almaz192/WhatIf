@@ -6,8 +6,8 @@
 # accents of a tune that would cover a word are trimmed by up to 7 dB.
 #   python tools/audio/sound_animals.py   -> videos/18-talk-to-animals/audio/{music,sfx,mix}.wav, stems/, cues.txt (-14 LUFS, true peak <= -1.2 dBTP)
 #
-# MOVING A SOUND: every action has a name in E below; change its frame there. The shot agents' files videos/18-talk-to-animals/audio/events_*.json
-# ([{"f": frame, "what": "..."}]) override it when "what" is a name from E (or is listed in ALIAS); the rest are printed in cues.txt.
+# MOVING A SOUND: every action has a name in E below. The shot agents' files videos/18-talk-to-animals/audio/events_*.json ([{"f": frame, "what": "..."}])
+# override its frame through ALIAS (beginning of "what" -> name); SKIP lists the lines that are beds or silence; anything else is printed in cues.txt.
 import glob
 import json
 import os
@@ -40,58 +40,103 @@ SHOTS = [(k, int(v)) for k, v in re.findall(r"(s\d+): (\d+)", re.search(r"export
 C = dict(SHOTS)
 WORDS = json.load(open(os.path.join(VID, "voice", "words.json"), encoding="utf-8"))["words"]
 
-# ================================================================ EVENT TABLE (video frames): edit here
+# ================================================================ EVENT TABLE (video frames): the real frames of the built shots; edit here
 E = dict(
-    # s1 hook: street, the dog whispers into the hero's face
-    psst=0, paws_on_knee=2, title_in=27, hero_recoils=46, woof_hook=52, title_out=66,
-    # s2 jeweller: sparkle, light blinks, shadow, empty bust
-    necklace_glint=74, light_blink=82, shadow=86, bust_empty=90, empty_stand=126,
-    # s3 police wall: four witnesses
-    wall=137, fish_tank=142, pigeon_munch=150, cat_looks_away=162, four_blink=171, voices_of_four=195,
+    # s1 hook: the dog whispers into the hero's face
+    psst=0, dog_whisper=0, hero_breath=14, hero_gasp=30, psst_gone=31, title_in=34, jolt=48, title_out=66,
+    # s2 jeweller: glitter, the lights dip, the thief, the empty print
+    necklace_glint=72, light_dip=86, thief=87, snatch=89, lights_back=91, sparkles_fall=92,
+    # s3 police wall
+    pant_wall=138, bubbles_wall=139, pigeon_munch=140, cat_looks_away=153, dog_blink=170, fish_blink=174, pigeon_blink=178, cat_blink=182, dog_glance=200,
     # s4 the call
-    phone_rings=208, phone_pick=226, cop_waves=241,
-    # s5-s9 the dog
-    hero_squats=258, notepad=266, dog_sits=277, dog_woof_1=290, paw_points=311, dog_pant_1=343, pencil_up=358, pencil_writes=398,
-    dog_looks_back=408, dog_leans=418, dog_pant_2=453, leash_brought=469, dog_shake=489, collar_glint=493, dog_happy=503,
-    # s10 partners walk
-    walk=514, woof_partner=545,
+    phone_line=207, cop_waves=210, tape_flutter=216, cop_murmur=222, hero_turns_back=236,
+    # s5-s8 the interrogation
+    knee_down=257, knee_touch=270, pen_touch=281, dog_woof_1=300, paw_points=308, dog_nod=337, pen_taps=382,
+    look_one=410, look_two=417, lean_in=428, slow_nod=457,
+    # s9-s10 the leash, partners
+    trot_in=468, tail_wags=470, dog_shake=483, collar_glint=492, walk=512, leash_steps=512,
     # s11-s12 dentist
-    dentist_door=555, mailman_chair=572, instruments=578, mailman_mumbles=590, finger_wags=600, clock_runs=616, clock_stops=655,
+    dog_growl=556, notebook=569, suction=590, fingers=604, mumble=610, clock_runs=616, clock_stops=643,
     # s13-s16 goldfish
-    lean_to_tank=660, dog_ears_up=674, blub_before_line=689, splash_excited=732, dog_nervous=757, fish_circle=767, dog_whine=803,
-    fish_hi_pop=823, fish_wiggle=835, dog_relief=858,
+    lean_to_tank=657, leash_clink=660, bowl_bubbles=664, nose_whine=680, fish_shimmy=698, fish_leans=741, fish_forgets=756,
+    fish_circle=768, behind_castle=791, dog_gulp_counter=800, fish_stops=815, fish_hi=826, blank_stare=834, fish_wiggle=846,
     # s17-s22 pigeon
-    bench_sit=871, pigeon_coo_1=899, wing_out_1=908, coo_2=929, bread_taken=938, peck_1=958, peck_2=963, wing_out_2=967, coo_fat=999,
-    bag_up=1008, bag_tips=1028, avalanche=1042, crumbs_settle=1069, wing_shrug=1093, coo_3=1113,
+    pant_park=870, bench_sit=878, coo_1=893, wing_out_1=906, coo_2=917, peck_1=947, peck_2=956, gulp_bread=962, wing_out_2=969, coo_fat=979,
+    bag_up=1007, avalanche=1011, bonk_1=1021, slaps=1034, bonk_2=1036, bag_shake=1047, wing_shrug=1064, wings_fold=1093, awkward_gulp=1112,
     # s23-s24 the dog again
-    dog_pops_up=1128, dog_woof_2=1170, dog_nods=1180, hero_side_eye=1196,
-    # s25-s30 the bookshop, the cat
-    books_window=1210, dog_gulp=1240, cat_behind_glass=1245, shop_door_in=1254, hero_steps=1258, cat_mrr_1=1283, hero_leans=1293,
-    cat_turns=1312, cat_mrr_2=1329, tail_flick=1369, hero_eyes=1374, dog_tail_stops=1377, cat_eyes_down=1404, empty_bowl=1430,
-    # s31-s36 feeding
-    bag_open=1443, kibble=1450, cat_blinks=1480, cat_mrr_3=1510, bowl_down=1524, can_click=1553, pupils=1561, cat_sniffs=1567,
-    bite=1589, chew=1612, dog_at_door=1624, bell_faint=1636, cat_licks=1655, eyes_lift=1694,
+    dog_pops_up=1125, pop_jingle=1131, pant_told=1146, nod_1=1181, nod_2=1190, hero_side_eye=1192,
+    # s25-s33 the bookshop, the cat, the food
+    dog_gulp=1219, dog_steps_back=1229, door_bell=1252, steps_in=1258, cat_turns=1296, hero_bends=1374, tail_stops=1382, eyes_down=1406,
+    kibble=1445, kibble_last=1470, eye_1=1486, eye_2=1498, bowl_down=1538, pupils=1543,
+    # s34-s36 she eats, the dog leaves
+    dog_creeps=1565, bite=1583, chew_1=1592, chew_2=1609, hero_waits=1610, door_far=1626, bell_faint=1629, dog_slips=1632, cat_licks=1653, lids_lift=1665,
     # s37-s39 the truth
-    cushion_creak=1763, head_turns=1789, floor_creak=1810, bell_loud=1830, leash_settles=1847, door_swings=1852, pebble_glint=1879,
-    claws_far=1877, bark_far=1889,
+    gulp_end=1794, head_turns=1800, door_swings=1838, bell_clear=1837, diamond=1866,
 )
-ALIAS = {}                                                        # "what" of a shot agent -> name in E
-UNMATCHED = []
+# "what" of a shot agent (beginning of the line) -> name in E; the shot files override the table above
+ALIAS = {
+    "PSST! bubble pops": "psst", "dog whispers excitedly": "dog_whisper", "hero small surprised": "hero_breath", "hero gasps": "hero_gasp",
+    "PSST! bubble shrinks": "psst_gone", "hero jolts back": "jolt", "hero goes down on one knee": "knee_down", "knee touches": "knee_touch",
+    "pen touches the notepad": "pen_touch", "dog talks: small low woof": "dog_woof_1", "dog lifts his paw": "paw_points", "dog nods, collar": "dog_nod",
+    "pen taps the notepad": "pen_taps", "dog looks to one side": "look_one", "dog looks to the other": "look_two", "dog leans in close": "lean_in",
+    "dog gives a slow wise nod": "slow_nod", "dog trots in": "trot_in", "tail wags wildly": "tail_wags", "dog shakes himself": "dog_shake",
+    "very quiet tiny glint": "collar_glint", "hero and dog walk": "walk", "leash hook and collar": "leash_steps",
+    "diamond necklace glitters": "necklace_glint", "lights dip": "light_dip", "unseen thief": "thief", "necklace snatched": "snatch",
+    "lights pop back": "lights_back", "a few sparkles": "sparkles_fall", "dog pants happily": "pant_wall", "fish bowl: small bubbles": "bubbles_wall",
+    "pigeon munches": "pigeon_munch", "cat turns her head away": "cat_looks_away", "dog blinks": "dog_blink", "fish blinks": "fish_blink",
+    "pigeon blinks and gulps": "pigeon_blink", "cat blinks": "cat_blink", "dog glances at the cat": "dog_glance", "phone line": "phone_line",
+    "officer behind the tape": "cop_waves", "police tape flutters": "tape_flutter", "small phone-speaker": "cop_murmur", "hero slowly turns his eyes": "hero_turns_back",
+    "hero leans over the counter": "lean_to_tank", "leash hangs and sways": "leash_clink", "fish bowl bubbles": "bowl_bubbles", "dog gets nervous": "nose_whine",
+    "fish shimmies": "fish_shimmy", "she leans to the side": "fish_leans", "she forgets": "fish_forgets", "fish starts her round": "fish_circle",
+    "she passes behind": "behind_castle", "dog behind the counter gulps": "dog_gulp_counter", "she stops at the front": "fish_stops", "'Hi!'": "fish_hi",
+    "blank stare": "blank_stare", "'Who are you?'": "fish_wiggle",
+    "low suspicious dog growl": "dog_growl", "notebook tilts": "notebook", "dental suction": "suction", "muffled mumble": "mumble",
+    "clock hands race": "clock_runs", "clock stops": "clock_stops", "happy dog panting, until 905": "pant_park", "he sits down on the wooden": "bench_sit",
+    "short pigeon coo": "coo_1", "wing snaps open, palm": "wing_out_1", "pigeon coo, demanding": "coo_2", "first peck": "peck_1", "second peck": "peck_2",
+    "pigeon gulp": "gulp_bread", "wing snaps open again": "wing_out_2", "deeper fatter coo": "coo_fat", "paper bag swings": "bag_up",
+    "avalanche of bread": "avalanche", "slice bonks": "bonk_1", "slices land": "slaps", "second slice bonks": "bonk_2", "empty bag shaken": "bag_shake",
+    "both wings out": "wing_shrug", "wings fold back": "wings_fold", "awkward silence": "awkward_gulp", "dog's head pops up": "dog_pops_up",
+    "dog collar and leash ring": "pop_jingle", "happy dog panting, until 1176": "pant_told", "nod one": "nod_1", "nod two": "nod_2",
+    "slow suspicious turn": "hero_side_eye",
+    "dog gulps nervously": "dog_gulp", "dog paws step back": "dog_steps_back", "shop door opens": "door_bell", "hero footsteps and dog claws": "steps_in",
+    "cat fur rustle, she slowly": "cat_turns", "dog tail thumping": "tail_stops", "soft comic slide": "eyes_down", "dry kibble pours": "kibble",
+    "last pieces of kibble": "kibble_last", "tiny eye movement tick: cat glances": "eye_1", "tiny eye movement tick: cat looks": "eye_2",
+    "china bowl set down": "bowl_down", "small sparkle": "pupils",
+    "dog far behind creeps": "dog_creeps", "cat bites": "bite", "cat chews slowly": "chew_1", "cat chews with": "chew_2", "hero waits": "hero_waits",
+    "shop door creaks open": "door_far", "brass door bell, one faint": "bell_faint", "dog slips out": "dog_slips", "cat licks": "cat_licks",
+    "cat turns her head and lifts": "lids_lift", "hero blinks, the smile": "gulp_end", "hero slowly turns his head": "head_turns",
+    "empty shop": "door_swings", "one diamond": "diamond",
+}
+# lines that are not one-shot effects: why
+SKIP = {
+    "evening street ambience, distant police radio": "bed (street, police radio); the tail swishes are in s1",
+    "quiet jewelry store": "bed (jeweller's hum)", "cut to the police line-up": "bed (police station room)",
+    "cut to the evening street": "bed (evening street)", "cut to the jewelry store": "bed (hum + aquarium)",
+    "cut close to the bowl": "bed (aquarium, louder)", "dentist room tone": "bed (dentist's room)", "evening street ambience, birds": "bed (park)",
+    "evening street ambience outside": "bed (street)", "tiny silence": "intended silence", "cat speaks, very close": "beds drop at s37",
+    "cat's eyes slide past": "left silent on purpose: only eyes move, under the question", "brass door bell, last faint": "the tail of the s39 bell (bell_clear)",
+}
+UNMATCHED, SKIPPED = [], []
 for _p in sorted(glob.glob(os.path.join(AUD, "events_*.json"))):
     for _e in json.load(open(_p, encoding="utf-8")):
-        _k = ALIAS.get(_e.get("what"), _e.get("what"))
-        if _k in E:
-            E[_k] = _e["f"]
+        _w = _e.get("what", "")
+        _s = next((v for k, v in SKIP.items() if _w.startswith(k)), None)
+        _k = _w if _w in E else next((v for k, v in ALIAS.items() if _w.startswith(k)), None)
+        if _s:
+            SKIPPED.append(f"{_e['f']:5}  {_w[:60]}  -> {_s}")
+        elif _k:
+            E[_k] = _e["f"] if _k != "bell_clear" else E[_k]
         else:
-            UNMATCHED.append(f"{_e.get('f')}  {_e.get('what')}  [{os.path.basename(_p)}]")
+            UNMATCHED.append(f"{_e.get('f')}  {_w}  [{os.path.basename(_p)}]")
 
 A = U.AS
 KEYS = dict(an=(os.path.join(A, "sfx_animals"), "px_%s.mp3"), say=(os.path.join(A, "sfx_say"), "px_%s.mp3"), stop=(os.path.join(A, "sfx_stop"), "px_%s.mp3"),
             mid=(os.path.join(A, "sfx_mid"), "px_%s.mp3"), un=(os.path.join(A, "sfx_unrob"), "px_%s.mp3"), ten=(os.path.join(A, "sfx_ten"), "k_%s.ogg"),
             inv=(os.path.join(A, "sfx_inv"), "k_%s.ogg"), last=(os.path.join(A, "sfx_last"), "k_%s.ogg"), pal=(os.path.join(GEN, "sfx", "natural"), "%s.mp3"),
-            lib=(os.path.join(GEN, "sfx_library"), "%s"))
+            toon=(os.path.join(GEN, "sfx", "cartoon"), "%s.mp3"), lib=(os.path.join(GEN, "sfx_library"), "%s"))
 CUES = U.CUES
 hero, wet = np.zeros((2, N)), np.zeros((2, N))
+acc, accwet = np.zeros((2, N)), np.zeros((2, N))            # accents that must be heard even on a word (hook hit, the clue, the s39 bell): ducked a little only
 
 
 def raw(key):
@@ -100,8 +145,9 @@ def raw(key):
 
 
 # ================================================================ EFFECTS
-def ev(f, key, a, b, lufs, name, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.004, fout=0.05, at="start", cap=-9.0):
-    """one recording (seconds a..b) at video frame f. at="peak": its loudest instant lands on f. cap = sample peak ceiling, dBFS"""
+def ev(f, key, a, b, lufs, name, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.004, fout=0.05, at="start", cap=-9.0, keep=False):
+    """one recording (seconds a..b) at video frame f. at="peak": its loudest instant lands on f. cap = sample peak ceiling, dBFS.
+    p = (from, to) pans across; keep=True: the accent bus"""
     x = raw(key)[:, ns(a): ns(b) if b else None]
     if a == 0 and at == "start":
         x = U.trim(x)
@@ -118,11 +164,14 @@ def ev(f, key, a, b, lufs, name, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.
     if at == "peak":
         k = ns(0.004)
         f0 = f - np.argmax(np.convolve(np.abs(x).max(0), np.ones(k) / k, "same")) / SR * 30
-    if p:
+    if isinstance(p, tuple):
+        q = np.linspace(p[0], p[1], x.shape[1])
+        x = np.stack([x[0] * np.minimum(1, 1 - q), x[1] * np.minimum(1, 1 + q)])
+    elif p:
         x = np.stack([x[0] * min(1, 1 - p), x[1] * min(1, 1 + p)])
-    place(hero, x, f0 / 30)
+    place(acc if keep else hero, x, f0 / 30)
     if rev:
-        place(wet, x, f0 / 30, rev)
+        place(accwet if keep else wet, x, f0 / 30, rev)
     CUES.append((round(float(f), 1), f"{name}  [{key} {a:.2f}-{b or 0:.2f}]", lufs))
 
 
@@ -130,6 +179,8 @@ def effects():
     CL = (("mid:cloth_rustle_0", 0.05, 0.6), ("last:cloth1", 0, 0.5), ("mid:cloth_rustle_0", 0.7, 1.4), ("last:cloth2", 0, 0.5), ("pal:HA30_cloth_quick", 0.05, 0.3), ("last:cloth3", 0, 0.5))
     JIN = (("pal:PX31_dog_tags", 3.21, 3.55), ("pal:PX31_dog_tags", 4.98, 5.30), ("pal:PX31_dog_tags", 5.65, 5.89), ("pal:PX31_dog_tags", 2.30, 2.45))
     COO = ((0.02, 0.40), (0.60, 1.49), (1.64, 1.97), (2.13, 2.41), (4.76, 5.38))
+    SWISH = ((1.07, 1.32), (2.46, 2.68))
+    BELL = "pal:PB19_store_entrance_bell"                   # one bell for the whole story: coming in, the clue, the empty shop
 
     def cloth(f, lufs, name, i=0, p=0.0, rate=1.0, **k):
         ev(f, *CL[i % len(CL)], lufs, name, rate=rate, p=p, fin=0.012, fout=0.1, low=k.pop("low", 7000), **k)
@@ -137,8 +188,8 @@ def effects():
     def tags(f, lufs, name, i=0, p=0.0, rate=1.0, **k):
         ev(f, *JIN[i % 4], lufs, name, rate=rate, p=p, fin=0.008, fout=0.08, low=k.pop("low", 8000), **k)
 
-    def thump(f, lufs, name, i=0, p=0.0, rate=1.0, low=1400):
-        ev(f, f"ten:impactSoft_heavy_00{i % 5}", 0, 0.3, lufs, name, rate=rate, p=p, low=low, fout=0.1)
+    def thump(f, lufs, name, i=0, p=0.0, rate=1.0, low=1400, **k):
+        ev(f, f"ten:impactSoft_heavy_00{i % 5}", 0, 0.3, lufs, name, rate=rate, p=p, low=low, fout=0.1, **k)
 
     def woodstep(f, lufs, name, i=0, p=0.0, rate=1.0, low=4500):
         ev(f, f"inv:footstep_wood_00{i % 5}", 0, 0.3, lufs, name, rate=rate, p=p, low=low, fout=0.08)
@@ -146,8 +197,11 @@ def effects():
     def step(f, lufs, name, i=0, p=0.0, rate=1.0):
         ev(f, f"inv:footstep_concrete_00{i % 5}", 0, 0.3, lufs, name, rate=rate, p=p, low=5000, fout=0.08)
 
-    def claws(f, lufs, name, a=0.05, d=0.4, p=0.0, rate=1.0, low=0, rev=0.0):
-        ev(f, "pal:PX31_dog_walk", a, a + d, lufs, name, rate=rate, p=p, low=low, rev=rev, fin=0.02, fout=0.1)
+    def claws(f, lufs, name, a=0.05, d=0.4, p=0.0, rate=1.0, low=0, rev=0.0, **k):
+        ev(f, "pal:PX31_dog_walk", a, a + d, lufs, name, rate=rate, p=p, low=low, rev=rev, fin=0.02, fout=0.1, **k)
+
+    def swish(f, lufs, name, i=0, p=0.0, rate=1.0):
+        ev(f, "lib:judy/swooshes_cu_stick_small_swishes_x4.mp3", *SWISH[i % 2], lufs, name, rate=rate, p=p, low=3500, fout=0.1)
 
     def bub(f, lufs, name, i=0, p=0.0, rate=1.0):
         ev(f, f"lib:oga/bubble_sound_effects/bubbles_single{1 + i % 3}.mp3", 0, 0.4, lufs, name, rate=rate, p=p, fout=0.06)
@@ -164,349 +218,261 @@ def effects():
         src = (("mid:whoosh_2", 0.5, 1.25), ("mid:fast_whoosh_0", 0.32, 0.8), ("mid:whoosh_7", 0.2, 1.1))[i % 3]
         ev(f, *src, lufs, name, rate=rate, p=p, high=250, low=7000, fin=0.04, fout=0.18, **k)
 
-    # ---------------- s1 HOOK: the dog on his hind legs, right in the hero's face
+    def crumbs(f, lufs, name, i=1, p=0.0, rate=1.0, low=0):
+        ev(f, f"lib:oga/58_random_sound_effects/crunch_0{i}.mp3", 0, 0.3, lufs, name, rate=rate, p=p, low=low)
+
+    # ---------------- s1 HOOK
     f = E["psst"]
-    ev(f, "pal:PX33_dog_sniff", 0.19, 0.75, -24, "PSST: the dog snuffles into his face", rate=1.15, fin=0.01, fout=0.1)
-    f = E["paws_on_knee"]
-    thump(f, -26, "paws land on his knee", 1, p=-0.15, rate=1.2)
-    cloth(f + 1, -28, "claws in his trousers", 0, p=-0.15)
-    tags(f + 7, -30, "collar tag jingles", 0, p=-0.2)
-    ev(14, "pal:PX23_dog_pant_soft", 0.30, 1.25, -31, "the dog breathes in his face", p=-0.2, fin=0.08, fout=0.2)
-    for i, f in enumerate((10, 21, 33)):
-        thump(f, -31, "tail slaps the pavement", i + 2, p=-0.35, rate=1.5)
-    for i, f in enumerate((4, 24, 44, 64)):
-        ev(f, "pal:PX27_blinker", 0.14 if i % 2 == 0 else 1.36, 0.30 if i % 2 == 0 else 1.50, -36, "police light relay", p=0.45, low=4000, high=300)
-    air(E["title_in"], -31, "ANIMALS? swings in", 1, rate=1.5, at="peak")
-    f = E["hero_recoils"]
-    cloth(f, -26, "he rears back", 2)
-    ev(f + 1, "pal:TF25_inhale", 0.03, 0.45, -28, "a sharp breath in", fout=0.12)
-    ev(E["woof_hook"], "an:dog_woof", 0.02, 0.45, -20, "WOOF (after the title question)", p=-0.15, rev=0.2)
-    ev(58, "pal:PX23_dog_pant", 0.3, 0.75, -29, "happy panting", p=-0.2, fin=0.06, fout=0.12)
-    air(E["title_out"], -34, "the title leaves", 0, rate=1.6)
-    # ---------------- s2 jeweller: the necklace glints, the light blinks, gone
-    air(C["s2"], -28, "cut into the jeweller's", 2, rate=1.4, at="peak")
+    ev(f + 1, "mid:pop_1", 0, 0.4, -27, "PSST! the bubble pops in", at="peak", p=0.2)
+    f = E["dog_whisper"]
+    ev(f, "pal:PX33_dog_sniff", 0.19, 0.75, -24, "the dog snuffles his secret into his face", rate=1.15, fin=0.01, fout=0.1)
+    ev(f + 16, "pal:PX23_dog_pant_soft", 0.30, 1.25, -30, "breathy dog whisper", p=-0.2, fin=0.08, fout=0.2)
+    ev(f + 38, "pal:PX33_puppy_whimper", 0.66, 1.05, -32, "a tiny excited whine", rate=1.1, p=-0.15, low=5000)
+    for i, d in enumerate((8, 22, 40, 56)):
+        swish(d, -36, "soft tail swish", i, p=-0.4, rate=0.85)
+    ev(E["hero_breath"], "pal:TF25_inhale", 0.03, 0.35, -32, "a small surprised breath", p=0.15, rate=1.2, fout=0.1)
+    ev(E["hero_gasp"], "pal:TF25_gasp", 0, 0.4, -25, "he gasps", p=0.2, at="peak")
+    ev(E["psst_gone"], "mid:pop_1", 0, 0.4, -33, "the bubble shrinks away", rate=1.5, at="peak")
+    air(E["title_in"], -32, "ANIMALS? slams in", 1, rate=1.5, at="peak")
+    f = E["jolt"]
+    ev(f, "mid:fast_whoosh_0", 0.32, 0.8, -19, "he jolts back: the hook hit", rate=1.25, at="peak", high=150, p=0.25, keep=True)
+    thump(f, -22.5, "the hit under it", 1, rate=1.15, low=900, at="peak", keep=True)
+    cloth(f + 1, -24, "his hands fly up", 2, p=0.2)
+    air(E["title_out"], -35, "the title leaves", 0, rate=1.6)
+    # ---------------- s2 the jeweller's
+    air(C["s2"], -30, "cut into the jeweller's", 2, rate=1.4, at="peak")
     f = E["necklace_glint"]
-    ev(f, "pal:PX28_glass_tink", 0.05, 0.5, -24, "the diamonds glint: crystal", rev=0.35)
-    ev(f + 3, "pal:TF25_glass_tink", 0, 0.35, -28, "a second glint", rate=1.25, rev=0.35, p=0.2)
-    ev(f + 5, "pal:TF25_fairy_chimes", 0.05, 0.7, -33, "a shimmer across the stones", rev=0.2, fout=0.3)
-    f = E["light_blink"]
-    ev(f, "pal:HA30_lights_click", 0.2, 0.4, -20, "the light blinks off", at="peak")
-    ev(f + 3, "pal:PX22_light_switch", 0, 0.3, -24, "it blinks on", at="peak")
-    ev(f + 5, "pal:HA30_lights_click", 0.0, 0.2, -26, "off again", at="peak")
-    ev(E["shadow"], "mid:fast_whoosh_0", 0.32, 0.8, -18, "a shadow sweeps past", high=150, p=0.35, at="peak")
-    cloth(E["shadow"] + 1, -30, "something brushes the stand", 4, p=0.3)
-    f = E["bust_empty"]
-    ev(f, "lib:oga/58_random_sound_effects/small_chain_rattle_01.mp3", 0.28, 0.8, -25, "the chain slips off", p=0.3, fout=0.15)
-    ev(f + 4, "pal:PX22_light_switch", 0, 0.3, -28, "light back: the bust is bare", at="peak", low=6000)
-    ev(E["empty_stand"], "say:floor_creak", 0.3, 0.7, -30, "a board creaks by the empty bust", low=4000)
-    # ---------------- s3 the police wall: dog, goldfish, pigeon, cat
-    air(E["wall"], -29, "cut to the line-up", 0, rate=1.4, at="peak")
-    ev(E["wall"] + 1, "ten:impactWood_medium_001", 0, 0.3, -27, "the line-up board lands", low=3000)
-    bub(E["fish_tank"], -28, "a bubble in the tank", 0, p=-0.2)
-    ev(E["wall"] + 9, "pal:PX23_dog_pant_soft", 1.2, 1.9, -33, "the dog grins, panting", p=-0.45, fin=0.06, fout=0.15)
-    f = E["pigeon_munch"]
-    for i, d in enumerate((0, 5, 11)):
-        ev(f + d, "lib:oga/58_random_sound_effects/crunch_04.mp3", 0, 0.3, -33, "the pigeon finishes a crumb", rate=1.3 + 0.1 * i, p=0.2, low=6000)
-    cloth(E["cat_looks_away"], -32, "the cat turns her head away", 4, p=0.45, rate=0.8)
-    for i in range(4):
-        blink(E["four_blink"] + 3 * i, -28, f"witness {i + 1} blinks", i, p=-0.45 + 0.3 * i, rate=0.85 + 0.12 * i)
-    f = E["voices_of_four"]
-    ev(f, "an:dog_woof2", 0.06, 0.55, -24, "roll call: dog", p=-0.5, rate=1.1, fout=0.1)
-    bub(f + 3.5, -23, "roll call: goldfish blub", 1, p=-0.2)
-    coo(f + 6, -24, "roll call: pigeon", 0, p=0.2)
-    ev(f + 9, "say:kitten_sfx", 0.05, 0.45, -27, "roll call: cat", rate=0.92, p=0.5)
+    ev(f, "pal:PX28_glass_tink", 0.05, 0.5, -25, "the diamonds glitter", rev=0.35)
+    ev(f + 4, "pal:TF25_glass_tink", 0, 0.35, -29, "a second glint", rate=1.25, rev=0.35, p=0.2)
+    ev(f + 7, "pal:TF25_fairy_chimes", 0.05, 0.6, -34, "a shimmer across the stones", rev=0.2, fout=0.3)
+    ev(E["light_dip"], "pal:HA30_lights_click", 0.2, 0.4, -20, "the lights dip: a flicker click", at="peak")
+    ev(E["thief"], "mid:fast_whoosh_0", 0.32, 0.8, -17, "the thief whips past, right to left", high=150, p=(0.7, -0.7), at="peak")
+    ev(E["snatch"], "lib:oga/58_random_sound_effects/small_chain_rattle_01.mp3", 0.28, 0.65, -25, "the necklace is snatched", rate=1.2, fout=0.1)
+    ev(E["lights_back"], "pal:PX22_light_switch", 0, 0.3, -25, "the lights pop back on", at="peak")
+    ev(E["sparkles_fall"], "pal:TF25_fairy_chimes", 0.6, 1.5, -33, "a few sparkles fall over the empty print", rate=0.9, rev=0.3, fout=0.45)
+    # ---------------- s3 the police wall
+    air(E["pant_wall"] - 1, -30, "cut to the line-up", 0, rate=1.4, at="peak")
+    for i, d in enumerate((0, 25, 47)):
+        ev(E["pant_wall"] + d, "pal:PX23_dog_pant_soft", 1.2, 1.9, -33, "the dog pants, far too friendly", p=-0.45, fin=0.06, fout=0.15)
+    for i, d in enumerate((0, 24, 51)):
+        bub(E["bubbles_wall"] + d, -30 - 2 * i, "a bubble in the bowl", i, p=-0.2)
+    for i, d in enumerate((0, 6, 13, 21)):
+        crumbs(E["pigeon_munch"] + d, -33, "the last crumbs: beak clicks", 4, p=0.2, rate=1.35 + 0.08 * i, low=6000)
+    cloth(E["cat_looks_away"], -31, "the cat turns her head away", 4, p=0.45, rate=0.8)
+    blink(E["dog_blink"], -29, "dog blinks", 0, p=-0.45)
+    bub(E["fish_blink"], -31, "fish blinks", 2, p=-0.15, rate=1.35)
+    f = E["pigeon_blink"]
+    ev(f, "pal:TF25_swallow", 0, 0.5, -30, "the pigeon gulps", p=0.2)
+    coo(f + 2, -30, "a low coo", 3, p=0.2, rate=0.85)
+    blink(E["cat_blink"], -29, "cat blinks", 2, p=0.45, rate=1.1)
+    ev(E["dog_glance"], "pal:PX33_dog_sniff", 0.9, 1.25, -33, "the dog glances: a quick breath", p=-0.4, rate=1.2, fout=0.1)
     # ---------------- s4 the police call
-    air(C["s4"], -30, "cut to the pavement", 1, rate=1.4, at="peak")
-    f = E["phone_rings"]
-    ev(f, "say:ring", 0.07, 0.55, -27, "the phone rings", low=6000, fin=0.01, fout=0.1)
-    ev(f + 1, "pal:PX22_phone_vibrate_table", 0.14, 0.55, -31, "it buzzes in his hand", low=3500)
-    ev(E["phone_pick"], "say:phone_pick", 0.05, 0.35, -26, "he answers", low=6000)
-    cloth(E["phone_pick"] + 4, -32, "the phone to his ear", 1)
-    cloth(E["cop_waves"], -30, "the officer waves", 2, p=0.4)
-    ev(E["cop_waves"] + 3, "lib:oga/58_random_sound_effects/keys_02.mp3", 0, 0.5, -32, "keys on his belt", p=0.4, fout=0.1)
-    ev(251, "un:police_radio", 6.0, 6.45, -30, "a radio squawk behind the tape", p=0.4, high=500, low=3000, fin=0.02, fout=0.08)
-    # ---------------- s5-s6 "It was the mailman"
-    air(C["s5"], -33, "cut to the dog", 0, rate=1.5, at="peak")
-    f = E["hero_squats"]
-    cloth(f, -26, "he crouches down", 0)
-    ev(f + 4, "say:floor_creak3", 1.40, 1.54, -33, "a knee clicks", rate=1.2)
-    ev(E["notepad"], "say:page_turn", 0.18, 0.62, -26, "the notepad flips open", p=0.2)
-    ev(E["notepad"] + 6, "pal:PX22_pen_click", 0.10, 0.34, -28, "pencil ready", p=0.2)
-    f = E["dog_sits"]
-    thump(f, -26, "the dog sits bolt upright", 2, p=-0.2)
-    tags(f + 3, -29, "tag settles on his chest", 1, p=-0.2)
-    for i in range(2):
-        thump(f + 7 + 6 * i, -30, "tail sweeps the pavement", i + 3, p=-0.4, rate=1.55)
-    ev(E["dog_woof_1"], "an:dog_woof", 0.02, 0.40, -22, "WOOF before his statement", rate=0.96, p=-0.1, rev=0.15)
-    ev(303, "pal:PX23_dog_pant_soft", 4.0, 4.8, -36, "he breathes as he talks", p=-0.2, fin=0.1, fout=0.2)
+    air(C["s4"], -31, "cut to the pavement", 1, rate=1.4, at="peak")
+    f = E["phone_line"]
+    ev(f, "pal:PX31_ringback", 0.05, 0.30, -29, "ring-back in the phone", high=300, low=3500, fout=0.03)
+    ev(f + 7, "say:phone_pick", 0.05, 0.35, -27, "picked up: click", low=6000)
+    for i, d in enumerate((0, 10, 20, 30, 40)):
+        cloth(E["cop_waves"] + d, -34 + (i == 0) * 3, "the officer waves", i, p=0.4)
+    ev(E["tape_flutter"], "pal:PX27_flag_flap", 0.1, 1.0, -36, "the police tape flutters", low=5000, p=0.25, fin=0.1, fout=0.3)
+    ev(E["cop_murmur"], "pal:PX29_muffled_talk", 1.15, 1.9, -35, "the officer, small in the phone", high=500, low=2800, p=-0.1, fin=0.03, fout=0.1)
+    cloth(E["hero_turns_back"], -31, "he slowly turns toward the officer", 1)
+    # ---------------- s5-s6 the dog, "It was the mailman"
+    cloth(E["knee_down"], -27, "he goes down on one knee: jeans", 0)
+    thump(E["knee_touch"], -28, "the knee touches the pavement", 2, p=0.1, rate=1.2)
+    ev(E["pen_touch"], "pal:PX38_pencil_tap_dry", 0, 0.3, -29, "the pen touches the pad", p=0.2)
+    ev(E["dog_woof_1"], "an:dog_woof", 0.02, 0.40, -27, "a small low woof under his statement", rate=0.92, p=-0.1, rev=0.12)
     f = E["paw_points"]
-    cloth(f, -29, "the paw goes up to point", 4, p=-0.3, rate=0.9)
-    tags(f + 1, -32, "tag swings", 3, p=-0.3)
-    thump(330, -31, "the paw comes down", 0, p=-0.25, rate=1.6, low=2200)
-    f = E["dog_pant_1"]
-    ev(f, "pal:PX23_dog_pant", 1.0, 1.45, -26, "honest panting", p=-0.15, fin=0.05, fout=0.1)
-    thump(f + 3, -30, "tail thumps", 1, p=-0.4, rate=1.5)
-    thump(f + 9, -31, "tail thumps again", 4, p=-0.4, rate=1.5)
+    swish(f, -31, "the paw swings out to point", 0, p=-0.3, rate=0.9)
+    cloth(f, -33, "fur", 4, p=-0.3, rate=0.85)
+    tags(f + 2, -33, "tag swings", 3, p=-0.3)
+    tags(E["dog_nod"], -31, "he nods: collar ring", 1, p=-0.2)
+    tags(E["dog_nod"] + 11, -33, "nods again", 3, p=-0.2)
     # ---------------- s7 "Did you see him?"
-    f = E["pencil_up"]
-    cloth(f, -31, "he lifts the pencil", 1, p=0.2)
-    ev(f + 7, "pal:PX22_pen_click", 0.48, 0.60, -31, "pencil taps the pad", p=0.2)
-    ev(382, "say:floor_creak", 0.3, 0.66, -35, "he shifts on his heels", low=3000)
-    ev(E["pencil_writes"], "pal:PX34_pen_write", 0.05, 0.55, -28, "the pencil waits, then scratches", low=6500, high=300, p=0.2)
+    for i, d in enumerate((0, 10, 20)):
+        ev(E["pen_taps"] + d, "pal:PX38_pencil_tap_dry", 0, 0.3, -30, "impatient pen tap", p=0.2, rate=1.0 + 0.04 * i)
     # ---------------- s8 "It's always the mailman"
-    f = E["dog_looks_back"]
-    tags(f, -28, "he checks over his shoulder", 2, p=-0.3)
-    air(f + 1, -35, "a quick head turn", 1, rate=1.8, p=-0.3)
-    claws(E["dog_leans"], -32, "a paw shuffles closer", 0.05, 0.25, p=-0.2)
-    ev(E["dog_leans"] + 2, "pal:PX33_dog_sniff", 0.9, 1.55, -30, "conspiratorial nose breath", fin=0.05, fout=0.15)
-    f = E["dog_pant_2"]
-    ev(f, "pal:PX23_dog_pant", 2.0, 2.5, -24, "panting, very sure of himself", fin=0.04, fout=0.1)
-    thump(f + 2, -30, "tail thumps", 2, p=-0.4, rate=1.5)
-    thump(f + 8, -30, "tail thumps", 3, p=-0.4, rate=1.5)
+    tags(E["look_one"], -29, "he checks one side", 2, p=-0.3)
+    air(E["look_one"] + 1, -37, "quick head turn", 1, rate=1.8, p=-0.3)
+    tags(E["look_two"], -30, "and the other", 0, p=0.25)
+    air(E["look_two"] + 1, -37, "quick head turn", 1, rate=1.9, p=0.25)
+    cloth(E["lean_in"], -31, "he leans in close: fur", 0, rate=0.85)
+    ev(E["lean_in"] + 5, "pal:PX33_dog_sniff", 0.9, 1.55, -31, "conspiratorial nose breath", fin=0.05, fout=0.15)
+    tags(E["slow_nod"], -31, "a slow wise nod", 1, rate=0.92)
     # ---------------- s9 the dog wants to help
-    air(C["s9"], -31, "cut: the leash", 2, rate=1.5, at="peak")
-    f = E["leash_brought"]
-    ev(f, "pal:PX26_clip_in", 0, 0.25, -24, "the leash clasp", at="peak")
-    ev(f + 3, "lib:oga/58_random_sound_effects/small_chain_rattle_01.mp3", 1.0, 1.35, -27, "the leash swings in his teeth", rate=1.1)
-    claws(f + 5, -30, "he trots up with it", 0.3, 0.5)
-    for i, d in enumerate((3, 10, 17)):
-        thump(f + d, -30, "tail going like mad", i, p=-0.35 + 0.35 * (i % 2), rate=1.6)
-    tags(f + 15, -28, "leash and tag jingle", 1)
-    ev(E["dog_shake"], "say:dog_shake2", 0.08, 0.9, -20, "he shakes himself", fout=0.2)
-    tags(E["dog_shake"] + 2, -29, "tags rattle in the shake", 0)
-    ev(E["collar_glint"], "pal:PX28_glass_tink", 0.07, 0.4, -31, "something glints under his fur", rate=1.3, rev=0.4, p=0.1)
-    ev(E["dog_happy"], "pal:PX33_puppy_whimper", 0.66, 1.05, -26, "an eager little whine", rate=0.95)
-    # ---------------- s10 partners
-    air(C["s10"], -29, "cut: partners", 0, rate=1.2, at="peak")
-    for i, d in enumerate((0, 9.5, 19, 28.5, 38)):
-        step(E["walk"] + d, -28, "walking shoulder to shoulder", i, p=0.25)
-    claws(E["walk"] + 2, -30, "claws on the pavement", 0.05, 0.6, p=-0.25)
-    claws(E["walk"] + 24, -31, "claws trot on", 0.6, 0.6, p=-0.25)
-    ev(E["walk"] + 6, "pal:PX23_dog_pant_soft", 5.0, 5.9, -30, "he pants proudly", p=-0.25, fin=0.08, fout=0.2)
-    tags(E["walk"] + 14, -31, "leash jingles in the hero's hand", 1, p=0.15)
-    tags(E["walk"] + 33, -32, "leash jingles", 2, p=0.15)
-    ev(E["woof_partner"], "an:dog_woof2", 0.06, 0.5, -23, "a proud woof", rate=1.05, p=-0.2, rev=0.15, fout=0.1)
-    # ---------------- s11 the dentist
-    air(C["s11"], -30, "cut to the dentist's", 1, rate=1.4, at="peak")
-    ev(E["dentist_door"], "pal:PX29_floor_creak_b", 0.05, 0.6, -31, "over the threshold", low=5000)
-    tags(563, -34, "the dog's tag by the door", 3, p=-0.35)
-    ev(E["mailman_chair"], "pal:PX30_seat_squeak", 0, 0.45, -29, "the dentist chair squeaks", p=0.2)
-    ev(E["instruments"], "lib:oga/58_random_sound_effects/spoon_on_cup_01.mp3", 0.15, 0.4, -29, "steel instruments on the tray", rate=1.3, p=0.35)
-    ev(E["instruments"] + 5, "lib:oga/58_random_sound_effects/spoon_on_glass_01.mp3", 0, 0.3, -32, "another on the tray", rate=1.2, p=0.35)
-    # ---------------- s12 "All day"
-    air(C["s12"], -33, "closer: the mailman", 0, rate=1.6, at="peak")
-    ev(E["mailman_mumbles"], "say:muffled", 1.12, 1.55, -30, "mmf: a mouth full of cotton", low=1800, fin=0.02, fout=0.08)
-    cloth(E["finger_wags"], -30, "he wags a finger", 4, p=-0.15)
-    cloth(E["finger_wags"] + 7, -31, "and wags it again", 4, p=-0.15, rate=1.15)
-    ev(609, "stop:slurp", 0.58, 1.0, -32, "the suction tube", p=0.3, low=6000, fout=0.1)
+    f = E["trot_in"]
+    claws(f, -28, "he trots in, claws on the pavement", 0.05, 0.4)
+    ev(f + 2, "lib:oga/58_random_sound_effects/small_chain_rattle_01.mp3", 1.0, 1.35, -28, "the leash swings in his teeth", rate=1.1)
+    for i, d in enumerate((0, 6, 34, 40)):
+        swish(E["tail_wags"] + d, -33, "tail going like mad", i, p=-0.35 + 0.3 * (i % 2), rate=1.25)
+    f = E["dog_shake"]
+    ev(f, "say:dog_shake2", 0.08, 0.7, -20, "he shakes himself: ears and fur", fout=0.2)
+    tags(f + 2, -29, "the leash hook rattles", 0)
+    tags(f + 10, -31, "and rattles", 2)
+    ev(E["collar_glint"], "pal:PX28_glass_tink", 0.07, 0.3, -46, "very quiet: a glint under his fur", rate=1.3, rev=0.3, p=0.1)
+    # ---------------- s10 partners: his steps land where the feet do
+    for i, d in enumerate((0, 12, 27, 40)):
+        step(E["walk"] + d, -28, "walking in step", i, p=0.25)
+    claws(E["walk"] + 3, -31, "claws beside him", 0.05, 0.6, p=-0.25)
+    claws(E["walk"] + 23, -32, "claws trot on", 0.6, 0.6, p=-0.25)
+    for i, d in enumerate((1, 13, 28, 41)):
+        tags(E["leash_steps"] + d, -33, "leash hook on the step", i, p=0.1)
+    # ---------------- s11-s12 the dentist
+    air(C["s11"], -32, "cut to the dentist's", 1, rate=1.4, at="peak")
+    ev(E["dog_growl"], "pal:PX27_wolf_growl", 0.9, 2.1, -30, "a low suspicious growl", rate=1.2, high=120, low=3500, p=0.1, fin=0.08, fout=0.2)
+    ev(E["notebook"], "say:page_turn", 0.18, 0.5, -31, "the notepad tilts: paper", p=-0.2)
+    cloth(E["fingers"], -36, "he wiggles his fingers", 4, p=-0.15)
+    ev(E["mumble"], "say:muffled", 1.12, 1.55, -29, "mmf: a mouth full of cotton", low=1800, fin=0.02, fout=0.08)
     f0, f1 = E["clock_runs"], E["clock_stops"]
-    ev(f0, "pal:PX22_clock_winding", 1.45, 2.95, -26, "the clock hands race", rate=1.25, p=0.2, fin=0.05, fout=0.2)
-    gaps = (8.0, 7.0, 6.0, 5.0, 4.0, 3.5, 3.0, 2.5)
+    ev(f0, "pal:PX22_clock_winding", 1.45, 2.4, -26, "the clock hands race: whirr", rate=1.1, p=0.2, fin=0.05, fout=0.15)
+    gaps = (6.0, 5.0, 4.0, 3.5, 3.0, 2.5, 2.0)
     f = float(f0)
     for i, g in enumerate((0.0,) + gaps):
-        f += g * (f1 - f0) / sum(gaps)
-        ev(f, "mid:clock_ticking_0", 0.04 + (i % 4), 0.2 + (i % 4), -24 - (i < 3), "tick, faster and faster", rate=1.0 + 0.04 * i, p=0.2, at="peak")
-    ev(648, "say:muffled", 6.45, 6.9, -34, "mm-hm through the cotton", low=1500, fout=0.1)
+        f += g * (f1 - f0 - 2) / sum(gaps)
+        ev(f, "mid:clock_ticking_0", 0.04 + (i % 4), 0.2 + (i % 4), -25 - (i < 3), "tick, faster and faster", rate=1.0 + 0.04 * i, p=0.2, at="peak")
+    ev(f1, "mid:ding_0", 0, 0.9, -24, "five o'clock: one clear ding", p=0.2, fout=0.5, at="peak")
     # ---------------- s13 the goldfish
-    air(C["s13"], -30, "cut back to the jeweller's", 2, rate=1.4, at="peak")
+    air(C["s13"], -32, "cut back to the jeweller's", 2, rate=1.4, at="peak")
     f = E["lean_to_tank"]
-    cloth(f, -28, "he leans down to the tank", 0)
-    ev(f + 4, "say:floor_creak3", 0.2, 0.8, -31, "the floor creaks", rate=1.1, low=4000)
-    bub(f + 10, -29, "a bubble", 2, p=-0.2)
-    f = E["dog_ears_up"]
-    tags(f, -33, "two ears rise over the counter", 3, p=0.4)
-    claws(f + 4, -32, "claws on the counter edge", 0.9, 0.25, p=0.4)
-    f = E["blub_before_line"]
-    bub(f, -20, "BLUB before the fish speaks", 0, rate=0.85)
-    bub(f + 4, -23, "blub", 1)
+    cloth(f, -28, "he leans over the counter: sweater", 0)
+    thump(f + 9, -33, "his hand on the velvet", 3, p=0.15, rate=1.4, low=900)
+    tags(E["leash_clink"], -34, "the hanging leash clinks", 3, p=0.3)
+    bub(E["bowl_bubbles"], -30, "a bubble", 2, p=-0.2)
+    bub(E["bowl_bubbles"] + 22, -31, "a bubble", 0, p=-0.2)
+    ev(E["nose_whine"], "pal:PX33_puppy_whimper2", 0.03, 0.34, -29, "a small nervous whine through the nose", rate=0.9, p=0.4, low=3500)
     # ---------------- s14 the fish, breathless
-    air(C["s14"], -35, "cut to the fish", 1, rate=1.7, at="peak")
-    ev(C["s14"] + 8, "pal:PX26_water_slosh", 0.1, 0.9, -30, "the water stirs as he gushes", fin=0.05, fout=0.25)
-    bub(716, -30, "bubbles of news", 2, p=0.2)
-    f = E["splash_excited"]
-    ev(f, "stop:cup_splash", 0.08, 0.3, -20, "his tail slaps the surface", at="peak")
-    ev(f + 3, "pal:TF25_water_plop", 0, 0.3, -24, "plop", rate=0.9)
-    bub(f + 7, -28, "bubbles", 1, p=-0.2)
-    ev(E["dog_nervous"], "pal:PX33_puppy_whimper2", 0.03, 0.34, -24, "the dog: a tiny nervous whimper", rate=0.9, p=0.35)
-    ev(E["dog_nervous"] + 5, "mid:gulp_5", 0.3, 0.75, -26, "the dog swallows", p=0.35, low=4000)
-    # ---------------- s15 he swims around once (no music: only water)
-    air(C["s15"], -36, "cut behind the tank", 0, rate=1.6, at="peak")
+    f = E["fish_shimmy"]
+    for i, d in enumerate((0, 14, 28)):
+        ev(f + d, "pal:TF25_water_plop", 0, 0.3, -30, "she shimmies: little water swishes", rate=1.2 + 0.1 * i, p=0.2 * (-1) ** i)
+    ev(f + 10, "pal:PX26_water_slosh", 0.1, 0.9, -30, "the water stirs as she gushes", fin=0.05, fout=0.25)
+    bub(f + 21, -31, "bubbles of news", 1, p=0.2)
+    ev(E["fish_leans"], "pal:PX26_water_slosh", 1.2, 1.7, -28, "she leans aside: a water swirl", p=0.2, fin=0.05, fout=0.15)
+    bub(E["fish_forgets"], -23, "one single bubble pop: forgotten", 1, rate=1.25)
+    # ---------------- s15 she swims round once
     f = E["fish_circle"]
-    ev(f, "pal:PX26_water_slosh", 1.2, 2.5, -24, "swish: he starts his circle", p=-0.4, fin=0.1, fout=0.3)
-    bub(f + 5, -26, "bubble", 0, p=-0.45)
-    bub(f + 12, -27, "bubble", 2, p=-0.15, rate=1.15)
-    ev(f + 20, "pal:PX26_water_slosh", 2.4, 3.45, -26, "round the far side", p=0.4, fin=0.1, fout=0.3)
-    bub(f + 27, -26, "bubble", 1, p=0.45)
-    bub(f + 34, -28, "bubble", 0, p=0.15, rate=1.25)
-    tags(774, -36, "ears flatten: the tag clinks", 3, p=0.3)
-    f = E["dog_whine"]
-    ev(f, "pal:PX23_dog_whine", 9.66, 10.17, -24, "a frightened whine", p=0.35, rate=1.1)
-    claws(f + 9, -33, "he shuffles his paws", 0.2, 0.3, p=0.35)
-    bub(f + 17, -28, "last bubble of the lap", 2)
+    ev(f, "pal:PX26_water_slosh", 1.2, 2.2, -25, "she starts her round", p=(-0.45, -0.1), fin=0.12, fout=0.3)
+    bub(f + 9, -29, "bubble", 0, p=-0.35)
+    ev(E["behind_castle"], "pal:PX26_water_slosh", 2.4, 3.1, -28, "behind the castle: muffled swish", p=(0.1, 0.45), low=900, fin=0.1, fout=0.25)
+    ev(E["dog_gulp_counter"], "mid:gulp_5", 0.3, 0.75, -27, "the dog behind the counter gulps", p=0.4, low=4000)
+    ev(E["fish_stops"], "pal:TF25_water_plop", 0, 0.3, -31, "she settles at the glass", rate=0.8)
     # ---------------- s16 "Hi!"
-    bub(E["fish_hi_pop"], -20, "pop: a fresh mind", 1, rate=1.2)
-    f = E["fish_wiggle"]
-    ev(f, "pal:TF25_water_plop", 0, 0.3, -26, "a happy flick", rate=1.3)
-    bub(f + 4, -29, "bubble", 2, p=0.2, rate=1.2)
-    f = E["dog_relief"]
-    ev(f, "pal:PX23_dog_pant", 0.6, 1.0, -24, "the dog: relieved, cheerful", p=0.35, fin=0.04, fout=0.1)
-    thump(f + 1, -28, "tail thumps again", 2, p=0.4, rate=1.5)
-    thump(f + 6, -28, "tail", 3, p=0.4, rate=1.5)
-    # ---------------- s17-s18 the pigeon on the bench
-    air(C["s17"], -30, "cut to the bench", 2, rate=1.3, at="peak")
+    f = E["fish_hi"]
+    ev(f, "stop:cup_splash", 0.08, 0.3, -22, "Hi!: a cheerful splash", at="peak")
+    bub(f + 2, -23, "a bubble burst", 1, rate=1.2)
+    bub(E["blank_stare"], -30, "blank stare: a slow bubble", 0, rate=0.8)
+    bub(E["blank_stare"] + 7, -32, "another", 2, rate=0.75, p=0.2)
+    ev(E["fish_wiggle"], "pal:PX26_water_slosh", 0.1, 0.55, -30, "a happy little wiggle", rate=1.25, fin=0.04, fout=0.12)
+    # ---------------- s17 he sits down by the pigeon
+    air(C["s17"], -32, "cut to the bench", 2, rate=1.3, at="peak")
+    ev(E["pant_park"], "pal:PX23_dog_pant_soft", 8.9, 10.0, -33, "happy panting", p=-0.3, fin=0.1, fout=0.2)
     f = E["bench_sit"]
-    ev(f, "pal:PX22_chair_wood", 2.47, 2.95, -27, "he sits on the bench")
-    cloth(f + 2, -30, "his hoodie", 2)
-    ev(f + 6, "an:pigeon_flap", 0.05, 0.7, -28, "the pigeon steps along the backrest", p=0.3, fout=0.15)
-    tags(f + 10, -34, "the dog flops at his feet", 0, p=-0.3)
-    thump(f + 14, -31, "a happy tail on the path", 1, p=-0.35, rate=1.4)
-    ev(884, "pal:PX23_dog_pant_soft", 8.9, 9.7, -37, "the dog pants, carefree", p=-0.3, fin=0.1, fout=0.2)
-    coo(E["pigeon_coo_1"], -21, "COO before he answers", 1, p=0.2)
+    ev(f, "pal:PX22_chair_wood", 2.47, 2.95, -27, "the bench creaks")
+    thump(f, -28, "he sits: soft thump", 2, low=900)
+    coo(E["coo_1"], -23, "a short coo", 2, p=0.2)
+    # ---------------- s18-s20 bread
     f = E["wing_out_1"]
     ev(f, "stop:pigeons_flying", 1.16, 1.5, -26, "the wing snaps out, palm up", p=0.25, fout=0.12)
-    ev(f + 5, "lib:oga/100_cc0_metal_and_wood_sfx/metal_sheet_03.ogg", 0.0, 0.08, -38, "claws scratch the backrest", rate=1.8, high=1500, p=0.25)
-    coo(E["coo_2"], -22, "coo-coo: well?", 0, p=0.2, rate=1.08)
-    # ---------------- s19 bread
-    air(C["s19"], -35, "cut to the bread", 1, rate=1.6, at="peak")
-    f = E["bread_taken"]
-    ev(f, "pal:PX30_grocery_bag", 0.56, 1.05, -27, "the bread bag rustles", p=-0.3)
-    ev(f + 9, "pal:PX22_bite_bread", 3.05, 3.45, -31, "a slice comes out", p=-0.2, low=6000)
+    air(f + 2, -32, "whoosh", 1, rate=1.7, p=0.2, at="peak")
+    coo(E["coo_2"], -22, "coo: bread!", 0, p=0.2, rate=1.08)
     for i, k in enumerate(("peck_1", "peck_2")):
         ev(E[k], "pal:PX34_pipe_tock", 0, 0.12, -22, f"peck {i + 1}", rate=1.35, p=0.1 * i, at="peak", low=5000)
-        ev(E[k] + 0.5, "lib:oga/58_random_sound_effects/crunch_0%d.mp3" % (i + 1), 0, 0.3, -27, f"crust tears {i + 1}", rate=1.2, p=0.1)
-    # ---------------- s20 more
+        crumbs(E[k] + 0.5, -27, "crust tears", i + 1, p=0.1, rate=1.2)
+    ev(E["gulp_bread"], "pal:TF25_swallow", 0, 0.5, -28, "the pigeon gulps it", p=0.1, rate=1.15)
     f = E["wing_out_2"]
-    ev(f, "stop:pigeons_flying", 1.5, 1.87, -25, "the wing again, fatter and closer", rate=0.85, p=0.15, fout=0.12)
-    ev(f + 4, "pal:PX22_chair_wood", 0.11, 0.36, -33, "the backrest groans under him", rate=0.9, low=3000)
-    coo(E["coo_fat"], -21, "a deeper, fuller coo", 4, rate=0.82)
+    ev(f, "stop:pigeons_flying", 1.5, 1.87, -25, "the wing again, heavier", rate=0.85, p=0.15, fout=0.12)
+    coo(E["coo_fat"], -21, "a deeper, fatter coo", 4, rate=0.82)
     # ---------------- s21 the whole bag
     f = E["bag_up"]
-    ev(f, "pal:HA30_crumbs_bag", 0.95, 1.5, -27, "he lifts the whole bag", fin=0.02, fout=0.1)
-    cloth(f + 2, -32, "his sleeves", 1)
-    ev(E["bag_tips"], "pal:PX30_grocery_bag", 0.56, 1.52, -26, "the bag turns upside down")
+    ev(f, "pal:PX30_grocery_bag", 0.56, 1.05, -26, "the paper bag swings up", fin=0.02, fout=0.1)
     f = E["avalanche"]
-    ev(f, "pal:HA30_crumbs_bag", 0.95, 1.65, -19, "AVALANCHE of bread", rate=0.8, fout=0.2)
-    ev(f + 2, "mid:whoosh_7", 0.25, 0.95, -29, "it pours down", rate=1.2, low=3000, high=150)
-    for i, d in enumerate((3, 5, 7, 9, 11, 13.5, 16, 19)):
-        thump(f + d, -23 - 0.6 * i, "a loaf thuds down", i, p=0.35 * (-1) ** i, rate=1.1 + 0.07 * (i % 3), low=2200)
-    for i, d in enumerate((4, 10, 15)):
-        ev(f + d, "lib:oga/58_random_sound_effects/crunch_0%d.mp3" % (i + 3), 0, 0.4, -27, "crusts crunch", rate=0.9, p=0.3 * (-1) ** i)
-    ev(f + 6, "stop:pigeons_flying", 2.0, 2.72, -24, "frantic flapping under the bread", fout=0.2)
-    coo(f + 17, -26, "a muffled coo from the heap", 2, rate=0.85)
+    ev(f, "pal:HA30_crumbs_bag", 0.95, 1.65, -20, "AVALANCHE of bread", rate=0.8, fout=0.2)
+    ev(f + 2, "mid:whoosh_7", 0.25, 0.95, -30, "it pours down", rate=1.2, low=3000, high=150)
+    for i, d in enumerate((3, 5, 7, 14, 18, 30, 36, 41)):
+        thump(f + d, -23 - 0.5 * i, "a slice thuds down", i, p=0.35 * (-1) ** i, rate=1.2 + 0.07 * (i % 3), low=2200)
+    for i, d in enumerate((4, 16, 33)):
+        crumbs(f + d, -28, "crusts crunch", i + 3, p=0.3 * (-1) ** i, rate=0.9)
+    for i, k in enumerate(("bonk_1", "bonk_2")):
+        ev(E[k], "ten:impactWood_light_001", 0, 0.2, -23, "a slice bonks him on the head", rate=0.9 - 0.08 * i, low=2500, at="peak")
+    ev(E["slaps"], "un:toon_slap2", 0, 0.3, -25, "a slice slaps down by the lens", p=-0.3, at="peak", low=6000)
+    ev(E["slaps"] + 3, "un:toon_slap1", 0, 0.3, -28, "and another", p=0.3, at="peak", low=6000)
+    f = E["bag_shake"]
+    ev(f, "pal:PX30_grocery_bag", 0.9, 1.4, -28, "he shakes the empty bag", rate=1.15, fout=0.1)
+    crumbs(f + 5, -33, "last crumbs", 4, rate=1.5, p=0.3)
     # ---------------- s22 "I wasn't even there" (music stops)
-    f = E["crumbs_settle"]
-    ev(f, "lib:oga/58_random_sound_effects/crunch_04.mp3", 0, 0.3, -35, "one last crumb rolls off", rate=1.5, p=0.3)
-    f = E["wing_shrug"]
-    ev(f, "an:pigeon_flap", 0.5, 1.1, -26, "the round pigeon shrugs his wings", rate=0.9)
-    blink(f + 5, -31, "the hero's stone face: one blink", 1, p=-0.3)
-    coo(E["coo_3"], -23, "a full, smug coo", 3, rate=0.85)
-    ev(E["coo_3"] + 8, "pal:PX22_chair_wood", 4.78, 5.2, -35, "the bench creaks under the ball of bird", low=2500)
+    ev(E["wing_shrug"], "an:pigeon_flap", 0.5, 0.95, -27, "both wings out: a shrug", rate=0.9, fout=0.15)
+    ev(E["wings_fold"], "an:pigeon_flap", 0.05, 0.35, -32, "the wings fold back", rate=0.85, fout=0.12)
+    ev(E["awkward_gulp"], "mid:gulp_3", 0.1, 0.45, -28, "awkward silence: one small gulp")
     # ---------------- s23-s24 "Told you"
     f = E["dog_pops_up"]
-    air(f, -27, "the dog's muzzle shoots up", 1, rate=1.4, at="peak")
-    tags(f + 2, -28, "tag jingles", 0)
-    claws(f + 5, -33, "paws on the seat", 0.5, 0.3)
-    ev(1143, "pal:PX23_dog_pant", 2.6, 2.95, -30, "smug panting", fin=0.04, fout=0.1)
-    ev(E["dog_woof_2"], "an:dog_woof", 0.88, 1.28, -22, "WOOF: case closed", rev=0.1)
-    f = E["dog_nods"]
-    tags(f, -30, "nod, the tag rings", 1)
-    tags(f + 9, -32, "another nod", 3)
+    air(f + 3, -27, "the dog's head pops up", 1, rate=1.4, at="peak")
+    ev(f + 1, "pal:HA30_spring_boing", 0, 0.45, -32, "springy", rate=1.3, fout=0.15)
+    tags(E["pop_jingle"], -28, "collar and leash ring", 0)
+    ev(E["pant_told"], "pal:PX23_dog_pant_soft", 2.0, 3.0, -31, "happy panting", fin=0.06, fout=0.2)
+    tags(E["nod_1"], -30, "nod: collar", 1)
+    tags(E["nod_2"], -32, "nod: collar", 3)
     f = E["hero_side_eye"]
-    cloth(f, -31, "the hero slowly turns his eyes", 5, rate=0.75)
-    ev(f + 3, "pal:PX30_wood_creak_slow", 0.0, 0.6, -33, "the bench creaks slowly")
-    ev(f + 8, "mid:gulp_3", 0.1, 0.45, -28, "the dog swallows")
+    cloth(f, -33, "the hero slowly turns", 5, rate=0.75)
+    ev(f + 2, "pal:PX30_wood_creak_slow", 0.0, 0.4, -34, "a tiny slow creak", fout=0.1)
     # ---------------- s25 the bookshop window
-    air(C["s25"], -28, "cut to the bookshop", 2, rate=1.1, at="peak")
-    ev(1225, "pal:PX23_dog_pant_soft", 10.2, 10.7, -37, "the dog stops panting", p=0.2, fin=0.05, fout=0.25)
-    f = E["dog_gulp"]
-    ev(f, "mid:gulp_5", 0.3, 0.75, -22, "the dog gulps", p=0.2)
-    claws(f + 4, -29, "he takes a step back", 0.05, 0.35, p=0.25)
-    tags(f + 6, -31, "tag", 3, p=0.25)
-    ev(E["cat_behind_glass"], "say:cat_female", 0.05, 0.7, -25, "a mew behind the glass", rate=0.85, low=2500, rev=0.35, p=-0.1)
-    # ---------------- s26 she is sitting in the window
-    f = E["shop_door_in"]
-    ev(f, "say:floor_creak3", 0.2, 0.9, -30, "the shop door eases open (no bell yet)", rate=1.25, p=0.4, low=4000)
-    for i, d in enumerate((0, 11)):
-        woodstep(E["hero_steps"] + d, -29, "a step inside", i + 1, p=0.35 - 0.1 * i)
-    claws(E["hero_steps"] + 5, -33, "the dog's claws on the boards", 0.3, 0.45, p=0.4)
-    cloth(1272, -34, "her tail sweeps the cushion", 0, p=-0.2, rate=0.8)
-    ev(E["cat_mrr_1"], "say:kitten_sfx", 0.05, 0.75, -26, "mrrr: her majesty", rate=0.8, p=-0.15)
-    # ---------------- s27 she doesn't even look at you
-    f = E["hero_leans"]
-    cloth(f, -28, "he leans in, ingratiating", 2, p=0.2)
-    ev(f + 4, "pal:PX29_floor_creak_a", 0.06, 0.6, -31, "the floor creaks", p=0.2)
+    air(C["s25"], -30, "cut to the bookshop", 2, rate=1.1, at="peak")
+    ev(E["dog_gulp"], "mid:gulp_5", 0.3, 0.75, -22, "the dog gulps", p=0.2)
+    f = E["dog_steps_back"]
+    claws(f, -29, "a step back", 0.05, 0.2, p=0.25)
+    claws(f + 8, -30, "and another", 0.3, 0.2, p=0.3)
+    # ---------------- s26-s27 she doesn't even look at you
+    f = E["door_bell"]
+    ev(f - 2, "say:floor_creak3", 0.2, 0.9, -31, "the shop door opens", rate=1.25, p=0.4, low=4000)
+    ev(f, BELL, 0.02, 1.1, -25, "the door bell jingles as they come in", p=0.35, rev=0.2, fout=0.4)
+    for i, d in enumerate((2, 24)):
+        woodstep(E["steps_in"] + d, -30, "a step on the wooden floor", i + 1, p=0.35 - 0.1 * i)
+    claws(E["steps_in"], -33, "claws on the boards", 0.3, 0.45, p=0.4)
+    claws(E["steps_in"] + 17, -34, "claws", 0.9, 0.4, p=0.35)
     f = E["cat_turns"]
-    cloth(f, -27, "she turns her back on him", 0, p=-0.2, rate=0.85)
-    ev(f + 3, "lib:judy/swooshes_cu_stick_small_swishes_x4.mp3", 1.07, 1.32, -30, "her tail flicks", low=4000, p=-0.3, fout=0.1)
-    ev(E["cat_mrr_2"], "pal:PX28_cat_meow", 0.06, 0.5, -27, "a short, bored mew", rate=0.82, p=-0.15, fout=0.15)
-    # ---------------- s28-s29 "I know who did it" / "Who?"
-    air(C["s28"], -37, "closer on her", 0, rate=1.6, at="peak")
-    ev(E["tail_flick"], "lib:judy/swooshes_cu_stick_small_swishes_x4.mp3", 2.46, 2.68, -29, "one slow flick of the tail", rate=0.85, low=3500, p=-0.2)
-    f = E["hero_eyes"]
-    cloth(f, -31, "he bends closer", 4, p=-0.1)
-    for i, d in enumerate((-6, 0)):
-        thump(E["dog_tail_stops"] + d, -30 - 4 * i, "far off, the tail beats and stops", i + 1, p=0.45, rate=1.6)
-    ev(1388, "pal:TF25_inhale", 0.03, 0.55, -32, "the hero holds his breath", fout=0.15)
-    # ---------------- s30 the bowl
-    blink(E["cat_eyes_down"], -29, "her eyes slide down", 2, p=-0.2, rate=0.7)
-    ev(E["empty_bowl"], "lib:oga/58_random_sound_effects/spoon_on_cup_01.mp3", 0.15, 0.6, -23, "the empty bowl rings: tink", rate=0.8, rev=0.2)
-    # ---------------- s31-s32 dry food
-    f = E["bag_open"]
-    ev(f, "pal:HA30_crumbs_bag", 0.2, 0.42, -28, "the food bag opens", p=0.2)
-    ev(E["kibble"], "an:kibble_pour", 0.17, 1.15, -20, "kibble pours into the bowl", fin=0.02, fout=0.18)
-    ev(E["kibble"] + 22, "an:kibble_pour", 4.74, 5.05, -29, "the last pieces bounce")
-    f = E["cat_blinks"]
-    blink(f, -30, "she looks at the bowl", 3, p=-0.2, rate=0.75)
-    blink(f + 13, -30, "at you", 0, p=-0.2, rate=0.75)
-    blink(f + 22, -30, "at the bowl again", 2, p=-0.2, rate=0.75)
-    thump(E["cat_mrr_3"] - 4, -33, "her tail slaps the cushion", 3, p=-0.3, rate=1.5)
-    ev(E["cat_mrr_3"], "say:kitten_sfx", 1.58, 2.3, -26, "a disappointed mrow", rate=0.78, p=-0.15)
-    # ---------------- s33 the good stuff
-    air(C["s33"], -34, "cut: the grand serving", 2, rate=1.5, at="peak")
+    cloth(f, -27, "she slowly turns her head away: fur", 0, p=-0.2, rate=0.85)
+    swish(f + 6, -32, "her tail", 0, p=-0.3)
+    # ---------------- s29-s30 "Who?" and the empty bowl
+    cloth(E["hero_bends"], -32, "he bends closer", 4, p=-0.1)
+    f = E["tail_stops"]
+    for i, d in enumerate((-8, -4, 0)):
+        thump(f + d, -29 - i, "far behind the tail thumps ... and stops dead", i + 1, p=0.45, rate=1.6)
+    ev(E["eyes_down"], "toon:JU21_slide_down", 0, 0.65, -32, "soft comic slide down to the bowl", p=-0.2, low=4000, fout=0.15)
+    # ---------------- s31-s33 the food
+    ev(E["kibble"], "an:kibble_pour", 0.17, 1.0, -20, "kibble pours into the bowl", fin=0.02, fout=0.18)
+    ev(E["kibble_last"], "an:kibble_pour", 4.74, 5.05, -27, "the last pieces click in")
+    blink(E["eye_1"], -31, "her eyes: to you", 3, p=-0.2, rate=0.75)
+    blink(E["eye_2"], -31, "back to the bowl", 0, p=-0.2, rate=0.75)
+    air(C["s33"], -35, "cut: the grand serving", 2, rate=1.5, at="peak")
     f = E["bowl_down"]
-    ev(f, "say:plate", 0.6, 1.2, -25, "the bowl of salmon is set down", at="peak", cap=-12)
-    cloth(f + 8, -32, "he shows the golden tin", 1, p=0.25)
-    ev(1538, "lib:oga/58_random_sound_effects/spoon_on_glass_01.mp3", 0, 0.3, -31, "the golden tin catches the light", rate=1.5, rev=0.3, p=0.25)
-    f = E["can_click"]
-    ev(f, "an:can_open", 0.05, 0.4, -18, "the tin opens: CLICK", at="peak", p=0.2)
-    ev(f + 3, "an:can_open", 0.88, 1.2, -24, "the lid peels back", p=0.2)
-    ev(E["pupils"], "mid:bubble_pop_2", 0.12, 0.2, -29, "her pupils grow", rate=0.75, low=2500, p=-0.2)
-    # ---------------- s34-s35 she takes her time
-    f = E["cat_sniffs"]
-    ev(f, "pal:PX26_sniff", 0.72, 1.1, -28, "she sniffs the salmon", rate=1.35, p=-0.1)
-    ev(f + 8, "say:floor_creak", 0.3, 0.66, -34, "she steps down to the bowl")
-    claws(1580, -34, "behind him: claws edging away", 0.05, 0.3, p=0.5)
-    ev(E["bite"], "an:cat_eat_soft", 4.92, 5.3, -20, "she takes a bite", at="peak")
-    ev(E["bite"] + 6, "an:cat_eat_soft", 7.05, 7.85, -25, "chewing", fin=0.02, fout=0.1)
-    claws(1601, -34, "another step towards the door", 0.7, 0.3, p=0.55)
-    ev(E["chew"], "an:cat_eat_dry", 1.9, 2.5, -27, "a slow crunch", fin=0.02, fout=0.1, p=-0.1)
-    ev(E["chew"] + 10, "an:cat_eat_dry", 4.1, 4.6, -29, "another, in no hurry", fout=0.1, p=-0.1)
-    ev(E["chew"] + 22, "an:cat_eat_soft", 6.02, 6.65, -29, "munching", p=-0.1, fout=0.15)
-    cloth(1617, -36, "the hero props his cheek on his hand", 3, rate=0.8)
-    f = E["dog_at_door"]
-    ev(f, "pal:PX29_hinge_groan", 0.1, 0.75, -34, "behind: the door eases open", p=0.55, low=4500, fout=0.2)
-    claws(f + 4, -37, "a paw at the threshold", 0.2, 0.25, p=0.55)
-    ev(E["bell_faint"], "pal:PB19_store_entrance_bell", 0.02, 0.7, -35, "the shop bell, barely: a CLUE", p=0.55, low=4500, rev=0.4, fout=0.35)
-    ev(1645, "an:cat_eat_soft", 7.6, 7.95, -31, "last mouthful", p=-0.1)
+    ev(f, "say:plate", 0.6, 1.2, -26, "the china bowl is set on the book: clink", at="peak", cap=-12)
+    thump(f, -31, "the book takes the weight", 0, rate=1.5, low=900, at="peak")
+    ev(E["pupils"], "pal:TF25_fairy_chimes", 0.55, 1.15, -31, "her pupils grow: a small sparkle", p=-0.2, rev=0.25, fout=0.3)
+    # ---------------- s34-s35 she takes her time; behind him the dog leaves
+    for i, d in enumerate((1, 15, 30)):
+        claws(E["dog_creeps"] + d, -36, "behind: soft paws creep backwards", 0.05 + 0.3 * i, 0.25, p=0.5, low=4000)
+    f = E["bite"]
+    ev(f, "an:cat_eat_soft", 4.92, 5.3, -20, "she bites into it", at="peak")
+    ev(f + 1, "pal:PX22_plate_down", 0, 0.3, -33, "the bowl clinks on the book", rate=1.4, at="peak")
+    ev(E["chew_1"], "an:cat_eat_soft", 7.05, 7.6, -26, "chewing", fin=0.02, fout=0.1)
+    f = E["chew_2"]
+    ev(f, "an:cat_eat_soft", 6.02, 6.65, -28, "slow chewing, eyes nearly shut", p=-0.1, fout=0.15)
+    ev(f + 36, "an:cat_eat_soft", 7.6, 7.95, -35, "in no hurry (after the clue)", p=-0.1)      # nothing covers the bell at 1629
+    cloth(E["hero_waits"], -35, "he waits, cheek on his fist", 3, rate=0.8)
+    # the clue: barely there, but there (accent bus: a word does not wipe it out)
+    ev(E["door_far"], "pal:PX29_hinge_groan", 2.0, 2.45, -42, "behind: the door creaks a little wider", p=0.55, low=4500, fin=0.05, fout=0.15, keep=True)
+    ev(E["bell_faint"], BELL, 0.02, 0.8, -41, "the door bell, one faint tinkle: the CLUE", p=0.55, low=6000, rev=0.4, fout=0.35, keep=True)
+    f = E["dog_slips"]
+    claws(f, -42, "paws slip out: on wood", 0.2, 0.3, p=0.55, low=4000, keep=True)
+    claws(f + 10, -44, "then on stone, far", 0.9, 0.35, p=0.6, low=3000, rev=0.4, keep=True)
     # ---------------- s36 then she looks at you
-    f = E["cat_licks"]
-    ev(f, "pal:PX37_dog_lick", 0.06, 0.55, -25, "she licks her chops", rate=1.45, fout=0.1)
-    ev(f + 12, "pal:PX37_dog_lick", 0.45, 0.95, -29, "one more lick", rate=1.55, fout=0.1)
-    blink(E["eyes_lift"], -31, "her eyes lift to the camera", 1, rate=0.65)
-    # ---------------- s37 near silence
-    ev(E["cushion_creak"], "pal:PX30_wood_creak_slow", 0.3, 1.2, -36, "one creak in the quiet", low=2500, fin=0.05, fout=0.2)
+    ev(E["cat_licks"], "pal:PX37_dog_lick", 0.06, 0.55, -25, "one lick of the chops", rate=1.45, fout=0.1)
+    cloth(E["lids_lift"], -34, "her head comes round: fur", 4, p=-0.1, rate=0.7)
     # ---------------- s38 you turn around
-    air(C["s38"], -39, "cut to his face", 0, rate=1.6, at="peak")
-    cloth(E["head_turns"], -28, "he turns, slowly", 0, rate=0.7)
-    ev(E["floor_creak"], "say:floor_creak3", 0.2, 1.15, -28, "the stool creaks as he comes round", rate=0.8, low=4000, fout=0.2)
-    ev(E["bell_loud"], "pal:PB19_store_entrance_bell", 0.02, 1.4, -18, "the shop bell, clear", p=0.3, rev=0.25, fout=0.6, cap=-6)
+    ev(E["gulp_end"], "mid:gulp_3", 0.1, 0.45, -29, "a small dry gulp")
+    cloth(E["head_turns"], -28, "he slowly turns his head", 0, rate=0.7)
     # ---------------- s39 the dog is gone
-    ev(E["leash_settles"], "lib:oga/58_random_sound_effects/small_chain_rattle_01.mp3", 1.08, 1.35, -32, "the dropped leash settles", p=-0.3)
-    ev(E["door_swings"], "pal:PX29_hinge_groan", 2.0, 2.9, -30, "the door still swinging", p=0.4, low=5000, fin=0.05, fout=0.3)
-    ev(E["door_swings"] + 17, "ten:impactWood_light_001", 0, 0.2, -32, "it taps the frame", p=0.4, low=2500)
-    ev(E["claws_far"], "pal:PX31_dog_walk", 0.1, 1.0, -31, "claws tick away down the pavement", rate=1.1, low=3500, high=500, p=0.45, rev=0.5, fin=0.05, fout=0.5)
-    ev(E["pebble_glint"], "pal:PX28_glass_tink", 0.07, 0.4, -33, "one little stone glints by the door", rate=1.45, p=0.25, rev=0.4)
-    ev(E["bark_far"], "un:dog_far2", 1.10, 1.55, -30, "a bark, far down the street", p=0.5, low=3000, rev=0.6, fout=0.2)
+    ev(E["bell_clear"], BELL, 0.02, 2.2, -18.5, "the door bell, clear, ringing away", p=0.25, rev=0.3, fout=1.0, cap=-6, keep=True)
+    ev(E["door_swings"], "pal:PX29_hinge_groan", 1.75, 2.95, -24, "the door still swinging: hinge", p=0.4, low=5500, fin=0.03, fout=0.3, keep=True)
+    ev(E["door_swings"] + 40, "pal:PX29_hinge_groan", 2.95, 3.65, -30, "the creak dies out", p=0.4, low=4000, rate=0.85, fin=0.08, fout=0.45, keep=True)
+    ev(E["diamond"], "pal:PX28_glass_tink", 0.07, 0.4, -35, "one little stone glints by the door", rate=1.45, p=0.25, rev=0.4, keep=True)
 
 
 # ================================================================ BEDS: one recording, one level per place
@@ -525,7 +491,7 @@ def looped(x, xf=1.0):
     return y
 
 
-BEDCUTS = ("s2", "s3", "s4", "s11", "s13", "s17", "s25", "s26", "s37")
+BEDCUTS = ("s2", "s3", "s4", "s11", "s13", "s14", "s17", "s25", "s26", "s37")
 
 
 def beds():
@@ -556,17 +522,20 @@ def beds():
     layer("pal:PX30_office_amb", C["s3"], C["s4"], -42, "police station room", low=5000)
     # the dentist
     layer("pal:PX22_amb_fridge", C["s11"], C["s13"], -44, "dentist's surgery tone", low=3000)
-    layer("an:dentist_drill", C["s11"], C["s12"], -34, "the drill, in the room", a=0.35, b=5.2, low=4500, high=400, fout=1.0)
-    layer("an:dentist_drill", C["s12"], C["s13"], -42, "the drill next door", a=0.35, b=5.2, low=2200, high=300, fin=1.0, fout=12.0)
-    # the jeweller's with the aquarium
+    layer("pal:PX36_slurp_long", E["suction"], C["s13"], -45, "dental suction gurgle", low=4000, high=200, fin=4.0, fout=4.0)
+    # the jeweller's with the aquarium: louder close to the bowl, thins out when she forgets
     layer("stop:hum", C["s13"], C["s17"], -46, "jeweller's hum", low=1800)
-    layer("pal:PX28_bubbling", C["s13"], C["s17"], -38, "aquarium air pump bubbles", a=0.1, b=4.5, low=6000)
+    layer("pal:PX28_bubbling", C["s13"], C["s14"], -39, "aquarium air pump bubbles", a=0.1, b=4.5, low=6000, fin=2.0, fout=2.0)
+    layer("pal:PX28_bubbling", C["s14"], E["fish_forgets"], -35, "underwater bubbling, close", a=0.1, b=4.5, low=3500, fin=2.0, fout=5.0)
+    layer("pal:PX28_bubbling", E["fish_forgets"], C["s16"], -48, "the water nearly still", a=0.1, b=4.5, low=2500, fin=8.0, fout=4.0)
+    layer("pal:PX28_bubbling", C["s16"], C["s17"], -41, "aquarium bubbles", a=0.1, b=4.5, low=6000, fin=2.0, fout=2.0)
     # the park bench at dusk
     layer("pal:PX30_birds_yard", C["s17"], C["s25"], -43, "park: evening birds", a=0.3, b=15.5, low=6000)
     layer("pal:PX26_crickets", C["s17"], C["s25"], -46, "park: crickets", low=5500)
     layer("mid:night_ambience_city_3", C["s17"], C["s25"], -46, "the city beyond the park", a=2.0, b=30.0, low=2500)
     # the bookshop: clock, warm room tone, the cat
-    layer("pal:PX22_amb_fridge", C["s26"], TOTAL, -46, "bookshop room tone", low=1800, fout=3.0)
+    layer("pal:PX22_amb_fridge", C["s26"], C["s37"], -46, "bookshop room tone", low=1800, fout=3.0)
+    layer("pal:PX22_amb_fridge", C["s37"], TOTAL, -52, "the room drops away", low=1200, fin=3.0, fout=3.0)
     layer("mid:clock_ticking_0", C["s26"], C["s37"], -40, "bookshop clock", a=0.95, b=7.95, low=5000, steadier=False)
     layer("mid:clock_ticking_0", C["s37"], TOTAL, -43, "the clock, alone", a=0.95, b=7.95, low=4000, fout=3.0, steadier=False)
     layer("an:cat_purr", C["s26"], C["s28"] + 8, -37, "she purrs", a=3.0, b=15.0, low=3000, high=60, fin=12.0, fout=10.0)
@@ -682,6 +651,7 @@ def protect(voice, fx, bg, words, room=7.0, floor=-16.0):
 
 
 CEIL = float(os.environ.get("CEIL", "-1.8"))
+ACC_DUCK = 7.5                                                    # the most an accent gives way to a word, dB
 
 
 def main():
@@ -698,12 +668,15 @@ def main():
     effects()
     s = hero + convolve_st(wet, make_ir(1.1, 16)) * 0.8
     s = shelf(hp(s[:, :N], 45), 7000, -2.0) * dbg(SFX)
+    s2 = acc + convolve_st(accwet, make_ir(1.1, 16))[:, :N] * 0.8
+    s2 = shelf(hp(s2[:, :N], 45), 7000, -2.0) * dbg(SFX)
     b = beds()
     m = music()
     md = steady.flat(vo, m, WORDS, [c / 30 for c in MUSCUTS], lu=8.0, talk="music")
     bd = steady.flat(vo, b, WORDS, [C[k] / 30 for k in BEDCUTS], lu=15.0, talk="beds")
     md = protect(vo, md, bd, WORDS, room=7.0, floor=-7.0)        # only the few accents of a tune that would sit on a word (a handful of short trims)
     sd = protect(vo, s, md + bd, WORDS)
+    sd = sd + protect(vo, s2, md + bd, WORDS, room=8.0, floor=-ACC_DUCK)
 
     end = np.interp(F, [0, TOTAL - 4, TOTAL - 0.3, TOTAL], [1, 1, 0, 0])[None]      # an abrupt end
     parts = [q * end for q in (vo, md, sd, bd)]
@@ -743,6 +716,9 @@ def main():
     lines += ["", "music:"] + ["  " + q for q in MUSCUES]
     if UNMATCHED:
         lines += ["", "events of the shot files with no name in E (not applied):"] + ["  " + q for q in UNMATCHED]
+    else:
+        lines += ["", "UNMATCHED: none"]
+    lines += ["", "events with no one-shot of their own:"] + ["  " + q for q in SKIPPED]
     print("\n".join(head + lines))
     with open(os.path.join(AUD, "cues.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(head + lines) + "\n\nframe   time    level  effect\n" + "\n".join(f"{f:7.1f}  {f / 30:6.2f}s  {l:6.1f}  {n}" for f, n, l in sorted(CUES)) + "\n")

@@ -145,7 +145,7 @@ const s10 = sh("10-partners", CUT.s10, CUT.s11, "golden", [{ f: CUT.s10, cut: tr
     const grip = new THREE.Vector3(0.082, 0.034, 0).applyMatrix4(handM(h)).toArray() as V3;
     return (<><Street18 f={f} target={[-3.4, 0.7, -6.9]} size={6} skip={["south"]} /><pointLight position={L} color="#ffd2a4" intensity={20} distance={6} decay={1.4} />
       <Man s={HERO} a={a} hands={[h]} />
-      <Scruff t={tt(f)} position={D} rotationY={90} pose="walk" phase={(n * V10) / 0.5 + 0.2} look={[26 * g, 4 + 8 * g]} mood="sure" brows={{ l: { up: 0.8, tilt: -8 }, r: { up: 0.8, tilt: -8 } }} mouth={0} tail={0.6} leash={grip} blink={pulse(f, 524, 526, 1.5)} /></>);
+      <Scruff t={tt(f)} position={D} rotationY={90} pose="walk" phase={(n * V10) / 0.5 + 0.2} look={[26 * g, -16 + 14 * g]} mood="sure" brows={{ l: { up: 0.8, tilt: -8 }, r: { up: 0.8, tilt: -8 } }} mouth={0} tail={0.6} leash={grip} blink={pulse(f, 524, 526, 1.5)} /></>);
   }, { dof: { blur: 1.2, focus: [-3.6, 0.9, -6.9] } });
 
 export const shots_street = (): Shot[] => [s1, s5, s6, s7, s8, s9, s10];
