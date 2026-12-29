@@ -1,0 +1,368 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "You touch",
+   "f0": 102,
+   "f1": 118
+  },
+  {
+   "text": "your math book",
+   "f0": 118,
+   "f1": 149
+  },
+  {
+   "text": "You don't",
+   "f0": 149,
+   "f1": 164
+  },
+  {
+   "text": "even open it",
+   "f0": 164,
+   "f1": 197
+  },
+  {
+   "text": "Now you",
+   "f0": 197,
+   "f1": 211
+  },
+  {
+   "text": "know math",
+   "f0": 211,
+   "f1": 229
+  },
+  {
+   "text": "You touch",
+   "f0": 241,
+   "f1": 257
+  },
+  {
+   "text": "a karate book",
+   "f0": 257,
+   "f1": 281
+  },
+  {
+   "text": "You break",
+   "f0": 294,
+   "f1": 310
+  },
+  {
+   "text": "your desk",
+   "f0": 310,
+   "f1": 327
+  },
+  {
+   "text": "You touch",
+   "f0": 348,
+   "f1": 364
+  },
+  {
+   "text": "your sister's diary",
+   "f0": 364,
+   "f1": 393
+  },
+  {
+   "text": "You wish",
+   "f0": 412,
+   "f1": 428
+  },
+  {
+   "text": "you hadn't",
+   "f0": 428,
+   "f1": 445
+  },
+  {
+   "text": "You touch",
+   "f0": 462,
+   "f1": 478
+  },
+  {
+   "text": "an Italian dictionary",
+   "f0": 478,
+   "f1": 518
+  },
+  {
+   "text": "At a little",
+   "f0": 518,
+   "f1": 539
+  },
+  {
+   "text": "restaurant,",
+   "f0": 539,
+   "f1": 556
+  },
+  {
+   "text": "you order pizza",
+   "f0": 556,
+   "f1": 581
+  },
+  {
+   "text": "in Italian so well,",
+   "f0": 581,
+   "f1": 618
+  },
+  {
+   "text": "the chef cries",
+   "f0": 618,
+   "f1": 643
+  },
+  {
+   "text": "You eat there",
+   "f0": 660,
+   "f1": 683
+  },
+  {
+   "text": "every night",
+   "f0": 683,
+   "f1": 711
+  },
+  {
+   "text": "One night,",
+   "f0": 711,
+   "f1": 732
+  },
+  {
+   "text": "a man leaves,",
+   "f0": 732,
+   "f1": 758
+  },
+  {
+   "text": "and a little",
+   "f0": 758,
+   "f1": 781
+  },
+  {
+   "text": "black notebook",
+   "f0": 781,
+   "f1": 801
+  },
+  {
+   "text": "falls out",
+   "f0": 801,
+   "f1": 817
+  },
+  {
+   "text": "of his coat",
+   "f0": 817,
+   "f1": 849
+  },
+  {
+   "text": "You pick it up",
+   "f0": 849,
+   "f1": 877
+  },
+  {
+   "text": "to give it back",
+   "f0": 877,
+   "f1": 907
+  },
+  {
+   "text": "But you",
+   "f0": 919,
+   "f1": 933
+  },
+  {
+   "text": "touched it",
+   "f0": 933,
+   "f1": 952
+  },
+  {
+   "text": "And it's",
+   "f0": 964,
+   "f1": 978
+  },
+  {
+   "text": "in Italian",
+   "f0": 978,
+   "f1": 996
+  },
+  {
+   "text": "Now you know",
+   "f0": 1010,
+   "f1": 1032
+  },
+  {
+   "text": "everything",
+   "f0": 1032,
+   "f1": 1056
+  },
+  {
+   "text": "Every name",
+   "f0": 1056,
+   "f1": 1084
+  },
+  {
+   "text": "Every bank",
+   "f0": 1084,
+   "f1": 1101
+  },
+  {
+   "text": "his gang robbed",
+   "f0": 1101,
+   "f1": 1138
+  },
+  {
+   "text": "Where they",
+   "f0": 1138,
+   "f1": 1155
+  },
+  {
+   "text": "hid the money",
+   "f0": 1155,
+   "f1": 1179
+  },
+  {
+   "text": "Where they",
+   "f0": 1195,
+   "f1": 1211
+  },
+  {
+   "text": "hid Tony",
+   "f0": 1211,
+   "f1": 1228
+  },
+  {
+   "text": "The man",
+   "f0": 1266,
+   "f1": 1280
+  },
+  {
+   "text": "comes back",
+   "f0": 1280,
+   "f1": 1298
+  },
+  {
+   "text": "Did you read it?",
+   "f0": 1313,
+   "f1": 1343
+  },
+  {
+   "text": "I didn't",
+   "f0": 1363,
+   "f1": 1377
+  },
+  {
+   "text": "even open it",
+   "f0": 1377,
+   "f1": 1401
+  },
+  {
+   "text": "That's",
+   "f0": 1415,
+   "f1": 1423
+  },
+  {
+   "text": "the truth",
+   "f0": 1423,
+   "f1": 1441
+  },
+  {
+   "text": "Do you speak",
+   "f0": 1460,
+   "f1": 1483
+  },
+  {
+   "text": "Italian?",
+   "f0": 1483,
+   "f1": 1494
+  },
+  {
+   "text": "No",
+   "f0": 1517,
+   "f1": 1525
+  },
+  {
+   "text": "That's a lie",
+   "f0": 1542,
+   "f1": 1565
+  },
+  {
+   "text": "He smiles",
+   "f0": 1590,
+   "f1": 1607
+  },
+  {
+   "text": "He takes",
+   "f0": 1624,
+   "f1": 1639
+  },
+  {
+   "text": "the notebook",
+   "f0": 1639,
+   "f1": 1668
+  },
+  {
+   "text": "He walks",
+   "f0": 1668,
+   "f1": 1683
+  },
+  {
+   "text": "to the door",
+   "f0": 1683,
+   "f1": 1706
+  },
+  {
+   "text": "You can",
+   "f0": 1720,
+   "f1": 1734
+  },
+  {
+   "text": "breathe again",
+   "f0": 1734,
+   "f1": 1755
+  },
+  {
+   "text": "Then he stops",
+   "f0": 1778,
+   "f1": 1802
+  },
+  {
+   "text": "He doesn't",
+   "f0": 1819,
+   "f1": 1835
+  },
+  {
+   "text": "turn around",
+   "f0": 1835,
+   "f1": 1854
+  },
+  {
+   "text": "He just says",
+   "f0": 1866,
+   "f1": 1888
+  },
+  {
+   "text": "something",
+   "f0": 1888,
+   "f1": 1900
+  },
+  {
+   "text": "in Italian",
+   "f0": 1900,
+   "f1": 1928
+  },
+  {
+   "text": "Really quietly",
+   "f0": 1928,
+   "f1": 1949
+  },
+  {
+   "text": "Your shoe's untied",
+   "f0": 1972,
+   "f1": 2056,
+   "sub": true
+  },
+  {
+   "text": "And you look",
+   "f0": 2058,
+   "f1": 2081
+  },
+  {
+   "text": "at your shoe",
+   "f0": 2081,
+   "f1": 2104
+  }
+ ]
+}
