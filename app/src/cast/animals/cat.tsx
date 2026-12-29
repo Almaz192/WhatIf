@@ -1,6 +1,6 @@
 // READY (agent C) - What If 18 "Talk to Animals": MADAME, the cat who knows everything. Smoke-black long hair, cream bib and socks, amber eyes, heavy lids. A pure function of its props.
 //   <Madame t={t} position={[x, floorY, z]} rotationY={20} pose="sit" look={[15, 0]} gaze={[-25, 0]} lids={0.4} mood="knowing" mouth={m} />      (or matrix={...} instead of position / rotationY / scale)
-//   Origin = on the floor between the paws, +z forward, +y up, +x = her left; metres, degrees. Sitting: 0.41 m to the ear tips, 0.36 m wide with the tail.
+//   Origin = on the floor between the paws, +z forward, +y up, +x = her left; metres, degrees. Sitting: 0.43 m to the tips of the ear tufts, 0.36 m wide with the tail.
 //   pose   sit | loaf (paws tucked in, for a window sill) | eat (crouched, mouth in a bowl standing at CAT_PTS.eat.bowl); dip 1..0 (eat only) lifts the head from the bowl: 0 = she looks up
 //   look   [yaw, pitch] + = to her left / up: the head takes 3/4 of it, the eyes the rest.  gaze [yaw, pitch] = the eyes alone on top of look: [+-30, 0] is the full side eye with a still head
 //   lids   0 wide open, 0.4 bored (default), 0.55 very heavy, 1 closed.  blink 0..1 on top of it (left out: she blinks slowly by herself from t).  pupil 0 slit .. 1 big (0.45)
