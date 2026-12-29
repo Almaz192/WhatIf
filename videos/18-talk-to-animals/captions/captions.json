@@ -1,0 +1,362 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "What if you could",
+   "f0": 0,
+   "f1": 20
+  },
+  {
+   "text": "talk to animals?",
+   "f0": 20,
+   "f1": 51
+  },
+  {
+   "text": "Somebody stole",
+   "f0": 71,
+   "f1": 89
+  },
+  {
+   "text": "a diamond necklace",
+   "f0": 89,
+   "f1": 124
+  },
+  {
+   "text": "The only witnesses",
+   "f0": 136,
+   "f1": 159
+  },
+  {
+   "text": "are four animals",
+   "f0": 159,
+   "f1": 206
+  },
+  {
+   "text": "So the police",
+   "f0": 206,
+   "f1": 229
+  },
+  {
+   "text": "call you",
+   "f0": 229,
+   "f1": 256
+  },
+  {
+   "text": "You start",
+   "f0": 256,
+   "f1": 268
+  },
+  {
+   "text": "with the dog",
+   "f0": 268,
+   "f1": 299
+  },
+  {
+   "text": "It was the mailman,",
+   "f0": 299,
+   "f1": 333
+  },
+  {
+   "text": "he says",
+   "f0": 333,
+   "f1": 344
+  },
+  {
+   "text": "Did you see him?",
+   "f0": 358,
+   "f1": 386
+  },
+  {
+   "text": "you ask",
+   "f0": 386,
+   "f1": 409
+  },
+  {
+   "text": "It's always",
+   "f0": 409,
+   "f1": 430
+  },
+  {
+   "text": "the mailman",
+   "f0": 430,
+   "f1": 453
+  },
+  {
+   "text": "The dog",
+   "f0": 467,
+   "f1": 478
+  },
+  {
+   "text": "wants to help",
+   "f0": 478,
+   "f1": 512
+  },
+  {
+   "text": "Now you have",
+   "f0": 512,
+   "f1": 529
+  },
+  {
+   "text": "a partner",
+   "f0": 529,
+   "f1": 554
+  },
+  {
+   "text": "You check",
+   "f0": 554,
+   "f1": 565
+  },
+  {
+   "text": "the mailman",
+   "f0": 565,
+   "f1": 590
+  },
+  {
+   "text": "He was",
+   "f0": 590,
+   "f1": 597
+  },
+  {
+   "text": "at the dentist",
+   "f0": 597,
+   "f1": 615
+  },
+  {
+   "text": "All day",
+   "f0": 615,
+   "f1": 645
+  },
+  {
+   "text": "You ask",
+   "f0": 657,
+   "f1": 667
+  },
+  {
+   "text": "the goldfish",
+   "f0": 667,
+   "f1": 697
+  },
+  {
+   "text": "I saw everything!",
+   "f0": 697,
+   "f1": 740
+  },
+  {
+   "text": "It was a",
+   "f0": 740,
+   "f1": 765
+  },
+  {
+   "text": "He swims",
+   "f0": 765,
+   "f1": 780
+  },
+  {
+   "text": "around once",
+   "f0": 780,
+   "f1": 803
+  },
+  {
+   "text": "Hi!",
+   "f0": 825,
+   "f1": 841
+  },
+  {
+   "text": "Who are you?",
+   "f0": 841,
+   "f1": 868
+  },
+  {
+   "text": "You ask",
+   "f0": 868,
+   "f1": 881
+  },
+  {
+   "text": "the pigeon",
+   "f0": 881,
+   "f1": 906
+  },
+  {
+   "text": "He wants bread",
+   "f0": 906,
+   "f1": 936
+  },
+  {
+   "text": "You give him bread",
+   "f0": 936,
+   "f1": 966
+  },
+  {
+   "text": "He wants",
+   "f0": 966,
+   "f1": 977
+  },
+  {
+   "text": "more bread",
+   "f0": 977,
+   "f1": 1006
+  },
+  {
+   "text": "You give him",
+   "f0": 1006,
+   "f1": 1021
+  },
+  {
+   "text": "the whole bag",
+   "f0": 1021,
+   "f1": 1049
+  },
+  {
+   "text": "I wasn't",
+   "f0": 1062,
+   "f1": 1072
+  },
+  {
+   "text": "even there,",
+   "f0": 1072,
+   "f1": 1098
+  },
+  {
+   "text": "he says",
+   "f0": 1098,
+   "f1": 1111
+  },
+  {
+   "text": "Told you,",
+   "f0": 1129,
+   "f1": 1147
+  },
+  {
+   "text": "says the dog",
+   "f0": 1147,
+   "f1": 1177
+  },
+  {
+   "text": "Mailman",
+   "f0": 1177,
+   "f1": 1194
+  },
+  {
+   "text": "That leaves",
+   "f0": 1210,
+   "f1": 1222
+  },
+  {
+   "text": "the cat",
+   "f0": 1222,
+   "f1": 1252
+  },
+  {
+   "text": "She's sitting",
+   "f0": 1252,
+   "f1": 1264
+  },
+  {
+   "text": "in the window",
+   "f0": 1264,
+   "f1": 1291
+  },
+  {
+   "text": "She doesn't even",
+   "f0": 1291,
+   "f1": 1308
+  },
+  {
+   "text": "look at you",
+   "f0": 1308,
+   "f1": 1327
+  },
+  {
+   "text": "I know who did it",
+   "f0": 1341,
+   "f1": 1378
+  },
+  {
+   "text": "Who?",
+   "f0": 1378,
+   "f1": 1385
+  },
+  {
+   "text": "She looks",
+   "f0": 1399,
+   "f1": 1410
+  },
+  {
+   "text": "at her bowl",
+   "f0": 1410,
+   "f1": 1429
+  },
+  {
+   "text": "You fill it up",
+   "f0": 1443,
+   "f1": 1474
+  },
+  {
+   "text": "She looks",
+   "f0": 1474,
+   "f1": 1484
+  },
+  {
+   "text": "at it again",
+   "f0": 1484,
+   "f1": 1508
+  },
+  {
+   "text": "You get",
+   "f0": 1522,
+   "f1": 1530
+  },
+  {
+   "text": "the good stuff",
+   "f0": 1530,
+   "f1": 1552
+  },
+  {
+   "text": "She takes a bite",
+   "f0": 1565,
+   "f1": 1589
+  },
+  {
+   "text": "She takes her time",
+   "f0": 1609,
+   "f1": 1637
+  },
+  {
+   "text": "Then she",
+   "f0": 1653,
+   "f1": 1672
+  },
+  {
+   "text": "looks at you",
+   "f0": 1672,
+   "f1": 1692
+  },
+  {
+   "text": "Who told you",
+   "f0": 1710,
+   "f1": 1730
+  },
+  {
+   "text": "it was the mailman?",
+   "f0": 1730,
+   "f1": 1761
+  },
+  {
+   "text": "You turn around",
+   "f0": 1786,
+   "f1": 1809
+  },
+  {
+   "text": "The dog",
+   "f0": 1838,
+   "f1": 1852
+  },
+  {
+   "text": "is gone",
+   "f0": 1852,
+   "f1": 1877
+  }
+ ]
+}
