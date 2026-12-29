@@ -226,3 +226,163 @@ Pixabay Content License: бесплатно, в том числе в комме�
 Повторно, без копирования (всё записи, ничего не синтезировано): `assets/sfx_mid`, `assets/sfx_say`, `assets/sfx_stop` (файлы `px_*`, Pixabay, страницы в их `SOURCES.txt`); `Generations/assets/sfx/natural` (`A_01_tap`, `A_03_pop`, `PX22_*`, `PX23_*`, `PX26_*`, `PX27_*`, описаны в `Generations/assets/sfx/index.json`); `Generations/assets/sfx_library` (judy и oga, CC0); Kenney «Impact Sounds» и «RPG Audio» из `GlitchHistory/assets/sfx/kenney` (CC0). Точный список файлов и секунд — `videos/17-unrob-bank/audio/cues.txt`.
 
 Музыка, `Generations/assets/music`: `50s_mix_jazz1` (https://assets.mixkit.co/music/639/639.mp3), `theme_mix_discover` (https://assets.mixkit.co/music/587/587.mp3), `toon_mix_holiday` (https://assets.mixkit.co/music/508/508.mp3), `toon_mix_smiling` (https://assets.mixkit.co/music/15/15.mp3) — Mixkit Stock Music Free License (коммерция и YouTube можно, автора не указываем, в Content ID не регистрировать); `50s_ace_2` — своё, ACE-Step 1.5 (MIT), готовый файл библиотеки.
+
+## Ролик 18 «Talk to Animals», звук (2026-12-30) — папка assets/sfx_animals
+
+| Файл | Страница | Автор | Лицензия |
+|---|---|---|---|
+| `px_cat_purr.mp3` | https://pixabay.com/sound-effects/nature-real-cat-purring-sound-354510/ | FeedTheStrayCats | Pixabay Content License |
+| `px_cat_eat_soft.mp3` | https://pixabay.com/sound-effects/nature-two-cats-eating-soft-food-34158/ | freesound_community | Pixabay Content License |
+| `px_cat_eat_dry.mp3` | https://pixabay.com/sound-effects/household-cat-eating-dry-food-133130/ | SoundsForYou | Pixabay Content License |
+| `px_kibble_pour.mp3` | https://pixabay.com/sound-effects/household-pouring-cat-biscuit-into-a-bowl-102440/ | freesound_community | Pixabay Content License |
+| `px_can_open.mp3` | https://pixabay.com/sound-effects/film-special-effects-opening-a-can-84977/ | freesound_community | Pixabay Content License |
+| `px_dentist_drill.mp3` | https://pixabay.com/sound-effects/film-special-effects-dentistdrill-45643/ | freesound_community | Pixabay Content License |
+| `px_pigeon_coo.mp3` | https://pixabay.com/sound-effects/nature-pigeon-sound-hd-404243/ | Virtual_Vibes | Pixabay Content License |
+| `px_pigeon_flap.mp3` | https://pixabay.com/sound-effects/nature-short-pigeon-wing-flap-14625/ | freesound_community | Pixabay Content License |
+| `px_dog_woof.mp3` | https://pixabay.com/sound-effects/nature-dog-bark-03-472362/ | DRAGON-STUDIO | Pixabay Content License |
+| `px_dog_woof2.mp3` | https://pixabay.com/sound-effects/nature-dog-bark-82303/ | freesound_community | Pixabay Content License |
+
+Остальное — повторно, без копирования (всё записи): `assets/sfx_say`, `sfx_stop`, `sfx_mid`, `sfx_unrob` (`px_*`), `Generations/assets/sfx/natural` (`PX*`, `TF25_*`, `PB19_*`, `HA30_*`), `Generations/assets/sfx_library` (CC0). Точный список файлов и секунд — `videos/18-talk-to-animals/audio/cues.txt`.
+
+## What If 19 «Read by Touch», звук (2026-12-30): папка assets/sfx_touch
+
+Всё настоящие записи, ничего синтезированного. Нарезано из источников (wav 48 кГц 16 бит, одиночные моно, фоны и воздух стерео, пик выровнен); часть «низких» звуков получена замедлением записи.
+
+Скачано заново с Pixabay:
+
+| Файл | Источник (страница записи) | Автор на Pixabay | Лицензия |
+|---|---|---|---|
+| `page_flip_{1,2,3,4,5}.wav` | https://pixabay.com/sound-effects/household-flipping-through-a-bookmp3-14415/ | freesound_community | Pixabay Content License |
+| `page_flip_9.wav` | https://pixabay.com/sound-effects/film-special-effects-flipping-book-page-499646/ | DRAGON-STUDIO | Pixabay Content License |
+| `page_sweep_{1,2,3,4,5}.wav` | https://pixabay.com/sound-effects/film-special-effects-pages-flipping-75623/ | freesound_community | Pixabay Content License |
+| `page_riffle_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/film-special-effects-flipping-pages-of-a-book-75783/ | freesound_community | Pixabay Content License |
+| `page_fast_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/household-flipping-through-pages-31903/ | freesound_community | Pixabay Content License |
+| `page_flutter_1.wav` | https://pixabay.com/sound-effects/film-special-effects-pages-flapping-95237/ | freesound_community | Pixabay Content License |
+| `page_flutter_2.wav` | https://pixabay.com/sound-effects/film-special-effects-papers-flapping-intense-79998/ | freesound_community | Pixabay Content License |
+| `page_flutter_{3,4,5,6}.wav` | https://pixabay.com/sound-effects/household-paper-flutter-5933/ | freesound_community | Pixabay Content License |
+| `page_close_1.wav` | https://pixabay.com/sound-effects/household-page-turns-book-close-31535/ | freesound_community | Pixabay Content License |
+| `wind_gust_1.wav` | https://pixabay.com/sound-effects/nature-wind-gust-386158/ | DRAGON-STUDIO | Pixabay Content License |
+| `wind_gust_2.wav` | https://pixabay.com/sound-effects/nature-gust-of-wind-511325/ | DRAGON-STUDIO | Pixabay Content License |
+| `tap_finger_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/film-special-effects-065464-finger-tap-87463/ | freesound_community | Pixabay Content License |
+| `tap_cover_{2,3,4}.wav` | https://pixabay.com/sound-effects/household-journal-drop-on-floor-108319/ | freesound_community | Pixabay Content License |
+| `hand_on_book_{2,3,4,5}.wav` | https://pixabay.com/sound-effects/household-closing-a-book-14771/ | freesound_community | Pixabay Content License |
+| `book_close.wav` | https://pixabay.com/sound-effects/film-special-effects-book-closing-98636/ | freesound_community | Pixabay Content License |
+| `book_heavy_drop.wav` | https://pixabay.com/sound-effects/film-special-effects-heavy-book-falling-96257/ | freesound_community | Pixabay Content License |
+| `notebook_slap_1.wav` | https://pixabay.com/sound-effects/film-special-effects-script-thrown-on-stone-floor-494459/ | lagodeluna | Pixabay Content License |
+| `notebook_slap_{2,3}.wav` | https://pixabay.com/sound-effects/film-special-effects-book-hits-floor-79952/ | freesound_community | Pixabay Content License |
+| `desk_break_1.wav` | https://pixabay.com/sound-effects/household-breaking-wooden-table-40590/ | freesound_community | Pixabay Content License |
+| `desk_break_2.wav` | https://pixabay.com/sound-effects/household-weak-table-crash-break-107813/ | freesound_community | Pixabay Content License |
+| `desk_break_3.wav` | https://pixabay.com/sound-effects/film-special-effects-table-smash-47690/ | freesound_community | Pixabay Content License |
+| `pencils_fall_1.wav` | https://pixabay.com/sound-effects/film-special-effects-dropping-pencils-491229/ | Copper_Coin_Studios | Pixabay Content License |
+| `pencil_fall_{1,2}.wav` | https://pixabay.com/sound-effects/film-special-effects-160170-pencil-falling-owi-81207/ | freesound_community | Pixabay Content License |
+| `latch_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/film-special-effects-latch-clicks-30693/ | freesound_community | Pixabay Content License |
+| `chef_cry_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/people-man-crying-3-184689/ | floraphonic | Pixabay Content License |
+| `chef_wail.wav` | https://pixabay.com/sound-effects/people-a-man-sobbing-type-1-265495/ | RibhavAgrawal | Pixabay Content License |
+| `chef_sob.wav` | https://pixabay.com/sound-effects/people-a-man-sobbing-type-2-265500/ | RibhavAgrawal | Pixabay Content License |
+| `chef_sniff_{1,2,3}.wav` | https://pixabay.com/sound-effects/people-man-sniffling-106493/ | freesound_community | Pixabay Content License |
+| `exhale_{1,2,3}.wav` | https://pixabay.com/sound-effects/people-man-sighing-68824/ | freesound_community | Pixabay Content License |
+| `sigh_relief.wav` | https://pixabay.com/sound-effects/people-male-sigh-6763/ | freesound_community | Pixabay Content License |
+| `sigh_short.wav` | https://pixabay.com/sound-effects/people-relieved-sigh-85921/ | freesound_community | Pixabay Content License |
+| `step_tile_{1,2,3,4,5,6,7,8}.wav` | https://pixabay.com/sound-effects/household-footsteps-on-tile-31653/ | freesound_community | Pixabay Content License |
+| `step_shoe_{1,2,3,4,5,6,7}.wav` | https://pixabay.com/sound-effects/film-special-effects-footsteps-on-hard-floor-34478/ | freesound_community | Pixabay Content License |
+| `door_bell_{1,2}.wav` | https://pixabay.com/sound-effects/household-door-open-close-with-bell-96884/ | freesound_community | Pixabay Content License |
+| `door_handle_1.wav` | https://pixabay.com/sound-effects/household-modern-door-handle-turn-100052/ | freesound_community | Pixabay Content License |
+| `door_handle_{2,3}.wav` | https://pixabay.com/sound-effects/household-door-knob-83724/ | freesound_community | Pixabay Content License |
+| `door_handle_{4,5}.wav` | https://pixabay.com/sound-effects/film-special-effects-door-handle-522557/ | u_c2s90p6i67 | Pixabay Content License |
+| `plate_clink_{1,2,3,4,5}.wav` | https://pixabay.com/sound-effects/household-cermhndl-cu-stack-of-plates-pick-up-put-down-nicholas-judy-tdc-492692/ | designerschoice | Pixabay Content License |
+| `plate_stack_{1,2,3}.wav` | https://pixabay.com/sound-effects/household-stacking-plates-80211/ | freesound_community | Pixabay Content License |
+| `bite_crust_{1,2,3}.wav` | https://pixabay.com/sound-effects/film-special-effects-bite-in-crunchy-bread-46216/ | freesound_community | Pixabay Content License |
+| `chew_{1,2,3,4}.wav` | https://pixabay.com/sound-effects/people-munchin-95618/ | freesound_community | Pixabay Content License |
+| `cheese_stretch_{1,2}.wav` | https://pixabay.com/sound-effects/film-special-effects-squish-107555/ | freesound_community | Pixabay Content License |
+| `amb_trattoria_1.wav` | https://pixabay.com/sound-effects/people-italian-restaurant-atmosphere-33020/ | freesound_community | Pixabay Content License |
+| `amb_trattoria_2.wav` | https://pixabay.com/sound-effects/city-italian-restaurant-ambient-17576/ | freesound_community | Pixabay Content License |
+| `amb_oven_fire.wav` | https://pixabay.com/sound-effects/household-small-artisanal-oven-at-night-23698/ | freesound_community | Pixabay Content License |
+| `amb_street_evening.wav` | https://pixabay.com/sound-effects/city-night-city-side-street-with-passing-cars-and-distant-urban-ambience-339223/ | jadeallencook | Pixabay Content License |
+| `amb_street_quiet.wav` | https://pixabay.com/sound-effects/city-small-quiet-street-ambience-57624/ | freesound_community | Pixabay Content License |
+
+Pixabay Content License: бесплатно, в том числе в коммерческих роликах, автора указывать не обязательно; отдельно как звуки не раздавать.
+
+Из своего (источник и лицензия записаны у исходника):
+
+| Файл в sfx_touch | Из чего | Лицензия |
+|---|---|---|
+| `page_flip_6.wav` | `Generations/assets/sfx_library/judy/objects_book_page_turn_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_flip_7.wav` | `Generations/assets/sfx_library/judy/objects_book_page_turn_03.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_flip_8.wav` | `Generations/assets/sfx_library/judy/objects_book_page_turn_05.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_snap_1.wav` | `Generations/assets/sfx_library/oga/10_book_page_flips/book_flip_1.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_snap_2.wav` | `Generations/assets/sfx_library/oga/10_book_page_flips/book_flip_4.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_snap_3.wav` | `Generations/assets/sfx_library/oga/10_book_page_flips/book_flip_7.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_snap_4.wav` | `Generations/assets/sfx_library/judy/objects_comic_book_page_turn_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `page_snap_5.wav` | `Generations/assets/sfx_library/judy/objects_comic_book_page_turn_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `paper_toss_1.wav` | `Generations/assets/sfx/natural/PX38_papers_toss.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `paper_toss_2.wav` | `WhatIf/assets/sfx_mid/px_papers_flying_2.mp3` | Pixabay Content License (раздел и `SOURCES.txt` исходной папки) |
+| `paper_spin_1.wav` | `Generations/assets/sfx/natural/HR29_paper_spin.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `paper_swoosh_1.wav` | `Generations/assets/sfx/natural/HA30_paper_fly.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `wind_swirl_1.wav`, `whoosh_deep_3.wav` (скорость x0.55) | `Generations/assets/sfx_library/judy/cartoon_cu_windy_swooshes_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wind_swirl_2.wav` | `Generations/assets/sfx_library/judy/cartoon_cu_windy_swooshes_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whoosh_1.wav` | `Generations/assets/sfx/natural/A_02_whoosh.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `whoosh_2.wav`, `whoosh_deep_2.wav` (скорость x0.45) | `Generations/assets/sfx/natural/PX30_hook_whoosh.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `whoosh_3.wav`, `whoosh_deep_1.wav` (скорость x0.55) | `Generations/assets/sfx_library/oga/air_whoosh/whoosh2_0.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whoosh_4.wav` | `Generations/assets/sfx_library/judy/swooshes_cu_fly_by_short.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whoosh_5.wav`, `whoosh_6.wav`, `whoosh_7.wav`, `whoosh_8.wav` | `Generations/assets/sfx_library/judy/swooshes_cu_swishes_simulated_using_nails_on_plastic_tray_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whoosh_swish_1.wav`, `whoosh_swish_2.wav`, `whoosh_swish_3.wav`, `whoosh_swish_4.wav` | `Generations/assets/sfx_library/judy/swooshes_cu_stick_small_swishes_x4.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whoosh_deep_4.wav` (скорость x0.55) | `Generations/assets/sfx_library/judy/cartoon_cu_twirling_swishes_slow_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `hit_piano_low.wav` | `Generations/assets/sfx/natural/HR29_sting_piano_low.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_heart.wav` | `Generations/assets/sfx/natural/HR29_heart_thump.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_fist_low.wav` (скорость x0.75) | `Generations/assets/sfx/natural/PX38_fist_low.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_stone.wav` (скорость x0.75) | `Generations/assets/sfx/natural/PX39_stone_thud.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_door_boom.wav` (скорость x0.6) | `Generations/assets/sfx/natural/HR29_hit_door.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_thunder.wav` (скорость x0.7) | `Generations/assets/sfx_library/judy/musical_cu_thunder_tube_crash.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `rumble_low.wav` (скорость x0.75) | `Generations/assets/sfx_library/judy/musical_cu_thunder_tube_rumble.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `riser_cymbal.wav` | `Generations/assets/sfx/natural/HR29_riser_cymbal.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `riser_violin.wav` | `Generations/assets/sfx/natural/HR29_riser_violin_gliss.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `heartbeat_slow.wav` | `Generations/assets/sfx/natural/PX31_heartbeat.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `tap_cover_1.wav` | `Generations/assets/sfx/natural/PX29_tap_wood.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hand_on_book_1.wav` | `Generations/assets/sfx/natural/PX26_book_desk.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `notebook_pickup_1.wav` | `Generations/assets/sfx_library/oga/book_flip_sounds/bookflip11.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `notebook_pickup_2.wav` | `Generations/assets/sfx_library/oga/book_flip_sounds/bookflip2.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `desk_debris.wav` | `Generations/assets/sfx/natural/PX28_crash_table.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `wood_crack_1.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_cracking_01.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_crack_2.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_cracking_02.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_crack_3.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_cracking_03.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_crack_4.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_cracking_04.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_fall_1.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_falling_01.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_fall_2.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_falling_03.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `wood_fall_3.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/wood_falling_05.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `pencils_roll.wav` | `Generations/assets/sfx/natural/HR29_pencil_roll.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pencil_write_1.wav`, `pencil_write_2.wav`, `pencil_write_3.wav`, `pencil_write_4.wav` | `WhatIf/assets/sfx_rewind/px_pencil1.mp3` | Pixabay Content License (раздел и `SOURCES.txt` исходной папки) |
+| `scribble_1.wav`, `scribble_2.wav`, `scribble_3.wav` | `WhatIf/assets/sfx_say/px_scribble_long.mp3` | Pixabay Content License (раздел и `SOURCES.txt` исходной папки) |
+| `pencil_dot_1.wav`, `pencil_dot_2.wav`, `pencil_dot_3.wav` | `Generations/assets/sfx/natural/PX38_pencil_tap_dry.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pen_click.wav` | `Generations/assets/sfx/natural/PX22_pen_click.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `diary_flap.wav` | `Generations/assets/sfx/natural/TF25_box_flap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `gasp.wav` | `Generations/assets/sfx/natural/PX30v_man_gasp.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `gulp.wav` | `Generations/assets/sfx/natural/HA30_gulp.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_man_1.wav`, `step_man_2.wav`, `step_man_3.wav`, `step_man_4.wav`, `step_man_5.wav`, `step_man_6.wav`, `step_man_7.wav`, `step_man_8.wav` | `WhatIf/assets/sfx_unrob/px_boots_man.mp3` | Pixabay Content License (раздел и `SOURCES.txt` исходной папки) |
+| `chair_scrape_1.wav` | `Generations/assets/sfx/natural/PX38_chair_scrape.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_move_1.wav`, `chair_move_2.wav` | `Generations/assets/sfx/natural/PX38_chair_move.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_creak_1.wav`, `chair_creak_2.wav` | `Generations/assets/sfx/natural/PX22_chair_wood.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_creak_3.wav` | `Generations/assets/sfx/natural/PX30_wood_creak_slow.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_creak_4.wav` | `Generations/assets/sfx/natural/PX30_seat_squeak.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `cloth_1.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_2.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_3.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_03.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_4.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_04.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_5.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_05.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_6.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_06.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_7.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_07.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_grab.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `coat_flap_1.wav` | `Generations/assets/sfx/natural/PX30_coat_flap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `coat_swish.wav` | `Generations/assets/sfx/natural/HA30_cloth_move.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sleeve_quick.wav` | `Generations/assets/sfx/natural/HA30_cloth_quick.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `door_bell_shop.wav` | `Generations/assets/sfx/natural/A_07_door.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `door_creak.wav` | `Generations/assets/sfx/natural/TF25_door_creak.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `plate_down.wav` | `Generations/assets/sfx/natural/PX22_plate_down.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `fork_plate_1.wav` | `Generations/assets/sfx/natural/PX30_fork_plate_a.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `fork_plate_2.wav` | `Generations/assets/sfx/natural/PX30_fork_tick.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `glass_tink.wav` | `Generations/assets/sfx/natural/TF25_glass_tink.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `cup_saucer.wav` | `Generations/assets/sfx/natural/PX42_cup_saucer.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `accent_record_scratch.wav` | `Generations/assets/sfx/natural/PX30_record_scratch.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `accent_slide_down.wav` | `Generations/assets/sfx_library/judy/cartoon_cu_slide_down_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `amb_room_birds.wav` | `Generations/assets/sfx/natural/PX30_birds_yard.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_room_clock.wav` | `Generations/assets/sfx/natural/PX30_evening_room.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_candle.wav` | `Generations/assets/sfx/natural/PX29_candle_crackle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
