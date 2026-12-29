@@ -1,0 +1,11 @@
+# id  cdn.pixabay.com/audio/<path>.mp3  pixabay.com/sound-effects/<page>  (downloaded 2026-12-30, Pixabay Content License)
+cat_purr 2025/06/04/audio_c28f9f0cf3 nature-real-cat-purring-sound-354510
+cat_eat_soft 2022/03/10/audio_c2c594b476 nature-two-cats-eating-soft-food-34158
+cat_eat_dry 2023/01/12/audio_e05a92922b household-cat-eating-dry-food-133130
+kibble_pour 2022/03/24/audio_f8ce50ce9c household-pouring-cat-biscuit-into-a-bowl-102440
+can_open 2022/03/15/audio_799b2bcc83 film-special-effects-opening-a-can-84977
+dentist_drill 2022/03/10/audio_dbd6fd6b00 film-special-effects-dentistdrill-45643
+pigeon_coo 2025/09/14/audio_14e1344dc8 nature-pigeon-sound-hd-404243
+pigeon_flap 2022/01/18/audio_9663a864b4 nature-short-pigeon-wing-flap-14625
+dog_woof 2026/01/24/audio_59a5765f16 nature-dog-bark-03-472362
+dog_woof2 2022/03/15/audio_17ba59eb0d nature-dog-bark-82303
