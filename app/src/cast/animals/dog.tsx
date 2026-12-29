@@ -47,7 +47,7 @@ const FL = [0.15, 0.152], RL = [0.158, 0.15], PAW: V3 = [0.041, 0.027, 0.053], H
 const DEF: Record<Body, Def> = {
   sit: {
     torso: [[0.09, -0.115, 0.118, 0.1, 0.1], [0.165, -0.1, 0.132, 0.115, 0.115], [0.265, -0.055, 0.118, 0.1, 0.108], [0.365, -0.01, 0.097, 0.083, 0.093], [0.45, 0.018, 0.077, 0.068, 0.073], [0.525, 0.034, 0.066, 0.06, 0.062]], caps: [0.085, 0.03],
-    head: [0.61, 0.066, 0], collar: [0.482, 0.027, 15], fA: [0.066, 0.335, 0.045], fE: [0.072, 0.19, 0.072], fW: [0.063, 0.043, 0.092], rA: [0.092, 0.14, -0.07], rK: [0.104, 0.13, 0.03], rW: [0.106, 0.045, 0.0], haunch: [0.099, 0.1, -0.04], haunchRot: 0, tail: [0.02, 0.06, -0.2], curl: [[165, 12], [150, 28], [138, 42], [130, 52], [124, 58], [120, 62]], jewel: 0.775,
+    head: [0.61, 0.066, 0], collar: [0.482, 0.027, 15], fA: [0.066, 0.335, 0.045], fE: [0.072, 0.19, 0.072], fW: [0.063, 0.043, 0.092], rA: [0.092, 0.14, -0.07], rK: [0.104, 0.13, 0.03], rW: [0.106, 0.045, 0.0], haunch: [0.099, 0.1, -0.04], haunchRot: 0, tail: [0.02, 0.06, -0.2], curl: [[165, 12], [150, 28], [138, 42], [130, 52], [124, 58], [120, 62]], jewel: 0.752,
   },
   stand: {
     torso: [[0.37, -0.25, 0.08, 0.07, 0.074], [0.362, -0.17, 0.108, 0.09, 0.1], [0.35, 0, 0.112, 0.096, 0.108], [0.362, 0.13, 0.11, 0.094, 0.112], [0.415, 0.205, 0.086, 0.08, 0.088], [0.475, 0.245, 0.07, 0.064, 0.068], [0.53, 0.268, 0.062, 0.058, 0.06]], caps: [0.052, 0.03],
@@ -77,7 +77,7 @@ const comb = (key: string, s: Surf, u: number, aDeg: number, len: number, w: num
   return strand(`dog18:${key}`, q.map((x) => x[0]), q.map((x) => x[1]), [w * 0.7, w, w * 0.62, 0.001], [th * 0.8, th, th * 0.75, 0.001], 3, 8);
 };
 /** the necklace lies off centre, on his left: the locks over it stand on their own bones f0.. and part */
-const GEMS = [277, 291, 305, 319], PART = 298;
+const GEMS = [267, 288, 309, 330], PART = 298;
 type Flap = { bone: string; root: THREE.Vector3; n: THREE.Vector3; side: number };
 const FLAPS: Record<Body, Flap[]> = { sit: [], stand: [], sneak: [] };
 
@@ -96,7 +96,7 @@ const headParts = (): Part[] => {
   // muzzle, nose
   P.push({ bone: "head", role: "fur", g: sblob(0.05, 0.037, 0.072, 2.5, 0.03, 75, 24), m: T(0, -0.027, 0.1), hull: 0.5 }, { bone: "head", role: "ink", g: sblob(0.0285, 0.0215, 0.0195, 2.3, 0.04, 76, 18), m: T(0, 0.0, 0.17), hull: 0 });
   // roof and back of the mouth
-  P.push({ bone: "head", role: "mouth", g: sblob(0.041, 0.012, 0.052, 2.4, 0, 81, 16), m: T(0, -0.0575, 0.09), hull: 0 }, { bone: "gullet", role: "mouth", g: sblob(1, 1, 1, 2.2, 0, 82, 16), hull: 0 });
+  P.push({ bone: "head", role: "mouth", g: sblob(0.036, 0.012, 0.052, 2.4, 0, 81, 16), m: T(0, -0.0575, 0.09), hull: 0 }, { bone: "gullet", role: "mouth", g: sblob(1, 1, 1, 2.2, 0, 82, 16), hull: 0 });
   // jaw with its tongue and beard (bone jaw = the hinge)
   P.push({ bone: "jaw", role: "beard", g: sblob(0.05, 0.017, 0.059, 2.4, 0.03, 78, 20), m: T(0, -0.012, 0.056), hull: 0.5 }, { bone: "jaw", role: "mouth", g: sblob(0.0435, 0.0085, 0.0515, 2.4, 0, 79, 18), m: T(0, 0.001, 0.056), hull: 0 });
   P.push({ bone: "tongue", role: "pink", g: sblob(0.028, 0.0075, 0.045, 2.2, 0.03, 80, 16), hull: 0.25 });
@@ -112,7 +112,7 @@ const headParts = (): Part[] => {
     ([[62, -14, 0.142, -0.07, 0.052, 0.024], [80, 2, 0.158, -0.042, 0.022, 0.025], [72, -36, 0.125, -0.118, 0.036, 0.025], [100, -22, 0.146, -0.095, -0.02, 0.027], [118, 6, 0.148, -0.03, -0.06, 0.026], [135, -25, 0.11, -0.115, -0.075, 0.028]] as number[][]).forEach(([az, el, tx, ty, tz, w], i) => {
       const j = (rnd(i * 3 + k) - 0.5) * 0.016; P.push({ bone: "head", role: "fur", g: lock(`chk${n}${i}`, on(k * az, el, -0.008), [k * (tx + j), ty + j, tz], nn(k * az, el), w, 0.016), hull: 0.5 });
     });
-    P.push(...eyeParts(n, "fur", [44, 44], [33, 35]).filter((e) => e.bone !== `pup${n}`), { bone: `pup${n}`, role: "iris", g: disc(1.075, 38, 39), hull: 0 }, { bone: `pup${n}`, role: "ink", g: disc(1.15, 27, 29), hull: 0 }, { bone: `low${n}`, role: "fur", g: lidGeo(), hull: 0.5 });
+    P.push(...eyeParts(n, "fur", [44, 44], [33, 35]).filter((e) => e.bone !== `pup${n}`), { bone: `pup${n}`, role: "iris", g: disc(1.05, 39, 40), hull: 0 }, { bone: `pup${n}`, role: "ink", g: disc(1.1, 28, 30), hull: 0 }, { bone: `low${n}`, role: "fur", g: lidGeo(), hull: 0.5 }, { bone: `lash${n}`, role: "ink", g: tubePath("dog18:lash", Array.from({ length: 11 }, (_, i): V3 => { const q = (i / 10 - 0.5) * 112 * D; return [Math.sin(q) * 1.19, -0.02, Math.cos(q) * 1.19]; }), 0.055, 28), hull: 0 });
     // bushy brow: a bar of three locks and a ragged top (bone bro = its middle)
     ([[-0.034, -0.005, 0.034, -0.01, 0.015], [-0.03, 0.002, 0.044, 0.007, 0.014], [-0.024, 0.004, 0.026, 0.026, 0.0115], [-0.028, 0.002, -0.004, 0.028, 0.0105]] as number[][]).forEach(([x, y, tx, ty, w], i) =>
       P.push({ bone: `bro${n}`, role: "patch", g: lock(`bro${n}${i}`, [k * x, y, 0.004 - i * 0.002], [k * tx, ty, -0.004 - i * 0.003], [k * 0.15, 0.2, 1], w, 0.01, 0.0095, undefined, 0.25), hull: 0.5 }));
@@ -137,10 +137,10 @@ const bodyParts = (body: Body): Part[] => {
   P.push({ bone: "torso", role: "fur", g: loft(`dog18:${id}`, q.torso, ...q.caps, { lump: 0.004, seed: 70 }) }, { bone: "torso", role: "patch", g: decal(`dog18:${id}:saddle`, s, up ? 0.4 : 0.34, 84, up ? 0.2 : 0.17, 56, 0.005), hull: 0 });
   const c = (key: string, role: string, u: number, a: number, len: number, w: number, tw: number, lift?: number, bone = "torso", hull = 0.5) => P.push({ bone, role, g: comb(`${id}:${key}`, s, u, a, len * 1.14, w * 0.88, tw, lift), hull });
   // ---- the bib: tiers of big pale locks; the top one hides the necklace
-  const tiers: [number, number, number][] = up ? [[0.36, 3, 0.1], [0.5, 5, 0.115], [0.635, 6, 0.115], [0.75, 7, 0.1]] : [[0.53, 4, 0.085], [0.64, 6, 0.095], [0.71, 7, 0.085]];
-  tiers.forEach(([u, n, len], i) => { for (let j = 0; j < n; j++) { const f = (j / (n - 1)) * 2 - 1, r = rnd(i * 17 + j * 3 + 2); c(`bib${i}${j}`, "light", u + 0.02 * (r - 0.5), 270 + f * (up ? 24 + i * 13 : 22 + i * 21) + 5 * (r - 0.5), len * (0.86 + 0.3 * r), 0.03, f * 16 + 12 * (r - 0.5), 0.022 + 0.007 * i); } });
+  const tiers: [number, number, number][] = up ? [[0.36, 3, 0.1], [0.5, 5, 0.115], [0.635, 6, 0.115], [0.715, 7, 0.1]] : [[0.53, 4, 0.085], [0.64, 6, 0.095], [0.665, 7, 0.085]];
+  tiers.forEach(([u, n, len], i) => { for (let j = 0; j < n; j++) { const f = (j / (n - 1)) * 2 - 1, r = rnd(i * 17 + j * 3 + 2); c(`bib${i}${j}`, "light", u + 0.02 * (r - 0.5), 270 + f * (up ? [20, 26, 36, 60][i] : 22 + i * 21) + 5 * (r - 0.5), len * (0.86 + 0.3 * r), 0.03, f * 16 + 12 * (r - 0.5), 0.022 + 0.007 * i); } });
   FLAPS[body] = [];
-  const top = q.jewel + (up ? 0.11 : 0.095);
+  const top = q.jewel + (up ? 0.093 : 0.085);
   [208, 226, 243, 259, 274, 289, 303, 317, 333].forEach((a, i) => {
     const r = rnd(i * 5 + 40), bone = `f${i}`, u = top + 0.012 * (r - 0.5); FLAPS[body].push({ bone, root: s.P(u, a * D), n: s.N(u, a * D), side: a > 255 && a < 335 ? (a < PART ? -1 : 1) * (1 - Math.abs(a - PART) / 62) : 0 });
     c(`flap${i}`, "light", u, a, 0.105 * (0.9 + 0.25 * r), 0.0285, (a - 270) * 0.12 + 8 * (r - 0.5), 0.034, bone);
@@ -221,7 +221,7 @@ const Stones: React.FC<{ list: Stone[]; glow?: number; k?: number }> = ({ list, 
   const M = useMemo(() => ({ hull: makeHull(), fill: list.map(() => new THREE.ShaderMaterial({ vertexShader: GEM_V, fragmentShader: GEM_F, uniforms: { uSeed: { value: 0 }, uGlow: { value: 1 } } })), star: list.map(() => new THREE.ShaderMaterial({ vertexShader: STAR_V, fragmentShader: STAR_F, uniforms: { uSize: { value: 0 }, uRot: { value: 0 } }, side: THREE.DoubleSide })) }), [list.length]);
   useEffect(() => () => { M.hull.dispose(); [...M.fill, ...M.star].forEach((m) => m.dispose()); }, [M]);
   const z = gl.getDrawingBufferSize(new THREE.Vector2()), H = z.y || 1920;
-  setHull(M.hull, { res: [z.x || 1080, H], width: 0.0035 * k, pxMin: 0.8, pxMax: 4, pxScale: H / 1920, seed: 1.3, ink: untone("#23405c"), wob: 0.15 });
+  setHull(M.hull, { res: [z.x || 1080, H], width: 0.0035 * k, pxMin: 1.2, pxMax: 7, pxScale: H / 1920, seed: 1.3, ink: untone("#23405c"), wob: 0.15 });
   return (<>{list.map((s, i) => { const f = M.fill[i], q = M.star[i]; f.uniforms.uSeed.value = s.seed; f.uniforms.uGlow.value = glow; q.uniforms.uSize.value = s.star ?? 0; q.uniforms.uRot.value = s.rot ?? 0; return (
     <group key={i} matrixAutoUpdate={false} matrix={s.m}>
       <group scale={s.r}><mesh geometry={gemGeo()} material={f} layers={NOINK} /><mesh geometry={gemGeo()} material={M.hull} layers={NOINK} renderOrder={2} /></group>
@@ -261,7 +261,7 @@ export const dogBones = (p: ScruffProps): Bones => {
   B.collar = mul(B.torso, T(0, q.collar[0], q.collar[1]), Rx(q.collar[2])); { const a = v3(0, -0.007, 0.105).applyMatrix4(B.collar); B.ring = T(a.x, a.y, a.z); }   // the ring hangs plumb
   // ---- the bib parts over the necklace
   const go = smooth(g / 0.8);
-  FLAPS[body].forEach((f) => { const ax = f.n.clone(), tan = Yv.clone().cross(ax).normalize(); B[f.bone] = f.side && g > 0 ? mul(B.torso, T(...arr(f.root)), new THREE.Matrix4().makeRotationAxis(ax, f.side * 44 * D * go), new THREE.Matrix4().makeRotationAxis(tan, (f.side > 0 ? -13 : -3) * D * go), T(-f.root.x, -f.root.y, -f.root.z)) : B.torso; });
+  FLAPS[body].forEach((f) => { const ax = f.n.clone(), tan = Yv.clone().cross(ax).normalize(); B[f.bone] = f.side && g > 0 ? mul(B.torso, T(...arr(f.root)), new THREE.Matrix4().makeRotationAxis(ax, f.side * 50 * D * go), new THREE.Matrix4().makeRotationAxis(tan, (f.side > 0 ? -13 : -3) * D * go), T(-f.root.x, -f.root.y, -f.root.z)) : B.torso; });
   // ---- head: 2/3 of the look, the pupils the rest
   const yaw = look[0] * 0.66 + 2.2 * Math.sin(t * 0.7 + ph), pit = look[1] * 0.6 + F.pit + 1.3 * Math.sin(t * 0.9 + 2 + ph) + 4 * m0 + (gait ? (sn ? 2 : 2.5) * Math.sin(W * 2 + 1) : 0), roll = headTilt + F.roll + 1.6 * Math.sin(t * 0.53 + ph);
   const hy = q.head[0] - 0.07, hz = q.head[1] - 0.03, head = mul(M, T(0, hy, hz), Ry(yaw), Rx(q.head[2] - pit), Rz(roll), T(0, 0.07, 0.03)); B.head = head;
@@ -269,7 +269,8 @@ export const dogBones = (p: ScruffProps): Bones => {
   for (const [n, k] of SIDES) {
     const e = mul(head, T(k * 0.0485, 0.0205, 0.0835), Ry(k * 13), Rx(-4)), r: V3 = [0.0365, 0.0395, 0.0235];
     eyeBones(B, n, e, r, [look[0] * 0.55 - k * 7, look[1] * 0.6 + 1 + F.gaze], blink, F.lid, 13, F.tilt * (1 - blink));
-    B[`low${n}`] = mul(e, S(r[0] * 0.965, r[1] * 0.965, r[2] * 0.965), Rz(180 + k * F.tilt * 0.4), Rx(-lerp(F.low, 10, blink)));
+    B[`lash${n}`] = F.lid - (F.lid + 13) * blink < 20 ? B[`lid${n}`] : HIDE;   // a heavier lid line only on a sleepy or closed eye
+    B[`low${n}`] = mul(e, S(r[0] * 0.98, r[1] * 0.98, r[2] * 0.98), Rz(180 + k * F.tilt * 0.4), Rx(-lerp(F.low, 10, blink)));
     const [u, tl] = bl[k > 0 ? 0 : 1], up1 = u - 0.32 * blink * (u > -0.2 ? 1 : 0.3);
     B[`bro${n}`] = mul(head, Rx(-clamp(up1, -1.2, 1.4) * 9.5), T(k * 0.0515, 0.069, 0.086 + 0.014 * clamp(-up1)), Ry(k * 17), Rx(-24), Rz(-k * tl));
     const tw = 7 * Math.max(0, Math.sin(t * 1.3 + ph + k * 2)) ** 12, er = (k > 0 ? F.earL : F.earR) + 3 * m0;
@@ -277,7 +278,7 @@ export const dogBones = (p: ScruffProps): Bones => {
     B[`mu${n}`] = mul(head, T(0, -0.013, 0.156), Rz(k * ((k > 0 ? F.muL : F.muR) + 9 * m)));
   }
   // ---- mouth
-  B.jaw = mul(head, T(0, -0.055 - 0.017 * m, 0.038), Rx(-2 + 40 * m), S(1 - 0.05 * m, 1, 1)); B.gullet = mul(head, T(0, -0.056 - 0.0085 * m, 0.036), Rx(-1 + 20 * m), T(0, 0, 0.034), S(0.0425 - 0.003 * m, 0.006 + 0.027 * m, 0.046));
+  B.jaw = mul(head, T(0, -0.055 - 0.017 * m, 0.038), Rx(-2 + 40 * m), S(1 - 0.05 * m, 1, 1)); B.gullet = mul(head, T(0, -0.056 - 0.0085 * m, 0.036), Rx(-1 + 20 * m), T(0, 0, 0.034), S(0.033 + 0.008 * Math.min(1, m * 3), 0.006 + 0.027 * m, 0.046));
   B.fang = m > 0.07 ? B.jaw : HIDE; B.tongue = mul(B.jaw, T(0, 0.006 + 0.003 * m, 0.052 + 0.014 * F.tongue * m), Rx(-4 + 8 * F.tongue));
   B.hold = inMouth ? mul(head, T(0, -0.066 - 0.006 * m, 0.118), Rz(-roll), Rx(pit - q.head[2])) : HIDE;
   // ---- legs
@@ -296,11 +297,11 @@ export const dogBones = (p: ScruffProps): Bones => {
         w = w.clone().lerp(far, raise).add(v3(0, arc, arc)); E = E.lerp(knee(A, w, FL[0], FL[1], -1).add(v3(k * 0.01, -0.01, 0)), smooth(raise * 2.5)); fp = -14 * raise;
       }
       B[`fu${n}`] = limb(A, E, FL[0]); B[`fl${n}`] = limb(E, w, FL[1]);
-      const rot = raise > 0 ? mul(Ry(aim[0] * raise), Rx(fp - aim[1] * raise)) : Ry(k * 6); B[`fp${n}`] = mul(T(w.x, w.y + lerp(-0.018, 0.002, raise), w.z), rot, T(0, 0, 0.022 + 0.012 * raise));
-      const K = v3(q.rK[0] * k, q.rK[1], q.rK[2]); B[`ru${n}`] = limb(R, K, RL[0]); B[`rl${n}`] = limb(K, c, RL[1]); B[`rp${n}`] = mul(T(k * 0.118, PAW[1] - 0.002, 0.088), Ry(k * 13));
+      const rot = raise > 0 ? mul(Ry(aim[0] * raise), Rx(fp - aim[1] * raise)) : Ry(k * 6); B[`fp${n}`] = mul(T(w.x, w.y + lerp(-0.015, 0.002, raise), w.z), rot, T(0, 0, 0.022 + 0.012 * raise));
+      const K = v3(q.rK[0] * k, q.rK[1], q.rK[2]); B[`ru${n}`] = limb(R, K, RL[0]); B[`rl${n}`] = limb(K, c, RL[1]); B[`rp${n}`] = mul(T(k * 0.118, PAW[1] + 0.001, 0.088), Ry(k * 13));
     } else {
-      E = knee(A, w, FL[0], FL[1], -1); B[`fu${n}`] = limb(A, E, FL[0]); B[`fl${n}`] = limb(E, w, FL[1]); B[`fp${n}`] = mul(T(w.x, w.y - 0.0175, w.z), Rx(fp), T(0, 0, 0.021));
-      const K = knee(R, c, RL[0], RL[1], 1); B[`ru${n}`] = limb(R, K, RL[0]); B[`rl${n}`] = limb(K, c, RL[1]); B[`rp${n}`] = mul(T(c.x, c.y - 0.0175, c.z), Rx(rp), T(0, 0, 0.021));
+      E = knee(A, w, FL[0], FL[1], -1); B[`fu${n}`] = limb(A, E, FL[0]); B[`fl${n}`] = limb(E, w, FL[1]); B[`fp${n}`] = mul(T(w.x, w.y - 0.0145, w.z), Rx(fp), T(0, 0, 0.021));
+      const K = knee(R, c, RL[0], RL[1], 1); B[`ru${n}`] = limb(R, K, RL[0]); B[`rl${n}`] = limb(K, c, RL[1]); B[`rp${n}`] = mul(T(c.x, c.y - 0.0145, c.z), Rx(rp), T(0, 0, 0.021));
     }
     const hs = gait ? step(cyc + (k > 0 ? 0 : 0.5), sn ? 0.7 : 0.6, S0)[0] * 40 : 0; B[`ha${n}`] = mul(M, T(k * q.haunch[0], q.haunch[1], q.haunch[2]), Rx(q.haunchRot - hs));
   }
@@ -329,24 +330,24 @@ const airLeash = (a: THREE.Vector3, b: THREE.Vector3, floor: number) => {
   const d = a.distanceTo(b), sag = d < LEN ? Math.sqrt((3 / 8) * d * (LEN - d)) : 0.01, pts: THREE.Vector3[] = [];
   for (let i = 0; i <= 16; i++) { const u = i / 16, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); p.y = Math.max(p.y, Math.min(floor + 0.012, a.y, b.y)); pts.push(p); }
   const h = b.clone().sub(a).setY(0); const s = h.lengthSq() > 1e-6 ? h.normalize().cross(Yv) : X.clone();
-  return ribbon(pts, (t) => t.clone().cross(s).normalize(), 0.0115, 0.0028, 48);
+  return ribbon(pts, (t) => t.clone().cross(s).normalize(), 0.0135, 0.0028, 48);
 };
 const Air: React.FC<{ a: THREE.Vector3; b: V3; floor: number; shadows: boolean }> = ({ a, b, floor, shadows }) => {
   const key = [a.x, a.y, a.z, ...b, floor].map((x) => x.toFixed(4)).join();
   const model = useMemo((): Baked[] => {
-    const e = vec(b), l = v3(e.x - a.x, 0, e.z - a.z); if (l.lengthSq() < 1e-6) l.set(1, 0, 0); l.normalize(); const g0 = airLeash(a.clone().add(v3(0, -0.045, 0)), e, floor), P = (x: number, y: number) => e.clone().addScaledVector(l, x).add(v3(0, y, 0)), sd = l.clone().cross(Yv);
-    const g1 = ribbon([P(-0.004, 0), P(0.03, -0.012), P(0.052, -0.06), P(0.046, -0.125), P(0.016, -0.15), P(-0.012, -0.125), P(-0.016, -0.06), P(-0.006, -0.008)], (t) => t.clone().cross(sd).normalize(), 0.0115, 0.0028, 36);
+    const e = vec(b), l = v3(e.x - a.x, 0, e.z - a.z); if (l.lengthSq() < 1e-6) l.set(1, 0, 0); l.normalize(); const g0 = airLeash(a.clone().add(v3(0, -0.06, 0)), e, floor), P = (x: number, y: number) => e.clone().addScaledVector(l, x).add(v3(0, y, 0)), sd = l.clone().cross(Yv);
+    const g1 = ribbon([P(-0.004, 0), P(0.03, -0.012), P(0.052, -0.06), P(0.046, -0.125), P(0.016, -0.15), P(-0.012, -0.125), P(-0.016, -0.06), P(-0.006, -0.008)], (t) => t.clone().cross(sd).normalize(), 0.0135, 0.0028, 36);
     return [g0, g1].map((g, i) => ({ key: `air${i}`, bone: "w", role: "leash", hull: 0.5, fine: false, g }));
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => model.forEach((m) => m.g.dispose()), [model]);
   const hook = useMemo(() => bake("dog18:hookm", () => [{ bone: "h", role: "metal", g: hookGeo(), hull: 0.5 }]), []);
-  return (<><Print model={model} bones={{ w: new THREE.Matrix4() }} root={new THREE.Matrix4()} colors={DOG_COLORS} line={LINE} mid={arr(a)} shadows={shadows} /><Print model={hook} bones={{ h: new THREE.Matrix4() }} root={mul(T(a.x, a.y - 0.03, a.z), Rx(180), T(0, 0.047, 0))} colors={DOG_COLORS} line={LINE} mid={[0, 0, 0]} shadows={shadows} /></>);
+  return (<><Print model={model} bones={{ w: new THREE.Matrix4() }} root={new THREE.Matrix4()} colors={DOG_COLORS} line={LINE} mid={arr(a)} shadows={shadows} /><Print model={hook} bones={{ h: new THREE.Matrix4() }} root={mul(T(a.x, a.y - 0.042, a.z), Rx(180))} colors={DOG_COLORS} line={LINE} mid={[0, 0, 0]} shadows={shadows} /></>);
 };
 
 // ================================================================ components
 export const Scruff: React.FC<ScruffProps> = (p) => {
   const { position = [0, 0, 0], rotationY = 0, scale = 1, pose = "sit", shadows = true, glint = 0, t } = p, body = bodyOf(pose), model = modelOf(body), bones = dogBones(p), root = place(position, rotationY, scale), q = DEF[body], g = clamp(glint);
-  const stones = useMemo(() => { const s = loftSurf(q.torso); return GEMS.map((a, i) => { const u = q.jewel - 0.014 * Math.sin((i / 3) * Math.PI), n = s.N(u, a * D), c = s.P(u, a * D).addScaledVector(n, 0.013), y = Yv.clone().addScaledVector(n, -n.y).normalize(); return { m: new THREE.Matrix4().makeBasis(y.clone().cross(n), y, n).setPosition(c), r: [0.0135, 0.0165, 0.0165, 0.0135][i], seed: i * 1.9 }; }); }, [q]);
+  const stones = useMemo(() => { const s = loftSurf(q.torso); return GEMS.map((a, i) => { const u = q.jewel - 0.014 * Math.sin((i / 3) * Math.PI), n = s.N(u, a * D), c = s.P(u, a * D).addScaledVector(n, 0.0185), y = Yv.clone().addScaledVector(n, -n.y).normalize(); return { m: new THREE.Matrix4().makeBasis(y.clone().cross(n), y, n).setPosition(c), r: [0.0132, 0.0155, 0.0155, 0.0132][i], seed: i * 1.9 }; }); }, [q]);
   const flash = smooth((g - 0.55) / 0.45);
   return (<>
     <Print model={model} bones={bones} root={root} colors={DOG_COLORS} line={LINE} mid={[0, q.head[0], q.head[1]]} shadows={shadows} />
@@ -359,7 +360,7 @@ export const Gem: React.FC<{ position?: V3; scale?: number; size?: number; rotat
   <Stones glow={glow} k={scale} list={[{ m: mul(T(...position), Ry(rotation[1]), Rx(rotation[0]), Rz(rotation[2])), r: (size * scale) / 2, seed, star: star * size * scale * 1.6 }]} />
 );
 const floorParts = (): Part[] => {
-  const y = 0.0095, f = (x: number, z: number, h = 0) => v3(x, y + h, z), up = () => Yv, r = (key: string, pts: THREE.Vector3[], M: number) => geo(`dog18:floor:${key}`, () => ribbon(pts, up, 0.0125, 0.003, M));
+  const y = 0.0095, f = (x: number, z: number, h = 0) => v3(x, y + h, z), up = () => Yv, r = (key: string, pts: THREE.Vector3[], M: number) => geo(`dog18:floor:${key}`, () => ribbon(pts, up, 0.0155, 0.003, M));
   return [
     { bone: "w", role: "leash", hull: 0.5, g: r("s", [f(-0.27, 0.02), f(-0.17, 0.0), f(-0.07, 0.07), f(0.03, 0.15), f(0.14, 0.13), f(0.17, 0.03), f(0.1, -0.06), f(0.09, -0.16), f(0.18, -0.22), f(0.3, -0.18), f(0.37, -0.08), f(0.43, 0.02)], 90) },
     { bone: "w", role: "leash", hull: 0.5, g: r("h", [f(-0.255, 0.018, 0.0075), f(-0.31, 0.055, 0.003), f(-0.4, 0.085), f(-0.475, 0.05), f(-0.475, -0.015), f(-0.4, -0.045), f(-0.31, -0.018, 0.003), f(-0.25, 0.012, 0.0145)], 48) },

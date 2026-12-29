@@ -1,6 +1,6 @@
-// What If 18 "Talk to Animals": THE GOLDFISH in her round bowl (agent F). Print style of the animals of What If 16; the glass and the water are unlit see-through shells that never write depth.
+// READY (agent F) - What If 18 "Talk to Animals": THE GOLDFISH in her round bowl. Print style of the animals of What If 16; the glass and the water are unlit see-through shells that never write depth.
 //   <FishBowl position={[x, tableY, z]} rotationY={0} t={sec} lap={0} mood="excited" mouth={m} />      origin = the middle of the bowl's foot on the table, +z = toward the viewer
-//   lap    0..1 one smooth round about the castle (feed an eased number). At 0 and 1 she hangs at the front glass, face to +z; about 0.5 she is behind the castle, her head to screen right
+//   lap    0..1 one smooth round about the castle (feed an eased number). At 0 and 1 she hangs at the front glass, face to +z; about 0.5 she is behind the castle, her head to screen left
 //   look   [yaw, pitch] deg, + = her left (screen right), + = up: about half turns the body, the pupils do the rest
 //   mouth  0..1 lips part, dark cavity + tongue      mood "excited" | "blank" (empty stare, small pupils drifting apart, lips ajar) | "happy" (smile) | "thinking" (one brow up, eyes up and aside)
 //   wiggle 0..1 = excited shimmy      bubbles 0..1 = how many bubbles (default 0.5)      blink 0..1 (left out: by itself)      shadows
@@ -178,7 +178,7 @@ const MOODS: Record<FishMood, { open: number; pupil: number; apart: number; gaze
 const fishBones = (t: number, look: [number, number], mouth: number, mood: FishMood, wiggle: number, blink: number, w: number): Bones => {
   const I = new THREE.Matrix4(), B: Bones = { body: I, tail: I }, q = MOODS[mood], m = Math.max(q.rest, clamp01(mouth)), fl = 14 * Math.sin(t * (4.2 + 9 * wiggle));
   for (const [n, k] of SIDES) {
-    B[`pec${n}`] = mul(T(k * 0.0285, -0.012, 0.004), Ry(-k * (42 + fl)), Rx(24), Rz(k * 20)); B[`pel${n}`] = mul(T(k * 0.012, -0.0305, -0.006), Ry(-k * (18 + 0.4 * fl)), Rx(-38));
+    B[`pec${n}`] = mul(T(k * 0.0285, -0.012, 0.004), Ry(-k * (42 + fl)), Rx(24), Rz(k * 42)); B[`pel${n}`] = mul(T(k * 0.012, -0.0305, -0.006), Ry(-k * (18 + 0.4 * fl)), Rx(-38));
     const at = mul(T(k * EYE.x, EYE.y, EYE.z), Ry(k * EYE.yaw), Rx(-3));
     eyeBones(B, n, at, EYE.r, [look[0] * 0.55 + q.gaze[0] - k * EYE.yaw * 0.72 + k * q.apart, look[1] * 0.55 + q.gaze[1]], blink, q.open, 58, q.tilt);
     B[`pup${n}`] = B[`pup${n}`].clone().multiply(S(q.pupil, q.pupil, 1));

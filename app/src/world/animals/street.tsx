@@ -1,3 +1,11 @@
+// READY  <Street18 f target size keyI? fillI? skip? walkF? />, <Light18/>, <Tape f/>; shot look "golden". Points (metres, yaw in degrees, 0 = looks at +z):
+//   STAGE  the interrogation, free floor x -3.7..-0.4, z -8.4..-5.4 (center -2.05,0,-6.9): hero.p -2.85,0,-6.95 yaw 62 | dog.p -1.25,0,-6.55 yaw -52 | cop.p -1.75,0,-7.95 yaw -8
+//   BENCH  p -7.6,0,-8.3 (looks at +z), length 1.8 along x: seat top y 0.46 at z -8.2, top edge of the back y 0.93 at z -8.5; bin at -6.2,0,-8.35; lamp post at -5.35,0,-5.65
+//   DOOR   2.35,0,-9 (1.2 x 2.62), tape TAPE.a..b x 0.75..3.95, z -7.75, y 0.95 | JWIN shop window x -3.3..0.9, y 0.72..2.8 | POLICE car 8.3,0,-6.95 | sign JEWELRY x -3.7..1.2, y 3.1..3.9
+//   BOOKS  across the road: window x -2.05..3.45, y 0.6..2.85, z 9.16; BOOKS.cat 0.6,0.78,9.5 = top of the red cushion behind the glass (the cat looks at -z); door -2.92,0,9
+//   SUN18  the direction TO the sun: low in the west (-x), a little from the south (+z); shadows run to +x. Camera to -x = backlight, to +x = sunlit faces, to -z = the facade in side light.
+//   Good cameras: facade [-1.6,.9,-1.6]->[-1.75,1.25,-8] fov 58 | west [2.4,.8,-6.1]->[-3.2,1.35,-7.2] fov 56 | east [-6.2,1,-6.6]->[1.5,1.3,-7.2] fov 54 | bench [-6,1.1,-4.9]->BENCH.seat fov 50
+//   The passers-by walk away from the stage by walkF (default f % 900): for a shot that contains a multiple of 900 give your own walkF.
 // What If 18 "Talk to Animals" (agent S): THE MAIN STREET in the early evening. Own shop fronts (kit: world/ten/townKit), the town beyond them: world/ten/backdrop.
 // Metres, y up, the street runs along x, sidewalks at y 0 (z -9..-5 north, 5..9 south), the road at y -0.15. North fronts stand on z = -9 (look at +z), south fronts on z = +9.
 //   <Street18 f target size keyI? skip? walkF? />   light, sky, haze and everything static. target = the middle of the shadow box, size = its half-size in m (5-14)

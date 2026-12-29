@@ -1,4 +1,4 @@
-// What If 18 "Talk to Animals": THE RUDE CITY PIGEON and his bread (agent F). Print style of the animals of What If 16.
+// READY (agent F) - What If 18 "Talk to Animals": THE RUDE CITY PIGEON and his bread. Print style of the animals of What If 16.
 //   <Pigeon position={[x, floorY, z]} rotationY={0} t={sec} mood="demanding" mouth={m} full={0} wing={0} />     origin = on the ground between the feet, +z forward, +x = his left
 //   look [yaw, pitch] deg (+ = his left, + = up): the head takes 0.7, the pupils the rest      blink 0..1 (left out: by itself)      mouth 0..1 the beak opens (dark inside, tongue)
 //   bob  0..1 one forward thrust of the head (nod: feed 0 -> 1 -> 0 per beat)      peck 0..1 he bends down, at 1 the beak touches the ground at PIGEON.peck
@@ -31,7 +31,7 @@ const poseOf = ({ t, look, bob, peck, full, shrug, mood }: PoseIn): Pose => {
   const pk = smooth(peck), br = 0.0016 * Math.sin(t * 2.6), pitch = pk * mix(44, 24, full) + shrug * -4 + (mood === "smug" ? -5 : 0) * (1 - pk), body = mul(T(0, HIP[0], HIP[1]), Rx(pitch), T(0, -HIP[0], -HIP[1]));
   const inv = body.clone().invert(), base = BODY.map((r, i): Ring => [r[0] + FULL[i][0] * full, r[1] + FULL[i][1] * full, r[2] + FULL[i][2] * full + br, r[3] + FULL[i][3] * full, r[4] + FULL[i][4] * full + br]);
   // where the head wants to be (his space): standing, thrust forward, on the ground
-  const b = smooth(bob), y = mix(0.3 + 0.012 * full - 0.02 * shrug - 0.012 * b, 0.069, pk), z = mix(0.052 + 0.034 * b + (mood === "smug" ? -0.012 : 0), 0.178 + 0.016 * full, pk);
+  const b = smooth(bob), y = mix(0.3 + 0.012 * full - 0.02 * shrug - 0.012 * b, 0.069, pk), z = mix(0.052 + 0.034 * b + (mood === "smug" ? -0.012 : 0), 0.178 + 0.016 * full, pk) + 0.034 * 4 * pk * (1 - pk);
   const hp = mix(-look[1] * 0.7 + (mood === "smug" ? -9 : mood === "demanding" ? 4 : 0) + 7 * b, 62, pk) + 1.2 * Math.sin(t * 1.3), yaw = look[0] * 0.7 * (1 - 0.7 * pk) + 1.5 * Math.sin(t * 0.8);
   const head = mul(T(0, y, z), Ry(yaw), Rx(hp), Rz(shrug * 9 + 1.5 * Math.sin(t * 0.6)));
   const q = v3(0, y, z).applyMatrix4(inv), an = mix(hp * 0.6, 112, pk) * D, dn = v3(0, -Math.cos(an), -Math.sin(an)).transformDirection(inv), A = base[5], P = (k: number) => {
@@ -141,7 +141,7 @@ export const Pigeon: React.FC<PigeonProps> = ({ position, rotationY, scale, t, l
   return <Print model={[...bake("an18:pigeon", fixedParts), ...parts]} bones={B} root={root} colors={COL} line={0.0066} mid={[0, 0.2, 0]} shadows={shadows} />;
 };
 /** his space, scale 1, look [0, 0], rest pose; palm = the middle of the open wing at wing 1; peck = where the beak meets the ground at peck 1 */
-export const PIGEON: { eyes: V3; beak: V3; palm: V3; peck: V3; h: number } = { eyes: [0, 0.309, 0.079], beak: [0, 0.291, 0.108], palm: [0.13, 0.19, 0.155], peck: [0, 0.004, 0.213], h: 0.335 };
+export const PIGEON: { eyes: V3; beak: V3; palm: V3; peck: V3; h: number } = { eyes: [0, 0.309, 0.079], beak: [0, 0.288, 0.108], palm: [0.136, 0.195, 0.163], peck: [0, 0.005, 0.194], h: 0.335 };
 
 // ================================================================ bread
 const BITES: [number, number, number][] = [[0.043, 0.045, 0.028], [0.014, 0.037, 0.027], [0.046, 0.008, 0.029]];
@@ -150,11 +150,11 @@ const sliceR = (f: number) => { const x = Math.cos(f), y = Math.sin(f), n = 5, k
 const biteR = (f: number, b: number) => { let r = 9; for (let i = 0; i < b; i++) { const [x, y, q] = BITES[i], p = x * Math.cos(f) + y * Math.sin(f), h = q * q - (x * x + y * y - p * p); if (h > 0 && p > 0) r = Math.min(r, p - Math.sqrt(h) + 0.0012 * Math.sin(f * 38)); } return Math.max(0.006, r); };
 const sliceParts = (b: number): Part[] => {
   const N = 90, H = 0.0062, F0 = -Math.PI / 2, rg = (z: number, k: number) => Array.from({ length: N }, (_, j) => { const f = F0 + (j / N) * TAU, r = Math.min(sliceR(f) * 0.94, biteR(f, b)) * k; return v3(Math.cos(f) * r, Math.sin(f) * r, z); });
-  const P: Part[] = [{ bone: "a", role: "crumb", g: geo(`an18:slice${b}`, () => skin([rg(-H, 0.35), rg(-H, 0.96), rg(-H * 0.6, 1), rg(H * 0.6, 1), rg(H, 0.96), rg(H, 0.35)])), hull: b ? 0.25 : 0 }];
+  const P: Part[] = [{ bone: "a", role: "crumb", g: geo(`an18:slice${b}`, () => skin([rg(-H, 0.35), rg(-H, 0.99), rg(-H * 0.6, 1), rg(H * 0.6, 1), rg(H, 0.99), rg(H, 0.35)])), hull: b ? 0.25 : 0 }];
   // the crust: a rim wherever it is not bitten off (one run of angles; starts at the foot of the slice)
   const ok = (f: number) => biteR(f, b) > sliceR(f) * 0.97; let a0 = 0, a1 = 1;
   if (b) { const K = 720; let first = -1, last = -1; for (let i = 0; i < K; i++) if (!ok(F0 + (i / K) * TAU)) { if (first < 0) first = i; last = i; } a0 = (last + 1) / K; a1 = 1 + first / K; }
-  P.push({ bone: "a", role: "crust", g: geo(`an18:crust${b}`, () => sheet((p, q) => { const f = F0 + mix(a0, a1, (p + 1) / 2) * TAU, r = sliceR(f) * 0.955; return v3(Math.cos(f) * r, Math.sin(f) * r, q * 0.0074); }, 0.0046, 80, 4)), hull: 0.5 });
+  P.push({ bone: "a", role: "crust", g: geo(`an18:crust${b}`, () => sheet((p, q) => { const f = F0 + mix(a0, a1, (p + 1) / 2) * TAU, r = sliceR(f) * 0.955; return v3(Math.cos(f) * r, Math.sin(f) * r, q * 0.0074); }, 0.0046, 80, 4)), hull: 0.25 });
   return P;
 };
 const BREAD = { crumb: "#f7dfab", crust: "#b8682c", paper: "#c99a62", dark: "#7a5230", stripe: "#e9c892" };

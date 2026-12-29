@@ -40,19 +40,19 @@ export const DENT = {
   door: { x: [-0.45, 0.45] as R2, h: 2.1, z: [1.05, 1.17] as R2 },
   DOORWAY: [0, 0, 1.11] as V3, corridorZ: 3.6,
   /** where the hero and the dog stand for plan 1 (both look to -z: rotationY about 180) */
-  HERO_AT: [-0.49, 0, 1.46] as V3, DOG_AT: [0.14, 0, 0.92] as V3,
+  HERO_AT: [-0.46, 0, 1.46] as V3, DOG_AT: [0.14, 0, 0.92] as V3,
   /** under the mailman's hips; the feet point to rotationY = yaw */
   chair: { at: [0, 0, -0.55] as V3, yaw: -25, seat: 0.56, recline: 40 },
   clock: { at: [0.0, 1.84, -1.75] as V3, r: 0.17 },
   window: { x: [-1.2, -0.38] as R2, y: [1.3, 2.25] as R2 },
-  lamp: [0.36, 1.98, -1.22] as V3, bagHook: [-0.62, 1.62, -1.22] as V3, dentist: [0.7, 0, -1.08] as V3,
+  lamp: [0.36, 1.98, -1.22] as V3, bagHook: [-0.62, 1.62, -1.22] as V3, dentist: [0.68, 0, -1.04] as V3,
   /** the middle of the mailman's face and his mouth (still pose) */
   FACE: [0.16, 1.2, -0.8] as V3,
 };
 /** cameras: a -> b = a slow push over the whole plan */
 export const DENT_CAM = {
   door: { a: [0.06, 1.5, 2.95] as V3, b: [0.07, 1.48, 2.7] as V3, la: [0.1, 1.27, -0.9] as V3, lb: [0.11, 1.27, -0.9] as V3, fov: 48 },
-  face: { a: [0.07, 1.33, 0.55] as V3, b: [0.08, 1.32, 0.43] as V3, la: [0.165, 1.325, -0.85] as V3, lb: [0.165, 1.325, -0.85] as V3, fov: 50 },
+  face: { a: [0.07, 1.33, 0.55] as V3, b: [0.08, 1.32, 0.43] as V3, la: [0.165, 1.3, -0.85] as V3, lb: [0.165, 1.3, -0.85] as V3, fov: 50 },
 };
 /** 9:00 -> 5:00 between the frames a and b: clock (hours), day 0..1 (the light) and spin 0..1 (the smear of the long hand). Spread it: <DentistRoom {...clockRun(f, 10, 60)} /> */
 export const clockRun = (f: number, a: number, b: number) => { const t = clamp01((f - a) / (b - a)), e = t * t * (3 - 2 * t); return { clock: 9 + 8 * e, day: e, spin: clamp01(6 * t * (1 - t)) }; };
@@ -102,7 +102,7 @@ const T = 0.12, WAIN = 1.16;
 const shell = (): Parts => {
   const P: Parts = {}, [x0, x1] = DENT.x, [z0, z1] = DENT.z, h = DENT.h, w = DENT.window, d = DENT.door, zc = DENT.corridorZ;
   // back wall round the window
-  box(P, "wall", [x0 - T, w.x[0]], [0, h], [z0 - T, z0]); box(P, "wall", [w.x[1], x1 + T], [0, h], [z0 - T, z0]); box(P, "wall", w.x, [0, w.y[0]], [z0 - T, z0]); box(P, "wall", w.x, [w.y[1], h], [z0 - T, z0]);
+  { const q = new THREE.Shape([[x0 - T, 0], [x1 + T, 0], [x1 + T, h], [x0 - T, h]].map(([a, b]) => new THREE.Vector2(a, b))); q.holes.push(new THREE.Path([[w.x[0], w.y[0]], [w.x[0], w.y[1]], [w.x[1], w.y[1]], [w.x[1], w.y[0]]].map(([a, b]) => new THREE.Vector2(a, b)))); const g = new THREE.ExtrudeGeometry(q, { depth: T - 0.002, bevelEnabled: true, bevelSize: 0.001, bevelThickness: 0.001, bevelSegments: 1 }); g.translate(0, 0, z0 - T + 0.001); add(P, "wall", g); }
   box(P, "wall", [x0 - T, x0], [0, h], [z0, z1 + 0.02]); box(P, "wall", [x1, x1 + T], [0, h], [z0, z1 + 0.02]);
   box(P, "wallC", [x0 - T, d.x[0]], [0, h], [z1, z1 + T]); box(P, "wallC", [d.x[1], x1 + T], [0, h], [z1, z1 + T]); box(P, "wallC", d.x, [d.h, h], [z1, z1 + T]);
   // the tiles up to the rail, on three walls
@@ -122,7 +122,7 @@ const shell = (): Parts => {
   rbox(P, "blind", [(w.x[0] + w.x[1]) / 2, w.y[1] - 0.284, z0 - 0.02], [w.x[1] - w.x[0] - 0.05, 0.026, 0.045], 0.01);
   return P;
 };
-const outside = (): Parts => { const P: Parts = {}, z = DENT.z[0]; box(P, "houseA", [-3.4, -1.75], [-0.5, 1.72], [z - 3.6, z - 2.6]); box(P, "houseB", [-1.55, -0.2], [-0.5, 1.5], [z - 4.2, z - 3.0]); const roof = (x: number, y: number, w: number, zz: number) => { const s = new THREE.Shape(); s.moveTo(-w / 2 - 0.1, 0); s.lineTo(w / 2 + 0.1, 0); s.lineTo(0, 0.42); const g = new THREE.ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: false }); g.translate(x, y, zz); add(P, "roof", g); }; roof(-2.575, 1.71, 1.65, z - 3.55); roof(-0.875, 1.49, 1.35, z - 4.1);
+const outside = (): Parts => { const P: Parts = {}, z = DENT.z[0]; box(P, "houseA", [-3.4, -1.75], [-0.5, 1.72], [z - 3.6, z - 2.6]); box(P, "houseB", [-1.55, -0.2], [-0.5, 1.5], [z - 4.2, z - 3.0]); const roof = (x: number, y: number, w: number, zz: number) => { const s = new THREE.Shape(); s.moveTo(-w / 2 - 0.1, 0); s.lineTo(w / 2 + 0.1, 0); s.lineTo(0, 0.42); const g = new THREE.ExtrudeGeometry(s, { depth: 0.9, bevelEnabled: true, bevelSize: 0.001, bevelThickness: 0.001, bevelSegments: 1 }); g.translate(x, y, zz); add(P, "roof", g); }; roof(-2.575, 1.71, 1.65, z - 3.55); roof(-0.875, 1.49, 1.35, z - 4.1);
   for (const [x, y] of [[-2.1, 1.35], [-1.95, 1.0]] as R2[]) box(P, "lit", [x - 0.1, x + 0.1], [y - 0.12, y + 0.12], [z - 2.62, z - 2.58]); for (const x of [-1.1, -0.65]) box(P, "lit", [x - 0.09, x + 0.09], [1.12, 1.36], [z - 3.02, z - 2.98]); return P; };
 const doorLeaf = (): Parts => {      // hinge at x = 0, the leaf runs to +x 0.86; glass above, a panel below
   const P: Parts = {}, w = 0.862, h = DENT.door.h - 0.03; for (const [a, b] of [[0, 0.11], [w - 0.11, w]] as R2[]) box(P, "door", [a, b], [0.012, h], [-0.022, 0.022]); for (const [a, b] of [[0.012, 0.2], [0.84, 0.96], [h - 0.12, h]] as R2[]) box(P, "door", [0.1, w - 0.1], [a + 0.002, b - 0.002], [-0.019, 0.019]);
@@ -155,7 +155,7 @@ const lampParts = (): Parts => {     // lamp space: the light looks along -y; th
 };
 const LAMP_R: V3 = [0.62, 0.12, 0];
 const lampArm = (): Parts => { const P: Parts = {}, [x, y, z] = DENT.lamp, up = new THREE.Vector3(0, 0.13, 0).applyEuler(new THREE.Euler(-LAMP_R[0], LAMP_R[1], 0, "YXZ")); cyl(P, "shell", [x + 0.12, DENT.h - 0.05, z - 0.12], 0.09, 0.09, 0.055, 28); tube(P, "steel", [[x + 0.12, DENT.h - 0.04, z - 0.12], [x + 0.12, y + 0.42, z - 0.12], [x + 0.08, y + 0.28, z - 0.13], [x + up.x, y + up.y, z + up.z]], 0.014, 40); return P; };
-const standParts = (): Parts => { const P: Parts = {}, [x, y, z] = DENT.bagHook; cyl(P, "wood", [x, 0, z - 0.05], 0.17, 0.15, 0.03, 32); cyl(P, "wood", [x, 0.025, z - 0.05], 0.02, 0.017, y + 0.12, 16); lathe(P, "wood", [x, y + 0.14, z - 0.05], [[0.001, 0], [0.024, 0], [0.032, 0.025], [0.02, 0.05], [0.001, 0.056]]); for (const a of [0, 1, 2]) { const q = a * (TAU / 3); tube(P, "brass", [[x + 0.01 * Math.sin(q), y + 0.03, z - 0.05 + 0.01 * Math.cos(q)], [x + 0.04 * Math.sin(q), y + 0.0, z - 0.05 + 0.04 * Math.cos(q)], [x + 0.075 * Math.sin(q), y + 0.045, z - 0.05 + 0.075 * Math.cos(q)]], 0.0075); } return P; };
+const standParts = (): Parts => { const P: Parts = {}, [x, y, z] = DENT.bagHook; cyl(P, "wood", [x, 0, z - 0.1], 0.17, 0.15, 0.03, 32); cyl(P, "wood", [x, 0.025, z - 0.1], 0.02, 0.017, y + 0.12, 16); lathe(P, "wood", [x, y + 0.14, z - 0.1], [[0.001, 0], [0.024, 0], [0.032, 0.025], [0.02, 0.05], [0.001, 0.056]]); for (const a of [0, 1, 2]) { const q = a * (TAU / 3); tube(P, "brass", [[x + 0.01 * Math.sin(q), y + 0.03, z - 0.1 + 0.01 * Math.cos(q)], [x + 0.05 * Math.sin(q), y + 0.0, z - 0.1 + 0.05 * Math.cos(q)], [x + 0.1 * Math.sin(q), y + 0.045, z - 0.1 + 0.1 * Math.cos(q)]], 0.0075); } return P; };
 const sillPlant = (): Parts => { const P: Parts = {}, c: V3 = [-0.53, DENT.window.y[0] + 0.004, DENT.z[0] + 0.045]; lathe(P, "pot", c, [[0.001, 0], [0.042, 0], [0.054, 0.085], [0.06, 0.087], [0.06, 0.105], [0.05, 0.105], [0.046, 0.09], [0.001, 0.09]]); for (let i = 0; i < 11; i++) frond(P, i % 3 ? "leaf" : "leaf2", [c[0] + 0.02 * Math.cos(i * 2.4), c[1] + 0.085, c[2] + 0.015 * Math.sin(i * 2.4)], 0.2 + (i * 0.28), 0.15 + 0.07 * ((i * 7) % 5) / 4, 0.042, 0.35 + 0.1 * (i % 4)); return P; };
 const mats = () => memo("v18dent:mats", () => ({
   wall: std("#a8cfc0", 0.9), wallC: std("#c9b491", 0.92), tiles: std("#ffffff", 0.35, 0, { map: tilesTex() }), rail: std("#4f8f80", 0.5), skirt: std("#4f8f80", 0.6), floor: std("#d2cdc4", 0.55, 0, { map: floorTex() }), floorC: std("#8d7355", 0.75), ceil: std("#dfe3d8", 0.95), white: std("#ece8dc", 0.55), wood: std("#7a5234", 0.6), blind: std("#e9e0c8", 0.6, 0, { side: THREE.DoubleSide }),
@@ -216,7 +216,8 @@ export const Letter: React.FC<{ matrix: THREE.Matrix4; kind?: 0 | 1 | 2; color?:
   <Toon geo={tbox(0.2, 0.13, 0.008, 0.003)} color={color} matrix={matrix} hull={0.62} seed={seed} tint={0.2} gain={1} />
   <group matrixAutoUpdate={false} matrix={matrix}><mesh layers={NOINK} position={[0, 0, 0.0048]} renderOrder={3} geometry={G("env", () => new THREE.PlaneGeometry(0.196, 0.127))} material={M(`env${kind}`, () => new THREE.MeshBasicMaterial({ map: envTex(kind), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))} /></group>
 </>);
-const BAG_L: [number, number, number, number, 0 | 1 | 2, string][] = [[-0.115, 0.075, -0.03, 0.22, 1, "#f6e7c8"], [0.02, 0.1, -0.034, -0.1, 0, "#fbf3df"], [0.12, 0.066, -0.026, -0.34, 2, "#fffaf0"], [-0.055, 0.05, 0.0, -0.16, 0, "#fffaf0"], [0.075, 0.056, 0.004, 0.14, 1, "#f3d9b0"], [-0.1, 0.022, 0.03, 0.3, 2, "#fbf3df"], [0.03, 0.022, 0.034, -0.24, 0, "#f6e7c8"]];
+// (three drops the caps of an extrusion without a bevel here: every ExtrudeGeometry in this file has a 1 mm one)
+const BAG_L: [number, number, number, number, 0 | 1 | 2, string][] = [[-0.115, 0.075, -0.034, 0.22, 1, "#f6e7c8"], [0.02, 0.1, -0.05, -0.1, 0, "#fbf3df"], [0.12, 0.066, -0.018, -0.34, 2, "#fffaf0"], [-0.055, 0.05, -0.002, -0.16, 0, "#fffaf0"], [0.075, 0.056, 0.014, 0.14, 1, "#f3d9b0"], [-0.1, 0.022, 0.03, 0.3, 2, "#fbf3df"], [0.03, 0.022, 0.046, -0.24, 0, "#f6e7c8"]];
 /** the mailman's stuffed leather bag; origin = the hook, the strap goes down 0.36 m to a body 0.38 wide, 0.27 high; its front looks along +z */
 export const MailBag: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => {
   const on = (p: V3, r: V3 = [0, 0, 0]) => matrix.clone().multiply(mtx(p, r)), y = -0.37, L = "#a0622f", Dk = "#7d4822";
@@ -226,7 +227,7 @@ export const MailBag: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => {
     {BAG_L.map(([x, up, z, r, k, c], i) => <Letter key={i} matrix={on([x, y + up - 0.012, z], [-0.05, 0, r])} kind={k} color={c} seed={20 + i} />)}
     <Toon geo={sblob(0.195, 0.14, 0.082, 3.6, 0.06, 7, 36)} color={L} matrix={on([0, y - 0.15, 0.006])} seed={13} />
     <Toon geo={tbox(0.375, 0.034, 0.03, 0.013, 0.05, 5)} color={Dk} matrix={on([0, y - 0.045, 0.072])} hull={0.8} seed={14} />
-    <Letter matrix={on([0, y - 0.155, 0.0925], [0, 0, 0])} kind={0} seed={15} />
+    <Letter matrix={on([0, y - 0.155, 0.1005], [0, 0, 0])} kind={0} seed={15} />
   </>);
 };
 /** his uniform cap; origin = the middle of the brim, the visor toward +z; the badge is a plain envelope */
@@ -252,17 +253,16 @@ const drawMail = (g: CanvasRenderingContext2D, skin: string, L: Look) => {
   let n = 3; const sd = () => (n += 1.37) * 7.1, ln = (p: Pt[], w: number, t: [number, number] = [0.25, 0.3], c = INK) => stroke(g, p, { w, seed: sd(), taper: t, color: c, wob: 0.4, smooth: true, tip: 0.14, jit: 0.2 });
   halftone(g, blob(-29, 15, 13, 11, { seed: sd(), wob: 0.08, n: 40 }), { step: 2.7, rMax: 1.25, t0: -4, t1: 1, color: "#e2604a" }); halftone(g, blob(28, 12, 7.5, 6, { seed: sd(), wob: 0.08, n: 40 }), { step: 2.7, rMax: 0.85, t0: -4, t1: 1, color: "#e2704f" });
   for (const s of [-1, 1]) for (const [x, y] of [[22, 7], [27, 10], [32, 6]]) dab(g, s * x + 1, y, 0.9, 0.8, "#a0603e", sd());
-  ln(arcPts(-29, 11, 11, 13, Math.PI * 0.62, Math.PI * 0.16, 16), 2.3, [0.4, 0.45]);                                    // the underside of the swollen cheek
   // eyes: big whites, a pupil that travels, sad lids
   for (const s of [-1, 1]) {
-    const k = s < 0 ? 1 : 0.94, x = s < 0 ? -16.5 : 17.5, y = -4.5, W = blob(x, y, 13 * k, 13.8 * k, { nTop: 1.8, nBot: 2.3, wob: 0.05, seed: sd(), n: 60 });
+    const k = s < 0 ? 1 : 0.94, x = s < 0 ? -16.5 : 17.5, y = -2.5, W = blob(x, y, 12.6 * k, 12.6 * k, { nTop: 1.8, nBot: 2.3, wob: 0.05, seed: sd(), n: 60 });
     if (L.blink > 0.75) { ln(arcPts(x, y - 1, 11 * k, 8 * k, Math.PI * 0.14, Math.PI * 0.86, 16), 3.4); continue; }
     fill(g, W, "#fffaf0"); bclip(g, W, () => { dab(g, x + L.x * k, y + L.y * k, 5.6 * k, 6.5 * k, INK, sd()); dab(g, x + L.x * k - 1.8, y + L.y * k - 2.4, 1.5, 1.7, "#fffaf0", sd()); });
-    const top = L.blink > 0.25 ? 1 : -8.5, inn = -s, lid: Pt[] = [[x - inn * 15, y + top + 3.4], [x, y + top - 0.6], [x + inn * 15, y + top - 3.4]];          // the outer corner hangs
+    const top = L.blink > 0.25 ? 1 : -7.6, inn = -s, lid: Pt[] = [[x - inn * 15, y + top + 3.4], [x, y + top - 0.6], [x + inn * 15, y + top - 3.4]];          // the outer corner hangs
     bclip(g, W, () => fill(g, [[lid[0][0], y - 30], ...lid, [lid[2][0], y - 30]] as Pt[], mixHex(skin, "#c98a68", 0.28)));
     outline(g, W, { w: 1.9, seed: sd(), heavy: Math.PI * 0.7, k: 0.5, color: INK }); bclip(g, W, () => ln(lid, 2.2, [0.05, 0.05]));
     ln(arcPts(x, y + 11.5 * k, 9 * k, 8 * k, Math.PI * 0.2, Math.PI * 0.8, 14), 1.7, [0.35, 0.45], "#8a5238");                                                // a tired bag
-    ln([[x - inn * 12, y - 16.5], [x - inn, y - 21], [x + inn * 10, y - 27]], 4.8, inn > 0 ? [0.55, 0.15] : [0.15, 0.55]);                                   // the brow: up in the middle
+    ln([[x - inn * 13, y - 11.5], [x - inn * 3, y - 16.2], [x + inn * 9, y - 20]], 4.4, inn > 0 ? [0.55, 0.15] : [0.15, 0.55]);                                   // the brow: up in the middle
   }
   // the mouth, wide open
   const x = 1.5, y = 33.5, w = 41, h = 31 * L.open, Q = wobble(roundPoly([[x - w * 0.46, y - h * 0.4], [x - w * 0.12, y - h * 0.5], [x + w * 0.44, y - h * 0.44], [x + w * 0.46, y + h * 0.22], [x + w * 0.2, y + h * 0.5], [x - w * 0.24, y + h * 0.5], [x - w * 0.47, y + h * 0.24]], [8, 10, 8, 9, 9, 9, 9], 1.5), 0.7, 5);
@@ -313,7 +313,7 @@ export const MailmanInChair: React.FC<{ f: number; glance?: number; wave?: numbe
     {/* cotton: three rolls out of the swollen corner, two out of the other */}
     {roll("a", [-0.066, -0.106], 170, 0.3)}{roll("b", [-0.071, -0.1355], 180, 0.3)}{roll("c", [-0.062, -0.165], 189, 0.3)}{roll("d", [0.072, -0.12], 6, 0.3)}{roll("e", [0.068, -0.15], -6, 0.3)}
     {/* the uniform shirt and tie, over the plain front of the jacket */}
-    <Toon geo={tbox(0.112, 0.41, 0.03, 0.01, 0.03, 4)} color="#e8eef6" matrix={sp.clone().multiply(mtx([0, 0.105, 0.113], [-0.04, 0, 0]))} hull={0.7} seed={43} tint={0.25} gain={1} />
+    <Toon geo={tbox(0.124, 0.41, 0.022, 0.009, 0.03, 4)} color="#e8eef6" matrix={sp.clone().multiply(mtx([0, 0.105, 0.1175], [-0.055, 0, 0]))} hull={0.7} seed={43} tint={0.25} gain={1} />
     <Toon geo={tbox(0.044, 0.032, 0.022, 0.009, 0.05, 4)} color="#2f4262" matrix={sp.clone().multiply(mtx([0, 0.296, 0.126]))} hull={0.6} seed={44} />
     <Toon geo={tbox(0.046, 0.25, 0.014, 0.006, 0.05, 5)} color="#2f4262" matrix={sp.clone().multiply(mtx([0, 0.155, 0.1335], [-0.04, 0, 0]))} hull={0.6} seed={45} />
     {cap ? <MailCap matrix={mtx(P([0.0, 0.748, 0.31]), [0.06, a.rotationY * D, 0.05], 0.9)} /> : null}
@@ -322,29 +322,36 @@ export const MailmanInChair: React.FC<{ f: number; glance?: number; wave?: numbe
 
 // ================================================================ the dentist
 const PEN = pinchPose({ thumb: [0.108, 0.05, 0.037], index: [0.121, 0.046, 0.024], middle: [0.116, 0.053, 0.012], ring: [-2, 58, 70], pinky: [-7, 62, 74] });
-/** a hand that holds a rod like a pen: the rod's end is at `T`, it goes from there toward `out`; len = from the end to the fingers */
-const penHand = (T: V3, out: V3, side: 1 | -1, len: number, s = 1.05): { h: FH; m: THREE.Matrix4 } => {
-  const p = new THREE.Vector3(...out).normalize().negate(), q = new THREE.Vector3(0, 1, 0).addScaledVector(p, -p.y).normalize(), X = p.clone().multiplyScalar(0.46).addScaledVector(q, 0.888), Y = p.clone().multiplyScalar(0.888).addScaledVector(q, -0.46), t = new THREE.Vector3(0.46, 0.888, 0);
-  const h: FH = { side, wrist: T, dir: X.toArray() as V3, palm: Y.toArray() as V3, pose: PEN, pole: [side * 0.8, -0.8, 0.1], s }, R = handM(h).setPosition(0, 0, 0), g = new THREE.Vector3(0.116, 0.051, 0.026).addScaledVector(t, len / s).applyMatrix4(R);
+/** a hand that holds a rod like a pen: the rod's end is at `T`, it goes from there toward `out`; len = from the end to the fingers;
+ *  up = about from his elbow to his wrist (keep the forearm in the plane of the rod: <HandC> mirrors a left hand together with its forearm) */
+const penHand = (T: V3, out: V3, side: 1 | -1, len: number, up: V3, s = 1.05): { h: FH; m: THREE.Matrix4 } => {
+  const p = new THREE.Vector3(...out).normalize().negate(), u = new THREE.Vector3(...up), q = u.addScaledVector(p, -p.dot(u)).normalize(), X = p.clone().multiplyScalar(0.46).addScaledVector(q, 0.888), Y = p.clone().multiplyScalar(0.888).addScaledVector(q, -0.46), t = new THREE.Vector3(0.46, 0.888, 0);
+  const h: FH = { side, wrist: T, dir: X.toArray() as V3, palm: Y.toArray() as V3, pose: PEN, pole: [side * 0.8, -0.8, 0.1], s }, R = handM(h).setPosition(0, 0, 0), g = new THREE.Vector3(0.116, 0.051, -0.026 * side).addScaledVector(t, len / s).applyMatrix4(R);
   h.wrist = [T[0] - g.x, T[1] - g.y, T[2] - g.z]; const ax = t.clone().applyMatrix4(R).normalize().negate(), x = new THREE.Vector3(0, 0, 1).addScaledVector(ax, -ax.z).normalize(), z = x.clone().cross(ax); return { h, m: new THREE.Matrix4().makeBasis(x, ax, z).setPosition(...T) };
 };
 /** the little round mirror: origin = the end inside the mouth, the handle along +y */
 export const DentalMirror: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => (<>
-  <Toon geo={tubePath("v18mir", [[0, 0.012, 0], [0, 0.09, 0], [0, 0.19, 0]], 0.0052, 12)} color="#c9d2d6" matrix={matrix} hull={0.45} seed={51} />
+  <Toon geo={tubePath("v18mir", [[0, 0.012, 0], [0, 0.12, 0], [0, 0.235, 0]], 0.0052, 12)} color="#c9d2d6" matrix={matrix} hull={0.45} seed={51} />
   <Toon geo={sblob(0.021, 0.021, 0.006, 2, 0, 52, 24)} color="#dff3fb" matrix={matrix.clone().multiply(mtx([0, 0, 0], [0, 0.5, 0]))} hull={0.6} seed={52} tint={0.05} gain={1.1} />
 </>);
-const maskGeo = () => geo("v18:mask", () => { const g = new THREE.SphereGeometry(1, 48, 32), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 2.8, k = 1 / Math.pow(Math.abs(x) ** n + Math.abs(y) ** n + Math.abs(z) ** n, 1 / n); p.setXYZ(i, x * k * 0.138, y * k * 0.083, z * k * 0.07 + 0.014 * Math.max(0, 1 - Math.abs(x * k) * 1.2) * Math.sign(z)); } g.computeVertexNormals(); return lumpy(g, 0.002, 12, 5); });
+/** the front of the mask (its own space): a rounded block with room for the nose at the top */
+const maskZ = (x: number, y: number) => { const n = 2.8, q = Math.max(0, 1 - Math.pow(Math.abs(x) / 0.138, n) - Math.pow(Math.abs(y) / 0.088, n)); return 0.07 * Math.pow(q, 1 / n) + Math.min(1, q * 5) * (0.012 * Math.max(0, 1 - Math.abs(x) / 0.1) + 0.05 * Math.exp(-((x / 0.05) ** 2) - ((y - 0.034) / 0.042) ** 2)); };
+const maskGeo = () => geo("v18:mask", () => { const g = new THREE.SphereGeometry(1, 72, 48), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 2.8, k = 1 / Math.pow(Math.abs(x) ** n + Math.abs(y) ** n + Math.abs(z) ** n, 1 / n), X = x * k * 0.138, Y = y * k * 0.088; p.setXYZ(i, X, Y, z > 0.02 ? maskZ(X, Y) : z * k * 0.07); } g.computeVertexNormals(); return lumpy(g, 0.0015, 12, 5); });
+const pleat = (y: number): V3[] => [-0.1, -0.075, -0.05, -0.025, 0, 0.025, 0.05, 0.075, 0.1].map((x) => [x, y - 0.004 * (1 - Math.abs(x) * 9), maskZ(x, y) + 0.001]);
+export const DOC: YouSpec = { ...DENTIST, glasses: undefined };
 /** f = the same frames as the mailman's. She leans over him, a mask on her face; the mirror follows his mouth */
+export const dentistAct = (f: number, glance?: number): { a: Act; hands: FH[]; mirror: THREE.Matrix4 } => {
+  const mo = mouthW(f, glance), wig = 0.006 * Math.sin(f / 5), T: V3 = [mo[0] + 0.012 + wig, mo[1] + 0.004 + 0.004 * Math.sin(f / 3.7), mo[2] + 0.004], pen = penHand(T, [0.86, 0.12, 0.42], 1, 0.165, [-0.13, 0.11, 0.122]);
+  const a: Act = { pose: liveOn({ hipL: [-12, 0, 5], hipR: [-12, 0, -5], knL: 8, knR: 8, pelvis: [5, 0, 0], spine: [11, -16, 0], neck: [6, 8, 0], head: [0, 8, 0], ground: true }, f + 40, 0.5), t: tt(f), position: DENT.dentist, rotationY: -58, look: [12, -14, 3], expr: "neutral", blink: Math.abs(((f + 50) % 83) - 41) < 1.5 ? 1 : 0 };
+  return { a, mirror: pen.m, hands: [pen.h, { side: -1, wrist: [0.4, 1.06, -1.2], dir: [-0.8, 0.25, 0.1], palm: [0.1, -0.6, 0.8], pose: HAND.relaxed, pole: [-0.6, -0.8, -0.4], s: 1.05 }] };
+};
 export const Dentist18: React.FC<{ f: number; glance?: number; seed?: number }> = ({ f, glance, seed = 22 }) => {
-  const k = DENTIST.height ?? 1, mo = mouthW(f, glance), wig = 0.006 * Math.sin(f / 5), T: V3 = [mo[0] + 0.012 + wig, mo[1] + 0.004 + 0.004 * Math.sin(f / 3.7), mo[2] + 0.004], pen = penHand(T, [0.86, 0.12, 0.42], 1, 0.13);
-  const a: Act = { pose: liveOn({ hipL: [-12, 0, 5], hipR: [-12, 0, -5], knL: 8, knR: 8, pelvis: [5, 0, 0], spine: [9, 0, 0], neck: [6, 0, 0], head: [0, 0, 0], ground: true }, f + 40, 0.5), t: tt(f), position: DENT.dentist, rotationY: -38, look: [-16, -14, 3], expr: "neutral", blink: Math.abs(((f + 50) % 83) - 41) < 1.5 ? 1 : 0 };
-  const hands: FH[] = [pen.h, { side: -1, wrist: [0.4, 1.06, -1.2], dir: [-0.8, 0.25, 0.1], palm: [0.1, -0.6, 0.8], pose: HAND.relaxed, pole: [-0.6, -0.8, -0.4], s: 1.05 }], m = youMats(placed(DENTIST, withHands(DENTIST, a, hands))).head, on = (p: V3, r: V3 = [0, 0, 0]) => m.clone().multiply(mtx([p[0], DIM.headC + p[1], p[2]], r));
-  void k;
+  const { a, hands, mirror } = dentistAct(f, glance), m = youMats(placed(DOC, withHands(DOC, a, hands))).head, on = (p: V3, r: V3 = [0, 0, 0]) => m.clone().multiply(mtx([p[0], DIM.headC + p[1], p[2]], r));
   return (<>
-    <Man s={DENTIST} a={a} hands={hands} seed={seed} />
-    <Toon geo={maskGeo()} color="#8fd0dd" matrix={on([0.002, -0.112, 0.13], [0.06, 0, 0])} seed={61} tint={0.2} />
-    {[-0.02, 0.022].map((y, i) => <Toon key={i} geo={tubePath(`v18pleat${i}`, [[-0.095, y, 0.056], [-0.05, y - 0.003, 0.079], [0, y - 0.004, 0.0865], [0.05, y - 0.003, 0.079], [0.095, y, 0.056]], 0.0032, 24)} color="#4f93a3" matrix={on([0.002, -0.112, 0.13], [0.06, 0, 0])} hull={0} seed={62} shadows={false} />)}
+    <Man s={DOC} a={a} hands={hands} seed={seed} />
+    <Toon geo={maskGeo()} color="#8fd0dd" matrix={on([0.002, -0.108, 0.13], [0.06, 0, 0])} seed={61} tint={0.2} />
+    {[-0.044, -0.014].map((y, i) => <Toon key={i} geo={tubePath(`v18pleat${i}`, pleat(y), 0.0032, 32)} color="#4f93a3" matrix={on([0.002, -0.108, 0.13], [0.06, 0, 0])} hull={0} seed={62} shadows={false} />)}
     {[-1, 1].flatMap((s) => [0, 1].map((i) => <Toon key={`${s}${i}`} geo={tubePath(`v18loop${s}${i}`, [[s * 0.128, i ? -0.158 : -0.07, 0.13], [s * 0.163, i ? -0.125 : -0.056, 0.07], [s * 0.176, i ? -0.09 : -0.035, 0.0]], 0.0042, 16)} color="#fffdf6" matrix={on([0, 0, 0])} hull={0.35} seed={63} shadows={false} />))}
-    <DentalMirror matrix={pen.m} />
+    <DentalMirror matrix={mirror} />
   </>);
 };

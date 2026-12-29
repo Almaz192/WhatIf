@@ -51,8 +51,9 @@ const goodParts = (): Part[] => {
   const sm = mul(T(0.018, 0.026, 0.02), Ry(-32), Rz(-6), Rx(24)), slab = [0.031, 0.0105, 0.0185] as V3; P.push({ bone: "salmon", role: "salmon", g: rbox(slab[0] * 2, slab[1] * 2, slab[2] * 2, 0.0075, 0.04, 232), m: sm, hull: 0.5 });
   for (const x of [-0.019, -0.0065, 0.006, 0.0185]) P.push({ bone: "salmon", role: "fat", g: tubePath(`madame:fat${x}`, [[x - 0.004, slab[1] + 0.0002, -0.0135], [x + 0.0025, slab[1] + 0.0006, 0], [x - 0.004, slab[1] - 0.0004, 0.0135], [x - 0.0045, slab[1] - 0.0075, 0.0184]], 0.0017, 16), m: sm, hull: 0 });
   // leaf and pearls
-  const lf = mul(T(-0.012, 0.047, 0.004), Ry(35), Rx(-28)); P.push({ bone: "leaf", role: "leaf", g: strand("madame:leaf", [[0, 0, 0.002], [0, 0.006, 0.016], [0, 0.006, 0.032], [0, -0.001, 0.045]], [0, 1, 0.1], [0.003, 0.0125, 0.0105, 0], [0.0014, 0.0018, 0.0016, 0]), m: lf, hull: 0.5 }, { bone: "leaf", role: "leaf", g: strand("madame:leaf2", [[0, 0, 0.002], [0.012, 0.007, 0.012], [0.024, 0.007, 0.02], [0.033, 0.001, 0.025]], [0, 1, 0.1], [0.003, 0.0095, 0.008, 0], [0.0014, 0.0018, 0.0016, 0]), m: lf, hull: 0.5 }, { bone: "leaf", role: "vein", g: tubePath("madame:vein", [[0, 0.0022, 0.003], [0, 0.0082, 0.016], [0, 0.0082, 0.031], [0, 0.0022, 0.041]], 0.0009, 12), m: lf, hull: 0 });
-  for (const [i, p] of ([[-0.043, 0.0165, 0.013], [-0.036, 0.0165, 0.024], [-0.0455, 0.0145, 0.0245]] as V3[]).entries()) P.push({ bone: "food", role: "roe", g: sblob(0.0058, 0.0058, 0.0058, 2, 0, 240 + i, 14), m: T(...p), hull: 0.5 });
+  const lf = mul(T(-0.013, 0.043, 0.002), Rx(-32)), leaf = (id: string, a: number, L: number, w: number) => { const m = mul(lf, Rz(a)); P.push({ bone: "leaf", role: "leaf", g: strand(`madame:leaf${id}`, [[0, 0, 0], [0, L * 0.36, 0.003], [0, L * 0.72, 0.002], [0, L, -0.003]], [0, 0, 1], [0.0025, w, w * 0.8, 0], [0.0014, 0.0018, 0.0016, 0]), m, hull: 0.5 }, { bone: "leaf", role: "vein", g: tubePath(`madame:vein${id}`, [[0, 0.001, 0.0014], [0, L * 0.36, 0.0048], [0, L * 0.72, 0.0037], [0, L * 0.88, 0.0014]], 0.0008, 12), m, hull: 0 }); };
+  leaf("a", 4, 0.036, 0.0105); leaf("b", 58, 0.028, 0.0085); leaf("c", -50, 0.028, 0.0085);
+  for (const [i, p] of ([[-0.0365, 0.019, 0.026], [-0.0245, 0.0195, 0.034], [-0.0275, 0.0265, 0.0265]] as V3[]).entries()) P.push({ bone: "food", role: "roe", g: sblob(0.0066, 0.0066, 0.0066, 2, 0, 240 + i, 18), m: T(...p), hull: 0.5 });
   return P;
 };
 /** height of the food's edge in the bowl (bowl space, m) */
@@ -60,7 +61,7 @@ const foodY = (level: number) => mix(0.004, 0.034, c01(level));
 export type CatBowlProps = Placed & { level?: number; kind?: "dry" | "good" };
 export const CatBowl: React.FC<CatBowlProps> = ({ level = 1, kind = "dry", shadows = true, ...p }) => {
   const l = c01(level), y = foodY(l), k = inner(y + 0.004) / 0.064 * 0.98, B: Bones = { b: new THREE.Matrix4(), food: l > 0.02 ? mul(T(0, y - (kind === "good" ? 0.004 : 0.002), 0), S(k, mix(0.45, 1, l), k)) : HIDE };
-  const e = smooth((l - 0.25) / 0.6), sk = mix(0.62, 1, e); B.salmon = l > 0.2 ? mul(B.food, S(sk, sk, sk)) : HIDE; B.leaf = l > 0.55 ? B.food : HIDE;
+  const e = smooth((l - 0.25) / 0.6), sk = mix(0.62, 1, e); B.salmon = l > 0.2 ? mul(B.food, T(0, 0.012 * (1 - e), 0), S(sk, sk, sk)) : HIDE; B.leaf = l > 0.55 ? B.food : HIDE;
   return <Print model={bake(`madame:bowl:${kind}`, () => [...bowlParts(), ...(kind === "dry" ? dryParts() : goodParts())])} bones={B} root={rootOf(p)} colors={COLORS} line={0.0034} mid={[0, 0.03, 0]} shadows={shadows} />;
 };
 
@@ -82,8 +83,8 @@ const bagParts = (): Part[] => {
   for (let i = 0; i < 46; i++) { const f = i * 2.39996, q = Math.sqrt((i + 0.5) / 46); P.push({ bone: "bag", role: `k${i % 3}`, g: kib(i), m: mul(T(Math.cos(f) * q * 0.078, 0.257 + 0.006 * hash(i), Math.sin(f) * q * 0.026), Ry(hash(i) * 360), Rx(hash(i + 9) * 60 - 30)), hull: 0.25 }); }
   // cream panel, the fish: body, tail, fin, eye, gill; three kibbles under it; a stripe on top
   const box = (n: number) => (x: number) => Math.pow(Math.max(0, 1 - Math.abs(x) ** n), 1 / n);
-  P.push({ bone: "bag", role: "bag2", g: dec("panel", 0, 0.143, 0.27, 0.082, 0.0016, box(5)), hull: 0.25 }, { bone: "bag", role: "bag2", g: dec("s1", 0, 0.262, 0.3, 0.007, 0.0016, box(8)), hull: 0 });
-  P.push({ bone: "bag", role: "blue", g: dec("fish", 0.035, 0.155, 0.15, 0.035, 0.0036, (x) => Math.pow(Math.max(0, 1 - x * x), 0.62) * (1 + 0.12 * x)), hull: 0.25 }, { bone: "bag", role: "blue", g: dec("tail", -0.15, 0.155, 0.055, 0.031, 0.0033, (x) => 0.12 + 0.88 * c01(0.5 - x * 0.5)), hull: 0.25 }, { bone: "bag", role: "bag2", g: dec("eye", 0.115, 0.163, 0.013, 0.0055, 0.0052), hull: 0 }, { bone: "bag", role: "ink", g: dec("pup", 0.118, 0.163, 0.0065, 0.0028, 0.0062), hull: 0 }, { bone: "bag", role: "bag2", g: dec("gill", 0.075, 0.155, 0.005, 0.018, 0.005, undefined, "a"), hull: 0 });
+  P.push({ bone: "bag", role: "bag2", g: dec("panel", 0, 0.143, 0.27, 0.082, 0.0016, box(3.4)), hull: 0.25 }, { bone: "bag", role: "bag2", g: dec("s1", 0, 0.262, 0.3, 0.007, 0.0016, box(8)), hull: 0 });
+  P.push({ bone: "bag", role: "blue", g: dec("fish", 0.035, 0.155, 0.15, 0.035, 0.0036, (x) => Math.pow(Math.max(0, 1 - Math.abs(x) ** 1.7), 0.85) * (1 + 0.1 * x)), hull: 0.25 }, { bone: "bag", role: "blue", g: dec("tail", -0.15, 0.155, 0.055, 0.031, 0.0033, (x) => 0.12 + 0.88 * c01(0.5 - x * 0.5)), hull: 0.25 }, { bone: "bag", role: "bag2", g: dec("eye", 0.115, 0.163, 0.013, 0.0055, 0.0052), hull: 0 }, { bone: "bag", role: "ink", g: dec("pup", 0.118, 0.163, 0.0065, 0.0028, 0.0062), hull: 0 }, { bone: "bag", role: "bag2", g: dec("gill", 0.075, 0.155, 0.005, 0.018, 0.005, undefined, "a"), hull: 0 });
   for (const j of [0, 1, 2]) P.push({ bone: "bag", role: `k${j}`, g: dec(`kb${j}`, -0.075 + j * 0.075, 0.093, 0.024, 0.0085, 0.0036), hull: 0.25 });
   return P;
 };
@@ -97,7 +98,7 @@ export const KibbleBag: React.FC<KibbleBagProps> = ({ tilt = 0, shadows = true, 
 const NK = 30;
 export type KibbleProps = { from: V3; to: V3; t: number; t0?: number; t1?: number; spread?: number; shadows?: boolean };
 /** a stream of kibble from the bag's mouth down to the bowl: pieces leave between t0 and t1 (seconds), each falls under gravity */
-export const Kibble: React.FC<KibbleProps> = ({ from, to, t, t0 = 0, t1 = 1e6, spread = 0.03, shadows = true }) => {
+export const Kibble: React.FC<KibbleProps> = ({ from, to, t, t0 = 0, t1 = 1e6, spread = 0.022, shadows = true }) => {
   const h = Math.max(0.02, from[1] - to[1]), v0 = 0.25, fall = (-v0 + Math.sqrt(v0 * v0 + 2 * 9.8 * h)) / 9.8, B: Bones = {};
   for (let i = 0; i < NK; i++) {
     const age0 = t / fall + i / NK, lap = Math.floor(age0), a = (age0 - lap) * fall, born = t - a, s = i * 7 + lap * 131; if (born < t0 || born > t1) { B[`k${i}`] = HIDE; continue; }
@@ -115,17 +116,17 @@ const flat = (y: number): Surf => ({ P: (u, a) => new THREE.Vector3(u * 0.1, y, 
 /** the sitting-cat silhouette as patches: at(x, y m from its foot) on any surface; k = size of 1 m in u */
 const catMark = (id: string, bone: string, s: Surf, ku: number, y0: number, z: number, lift: number): Part[] => {
   const d = (n: string, x: number, y: number, dx: number, dy: number, sh?: (q: number) => number, al?: "u" | "a"): Part => ({ bone, role: "plum", g: decal(`madame:mark:${id}${n}`, s, x * z * ku, (y0 + y * z) * 10 * D, dx * z * ku, dy * z * 10 * D, lift, sh, al), hull: 0 });
-  return [d("body", 0, 0.32, 0.27, 0.34, (x) => Math.pow(Math.max(0, 1 - Math.abs(x) ** 2.4), 0.5) * (0.78 - 0.24 * x), "a"), d("head", 0, 0.76, 0.21, 0.17), d("eL", -0.125, 0.94, 0.075, 0.13, (x) => 0.5 - 0.5 * x, "a"), d("eR", 0.125, 0.94, 0.075, 0.13, (x) => 0.5 - 0.5 * x, "a"), d("tail", 0.34, 0.12, 0.2, 0.055)];
+  return [d("body", 0, 0.32, 0.27, 0.34, (x) => Math.pow(Math.max(0, 1 - Math.abs(x) ** 2.4), 0.5) * (0.78 - 0.24 * x), "a"), d("head", 0, 0.76, 0.21, 0.17), d("eL", -0.125, 0.9, 0.075, 0.11, (x) => 0.5 - 0.5 * x, "a"), d("eR", 0.125, 0.9, 0.075, 0.11, (x) => 0.5 - 0.5 * x, "a"), d("tail", 0.29, 0.09, 0.22, 0.06)];
 };
 const tinParts = (): Part[] => {
-  const { r, h } = TIN, P: Part[] = [{ bone: "tin", role: "gold", g: lathe("madame:tin", [[0, 0.001], [r - 0.003, 0], [r, 0.002], [r, h - 0.001], [r + 0.0014, h], [r + 0.0012, h + 0.0014], [r - 0.002, h + 0.0014], [r - 0.003, h - 0.004], [0, h - 0.0042]], 1, 1, 56) }, { bone: "tin", role: "gold2", g: ring(r, r, 0.0026, 0.0014, 0, 250), m: T(0, 0.0035, 0), hull: 0 }];
+  const { r, h } = TIN, P: Part[] = [{ bone: "tin", role: "gold", g: lathe("madame:tin", [[0, 0.001], [r - 0.003, 0], [r, 0.002], [r, h - 0.001], [r + 0.0014, h], [r + 0.0012, h + 0.0014], [r - 0.002, h + 0.0014], [r - 0.003, h - 0.012], [0, h - 0.0122]], 1, 1, 56) }, { bone: "tin", role: "gold2", g: ring(r, r, 0.0026, 0.0014, 0, 250), m: T(0, 0.0035, 0), hull: 0 }];
   P.push({ bone: "tin", role: "label", g: decal("madame:tinlab", tinSide, 0, h * 5 * D, 0.42, 0.0085 * 10 * D, 0.0012, (x) => Math.pow(Math.max(0, 1 - Math.abs(x) ** 8), 1 / 8)), hull: 0 }, ...catMark("side", "tin", tinSide, 1 / (Math.PI * r), h * 0.5 - 0.0075, 0.0145, 0.0026));
   // pate inside: a smooth pink top with a swirl
-  P.push({ bone: "tin", role: "pate2", g: sblob(r - 0.0035, 0.0035, r - 0.0035, 2.4, 0.05, 251, 30), m: T(0, h - 0.0035, 0), hull: 0 }, { bone: "tin", role: "pate", g: tubePath("madame:tinsw", Array.from({ length: 30 }, (_, i): V3 => { const u = i / 29, f = u * TAU * 2.2, q = 0.027 * (1 - u) + 0.002; return [Math.cos(f) * q, h - 0.0012 + u * 0.002, Math.sin(f) * q]; }), 0.0032, 80), hull: 0.25 });
+  P.push({ bone: "tin", role: "pate2", g: sblob(r - 0.0035, 0.0035, r - 0.0035, 2.4, 0.05, 251, 30), m: T(0, h - 0.0085, 0), hull: 0 }, { bone: "tin", role: "pate", g: tubePath("madame:tinsw", Array.from({ length: 30 }, (_, i): V3 => { const u = i / 29, f = u * TAU * 2.2, q = 0.027 * (1 - u) + 0.002; return [Math.cos(f) * q, h - 0.0052 + u * 0.0016, Math.sin(f) * q]; }), 0.0029, 80), hull: 0.25 });
   // lid: hinged at the back; its own space = the hinge
   const L = (y: number) => T(0, y, r - 0.002);
   P.push({ bone: "lid", role: "gold2", g: lathe("madame:tinlid", [[0, 0], [r - 0.0045, 0], [r - 0.0035, 0.001], [r - 0.004, 0.002], [r - 0.007, 0.0014], [0, 0.0014]], 1, 1, 48), m: L(0), hull: 0.5 }, { bone: "lid", role: "gold", g: ring(0.0265, 0.0265, 0.0012, 0.0011, 0, 252), m: L(0.0018), hull: 0 });
-  P.push(...catMark("lid", "lid", flat(0.0014), 10, -0.0195, 0.036, 0.0009).map((p) => ({ ...p, m: L(0) })), { bone: "lid", role: "gold", g: geo("madame:pull", () => smoothNormals(new THREE.TorusGeometry(0.0062, 0.0014, 8, 24).rotateX(Math.PI / 2))), m: mul(L(0.004), T(0, 0, r - 0.0135)), hull: 0.25 });
+  P.push(...catMark("lid", "lid", flat(0.0014), 10, -0.0135, 0.031, 0.0009).map((p) => ({ ...p, m: L(0) })), { bone: "lid", role: "gold", g: geo("madame:pull", () => smoothNormals(new THREE.TorusGeometry(0.0062, 0.0014, 8, 24).rotateX(Math.PI / 2))), m: mul(L(0.004), T(0, 0, r - 0.0095)), hull: 0.25 });
   return P;
 };
 export type FancyTinProps = Placed & { open?: number };

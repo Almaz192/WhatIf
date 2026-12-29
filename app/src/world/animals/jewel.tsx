@@ -1,3 +1,8 @@
+// READY  <JewelShop f target size keyDir? keyI? fillI? street? /> with its own light; shot look "golden". The world frame of street.tsx. Points (metres):
+//   FISH 0.42,1.0,-12.47 = the counter top under the middle of the bowl (diameter 0.3, free 0.2 around) | BUST.p -0.3,1.06,-12.68 (foot), BUST.chest = the print, height 0.42; it looks at +z
+//   HERO_AT 0.42,0,-11.72 yaw 180 (customer; bend the spine ~22) | CLERK_AT -1.3,0,-13.5 | COP_AT 2.6,0,-10.6 | COUNTER x -2.4..2.0, z -12.95..-12.25, top 1.0
+//   Cameras: counter [.55,1.5,-9.75]->[0,1.25,-13] fov 58, bust [-.1,1.42,-11.75]->BUST.chest fov 40, bowl with the bust [.95,1.3,-11.75]->[.12,1.16,-12.75] fov 44: with keyDir={KEY_FRONT};
+//   over the bowl to the hero, BOOKS behind him [.1,1.25,-14.3]->[.3,1.35,-9] fov 50, the whole shop [-2.9,1.7,-14.2]->[1.6,1.15,-9.8] fov 62: with the default KEY_BACK.
 // What If 18 "Talk to Animals" (agent S): INSIDE THE JEWELRY STORE after the theft. The SAME world frame as street.tsx: the shop is x -4..4, z -15..-9.35, floor y 0, ceiling 3.2; the window and
 // the door look out on the evening street (police tape, BOOKS across the road). The customer stands on the +z side of the counter and looks at -z.
 //   <JewelShop f target size keyDir? keyI? street? />   everything with the light. keyDir = the direction TO the main lamp (default: from behind the counter, it lights the face of the customer;
@@ -72,7 +77,7 @@ const room = (): Parts => {
   // a velvet mat, a turned foot under the bust
   box(P, "wine", [-0.72, 0.14], [0.985, 1.005], [-12.9, -12.33]); cyl(P, "brass", [BUST.p[0], BUST.p[2]], [1.0, 1.022], 0.15, 0.15, 36); cyl(P, "wine", [BUST.p[0], BUST.p[2]], [1.02, 1.062], 0.135, 0.12, 36);
   // lamps: globes over the counter, sconces, spots in the ceiling
-  for (const x of PEND) { cyl(P, "brass", [x, PZ], [2.6, H - 0.05], 0.008, 0.008, 8); cyl(P, "brass", [x, PZ], [2.53, 2.63], 0.075, 0.03, 18); const g = new THREE.SphereGeometry(0.115, 24, 16); g.translate(x, 2.45, PZ); addGeo(P, "spot", g); }
+  for (const x of PEND) { cyl(P, "brass", [x, PZ], [2.6, H - 0.05], 0.014, 0.014, 10); cyl(P, "brass", [x, PZ], [2.53, 2.63], 0.075, 0.03, 18); const g = new THREE.SphereGeometry(0.115, 24, 16); g.translate(x, 2.45, PZ); addGeo(P, "spot", g); }
   for (const [s, z] of SCON) { box(P, "brass", s < 0 ? [-3.96, -3.9] : [3.9, 3.96], [1.72, 2.0], [z - 0.05, z + 0.05]); cyl(P, "brass", [s * 3.82, z], [1.84, 1.88], 0.05, 0.05, 16); box(P, "brass", s < 0 ? [-3.92, -3.82] : [3.82, 3.92], [1.85, 1.87], [z - 0.012, z + 0.012]); const g = new THREE.SphereGeometry(0.075, 20, 14); g.scale(1, 1.3, 1); g.translate(s * 3.82, 1.97, z); addGeo(P, "spot", g); }
   // a mirror on the west wall, a poster on the east wall, a little stool
   { const g = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 48); g.rotateZ(Math.PI / 2); g.scale(1, 1.35, 1); g.translate(-3.93, 1.85, -12.1); addGeo(P, "brass", g); const m = new THREE.CylinderGeometry(0.43, 0.43, 0.02, 48); m.rotateZ(Math.PI / 2); m.scale(1, 1.38, 1); m.translate(-3.905, 1.85, -12.1); addGeo(P, "mirror", m); }
@@ -111,5 +116,6 @@ export const JewelShop: React.FC<JewelProps> = ({ f, target = [0, 1.1, -12.2], s
     {PEND.map((x) => <Halo key={x} p={[x, 2.45, PZ]} s={0.85} c="#ffcf86" k={0.45} />)}{SCON.map(([s, z], i) => <Halo key={i} p={[s * 3.76, 1.97, z]} s={0.7} c="#ffcf86" k={0.45} />)}
     <pointLight position={[-0.3, 2.3, -12.2]} color="#ffe0b4" intensity={5.5} distance={7} decay={1.5} /><pointLight position={[0, 2.2, -14.2]} color="#ffd6a0" intensity={4} distance={6} decay={1.5} />
     <pointLight position={[-3.3, 1.9, -11.6]} color="#ffc476" intensity={3} distance={5} decay={1.5} /><pointLight position={[3.3, 1.9, -11.8]} color="#ffc476" intensity={3} distance={5} decay={1.5} />
+    {street ? <pointLight position={[0.5, 4.2, 3.2]} color="#ffd09a" intensity={85} distance={15.5} decay={1.35} /> : null}
   </>);
 };

@@ -48,12 +48,14 @@ const SEAT: Record<MadamePose, Seat> = {
   },
 };
 /** the lowered head of "eat" (mouth in the food) */
-const DIP = { head: [0.134, 0.197, 50] as V3, mane: [0.146, 0.13, 62] as V3 };
+const DIP = { head: [0.162, 0.155, 34] as V3, mane: [0.158, 0.112, 46] as V3 };
 const TS = 0.05, TR = [0.028, 0.032, 0.035, 0.036, 0.035, 0.032, 0.027, 0.021, 0.014, 0.006];
 
 // ================================================================ parts
 type P3 = [V3, V3, V3];
-const tuft = (id: string, bone: string, role: string, p: P3 | V3[], n: V3, w: number, th: number, hull = 0.5, fine = false): Part => ({ bone, role, g: strand(`madame:${id}`, p, n, [w * 0.6, w, w * 0.7, 0], [th * 0.7, th, th * 0.7, 0]), hull, fine });
+/** the outline of a lock of fur, root to tip (one value per ring of a 3-point strand) */
+const LOCK = Array.from({ length: 9 }, (_, i) => { const u = i / 8; return u < 0.35 ? 0.6 + 0.4 * Math.sin((u / 0.35) * (Math.PI / 2)) : Math.cos(((u - 0.35) / 0.65) * (Math.PI / 2)); });
+const tuft = (id: string, bone: string, role: string, p: P3 | V3[], n: V3, w: number, th: number, hull = 0.5, fine = false): Part => ({ bone, role, g: strand(`madame:${id}`, p, n, LOCK.map((q) => q * w), LOCK.map((q) => q * th)), hull, fine });
 /** the lash line on the rim of a lid (unit eye): an ink arc, upper = with a wing at the outer corner */
 const lash = (k: number, upper: boolean) => geo(`madame:lash${k}${upper}`, () => {
   const p: THREE.Vector3[] = [], R = 1.19; for (let i = 0; i <= 12; i++) { const a = (-82 + (164 * i) / 12) * (Math.PI / 180) * k; p.push(new THREE.Vector3(Math.sin(a) * R, 0, Math.cos(a) * R)); }
@@ -82,7 +84,7 @@ const headParts = (): Part[] => {
   P.push(...coat("hb", "head", s, [[1, 50], [0.8, 44], [-0.8, 44], [0.62, 30], [-0.62, 30], [0.9, 18], [-0.9, 18], [0.72, 2], [-0.72, 2], [1, -6]], [0, -46], 0.026, 0.01, (i) => i > 4));
   for (const [i, x] of [-0.062, 0.062, -0.043, 0.043, -0.02, 0.02].entries()) P.push(tuft(`beard${i}`, "head", i < 2 || i > 3 ? "fur" : "fur2", [[x * 0.95, -0.045, 0.04 - Math.abs(x) * 0.2], [x * 1.12, -0.072, 0.05 - Math.abs(x) * 0.25], [x * 1.25, -0.096 + Math.abs(x) * 0.12, 0.044 - Math.abs(x) * 0.3]], [x * 3, 0, 1], 0.017, 0.007));
   // crown: three small tufts between the ears
-  for (const [i, x] of [-0.018, 0.018, 0].entries()) P.push(tuft(`crown${i}`, "head", i === 2 ? "fur2" : "fur", [[x, 0.066, 0.012], [x * 1.2, 0.083, 0.012], [x * 1.8, 0.098 - Math.abs(x) * 0.4, 0.002]], [0, 0, 1], 0.012, 0.006));
+  for (const [i, x] of [-0.018, 0.018, 0].entries()) P.push(tuft(`crown${i}`, "head", i === 2 ? "fur2" : "fur", [[x * 0.7, 0.062, 0.016], [x, 0.08, 0.013], [x * 1.9, 0.103 - Math.abs(x) * 0.7, -0.002]], [0, 0, 1], 0.0085, 0.006));
   for (const [n, k] of SIDES) {
     // cheek ruff: a dark fan over a longer smoke-grey one, so the edge of the fur is light
     const fan = [[30, 0.03], [8, 0.045], [-14, 0.058], [-36, 0.058], [-60, 0.046]];
@@ -94,7 +96,7 @@ const headParts = (): Part[] => {
     for (const j of [0, 1]) P.push({ bone: "head", role: "smoke", g: decal(`madame:ck${n}${j}`, s, k * (0.4 + j * 0.03), -20 - j * 13, 0.06, 2.6, 0.0025), hull: 0 });
     // muzzle, whisker dots, whiskers
     P.push({ bone: "head", role: "light", g: sblob(0.028, 0.0205, 0.025, 2.2, 0.03, 175 + k, 24), m: T(k * 0.0205, -0.0355, 0.0625), hull: 0.5 });
-    for (const j of [0, 1, 2]) { const h = [0.01, 0.0, -0.011][j]; P.push({ bone: "head", role: "whisk", g: tubePath(`madame:wh${n}${j}`, [[k * 0.04, -0.034 + h * 0.6, 0.076], [k * 0.085, -0.028 + h * 1.5, 0.088], [k * 0.152, -0.036 + h * 3, 0.066]], 0.0011, 14), hull: 0, fine: true }); }
+    for (const j of [0, 1, 2]) { const h = [0.01, 0.0, -0.011][j]; P.push({ bone: `wh${n}`, role: "whisk", g: tubePath(`madame:wh${n}${j}`, [[k * 0.04, -0.034 + h * 0.6, 0.076], [k * 0.085, -0.028 + h * 1.5, 0.088], [k * 0.152, -0.036 + h * 3, 0.066]], 0.0011, 14), hull: 0, fine: true }); }
     // the lip line and its corner
     P.push({ bone: "head", role: "ink", g: tubePath(`madame:lip${n}`, [[0, -0.037, 0.0842], [k * 0.007, -0.0495, 0.0812], [k * 0.02, -0.0555, 0.0712], [k * 0.034, -0.0535, 0.0722], [k * 0.0445, -0.0475, 0.0705]], 0.0017, 20), hull: 0 });
     P.push({ bone: `mc${n}`, role: "ink", g: tubePath(`madame:mc${n}`, [[0, 0, 0], [k * 0.006, 0.0015, -0.002], [k * 0.0135, 0.0065, -0.009]], 0.0017, 10), hull: 0 });
@@ -102,12 +104,12 @@ const headParts = (): Part[] => {
     P.push({ bone: `ear${n}`, role: "fur", g: facets(`madame:ear${n}`, [[-0.037, -0.016, 0.005], [0.037, -0.016, 0.005], [0.026, -0.016, -0.024], [-0.026, -0.016, -0.024], [k * 0.01 - 0.006, 0.056, -0.004], [k * 0.01 + 0.006, 0.056, -0.004], [-0.029, 0.018, 0.007], [0.029, 0.018, 0.007]]) });
     P.push({ bone: `ear${n}`, role: "pink", g: facets(`madame:earIn${n}`, [[-0.022, -0.006, 0.002], [0.022, -0.006, 0.002], [-0.022, -0.006, 0.0115], [0.022, -0.006, 0.0115], [k * 0.008, 0.043, 0.002], [k * 0.008, 0.041, 0.0065]]), hull: 0 });
     P.push(tuft(`etA${n}`, `ear${n}`, "smoke", [[k * 0.009, 0.044, -0.002], [k * 0.012, 0.066, -0.003], [k * 0.022, 0.09, -0.008]], [0, 0, 1], 0.0075, 0.005), tuft(`etB${n}`, `ear${n}`, "fur", [[k * 0.008, 0.042, 0.003], [k * 0.008, 0.06, 0.002], [k * 0.013, 0.077, -0.003]], [0, 0, 1], 0.0075, 0.005));
-    P.push(tuft(`eiA${n}`, `ear${n}`, "light", [[-k * 0.017, -0.012, 0.013], [-k * 0.008, 0.008, 0.0165], [k * 0.007, 0.024, 0.0165]], [0, 0, 1], 0.0085, 0.004), tuft(`eiB${n}`, `ear${n}`, "light", [[-k * 0.003, -0.012, 0.016], [k * 0.006, 0.002, 0.0195], [k * 0.02, 0.012, 0.018]], [0, 0, 1], 0.0085, 0.004));
-    P.push({ bone: `brow${n}`, role: "smoke", g: strand(`madame:brow${n}`, [[-k * 0.021, -0.003, 0.004], [-k * 0.004, 0.003, 0.0035], [k * 0.024, -0.002, -0.009]], [0, 0, 1], [0.001, 0.0066, 0.005, 0], [0.0012, 0.0045, 0.004, 0]), hull: 0.25 });
+    P.push(tuft(`eiA${n}`, `ear${n}`, "light", [[-k * 0.014, -0.006, 0.012], [-k * 0.007, 0.01, 0.0155], [k * 0.007, 0.024, 0.0165]], [0, 0, 1], 0.0085, 0.004), tuft(`eiB${n}`, `ear${n}`, "light", [[-k * 0.002, -0.007, 0.0145], [k * 0.006, 0.005, 0.0185], [k * 0.02, 0.012, 0.018]], [0, 0, 1], 0.0085, 0.004));
+    P.push({ bone: `brow${n}`, role: "smoke", g: strand(`madame:brow${n}`, [[-k * 0.021, -0.003, 0.004], [-k * 0.004, 0.003, 0.0035], [k * 0.02, -0.002, -0.007]], [0, 0, 1], [0.001, 0.0066, 0.005, 0], [0.0012, 0.0045, 0.004, 0]), hull: 0.25 });
   }
   P.push({ bone: "head", role: "pink", g: sblob(0.0125, 0.0082, 0.009, 2.5, 0.03, 177, 16), m: T(0, -0.0185, 0.0815), hull: 0.5 }, { bone: "head", role: "ink", g: tubePath("madame:phil", [[0, -0.024, 0.0868], [0, -0.031, 0.0862], [0, -0.038, 0.0835]], 0.0015, 8), hull: 0 });
   P.push({ bone: "jaw", role: "light", g: sblob(0.0265, 0.0145, 0.021, 2.3, 0.03, 178, 20), hull: 0.5 });
-  P.push({ bone: "mouth", role: "mouth", g: sblob(1, 1, 1, 2.4, 0, 5, 22), hull: 0.5 }, { bone: "tongue", role: "tongue", g: sblob(1, 1, 1, 2, 0, 6, 18), hull: 0 }, { bone: "lick", role: "tongue", g: sblob(0.0125, 0.017, 0.0055, 2.2, 0.02, 7, 20), hull: 0.5 });
+  P.push({ bone: "mouth", role: "mouth", g: sblob(1, 1, 1, 2.4, 0, 5, 22), hull: 0.5 }, { bone: "tongue", role: "tongue", g: sblob(1, 1, 1, 2, 0, 6, 18), hull: 0 }, { bone: "lick", role: "tongue", g: strand("madame:lick", [[0, -0.024, -0.02], [0, -0.014, -0.003], [0, 0.0, 0.0015], [0, 0.012, 0.001], [0, 0.02, -0.001]], [0, 0, 1], [0.009, 0.0115, 0.0128, 0.0125, 0.0105, 0.0045], [0.004, 0.0045, 0.0045, 0.0045, 0.004, 0.003], 6, 18), hull: 0.5 });
   for (const [n] of SIDES) P.push({ bone: `fang${n}`, role: "white", g: taper(0.0036, 0.0009, 0.0135, 0, 3, 0.6), hull: 0.25 });
   return P;
 };
@@ -185,8 +187,9 @@ export const madameBones = (i: BoneIn): Bones => {
     const gx = i.look[0] * 0.3 + i.gaze[0] - k * EYE.yaw * 0.8, gy = i.look[1] * 0.35 + i.gaze[1] - (i.lids > 0.3 ? 3 : 0), pu = mul(e, Ry(Math.max(-40, Math.min(40, gx))), Rx(-Math.max(-28, Math.min(28, gy)))); B[`pup${n}`] = pu;
     B[`slit${n}`] = mul(pu, S(0.55 + 0.95 * c01(i.pupil + F[10]), 0.96 + 0.12 * c01(i.pupil + F[10]), 1));
     B[`lid${n}`] = mul(e, Rz(-k * F[6] * (1 - i.blink)), Rx(-60 + 92 * u)); B[`low${n}`] = mul(e, Rz(k * F[6] * -0.3), Rx(66 - 36 * lo));
-    const bx = k * 0.046, by = 0.0505 + (L ? F[0] : F[1]) - 0.002 * i.blink; B[`brow${n}`] = mul(head, T(bx, by, faceZ(bx, Math.min(by, 0.058)) + 0.006), Rz(k * F[2]), Ry(k * 6));
-    const tw = 9 * Math.max(0, Math.sin(t * 1.1 + k * 2)) ** 14; B[`ear${n}`] = mul(head, T(k * 0.062, 0.058, -0.006), Ry(k * (18 + F[9] * 1.4)), Rz(-k * (24 + tw + F[9])), Rx(-4 - F[9] * 0.5));
+    const bx = k * 0.041, by = 0.0505 + (L ? F[0] : F[1]) - 0.002 * i.blink; B[`brow${n}`] = mul(head, T(bx, by, faceZ(bx, Math.min(by, 0.058)) + 0.006), Rz(k * F[2]), Ry(k * 6));
+    const tw = 9 * Math.max(0, Math.sin(t * 1.1 + k * 2)) ** 14; B[`ear${n}`] = mul(head, T(k * 0.065, 0.06, -0.006), Ry(k * (18 + F[9] * 1.4)), Rz(-k * (24 + tw + F[9])), Rx(-4 - F[9] * 0.5));
+    B[`wh${n}`] = mul(head, about([k * 0.04, -0.034, 0.076], Rz(k * 30 * d)));
     B[`mc${n}`] = mul(head, T(k * 0.0445, -0.0475, 0.0705), Rz(k * ((L ? F[7] : F[8]) - 14)));
   }
   // mouth
@@ -194,9 +197,9 @@ export const madameBones = (i: BoneIn): Bones => {
   B.jaw = mul(head, T(jx, -0.0565 - 0.029 * m, 0.0585 - 0.004 * m), Rx(10 * m));
   B.mouth = m > 0.02 ? mul(head, T(jx * 0.5, -0.05 - 0.013 * m, 0.0585), S(0.0215 + 0.004 * m, 0.003 + 0.0265 * m, 0.0205)) : HIDE;
   B.tongue = m > 0.12 ? mul(head, T(jx, -0.052 - 0.0225 * m, 0.0675), S(0.0155, 0.0035 + 0.0085 * m, 0.0145)) : HIDE;
-  for (const [n, k] of SIDES) B[`fang${n}`] = m > 0.12 ? mul(head, T(k * 0.0135, -0.0495, 0.0785), Rz(k * 3), S(1, smooth(m * 2.2), 1)) : HIDE;
+  for (const [n, k] of SIDES) B[`fang${n}`] = m > 0.12 && lk < 0.08 ? mul(head, T(k * 0.0135, -0.0495, 0.0785), Rz(k * 3), S(1, smooth(m * 2.2), 1)) : HIDE;
   // licking her lips: the tongue sweeps from one corner over the muzzle to the other
-  const lx = mix(-1, 1, smooth(li)); B.lick = lk > 0.08 ? mul(head, T(0, -0.054, 0.072), Rz(-lx * 52), Rx(-10), T(0, -0.012 + 0.032 * smooth(lk * 1.3), 0.0135), Rx(12)) : HIDE;
+  const lx = mix(-1, 1, smooth(li)); B.lick = lk > 0.08 ? mul(head, T(0, -0.054, 0.072), Rz(-lx * 52), T(0, -0.016 + 0.032 * smooth(lk * 1.3), 0.0215), Rx(4)) : HIDE;
   // legs
   for (const [n, k] of SIDES) {
     const M = (p: V3) => new THREE.Vector3(p[0] * k, p[1], p[2]);
