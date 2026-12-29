@@ -34,7 +34,7 @@ export const CUT = {
   n1: W.eat - 6, n2: W.oneNight - 6, n3: W.falls - 12,
   p1: W.pick - 7,
   b1: W.touched - 9, b2: W.italian3 - 12,
-  e1: W.now2 - 6, e2: W.name - 12, e3: W.bank - 10, e4: W.hid1 - 12, e5: W.hid2 - 12,
+  e1: W.now2 - 6, e2: W.name - 12, e3: W.bank - 10, e4: W.hid1 - 12, e5: W.hid2 - 12, e6: W.tonyEnd + 4,
   c1: W.man2 - 6, c2: W.did - 9, c3: W.i - 9, c4: W.truth - 12, c5: W.do - 9, c6: W.no - 12, c7: W.lie - 14,
   g1: W.smiles - 10, g2: W.takes - 7, g3: W.walks - 7, g4: W.doorEnd + 5,
   s1: W.then - 6, s2: W.turn - 14, s3: W.just2 - 7, s4: W.quietlyEnd + 8, s5: W.slacciataEnd + 9, s6: W.look + 4,

@@ -1,4 +1,4 @@
-# What If 19: звук, этап 1 (палитра, 2026-12-30)
+# What If 19: звук (палитра и сведение, 2026-12-30)
 
 Палитра: `WhatIf/assets/sfx_touch/` (217 wav, 48 кГц, настоящие записи; источники в `WhatIf/assets/LICENSES.md`).
 Одиночные звуки моно, пик −3 dBFS; воздух, вихрь и фоны стерео; фоны тише (−6…−10 dBFS).
@@ -74,18 +74,23 @@
 `fork_plate_2`, `plate_clink_5`, `plate_stack_3`, `bite_crust_{2,3}`, `chew_4`, `chef_wail`, `chef_sob`, `chef_cry_4`,
 `chef_sniff_{2,3}`, `book_close`, `notebook_slap_{2,3}`, `desk_break_3`, `whoosh_{5..8}`, `tap_finger_4`, `tap_cover_{3,4}`.
 
-## Музыка (из `Generations/assets/music`, не Mixkit; `index.json` не менялся)
-| Часть | Трек | С какой секунды | Замер | `used_in` | Права |
-|---|---|---|---|---|---|
-| h1–p1: любопытство, игривая тайна | `horror_pixabay_musicbox` | 32 | −15,8 LUFS, ≈117 уд/мин, 300–4000 Гц 49 % (слышно с телефона) | gen29, gen42 | Pixabay Content License, Universfield; Content ID не заявлен (проверено 2026-12-25) |
-| b1–s4: чёрная книжка и мужчина | `horror_pixabay_coldair` | 30 | −14,0 LUFS, волны, середина 29 % | gen29 | Pixabay Content License; Content ID не заявлен |
-| замена для b1–s4 | `horror_pixabay_anomaly` | 22 | −20,9 LUFS, очень ровный, середина 22 % (на телефоне почти гул) | gen29 | то же |
+## Этап 2: сведение (`tools/audio/sound_touch.py`)
+Одна команда из `WhatIf/`: `python tools/audio/sound_touch.py` (до неё `source ../Generations/tools/env.sh`).
+Кадры `W` / `CUT` / `TOTAL` каждый раз берутся из `timeline.ts`; события повторяют моменты из `shots_home/table/man.tsx`.
+Выход: `mix.wav`, `music.wav`, `sfx.wav` (эффекты + фоны), `stems/`, `cues.txt` (уровни по шотам, все события).
+Пока нет `voice/voice.wav`: голоса в `mix.wav` нет (около −23 LUFS), `stems/voice.wav` — заглушка из розового шума.
+Появились `voice.wav` и новый `words.json` — та же команда даёт полный микс −14 LUFS.
 
-Почему: оба звучали 1–2 раза, не бодрые. Шкатулка даёт «книжную магию» и лёгкую игривость первой половины; ровная
-тревожная подложка держит напряжение, не споря с вихрем. Музыка стоп на `hadnt` (под скрип пластинки), возврат на `italian#1`;
-смена трека на `touched` (после провала и `hit_piano_low`); тишина на `no` → `lie`; после `slacciata` уходит, конец без аккорда.
-Риск: трек из музыкальной шкатулки прослушать — если уводит в хоррор, взять на первую часть `toon_ins_sneaky`
-(27 с, −15,7 LUFS, ≈70 уд/мин, середина 78 %, но звучал уже 8 раз).
+## Музыка (из `Generations/assets/music`)
+| Часть | Трек | Как звучит в ролике |
+|---|---|---|
+| h1 → `hadnt`, i1 → `touched` | `toon_ins_sneaky` (петля 5 тактов) | обрыв под скрип пластинки, возврат на словаре |
+| `touched` → `s1` | `horror_pixabay_anomaly` с 22 с (+6 дБ на 1,4 кГц) | дыры на «Tony» и на «No» / «That's a lie», после «again» почти уходит |
+| с `s1` | без музыки | огонь, стекло, улица |
+
+Музыкальная шкатулка (`horror_pixabay_musicbox`) не взята: по описанию это минорная «creepy music box».
+`theme_mix_discover` — тёплый и с надеждой, не загадочный. `20s_ins_minimal` — рваный по громкости.
+`toon_ins_sneaky` звучал уже 8 раз — это минус.
 
 ## Чего не нашлось
 - Настоящего «сыра, который тянется»: вместо него два тихих `cheese_stretch` (мокрое хлюпанье).

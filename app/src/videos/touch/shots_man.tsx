@@ -21,7 +21,7 @@ import { beats, CUT, W } from "./timeline";
 const FACES = {
   mCalm: { eye: "half", brow: "neutral", mouth: "line", blush: 0.3, look: [0, 1] }, mTalk: { eye: "half", brow: "neutral", mouth: "o", blush: 0.3, look: [0, 1] },
   mHalf: { eye: "half", brow: "neutral", mouth: "halfsmile", blush: 0.3, look: [0, 1] }, mSmile: { eye: "half", brow: "neutral", mouth: "smile", blush: 0.3, look: [0, 1] },
-  mFlat: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [0, 1] }, mSide: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [-8, 2] }, mSideTalk: { eye: "half", brow: "neutral", mouth: "slack", blush: 0.3, look: [-8, 2] }, mStare: { eye: "half", brow: "neutral", mouth: "set", blush: 0.2, look: [0, 0] },
+  mFlat: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [0, 1] }, mSide: { eye: "half", brow: "neutral", mouth: "set", blush: 0.3, look: [-8, 2] }, mSideTalk: { eye: "half", brow: "neutral", mouth: "slack", blush: 0.3, look: [-8, 2] }, mStare: { eye: "half", brow: "neutral", mouth: "tight", blush: 0.2, look: [0, 0] },
   hStill: { eye: "shock", brow: "worried", mouth: "tight", blush: 0.2, look: [0, 0] }, hLow: { eye: "kid", brow: "worried", mouth: "tight", blush: 0.3, look: [0, 5] }, hUp: { eye: "shock", brow: "worried", mouth: "tight", blush: 0.1, look: [0, -4] },
   hPlain: { eye: "kid", brow: "worried", mouth: "set", blush: 0.4, look: [0, -1] }, hTalk: { eye: "kid", brow: "worried", mouth: "o", blush: 0.4, look: [0, -1] },
   hFlat: { eye: "kid", brow: "neutral", mouth: "tight", blush: 0.5, look: [0, 0] }, hFlatTalk: { eye: "kid", brow: "neutral", mouth: "o", blush: 0.5, look: [0, 0] },
@@ -105,7 +105,7 @@ const c4 = sh("c4-truth", CUT.c4, CUT.c5, "interior", move(CUT.c4, CUT.c5, [-0.3
 
 // ================================================================ c5: "Do you speak Italian?" He leans to the table; behind them the cook has stopped with a pizza in his hands
 const c5 = sh("c5-italian", CUT.c5, CUT.c6, "interior", move(CUT.c5, CUT.c6, [2.34, 1.5, 1.94], [2.2, 1.49, 1.84], [-0.8, 1.22, -0.5], [-0.8, 1.23, -0.5], 53, 52),
-  ({ f }) => { const l = ss(CUT.c5 - 4, CUT.c5 + 22, f), b = beats(W.do - 2, W.no - 8), a = manA(f, SIDE, SIDE_YAW, { look: [0, -4], ...faces(f, [[0, speak(f, "mCalm", "mTalk", b)]], [W.italian4End + 4]) }, { pelvis: [8 * l, 0, 0], spine: [5 + 19 * l, 0, 0], neck: [-3 * l, 0, 0], hipL: [-8 * l, 0, 3], hipR: [-8 * l, 0, -3] });
+  ({ f }) => { const l = ss(CUT.c5 - 4, CUT.c5 + 22, f), b = beats(W.do - 2, W.no - 8), a = manA(f, SIDE, SIDE_YAW, { look: [-20 * l, -4 + 12 * l], ...faces(f, [[0, speak(f, "mCalm", "mTalk", b)]], [W.italian4End + 4]) }, { pelvis: [8 * l, 0, 0], spine: [5 + 19 * l, 0, 0], neck: [-3 * l, 0, 0], hipL: [-8 * l, 0, 3], hipR: [-8 * l, 0, -3] });
     const rest = hnd(a, 1, [0.3, 0.8, 0.12], [0.1, -1, 0.1], [-1, 0, 0], HAND.relaxed, { k: MAN.height }), tb: FH = { side: 1, wrist: [-0.85, TR.top + 0.05, 0.33], dir: [0.75, -0.22, -0.6], palm: [0, -1, 0], pose: HAND.rest, pole: [0.7, 0.3, -0.7], s: 1.14 };
     const H: FH = { ...tb, wrist: lerp3(rest.wrist, tb.wrist, l), dir: lerp3(rest.dir, tb.dir, l), palm: lerp3(rest.palm, tb.palm, l), pose: mixPose(HAND.relaxed, HAND.rest, l) }, m = noteLow(f);
     const h = heroA(f, { look: [-24, 10], ...faces(f, [[0, "hStill"]]) }, { spine: [3, -5, 0] }, 0.25);
@@ -121,7 +121,7 @@ const c7 = sh("c7-lie", CUT.c7, CUT.g1, "interior", move(CUT.c7, CUT.g1, [-0.12,
   ({ f }) => { const d = u01(f, CUT.c7 + 4, CUT.g1 - 9); return (<><Set f={f} target={[-0.2, 1, -2.8]} size={2.2} keyDir={[0.5, 0.9, 0.8]} keyI={2.1} /><Cook f={f} look={[0, 6 * d, 0]} dy={-0.53 * d} hat={0.25 + 0.5 * d} plate={false} /></>); }, { dof: { blur: 0.6, focus: [-0.2, 1.3, -3.2] } });
 
 // ================================================================ g1: he smiles. It takes its time
-const g1 = sh("g1-smile", CUT.g1, CUT.g2, "interior", move(CUT.g1, CUT.g2, [-0.36, 1.38, -0.52], [-0.38, 1.39, -0.46], [-1.0, 1.52, 0.62], [-1.0, 1.52, 0.62], 40, 37),
+const g1 = sh("g1-smile", CUT.g1, CUT.g2, "interior", move(CUT.g1, CUT.g2, [-0.36, 1.38, -0.52], [-0.38, 1.39, -0.46], [-0.915, 1.52, 0.66], [-0.915, 1.52, 0.66], 40, 37),
   ({ f }) => { const t0 = W.smiles - 4, a = manA(f, SIDE, SIDE_YAW, { look: [0, -9], expr: f < t0 + 9 ? mix("mFlat", "mHalf", ss(t0, t0 + 6, f)) : mix("mHalf", "mSmile", ss(t0 + 14, t0 + 20, f)), blink: Math.abs(f - CUT.g1 - 5) < 2 ? 1 : 0 }, { spine: [4, 0, 0], head: [0, 0, 5 * ss(t0, t0 + 26, f)] });
     return (<><Set f={f} target={[-1, 1.3, 0.5]} size={2} keyDir={[0.8, 0.75, -0.35]} keyI={2.3} fillI={0.6} /><Boss f={f} a={a} /></>); }, { dof: { blur: 1.4, focus: [-1.1, 1.58, 0.5] } });
 
@@ -157,7 +157,7 @@ const s1 = sh("s1-stops", CUT.s1, CUT.s2, "interior", move(CUT.s1, CUT.s2, [0.5,
 // ================================================================ the glass: doubles at their real places, mirrored for real
 const S2AT: V3 = [1.5, 0, 2.2];
 const s2 = sh("s2-glass", CUT.s2, CUT.s3, "interior", move(CUT.s2, CUT.s3, [2.17, 1.58, 1.46], [2.15, 1.58, 1.5], [1.46, 1.33, 3.2], [1.46, 1.33, 3.2], 44, 43),
-  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.8} fillI={1.6} /><Boss f={f} a={a} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
+  ({ f }) => { const face = faces(f, [[0, "mFlat"]], [CUT.s2 + 30]), a = bossDoor(f, face, {}, S2AT); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={2.8} fillI={1.6} /><Boss f={f} a={{ ...a, position: [1.41, 0, S2AT[2]] }} /><DoorReflection f={f} flip><Hero f={f} a={easy(f)} hands={[]} /><Boss f={f} a={a} /></DoorReflection></>); }, { dof: { blur: 0.4, focus: [1.2, 1.5, 4.4] } });
 
 // ================================================================ s3, s4: from the street, through the glass
 const s3 = sh("s3-street", CUT.s3, CUT.s4, "interior", move(CUT.s3, CUT.s4, [1.98, 1.56, 4.75], [1.94, 1.57, 4.5], [1.33, 1.44, 2.7], [1.33, 1.45, 2.7], 40, 39),
@@ -171,7 +171,7 @@ const s5 = sh("s5-look", CUT.s5, CUT.s6, "interior", move(CUT.s5, CUT.s6, [0.72,
   ({ f }) => { const eyes = CUT.s5 + 13, d = ss(CUT.s5 + 18, CUT.s5 + 40, f); return (<><Set f={f} target={[-0.3, 0.7, 0]} size={2.3} keyDir={[0.75, 0.9, 0.7]} keyI={2.4} /><Hero f={f} a={easy(f, d, faces(f, [[0, "hRelax"], [eyes, "hDown1"], [eyes + 4, "hDown2"]], [CUT.s5 + 5]))} hands={[]} /></>); }, { dof: { blur: 0.8, focus: [-0.4, 1.0, -0.15] } });
 
 // ================================================================ s6: the glass again. He looks at his shoe. The man looks at him
-const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.566, 1.25, 3.2], [1.566, 1.25, 3.2], 41.5, 41),
+const s6 = sh("s6-seen", CUT.s6, CUT.end, "interior", move(CUT.s6, CUT.end, [2.1, 1.4, 1.94], [2.1, 1.4, 1.98], [1.566, 1.225, 3.2], [1.566, 1.225, 3.2], 41.5, 41),
   ({ f }) => { const a = bossDoor(f, { look: [0, -5], ...faces(f, [[0, "mStare"]]) }, {}, [1.45, 0, 2.25]); return (<><Set f={f} reflect target={[1.2, 1.1, 2.4]} size={2.2} keyDir={[-0.4, 0.8, -0.6]} keyI={3.4} fillI={1.9} /><DoorReflection f={f} flip><Hero f={f} a={easy(f, 1, { look: [22, -26, 0] })} hands={[]} /><Boss f={f} a={{ ...a, rotationY: yawTo([1.45, 0, 2.25], [2.1, 0, 4.46]) }} /></DoorReflection></>); }, { dof: { blur: 0.2, focus: [1.2, 1.5, 4.4] } });
 void dirW; void handM;
 export const shots_man = (): Shot[] => [c1, c2, c3, c4, c5, c6, c7, g1, g2, g3, g4, s1, s2, s3, s4, s5, s6];
