@@ -65,7 +65,7 @@ def ss(a, b, f):
 
 
 # ================================================================ EFFECTS
-hero, wet = np.zeros((2, N)), np.zeros((2, N))
+hero, wet, tail = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N))   # tail = what may ring past the last word
 
 
 def put(buf, x, f, gain=1.0):
@@ -75,11 +75,18 @@ def put(buf, x, f, gain=1.0):
         buf[:, a:b] += gain * x[:, a - i:b - i]
 
 
+# a few library recordings that are not in this video's own palette: "pal:NAME" and "mid:NAME"
+EXTRA = dict(pal=os.path.join(GEN, "assets", "sfx", "natural"), mid=os.path.join(U.AS, "sfx_mid"))
+
+
 def snd(name):
+    if ":" in name:
+        d, n = name.split(":", 1)
+        return st(U.trim(U.load(os.path.join(EXTRA[d], n + ".mp3"))))
     return st(U.load(os.path.join(PAL, name + ".wav")))
 
 
-def ev(f, name, lufs, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.002, fout=0.05, at="start", cap=-7.0, a=0.0, b=None, until=None):
+def ev(f, name, lufs, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.002, fout=0.05, at="start", cap=-7.0, a=0.0, b=None, until=None, buf=None):
     """one recording at video frame f; lufs = its loudest 400 ms. at="peak": the loudest instant lands on f. until = frame by which it has ended"""
     x = snd(name)[:, ns(a): ns(b) if b else None]
     if rate != 1.0:
@@ -103,7 +110,7 @@ def ev(f, name, lufs, rate=1.0, p=0.0, rev=0.0, low=0, high=0, fin=0.002, fout=0
         x = x * (dbg(cap) / pk)
     if p:
         x = np.stack([x[0] * min(1, 1 - p), x[1] * min(1, 1 + p)])
-    put(hero, x, f)
+    put(hero if buf is None else buf, x, f)
     if rev:
         put(wet, x, f, rev)
     CUES.append((round(float(cue), 1), name, lufs))
@@ -257,7 +264,10 @@ def effects():
     ev(w["order"] - 3, "chair_creak_2", -29, p=0.15)
     ev(w["order"], "scribble_2", -26, p=0.35, until=w["pizza"] + 4)
     ev(w["order"] + 5, "sleeve_quick", -27, p=-0.1)
-    ev(w["pizza"] + 5, "pen_click", -26, p=0.35)
+    ev(c["r1"] + 6, "pencil_write_2", -29, p=0.35, until=c["r1"] + 32)         # the chef writes the whole time, to pizza+5
+    ev(c["r1"] + 33, "pencil_write_3", -29, p=0.35, until=w["order"])
+    ev(w["pizza"] + 5, "pencil_dot_3", -26, p=0.35, at="peak")
+    ev(kiss, "pal:PX30_suction_pop", -24, at="peak")                              # the kiss off the fingertips
     ev(w["restaurant"] - 5, "cloth_5", -29, p=-0.15)
     ev(opn, "cloth_3", -27)
     ev(kiss - 7, "cloth_7", -28)
@@ -266,18 +276,18 @@ def effects():
     ev(kiss + 6, "plate_down", -28, p=-0.5, rev=R)
     # ---------------- r2: the cook cries
     ev(c["r2"], "cloth_4", -26, p=0.1)
-    ev(c["r2"] + 2, "chef_sniff_1", -22)
+    ev(w["chef"], "chef_sniff_1", -21)
     ev(w["cries"], "chef_cry_1", -18, rev=R)
     ev(w["cries"] + 14, "chef_cry_3", -21, p=0.15, rev=R, until=c["n1"] + 6)
-    ev(c["r2"] + 26, "chef_cry_2", -24, p=-0.1, rev=R, until=c["n1"] + 4)
+    ev(w["cries"] + 3, "chef_wail", -23, p=-0.1, rev=R, until=c["n1"] + 4)
     # ---------------- n1: every night: plates, crust, cheese
     b = c["n1"] + 7
     ev(c["n1"] + 1, "plate_stack_1", -22, p=-0.35, rev=R)
     ev(c["n1"] + 5, "chair_creak_4", -31, p=0.2)
     ev(c["n1"] + 8, "plate_stack_2", -25, p=-0.3, rev=R)
-    ev(b + 1, "bite_crust_1", -20)
-    ev(b + 6, "cheese_stretch_1", -26, p=0.1)
-    ev(b + 14, "cheese_stretch_2", -27, p=-0.1)
+    ev(b, "bite_crust_1", -20)
+    ev(b + 3, "cheese_stretch_1", -26, p=0.1, until=b + 14)
+    ev(b + 11, "cheese_stretch_2", -27, p=-0.1, until=b + 21)
     ev(b + 20, "chew_1", -24)
     ev(b + 26, "chew_2", -26)
     ev(b + 30, "plate_clink_1", -28, p=0.4, rev=R)
@@ -304,23 +314,24 @@ def effects():
     for i, f in enumerate(footfalls(lambda f: walked(f + 27), c["n3"], min(hit + 26, c["p1"]), 0.53, D)):
         ev(f, f"step_man_{7 + i % 2}", -26 - 1.5 * i, p=0.3 + 0.1 * i, rev=R * 1.6, at="peak")
     ev(fall_from - 2, "coat_swish", -26, p=0.25, rate=1.15)
-    ev(fall_from + 1, "whoosh_3", -23)
+    ev(fall_from, "whoosh_3", -23)
     ev(hit, "notebook_slap_1", -15, at="peak", rev=R, cap=-5)
     ev(hit, "hit_heart", -22, at="peak")
-    ev(hit + 8, "notebook_slap_2", -25, at="peak", rev=R)
-    ev(hit + 12, "tap_cover_3", -30, at="peak")
+    ev(hit + 9, "notebook_slap_2", -25, at="peak", rev=R)
+    ev(hit + 13, "tap_cover_3", -29, at="peak")
     # ---------------- p1: he picks it up and waves it after the man
     grab, up, out = w["pick"] + 1, w["up"] + 5, w["give"] + 3
     ev(c["p1"] + 1, "chair_creak_1", -28)
     ev(c["p1"] + 3, "cloth_2", -26, p=-0.1)
-    ev(grab - 3, "notebook_pickup_1", -21)
+    ev(grab, "notebook_pickup_1", -21)
     ev(up, "cloth_7", -25)
-    ev(out, "sleeve_quick", -24, p=0.3)
+    ev(w["give"] + 4, "sleeve_quick", -24, p=0.3)                        # his "hey": only the arm, no second voice
     ev(out + 6, "step_man_8", -31, p=0.6, rev=0.3)
     # ---------------- b1: touched. Riser, a low note, the hall goes away, pages crawl out
     hit, go = w["touched"], w["touched"] + 4
     ev(hit, "riser_cymbal", -20, at="peak", a=0.9, fin=0.2)
-    ev(hit - 3, "hand_on_book_3", -20)
+    ev(hit, "hand_on_book_3", -20, at="peak")
+    ev(hit, "tap_finger_4", -23, at="peak")
     ev(hit, "hit_piano_low", -16, at="peak", rev=R, until=c["b2"] + 24, cap=-6)
     ev(go, "whoosh_deep_3", -19, until=c["b2"] + 10, fout=0.5)
     ev(go + 2, "page_snap_2", -23, rate=0.8, p=-0.4)
@@ -341,12 +352,11 @@ def effects():
     ev(w["everything"], "gasp", -21)
     ev(w["everything"] + 8, "page_snap_5", -24, rate=0.85, p=0.5)
     ev(w["everything"] + 14, "page_flip_8", -24, rate=0.8, p=-0.5)
-    # ---------------- e2: names and faces
-    ev(c["e2"], "page_flip_3", -21, p=-0.3)
-    ev(c["e2"] + 8, "page_flip_4", -22, p=0.3)
-    ev(w["name"] - 2, "page_sweep_4", -22, p=-0.2)
-    ev(w["name"] + 1, "scribble_3", -26, p=0.2, until=c["e3"] + 4)
-    ev(w["name"] + 2, "hit_fist_low", -19, at="peak")
+    # ---------------- e2: names and faces: six pages slap past until name+6
+    for i, n in enumerate(("page_snap_1", "page_snap_2", "page_snap_3", "page_snap_4", "page_snap_5", "page_flip_4")):
+        ev(c["e2"] + 1 + i * (w["name"] + 5 - c["e2"]) / 5, n, -21, p=(-0.4, 0.3, -0.2, 0.4, -0.3, 0.1)[i], at="peak")
+    ev(w["name"] + 1, "scribble_3", -27, p=0.2, until=c["e3"] + 4)
+    ev(w["name"] + 6, "hit_fist_low", -21, at="peak")
     # ---------------- e3: the banks crossed out one after another (the picture's own four strikes)
     d = (w["robbed"] - w["bank"]) / 2
     ev(c["e3"], "page_sweep_5", -21)
@@ -354,31 +364,31 @@ def effects():
         ev(f, f"scribble_{1 + i % 3}", -20 - (i == 3), rate=1.15, p=(-0.35, 0.0, 0.35, 0.15)[i], until=f + 8)
         ev(f + 3, "tap_finger_4", -27, at="peak", p=(-0.35, 0.0, 0.35, 0.15)[i])
     ev(w["robbed"], "hit_door_boom", -21, at="peak", until=c["e4"] + 8)
-    # ---------------- e4: the drawn barrel, then the real one
+    # ---------------- e4: the drawn barrel, then the real one: the lamp clicks on and rings (hid1+3 .. money+2)
     ev(c["e4"] + 1, "page_flip_1", -22)
     ev(w["hid1"], "pencil_dot_2", -23, at="peak")
-    ev(w["hid1"] + 3, "whoosh_4", -23, p=0.4)
+    ev(w["hid1"] + 3, "pal:PX22_light_switch", -20, at="peak", p=0.35)
+    ev(w["money"] - 2, "mid:px_ding_0", -23, p=0.4, rev=R, until=w["money"] + 26, fout=0.4)
     ev(w["money"] - 2, "chair_creak_2", -28)
-    ev(w["money"], "hit_stone", -21, at="peak", rate=0.8, low=1200)
-    ev(w["money"] + 2, "wood_crack_3", -25, p=0.45)
+    ev(w["money"], "hit_stone", -25, at="peak", rate=0.8, low=1200)
+    ev(w["money"] + 2, "wood_crack_3", -27, p=0.45)
     ev(w["money"] + 8, "gulp", -26)
-    # ---------------- e5: the plan with the cross; on "Tony" he understands and looks down
-    ev(c["e5"] + 2, "scribble_2", -24, until=w["tony"] - 2)
-    ev(w["tony"] - 1, "pencil_dot_3", -20, at="peak")
-    ev(w["tony"], "hit_thunder", -21, at="peak", until=w["tony"] + 40, fout=0.5)
-    ev(w["tony"] + 2, "whoosh_swish_2", -25, rate=0.8)
-    ev(w["tony"] + 8, "gulp", -25, until=c["e6"] + 6)
-    # ---------------- e6: under the table: both feet slowly go up, the lace hangs
+    # ---------------- e5: the cross at tony-4; the storm dies from tony-9; at tony+12 the chair creaks and all goes still
+    ev(c["e5"] + 1, "page_flutter_6", -24, p=-0.3, until=w["tony"], fout=0.3)
+    ev(c["e5"] + 2, "scribble_2", -24, until=w["tony"] - 5)
+    ev(w["tony"] - 4, "pencil_dot_3", -19, at="peak")
+    ev(w["tony"], "hit_thunder", -21, at="peak", until=w["tony"] + 12, fout=0.25)
+    ev(w["tony"] + 2, "whoosh_swish_2", -28, rate=0.8)
+    ev(w["tony"] + 12, "chair_creak_3", -24, p=-0.15)
+    # ---------------- e6: under the table, in the hush: both feet slowly go up, the lace hangs
     up = c["e6"] + 6
-    ev(c["e6"] + 1, "tap_cover_4", -27, rate=0.8, rev=R)
-    ev(up, "cloth_5", -24, p=0.15)
-    ev(up + 2, "chair_creak_3", -23, p=-0.15)
-    ev(up + 12, "chair_creak_4", -27, p=0.2)
-    ev(up + 16, "cloth_1", -29, rate=0.9, until=c["c1"] + 4)
-    ev(up + 27, "gulp", -27, rate=0.9, until=c["c1"] + 4)
+    ev(up, "cloth_5", -28, p=0.15)
+    ev(up + 12, "chair_creak_4", -29, p=0.2)
+    ev(up + 16, "cloth_1", -31, rate=0.9, until=c["c1"] + 4)
+    ev(up + 27, "gulp", -29, rate=0.9, until=c["c1"] + 4)
     # ---------------- c1: the man comes back; four heavy steps to the table (picture: z 2.5 -> 1.12)
     z = lambda f: 1.38 * ss(c["c1"] - 8, c["c2"] - 12, f)
-    st_ = footfalls(z, c["c1"], c["c2"] - 12, 0.46, 9.0)
+    st_ = footfalls(z, c["c1"], c["c2"] - 12, 0.69, 9.0)
     for i, f in enumerate(st_):
         ev(f, f"step_man_{1 + i % 4}", -24 + 1.2 * i, rev=R, at="peak")
     ev(c["c2"] - 12, "step_shoe_7", -19, rev=R, at="peak")
@@ -392,7 +402,7 @@ def effects():
     ev(w["read2"], "hit_piano_low", -25, at="peak", until=c["c3"] + 18, fout=0.4)
     # ---------------- c3: the notebook held out with both hands
     ev(c["c3"], "cloth_1", -27)
-    ev(c["c3"] + 8, "notebook_pickup_2", -25)
+    ev(c["c3"] + 5, "notebook_pickup_2", -24)
     ev(c["c3"] + 13, "chair_creak_2", -29, p=0.2)
     ev(w["open2End"] + 2, "gulp", -26, until=c["c4"] + 6)
     # ---------------- c4: that is the truth
@@ -403,7 +413,8 @@ def effects():
     ev(c["c5"], "chair_creak_3", -28, rate=0.85)
     ev(c["c5"] + 4, "cloth_6", -27, p=0.2)
     ev(c["c5"] + 8, "plate_clink_3", -29, p=-0.55, rev=0.25)
-    ev(c["c5"] + 20, "hand_on_book_4", -24)
+    ev(c["c5"] + 18, "hand_on_book_4", -23, at="peak")                         # the palm on the cloth, the table creaks
+    ev(c["c5"] + 18, "chair_creak_4", -27, rate=0.75, p=0.2)
     ev(c["c6"], "riser_violin", -28, at="peak", a=2.4, fin=0.6, until=c["c6"] + 3)
     # ---------------- c6: "No."
     ev(c["c6"] + 1, "glass_tink", -33, p=0.4)
@@ -411,7 +422,9 @@ def effects():
     ev(w["noEnd"] + 2, "gulp", -27, until=c["c7"] + 4)
     # ---------------- c7: a lie: the cook sinks behind the counter
     ev(c["c7"] + 4, "accent_slide_down", -22)
-    ev(c["c7"] + 6, "cloth_3", -28, p=0.2)
+    ev(c["c7"] + 4, "cloth_3", -27, p=0.2)                                     # the apron, the whole way down
+    ev(c["c7"] + 16, "cloth_1", -29, p=0.2)
+    ev(c["c7"] + 26, "cloth_2", -29, p=0.15, until=c["g1"] - 9)
     ev(c["c7"] + 12, "plate_down", -26, p=-0.2, rev=0.25)
     ev(c["c7"] + 16, "wood_crack_4", -30, p=0.3)
     ev(c["c7"] + 22, "plate_clink_4", -29, p=0.2, rev=0.25)
@@ -422,12 +435,15 @@ def effects():
     ev(t0 + 14, "hit_heart", -23, at="peak")
     # ---------------- g2: he takes the notebook; it does not come at once
     ev(c["g2"] + 1, "coat_swish", -28)
-    ev(w["takes"] + 2, "cloth_grab", -21)
+    ev(w["takes"] + 2, "cloth_grab", -23)
+    ev(w["takes"] + 2, "pal:PX29_leather_stretch", -21, a=0.45, b=1.5, until=w["notebook2"])
     ev(w["takes"] + 5, "notebook_pickup_1", -23)
-    ev(w["notebook2"] - 1, "cloth_3", -26, p=-0.3)
+    ev(w["notebook2"], "cloth_3", -25, p=-0.3)
     ev(w["notebook2"] + 3, "sleeve_quick", -27, p=0.2)
     # ---------------- g3: to the door
     ev(c["g3"], "coat_flap_1", -25, p=0.15)
+    ev(c["g3"] + 1, "step_tile_8", -23, p=0.05, rev=0.25, at="peak")
+    ev(c["g3"] + 26, "coat_swish", -30, p=0.35)
     walk = lambda f: 0.25 + 0.036 * (f - c["g3"])
     for i, f in enumerate(footfalls(walk, c["g3"] + 1, c["g4"], 0.594, 2.14)):
         ev(f, f"step_tile_{1 + i % 6}", -23 - 1.0 * i, p=0.1 + 0.08 * i, rev=0.25, at="peak")
@@ -435,36 +451,38 @@ def effects():
     ev(c["g3"] + 26, "chair_creak_4", -32, p=-0.4)
     # ---------------- g4: he breathes out and goes slack; the left leg slides out
     ev(c["g4"] + 1, "cloth_2", -28)
-    ev(w["breathe"] - 3, "sigh_relief", -21)
+    ev(w["breathe"] - 4, "sigh_relief", -21, until=w["breathe"] + 24, fout=0.25)
+    ev(w["breathe"] + 2, "chair_creak_1", -26)
     ev(w["again"] + 9, "chair_creak_2", -26)
     ev(w["again"] + 12, "exhale_3", -27, until=c["s1"] + 6)
     ev(w["again"] + 15, "step_shoe_2", -29, p=-0.3, rate=0.85)
-    # ---------------- s1: the hand on the door bar; then he stops
+    # ---------------- s1: the palm on the brass at s1+8; everything stops on "stops"
     ev(c["s1"] + 1, "step_tile_7", -24, rev=0.25, at="peak")
-    ev(c["s1"] + 3, "door_handle_1", -21, rev=R)
-    ev(c["s1"] + 9, "door_creak", -23, rev=R, until=w["stops"] - 1, fout=0.03)
-    ev(w["stops"], "latch_4", -22, at="peak", rev=R)
-    # ---------------- s2: his back, his face in the dark glass
-    ev(c["s2"] + 2, "hit_piano_low", -24, at="peak", rate=0.85, until=c["s3"] + 6, fout=0.5)
-    ev(w["turn"], "door_handle_4", -27, rev=R)
-    ev(c["s2"] + 30, "cloth_7", -32, until=c["s3"])
-    # ---------------- s3: from the street, through the glass
-    ev(c["s3"] + 3, "wind_gust_2", -27, fin=0.15)
-    ev(c["s3"] + 20, "cloth_6", -32)
-    ev(w["quietly"] + 6, "door_handle_5", -33, low=2500)
-    # ---------------- s4: the Italian phrase: nothing but the room and three tiny things
-    ev(c["s4"] + 2, "chair_creak_2", -30, until=w["hai"])
-    ev(c["s4"] + 9, "cloth_6", -31, low=4000)
-    ev(w["slacciataEnd"] + 2, "latch_1", -29, until=c["s5"] + 6)
+    ev(c["s1"] + 8, "hand_on_book_5", -22, at="peak", until=w["stops"])
+    ev(c["s1"] + 8, "door_handle_1", -21, rev=R, until=w["stops"])
+    ev(c["s1"] + 10, "door_creak", -23, rev=R, until=w["stops"], fout=0.03)
+    # ---------------- s2: his back, his face in the dark glass (very quiet: the hush holds)
+    ev(c["s2"] + 2, "cloth_4", -33)
+    ev(w["turn"], "door_handle_4", -32, rev=R)
+    ev(c["s2"] + 30, "cloth_7", -33, until=c["s3"])
+    # ---------------- s3: from the street, through the glass: a muffled street, a far car
+    ev(c["s3"] + 2, "pal:PX30_car_modern_away", -29, p=-0.4, high=60, low=1200, fin=0.5, until=c["s4"] + 4, fout=0.8)
+    ev(c["s3"] + 3, "wind_gust_2", -30, fin=0.15, low=3000)
+    ev(c["s3"] + 20, "cloth_6", -34, low=3000)
+    ev(w["quietly"] + 6, "door_handle_5", -35, low=2500)
+    # ---------------- s4: the Italian phrase: as good as silence
+    ev(c["s4"] + 2, "chair_creak_2", -34, until=w["hai"])
+    ev(c["s4"] + 9, "cloth_6", -35, low=4000)
+    ev(w["slacciataEnd"] + 2, "latch_1", -33, until=c["s5"] + 6)
     # ---------------- s5: the eyes and the head go down by themselves
     ev(c["s5"] + 2, "gulp", -28)
     ev(c["s5"] + 13, "cloth_6", -29)
-    ev(c["s5"] + 19, "chair_creak_1", -29, until=c["s6"] + 8)
-    # ---------------- s6: the shoe; after the last word nothing
+    ev(c["s5"] + 18, "chair_creak_1", -28, until=c["s6"] + 8)
+    # ---------------- s6: a low hit on the cut to the glass, chopped off by the end of the film; no sound after the words
     end = w["shoeEnd"]
+    ev(c["s6"], "hit_door_boom", -17, at="start", low=600, buf=tail, cap=-8)
     ev(c["s6"] + 1, "cloth_1", -31, until=end)
     ev(c["s6"] + 4, "chair_creak_3", -33, until=end)
-    ev(w["shoe"], "hit_heart", -20, at="peak", until=end)
 
 
 # ================================================================ BEDS
@@ -517,16 +535,20 @@ def beds():
     layer("amb_room_clock", [(0, -30), (room_end, -30), (room_end + 1, None)])
     steady.until(out, S(room_end), 0.25)
     out += keep
-    # the trattoria: quiet voices and crockery, the oven, a candle
-    layer("amb_trattoria_1", [(r1 - 6, None), (r1 + 1, -21), (b1 - 2, -21), (b1 + 14, None), (c1 - 4, None), (c1 + 8, -23), (s1 - 8, -23), (s1 + 6, None)], offset=4.0, most=9.0)
-    layer("amb_oven_fire", [(r1 - 6, None), (r1 + 1, -27), (b1, -27), (b1 + 14, -25), (c1 + 8, -26), (s1, -24), (s3 - 2, -24), (s3 + 2, -31), (s5 - 2, -31), (s5 + 2, -24), (TOTAL, -24)], offset=1.0)
-    layer("amb_candle", [(r1 - 6, None), (r1 + 1, -30), (b1, -30), (b1 + 14, None), (c1 + 8, -30), (s3 - 2, -30), (s3 + 2, None), (s5 - 2, None), (s5 + 2, -30), (TOTAL, -30)])
-    # the hall goes away under the black notebook: a low rumble instead of it
-    layer("rumble_low", [(b1 - 2, None), (b1 + 14, -24), (c1 - 4, -24), (c1 + 20, -31), (w["breathe"], -32), (w["againEnd"], None)], offset=0.5, most=9.0)
-    layer("heartbeat_slow", [(c["e1"] - 2, None), (c["e1"] + 20, -25), (c1 - 4, -25), (c["c5"], -26), (c["c6"] + 3, -22), (c["c7"] + 6, -22),
-                             (c["g1"], -27), (w["breathe"] - 6, -28), (w["breathe"] + 8, None), (c["s2"], None), (c["s2"] + 15, -29), (c["s4"] - 2, -29), (c["s4"] + 2, None)], most=3.0)
+    # the trattoria: quiet voices and crockery, the oven, a candle. The hum dies as the man comes, and all goes still on "stops"
+    c2, g1, g4, tony, stops = c["c2"], c["g1"], c["g4"], w["tony"], w["stops"]
+    layer("amb_trattoria_1", [(r1 - 6, None), (r1 + 1, -21), (b1 - 2, -21), (b1 + 14, None), (c1 - 4, None), (c1 + 4, -22), (c2 - 12, -34), (g1, -34), (g4 + 8, -26),
+                              (s1 - 2, -26), (s1 + 10, None)], offset=4.0, most=9.0)
+    layer("amb_oven_fire", [(r1 - 6, None), (r1 + 1, -27), (b1, -27), (b1 + 14, -25), (c1 + 8, -26), (stops - 2, -25), (stops + 3, -34), (s3 - 2, -34), (s3 + 2, -36),
+                            (s5 - 2, -36), (s5 + 2, -29), (TOTAL, -29)], offset=1.0)
+    layer("amb_candle", [(r1 - 6, None), (r1 + 1, -30), (b1, -30), (b1 + 14, None), (c1 + 8, -30), (stops - 2, -30), (stops + 3, -40), (s3 - 2, -40), (s3 + 2, None),
+                         (s5 - 2, None), (s5 + 2, -34), (TOTAL, -34)])
+    # the hall goes away under the black notebook: a low rumble instead of it (it sinks in the hush after "Tony")
+    layer("rumble_low", [(b1 - 2, None), (b1 + 14, -24), (tony + 8, -24), (tony + 14, -33), (c1 - 4, -33), (c1 + 20, -31), (w["breathe"], -32), (w["againEnd"], None)], offset=0.5, most=9.0)
+    layer("heartbeat_slow", [(c["e1"] - 2, None), (c["e1"] + 20, -25), (tony + 8, -25), (tony + 14, -30), (c1 - 4, -28), (c["c5"], -26), (c["c6"] + 3, -22), (c["c7"] + 6, -22),
+                             (g1, -27), (w["breathe"] - 6, -28), (w["breathe"] + 8, None)], most=3.0)
     # through the glass we stand in the street
-    layer("amb_street_quiet", [(s3 - 2, None), (s3 + 2, -23), (s5 - 2, -23), (s5 + 2, None)], offset=3.0, most=9.0)
+    layer("amb_street_quiet", [(s3 - 2, None), (s3 + 2, -24), (s5 - 2, -24), (s5 + 2, None)], offset=3.0, low=2500, most=9.0)
     cuts = [S(r1), S(b1 + 8), S(c1), S(s1), S(s3), S(s5)]
     return hp(out, 35), cuts
 
@@ -645,12 +667,14 @@ def main():
     bedw, bcuts = beds()
     mus, mcuts = music()
     sfx = hp(hero + convolve_st(wet, make_ir(0.8, 19)) * 0.6, 35)
-    sfx *= dbg(np.clip((VL - 9.0) - integrated(sfx), -6.0, 8.0))  # the effects stem ~9 LU under the narrator
+    trim = dbg(np.clip((VL - 9.0) - integrated(sfx), -6.0, 8.0))  # the effects stem ~9 LU under the narrator
+    sfx *= trim
     with contextlib.redirect_stdout(io.StringIO()):
         bedw = steady.flat(v, bedw, WORDS, bcuts, lu=15.0, quiet=-19.0)
         mus = steady.flat(v, mus, WORDS, mcuts, lu=11.5)
     steady.until(sfx, S(W["shoeEnd"]) + 0.05, 0.12)               # after the last word: no new sound, no tail
     steady.until(mus, S(CUT["s1"]), 0.2)
+    sfx += tail * trim
     sfx = protect(v, sfx, bedw + mus)
 
     base = v + sfx + bedw + mus
@@ -713,7 +737,7 @@ def report(out, full, vo, so, be, mo):
     holes = [f"{t:.1f} s" for d, t in levels if d < -65]
     lines.append(f"beds: quietest 0.25 s {min(levels)[0]:.1f} dBFS at {min(levels)[1]:.1f} s; holes under -65 dBFS: {', '.join(holes) or 'none'}")
     tail = out[:, ns(S(W["shoeEnd"]) + 0.2):]
-    lines.append(f"after the last word: {pdb(tail):.1f} dBFS (room tone only); music after s1: {pdb(mo[:, ns(S(CUT['s1'])):]):.0f} dBFS")
+    lines.append(f"after the last word: {pdb(tail):.1f} dBFS (room tone and the chopped low hit of s6); music after s1: {pdb(mo[:, ns(S(CUT['s1'])):]):.0f} dBFS")
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         sw = []

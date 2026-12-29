@@ -386,3 +386,5 @@ Pixabay Content License: бесплатно, в том числе в комме�
 | `amb_room_birds.wav` | `Generations/assets/sfx/natural/PX30_birds_yard.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
 | `amb_room_clock.wav` | `Generations/assets/sfx/natural/PX30_evening_room.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
 | `amb_candle.wav` | `Generations/assets/sfx/natural/PX29_candle_crackle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+
+Второй проход сведения (повторно, без копирования, читаются из исходных папок): `Generations/assets/sfx/natural/` `PX30_suction_pop`, `PX29_leather_stretch`, `PX22_light_switch`, `PX30_car_modern_away`; `WhatIf/assets/sfx_mid/px_ding_0.mp3` (источники и лицензии, как в разделах этих папок).
