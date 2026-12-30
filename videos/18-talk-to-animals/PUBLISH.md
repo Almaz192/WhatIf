@@ -3,7 +3,7 @@
 Формат: `docs/PUBLISH_GUIDE.md` (Generations). Видео: `out/WhatIf18_TalkToAnimals_draft1.mp4`, ещё не «финал»: после правок сверить текст с роликом.
 
 ## Обложка
-Обложка ещё не нарисована: 2026-12-30 Google ответил 403 («eligible paid billing account»). Промпт готов: `thumb/wi18_thumb_whos_lying_prompt.txt`, надпись «WHO'S / LYING?», в центре герой с блокнотом, вокруг пёс, кошка, рыбка и голубь.
+`thumb/wi18_thumb_whos_lying.png`: «WHO'S / LYING?» (Nano Banana 2, 2026-12-30). Запасная из кадра ролика: `thumb/wi18_thumb_whos_lying_frame.png`.
 
 ## Title
 ```

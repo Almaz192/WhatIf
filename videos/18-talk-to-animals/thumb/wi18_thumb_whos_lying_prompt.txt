@@ -16,3 +16,5 @@ Avoid: any other text, logos, brand names, numbers, watermarks, cropped letters,
 STYLE REFS: What If 16 word, 15 rain, 12 card, 15 rescue
 FRAMES (секунды черновика 1): 39 28 37 56
 MODEL: flash 2K
+
+ПОСЛЕ: с бюста вручную убрана золотая цепочка (ожерелье украдено).
