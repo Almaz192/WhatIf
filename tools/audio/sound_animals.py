@@ -320,6 +320,7 @@ def effects():
     air(C["s11"], -32, "cut to the dentist's", 1, rate=1.4, at="peak")
     ev(E["dog_growl"], "pal:PX27_wolf_growl", 0.9, 2.1, -30, "a low suspicious growl", rate=1.2, high=120, low=3500, p=0.1, fin=0.08, fout=0.2)
     ev(E["notebook"], "say:page_turn", 0.18, 0.5, -31, "the notepad tilts: paper", p=-0.2)
+    cloth(573, -27, "the mailman takes his cap off", 1, p=0.3)
     cloth(E["fingers"], -36, "he wiggles his fingers", 4, p=-0.15)
     ev(E["mumble"], "say:muffled", 1.12, 1.55, -29, "mmf: a mouth full of cotton", low=1800, fin=0.02, fout=0.08)
     f0, f1 = E["clock_runs"], E["clock_stops"]

@@ -5,32 +5,51 @@ import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { DIM } from "../../cast/rig";
 import { sblob } from "../../cast/toon";
+import { youMats } from "../../cast/You";
+import { placed } from "../../world/death/actB";
+import { withHands } from "../../world/vault/extras";
 import { DOG_PTS, Scruff } from "../../cast/animals/dog";
 import { BreadBag, BreadSlice, CrumbFall, Crumbs, Pigeon } from "../../cast/animals/pigeon";
 import { mul, Rx, Ry, Rz, S as Sc, T } from "../../cast/say/cat";
 import { rng } from "../../world/util";
 import { BENCH, Street18 } from "../../world/animals/street";
-import { clockRun, DENT, Dentist18, DentistRoom, MailBag, MailmanInChair } from "../../world/animals/dentist";
+import { clockRun, DENT, Dentist18, DentistRoom, Letter, MailBag, MailCap, mailmanAct, MailmanInChair } from "../../world/animals/dentist";
 import { Notepad, PAD } from "../../world/unrob/props";
 import { Toon } from "../../world/vault/props";
 import { holdCard } from "../../world/midnight/kit";
-import { Act, clamp01, exprs, faceTo, FH, HAND, handPose, Hero, hnd, lerp, lerp3, liveOn, move, PoseDef, S, sh, ss, STAND, toW, tt, V3 } from "./act";
+import { Act, clamp01, exprs, faceTo, FH, HAND, handPose, Hero, hnd, lerp, lerp3, liveOn, Man, move, mtx, PoseDef, S, sh, ss, STAND, toW, tt, V3 } from "./act";
+import { MAILMAN } from "./cast";
 import { CUT, jaw, W } from "./timeline";
 
 /** a pop with a little overshoot: 0 -> 1 between a and b, settles by b + 5 */
 const pop = (f: number, a: number, b: number, k = 0.12) => { const t = (f - a) / (b - a); return t <= 0 ? 0 : t < 1 ? t * t * (3 - 2 * t) * (1 + k) : 1 + k * Math.max(0, 1 - (f - b) / 5); };
 const bump = (f: number, m: number, w: number) => Math.exp(-(((f - m) / w) ** 2));
 
-// ================================================================ s11: the two detectives in the doorway, seen over the mailman
-const s11 = sh("11-check", CUT.s11, CUT.s12, "bank", move(CUT.s11, CUT.s12, [0.64, 1.56, -1.52], [0.6, 1.53, -1.42], [-0.04, 0.7, 0.9], [-0.04, 0.7, 0.9], 47),
+// ================================================================ s11: the mailman from behind: the uniform cap on his head, the badge on his sleeve; he takes the cap off to the visitors and lays it on his knees (where s12 finds it)
+const MK = MAILMAN.height ?? 1;
+const MailBack: React.FC<{ f: number }> = ({ f }) => {
+  const a: Act = { ...mailmanAct(f - CUT.s11), expr: "neutral" }, P = (p: V3) => toW(a, p, MK), M0 = youMats(placed(MAILMAN, a)), u = ss(574, 588, f), reach = ss(564, 573, f);
+  const on = M0.head.clone().multiply(mtx([0, DIM.headC + 0.088, -0.004], [-0.06, 0, 0], 1.13)), lap = mtx(P([0.0, 0.748, 0.31]), [0.06, (a.rotationY * Math.PI) / 180, 0.05], 0.9);
+  const p0 = new THREE.Vector3(), q0 = new THREE.Quaternion(), s0 = new THREE.Vector3(), p1 = p0.clone(), q1 = q0.clone(), s1 = s0.clone(); on.decompose(p0, q0, s0); lap.decompose(p1, q1, s1);
+  const up = new THREE.Vector3(...P([-0.02, 1.3, 0.33])), v = 1 - u, p = p0.clone().multiplyScalar(v * v).addScaledVector(up, 2 * u * v).addScaledVector(p1, u * u), cap = new THREE.Matrix4().compose(p, q0.clone().slerp(q1, u), s0.clone().lerp(s1, u));
+  // the hand on our side takes it by the brim, so the cap never seems to fly
+  const g = new THREE.Vector3(0.235, 0.0, 0.0).applyMatrix4(cap).toArray() as V3, D = (x: V3) => new THREE.Vector3(...x).transformDirection(cap).toArray() as V3, dir = (x: V3): V3 => toW({ position: [0, 0, 0], rotationY: a.rotationY }, x), rest = P([0.32, 0.765, 0.075]), mid = Math.sin(Math.PI * reach) * 0.06;
+  const hands: FH[] = [{ side: -1, wrist: P([-0.32, 0.765, 0.075]), dir: dir([0, -0.22, 1]), palm: dir([0, -1, -0.2]), pose: HAND.rest, pole: [-0.9, -0.1, -0.7], s: 1.14 },
+    { side: 1, wrist: lerp3(rest, g, reach).map((v, i) => v + [mid, 0, mid][i]) as V3, dir: lerp3(dir([0, -0.22, 1]), D([-0.55, 0.2, 0.8]), reach), palm: lerp3(dir([0, -1, -0.2]), D([-0.8, -0.1, -0.55]), reach), pose: reach > 0.6 ? HOLD : HAND.rest, pole: [0.9, -0.5, -0.4], s: 1.14 }];
+  const sl = youMats(placed(MAILMAN, withHands(MAILMAN, a, hands))).shL;
+  return (<><Man s={MAILMAN} a={a} hands={hands} seed={18} shadow={false} /><MailCap matrix={cap} /><Letter matrix={sl.clone().multiply(mtx([0.071, -0.075, 0], [0, Math.PI / 2, 0], 0.45))} kind={0} /></>);
+};
+
+// s11: the two detectives in the doorway, seen over the mailman
+const s11 = sh("11-check", CUT.s11, CUT.s12, "bank", move(CUT.s11, CUT.s12, [1.26, 1.56, -1.45], [1.21, 1.54, -1.38], [-0.15, 0.8, 0.165], [-0.15, 0.8, 0.165], 60),
   ({ f }) => {
-    const g = f - CUT.s11, up = ss(568, 574, f), a: Act = { pose: liveOn({ ...STAND, hipL: [-9, 0, 3], hipR: [-9, 0, -3], pelvis: [5, 0, 0], spine: [13, 0, 0], neck: [-3, 0, 0], head: [-4 - 5 * up, 0, 5 * up] }, f, 0.5), t: tt(f), position: [-0.12, 0, 1.36], rotationY: 178, look: [-6 * up, -26 + 22 * up, 0], ...exprs(f, [[0, "curious"], [569, "wary"], [581, "determined"]]) };
+    const g = f - CUT.s11, up = ss(568, 574, f), a: Act = { pose: liveOn({ ...STAND, hipL: [-9, 0, 3], hipR: [-9, 0, -3], pelvis: [5, 0, 0], spine: [13, 0, 0], neck: [-3, 0, 0], head: [-4 - 5 * up, 0, 5 * up] }, f, 0.5), t: tt(f), position: [-0.15, 0, 0.97], rotationY: 163, look: [-6 * up, -26 + 22 * up, 0], ...exprs(f, [[0, "curious"], [569, "wary"], [581, "determined"]]) };
     const m = faceTo(toW(a, [-0.1, 1.02, 0.31]), toW(a, [0, 1.3, 0.1]), 0.06, 0), grr = 0.5 + 0.5 * S(g * 2.3);
-    return (<><DentistRoom f={g} {...clockRun(0, 0, 1)} tray={false} bag={false} size={3} target={[0, 0.9, 0.2]} /><MailmanInChair f={g} glance={0} wave={0} />
+    return (<><DentistRoom f={g} {...clockRun(0, 0, 1)} tray={false} bag={false} size={3} target={[0, 0.9, 0.2]} /><MailBack f={f} />
       <pointLight position={[0.3, 1.8, 0.2]} color="#ffdcae" intensity={11} distance={3.6} decay={1.3} /><pointLight position={[0.1, 2.0, 2.3]} color="#ffc98c" intensity={3.5} distance={4} decay={1.2} />
-      <Toon geo={sblob(0.016, 0.016, 0.05, 2.4, 0, 3, 16)} color="#d8a63c" matrix={mul(T(-0.4, 1.915, 0.74), Ry(95))} seed={3} /><MailBag matrix={mul(T(-0.345, 1.9, 0.74), Ry(112))} />
+      <Toon geo={sblob(0.016, 0.016, 0.05, 2.4, 0, 3, 16)} color="#d8a63c" matrix={mul(T(-0.42, 1.915, 0.47), Ry(95))} seed={3} /><MailBag matrix={mul(T(-0.365, 1.9, 0.47), Ry(112))} />
       <Hero a={a} hands={[holdCard(m, { h: PAD.h, along: 0 })]} gain={1.42} /><Notepad matrix={m} w={1} />
-      <Scruff t={f / 30} pose="stand" position={[0.16, 0, 0.82]} rotationY={180} look={[0, 12 + 1.5 * grr]} headTilt={-7 + 10 * ss(570, 580, f)} mood="sly" mouth={0.2 + 0.2 * grr} tail={0} blink={0} /></>);
+      <Scruff t={f / 30} pose="stand" position={[0.18, 0, 0.62]} rotationY={172} look={[0, 12 + 1.5 * grr]} headTilt={-7 + 10 * ss(570, 580, f)} mood="sly" mouth={0.2 + 0.2 * grr} tail={0} blink={0} /></>);
   }, { dof: { blur: 1.5, focus: [0.1, 0.9, 0.9] } });
 
 // ================================================================ s12: the mailman, and the clock runs a whole day

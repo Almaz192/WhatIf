@@ -7,7 +7,9 @@ import type { Shot } from "../../engine/Stage";
 import { useTitleFont } from "../tenmil/titles";
 import { Scruff } from "../../cast/animals/dog";
 import { Street18 } from "../../world/animals/street";
-import { Notepad, PAD, Pen } from "../../world/unrob/props";
+import { taper } from "../../cast/toon";
+import { Toon } from "../../world/vault/props";
+import { Notepad, PAD } from "../../world/unrob/props";
 import { pinchPose } from "../../world/usb/handC";
 import { handM } from "../../world/vault/extras";
 import { Cop, Man } from "../unrob/bankact";
@@ -39,6 +41,14 @@ const notes = (a: Act, C: V3, tip: [number, number, number], tilt = 0.84): { han
   const ax = t.clone().applyMatrix4(R).normalize().negate(), x = new THREE.Vector3(1, 0, 0).addScaledVector(ax, -ax.x).normalize(), z = x.clone().cross(ax);
   return { hands: [left, h], pad: new THREE.Matrix4().makeBasis(X.clone().multiplyScalar(PK), Y.clone().multiplyScalar(PK), N.clone().multiplyScalar(PK)).setPosition(P), pen: new THREE.Matrix4().makeBasis(x, ax, z).setPosition(T) };
 };
+
+/** a fat yellow pencil: the point at the origin, the body along +y, a pink eraser on top */
+const up1 = (m: THREE.Matrix4, y: number) => m.clone().multiply(new THREE.Matrix4().makeTranslation(0, y, 0));
+const Pencil: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => (<>
+  <Toon geo={taper(0.0078, 0.0078, 0.115, 0, 3)} color="#ffc91c" matrix={up1(matrix, 0.142)} hull={0.45} seed={81} />
+  <Toon geo={taper(0.0074, 0.0018, 0.024, 0, 4)} color="#f0cf9c" matrix={up1(matrix, 0.028)} hull={0.35} seed={82} />
+  <Toon geo={taper(0.0034, 0.0014, 0.006, 0, 5)} color="#2a211e" matrix={up1(matrix, 0.0075)} hull={0} seed={83} shadows={false} />
+  <Toon geo={taper(0.0082, 0.0082, 0.014, 0, 6)} color="#e8788a" matrix={up1(matrix, 0.16)} hull={0.45} seed={84} /></>);
 
 // ================================================================ s1: THE HOOK. Nose to nose: the dog whispers, the man's eyes grow
 const VY1 = 100, C1: V3 = [-3.0, 0, -6.85], JOLT = 48;                                 // the camera looks along VY1: he on the left, the dog on the right, tape and police car between them
@@ -81,14 +91,14 @@ const PADC: V3 = [0.02, 0.6, 0.38];
 const Asker: React.FC<{ f: number; u?: number; lean?: number; look: [number, number]; e: Pick<Act, "expr" | "blink">; tip: V3; roll?: number }> = ({ f, u = 1, lean = 12, look, e, tip, roll = 0 }) => {
   const a: Act = { pose: liveOn(kneel(u, 1, lean, { head: [-lean * 0.35, 0, roll] }), f, 0.6), t: tt(f), position: HQ, rotationY: HQY, look, ...e };
   const n = notes(a, [PADC[0], PADC[1] + 0.47 * (1 - u), PADC[2]], tip);
-  return (<><Man s={HERO} a={a} hands={n.hands} /><Notepad matrix={n.pad} w={f < 330 ? 0.05 : 0.35} /><Pen matrix={n.pen} /></>);
+  return (<><Man s={HERO} a={a} hands={n.hands} /><Notepad matrix={n.pad} w={f < 330 ? 0.05 : 0.35} /><Pencil matrix={n.pen} /></>);
 };
 const s5 = sh("05-start", CUT.s5, CUT.s6, "golden", move(CUT.s5, CUT.s6, [-2.5, 0.8, -3.3], [-2.42, 0.78, -3.5], [-2.08, 0.88, -7], [-2.08, 0.86, -7], 40, 39),
   ({ f }) => {
     const u = lerp(0.35, 1, ss(CUT.s5 - 6, CUT.s5 + 15, f)), c: Act = { pose: liveOn({ ...STAND, spine: [0, 0, 0], head: [8, 0, 5] }, f, 0.7), t: tt(f), position: [-1.86, 0, -8.0], rotationY: 4, look: [12, -14], ...exprs(f, [[0, "deadpan"], [W.dog1, "eyebrow"]]) };
     const hip = ([1, -1] as const).map((q) => hnd(c, q, [q * 0.235, 0.95, 0.03], [-q * 0.75, -0.25, 0.6], [-q * 0.6, 0, -0.8], FIST, { pole: [q * 1.2, 0.1, -0.5], k: 1.02, s: 1.12 }));
     return (<><Street18 f={f} target={[-2, 0.5, -7]} size={5} skip={["south"]} />
-      <Asker f={f} u={u} look={[-4, lerp(-14, -3, u)]} e={exprs(f, [[0, "neutral"], [W.dog1 - 2, "determined"]])} tip={[0.3, 0.4, 0.012 * (1 - ss(276, 284, f))]} />
+      <Asker f={f} u={u} look={[-4, lerp(-14, -3, u)]} e={exprs(f, [[0, "neutral"], [W.dog1 - 2, "determined"]])} tip={[0.42, 0.2, 0.03 * (1 - ss(274, 281, f))]} />
       <Scruff t={tt(f)} position={DQ} rotationY={DQY} pose="sit" look={[-6, lerp(26, 13, u)]} mood="honest" mouth={0} tail={0} blink={pulse(f, 280, 283, 1.5)} />
       <Cop s={COP} a={c} hands={hip} seed={21} /></>);
   }, { dof: { blur: 1.2, focus: [-2, 0.7, -6.8] } });
@@ -105,9 +115,9 @@ const s6 = sh("06-mailman", CUT.s6, CUT.s7, "golden", move(CUT.s6, CUT.s7, from(
 // ================================================================ s7: "Did you see him?" you ask
 const s7 = sh("07-see-him", CUT.s7, CUT.s8, "golden", move(CUT.s7, CUT.s8, from(HQ, HQY + 14, 1.75, 0.76), from(HQ, HQY + 11, 1.62, 0.77), from(HQ, HQY, 0.2, 0.86), from(HQ, HQY, 0.2, 0.87), 42, 42),
   ({ f }) => {
-    const tap = f > W.him1End ? 0.012 * Math.abs(S((f - W.him1End) / 3.2)) : 0.02, q = ss(CUT.s7, CUT.s7 + 10, f), L = from(HQ, HQY + 25, 1.5, 1.1);
+    const tap = f >= 377 ? 0.028 * Math.abs(S((Math.PI * (f - 382)) / 10)) : 0.028, q = ss(CUT.s7, CUT.s7 + 10, f), L = from(HQ, HQY + 25, 1.5, 1.1);
     return (<><Street18 f={f} target={[-2.5, 0.5, -7]} size={5} skip={["south"]} /><pointLight position={L} color="#ffd9b0" intensity={2.2} distance={4} decay={1.5} />
-      <Asker f={f} lean={12 + 4 * q} roll={5 * q} look={[2, -3 + 1.5 * S(f / 5)]} e={{ ...say(f, "eyebrow", beats(W.did1, W.him1End)), blink: pulse(f, 386, 388, 1.5) }} tip={[0.55, 0.45, tap]} /></>);
+      <Asker f={f} lean={12 + 4 * q} roll={5 * q} look={[2, -3 + 1.5 * S(f / 5)]} e={{ ...say(f, "eyebrow", beats(W.did1, W.him1End)), blink: pulse(f, 386, 388, 1.5) }} tip={[0.55, 0.2, tap]} /></>);
   }, { dof: { blur: 1.6, focus: from(HQ, HQY, 0.3, 0.9) } });
 
 // ================================================================ s8: he looks round, comes closer, lowers his voice: "It's always the mailman"
@@ -120,12 +130,12 @@ const s8 = sh("08-always", CUT.s8, CUT.s9, "golden", move(CUT.s8, CUT.s9, from(D
   }, { dof: { blur: 2, focus: [DQ[0], 0.62, DQ[2]] } });
 
 // ================================================================ s9: he brings his own leash; the shake lets something show for a moment
-const D9: V3 = [-2.0, 0, -6.75], DY9 = -52;
-const s9 = sh("09-leash", CUT.s9, CUT.s10, "golden", move(CUT.s9, CUT.s10, from(D9, DY9 + 20, 1.62, 0.86), from(D9, DY9 + 17, 1.52, 0.84), [-2.04, 0.44, -6.7], [-2.04, 0.45, -6.7], 40, 40),
+const D9: V3 = [-2.0, 0, -6.75], DY9 = -52, C9: V3 = [-2.11, 0, -6.79];
+const s9 = sh("09-leash", CUT.s9, CUT.s10, "golden", move(CUT.s9, CUT.s10, from(C9, DY9 + 33, 1.7, 0.8), from(C9, DY9 + 30, 1.6, 0.78), [-2.13, 0.44, -6.74], [-2.13, 0.45, -6.74], 40, 40),
   ({ f }) => {
-    const go = ss(CUT.s9 - 14, CUT.s9 + 11, f), d = 0.55 * (1 - go), walking = f < CUT.s9 + 11, p = from(D9, DY9 + 180, d, 0), k = pulse(f, 484, 499, 2), w = S((f - 484) * 1.15);
+    const go = ss(CUT.s9 - 14, CUT.s9 + 11, f), d = 0.55 * (1 - go), walking = f < CUT.s9 + 11, p = from(D9, DY9 + 180, d, 0), k = pulse(f, 484, 503, 2), away = ss(482, 487, f) * (1 - ss(501, 507, f)), w = S((f - 484) * 1.15);
     return (<><Street18 f={f} target={[-2, 0.4, -6.8]} size={5} skip={["south"]} />
-      <Scruff t={tt(f)} position={p} rotationY={DY9 + 9 * k * w} pose={walking ? "walk" : "stand"} phase={-d / 0.5} look={[14 - 10 * k * w, 15 - 9 * k]} headTilt={17 * k * S((f - 484) * 1.15 + 0.7)} mood={["happy", "honest", 0.35]} inMouth tail={2} glint={clamp01(1 - Math.abs(f - 492) / 6)} blink={k > 0.5 ? 1 : 0} /></>);
+      <Scruff t={tt(f)} position={p} rotationY={DY9 + 9 * k * w} pose={walking ? "walk" : "stand"} phase={-d / 0.5} look={[24 - 48 * away - 10 * k * w, 15 - 7 * k]} headTilt={17 * k * S((f - 484) * 1.15 + 0.7)} mood={["happy", "honest", 0.35]} inMouth tail={2} glint={ss(485, 489, f) * (1 - ss(499, 503, f))} blink={k > 0.5 ? 1 : 0} /></>);
   }, { dof: { blur: 1.4, focus: [-2, 0.5, -6.75] } });
 
 // ================================================================ s10: partners. Toward the camera, the sun behind them, step in step

@@ -31,7 +31,7 @@ export const DOG_AT: V3 = [-0.61, 0.008, 0.1], DOG_ROT = -128;
 const BOOK = { w: 0.17, h: BOWL_AT[1] - 0.952, d: 0.2 };
 const Book: React.FC = () => { const { w, h, d } = BOOK, cover = memo("an18c:cover", () => new THREE.MeshStandardMaterial({ color: "#2f5a5c", roughness: 0.7 })), page = memo("an18c:page", () => new THREE.MeshStandardMaterial({ color: "#ead9b4", roughness: 0.95 }));
   const slab = (k: string, p: V3, s: V3, m: THREE.Material) => <mesh key={k} position={p} layers={NOINK} material={m} castShadow receiveShadow><boxGeometry args={s} /></mesh>;
-  return <group position={[BOWL_AT[0], 0.952, BOWL_AT[2]]} rotation={[0, 0.1, 0]}>{slab("a", [0, 0.005, 0], [w, 0.01, d], cover)}{slab("b", [0, h - 0.005, 0], [w, 0.01, d], cover)}{slab("c", [0, h / 2, d / 2 - 0.005], [w - 0.001, h - 0.002, 0.01], cover)}{slab("p", [0, h / 2, -0.006], [w - 0.014, h - 0.016, d - 0.016], page)}</group>; };
+  return <group position={[BOWL_AT[0], 0.952, BOWL_AT[2]]} rotation={[0, 0.1, 0]}>{slab("a", [0, 0.005, 0], [w, 0.01, d], cover)}{slab("b", [0, h - 0.005, 0], [w, 0.01, d], cover)}{slab("c", [0, h / 2, d / 2 - 0.005], [w - 0.001, h - 0.002, 0.01], cover)}{slab("p", [0, h / 2, -0.004], [w - 0.014, h - 0.016, d - 0.024], page)}</group>; };
 export const Shop4: React.FC<BookShopProps> = (p) => <><BookShop sun="window" {...p} /><Book /></>;
 export const Bowl4: React.FC<{ kind?: "dry" | "good"; level?: number; lift?: V3 }> = ({ kind = "dry", level = 0, lift = [0, 0, 0] }) => <CatBowl position={[BOWL_AT[0] + lift[0], BOWL_AT[1] + 0.001 + lift[1], BOWL_AT[2] + lift[2]]} rotationY={-90} kind={kind} level={level} />;
 export const Cat4: React.FC<Omit<MadameProps, "t"> & { f: number }> = ({ f, ...p }) => <Madame position={CAT_SIT} rotationY={CAT_ROT} t={tt(f)} {...p} />;

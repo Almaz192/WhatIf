@@ -1,11 +1,15 @@
 // What If 18: s34 she takes a bite, s35 she takes her time (the dog leaves behind his back), s36 she looks at you, s37 the question, s38 you turn around, s39 the dog is gone. Hard end.
 import React from "react";
+import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { CAT_PTS, Madame, type MadameProps } from "../../cast/animals/cat";
 import { Gem, Leash, Scruff, STRIDE } from "../../cast/animals/dog";
 import { bellSwing, BookShop, GAP, PawPrints } from "../../world/animals/shop";
-import { handPose } from "../../world/usb/handC";
-import { Act, clamp01, exprs, FH, FIST, HAND, Hero, hnd, lerp, lerp3, liveOn, mixPose, move, PoseDef, S, sh, ss, STAND, toW, tt, u01, V3 } from "./act";
+import { Act, clamp01, exprs, FH, Hero, lerp, lerp3, liveOn, move, S, sh, ss, STAND, toW, tt, u01, V3 } from "./act";
+import { youMats } from "../../cast/You";
+import { placed } from "../../world/death/actB";
+import { withHands } from "../../world/vault/extras";
+import { HERO } from "./cast";
 import { BOWL_AT, Bowl4, CAT_AT, handsOnSill, Shop4, suitor } from "./shots_cat";
 import { CUT, jaw, W } from "./timeline";
 
@@ -19,20 +23,15 @@ const Dropped: React.FC = () => <Leash position={LEASH_AT} rotationY={LEASH_YAW}
 /** she eats across the window as in 33 (agent 4's staging: the bowl on the book), turned a touch more to us; the bowl stays where it was */
 const EAT_YAW = -94, EAT: V3 = (() => { const o = toW({ position: [0, 0, 0], rotationY: EAT_YAW }, CAT_PTS.eat.bowl); return [BOWL_AT[0] - o[0], CAT_AT[1], BOWL_AT[2] - o[2]]; })();
 
-// ---------------------------------------------------------------- the hero's cheek on his fist (the pose of What If 16, shot 1)
-const CHEEK = handPose({ index: [4, 62, 70], middle: [0, 66, 74], ring: [-3, 70, 78], pinky: [-6, 72, 80], thumb: [0.066, 0.03, 0.03] });
-const propped = (f: number, position: V3, rotationY: number, yaw: number, look: [number, number], face: Pick<Act, "expr" | "blink">): { a: Act; hands: FH[] } => {
-  const t = f / 30, b = S(t * 1.7), Y = (yaw * Math.PI) / 180, cs = Math.cos(Y), sn = S(Y), R = (x: number, y: number, z: number): V3 => [x * cs + z * sn, y, z * cs - x * sn], w = R(-0.188, 1.19 + 0.004 * b, 0.03);
-  const pose: PoseDef = { ...STAND, pelvis: [0, 0, -2.2], spine: [5 + 0.7 * b, 0, -1.5], neck: [2, 0, 0], head: [3, yaw - 0.67 * look[0], 9], hipR: [0, 0, -1], hipL: [-3, 0, 6], knL: 8 };
-  const a: Act = { pose, t: tt(f), position, rotationY, look, ...face };
-  return { a, hands: [hnd(a, -1, [w[0], w[1], w[2] + 0.02], R(0.12, 1, -0.1), R(0.9, 0.15, -0.35), CHEEK, { pole: [-0.55, -0.9, 0.35] }), hnd(a, 1, [-0.02, 0.965 + 0.004 * b, 0.215], [-1, 0.05, -0.1], [0, 0.55, -0.85], mixPose(HAND.relaxed, FIST, 0.25), { pole: [0.9, -0.3, 0.1] })] };
-};
+/** his palms on the sill, each hand exactly in line with its forearm: a wrist bent sideways pushes the skin of a left HandC out through the sleeve */
+const palms = (a: Act, x: number): FH[] => { const hs = handsOnSill(x), M = youMats(placed(HERO, withHands(HERO, a, hs)));
+  return hs.map((h) => { const e = new THREE.Vector3().setFromMatrixPosition(M[h.side > 0 ? "elL" : "elR"]), dx = h.wrist[0] - e.x, dz = h.wrist[2] - e.z, l = Math.hypot(dx, dz) || 1; return { ...h, dir: [dx / l, -0.05, dz / l] as V3, palm: [0, -1, -0.05] as V3 }; }); };
 
 // ================================================================ s34: she takes a bite; far behind him the dog backs away on bent legs, his eyes on them
 const s34 = sh("34-bite", CUT.s34, CUT.s35, LOOK, move(CUT.s34, CUT.s35, [0.06, 1.74, -3.86], [0.05, 1.72, -3.76], [0.07, 1.08, -1.9], [0.07, 1.08, -1.9], 46, 46),
   ({ f }) => { const bite = ss(CUT.s34 - 6, W.bite, f) * (1 - 0.75 * ss(W.bite + 9, W.bite + 20, f)), u = (f - CUT.s34) / (CUT.s35 - CUT.s34), d = 0.62 * u;
     const a = suitor(f, { at: [0.26, 0, -1.8], lean: 0.42, look: [6, -8], head: [0, 0, 5] }, exprs(f, [[0, "curious"], [W.bite + 6, "smile"]]));
-    return (<><Shop4 f={f} target={[0, 1, -0.9]} size={3} beams={0.3} /><Hero a={a} hands={handsOnSill(0.26)} /><Dropped />
+    return (<><Shop4 f={f} target={[0, 1, -0.9]} size={3} beams={0.3} /><Hero a={a} hands={palms(a, 0.26)} /><Dropped />
       <Scruff t={tt(f)} pose="sneak" position={[lerp(-0.5, -0.4, u), 0, 1.12 + d]} rotationY={183} phase={-d / STRIDE.sneak} look={[-10, 14]} mood="guilty" tail={0} />
       <Madame position={EAT} rotationY={EAT_YAW} t={tt(f)} pose="eat" dip={bite} look={[-12, 0]} chew={ss(W.bite + 8, W.bite + 14, f)} mood="pleased" lids={0.5} blink={0} tail={1} /><Bowl4 kind="good" level={0.92} /></>); }, { dof: { blur: 7, focus: () => [0.25, 1.4, -2.1] } });
 
@@ -42,8 +41,8 @@ const BELL = 1629;
 const OUT: [V3, V3, V3] = [[-0.02, 0, 1.72], [-0.36, 0, 2.3], [-0.6, -0.035, 3.05]];
 const dogOut = (f: number) => { const u = 0.1 * u01(f, CUT.s35, 1626) + 0.78 * Math.pow(clamp01((f - 1626) / 27), 1.35), q = (k: number): V3 => lerp3(lerp3(OUT[0], OUT[1], k), lerp3(OUT[1], OUT[2], k), k), p = q(u), n = q(u + 0.01); return { position: p, rotationY: (Math.atan2(n[0] - p[0], n[2] - p[2]) * 180) / Math.PI, phase: (u * 1.47) / STRIDE.sneak }; };
 const s35 = sh("35-her-time", CUT.s35, CUT.s36, LOOK, move(CUT.s35, CUT.s36, [-0.15, 1.57, -3.76], [-0.15, 1.57, -3.66], [0.01, 1.255, -1.8], [0.01, 1.25, -1.8], 41, 41),
-  ({ f }) => { const sigh = ss(W.time, W.time + 12, f), h = propped(f, [0.15, 0, -1.78], 184, 0, [-3, -12 + 3 * sigh], exprs(f, [[0, "tired"], [W.takes2 + 4, "tired"], [W.timeEnd + 8, "deadpan"]]));
-    return (<><Shop4 f={f} target={[0, 1, -0.4]} size={3.2} beams={0.3} door={doorSlip(f)} bell={0.7 * bellSwing(f, BELL)} /><Hero a={h.a} hands={h.hands} /><Dropped />
+  ({ f }) => { const sigh = ss(W.time, W.time + 12, f), a = suitor(f, { at: [0.17, 0, -1.8], rot: 182, lean: 0.24 + 0.05 * sigh, look: [-3, -9 + 3 * sigh], head: [2 * sigh, 0, 7 + 1.5 * S(f / 15)] }, exprs(f, [[0, "tired"], [W.timeEnd + 8, "deadpan"]]));
+    return (<><Shop4 f={f} target={[0, 1, -0.4]} size={3.2} beams={0.3} door={doorSlip(f)} bell={0.7 * bellSwing(f, BELL)} /><Hero a={a} hands={palms(a, 0.17)} /><Dropped />
       <Scruff t={tt(f)} pose="sneak" {...dogOut(f)} look={[24 * (1 - ss(1618, 1626, f)), 4]} mood="sly" tail={0} />
       <Madame position={EAT} rotationY={EAT_YAW} t={CUT.s35 / 30 + (f - CUT.s35) / 45} pose="eat" look={[-22, 4]} dip={0} chew={1} mood="pleased" lids={lerp(0.7, 0.95, sigh)} blink={0} tail={1} /><Bowl4 kind="good" level={0.7} /></>); }, { dof: { blur: 7, focus: () => [0.2, 1.4, -1.95] } });
 

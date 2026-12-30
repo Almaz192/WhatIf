@@ -39,7 +39,7 @@ const STONES = memo("a18s2:stones", () => {
 });
 const Necklace: React.FC<{ f: number }> = ({ f }) => (<>{STONES.map((g, i) => { const w = pulse(((f * 1.0 + i * 7.3) % 26 + 26) % 26, 0, 11), big = i === 23; return <Gem key={i} position={g.p} rotation={g.r} size={g.size} seed={g.seed} glow={(big ? 0.7 : 0.9) + 0.5 * w} star={i > 5 && i < 17 && i % 3 === 1 ? 1.7 * w : 0} />; })}<Gem position={plus(STONES[23].p, [0, 0, 0.034])} size={0.003} star={7.8 + 3 * S(f / 3)} /></>);
 /** plain black velvet over the print of the bust: how it looked with the necklace on */
-const FullBust: React.FC = () => <mesh position={[BUST.p[0], BUST.p[1] - 0.001, BUST.p[2]]} scale={[1.03, 1.012, 1.075]} geometry={bustGeo()} material={memo("a18s2:velvet", () => std("#1d1822", 0.95))} castShadow receiveShadow layers={NOINK} />;
+const FullBust: React.FC<{ veil?: boolean }> = ({ veil }) => <mesh position={[BUST.p[0], BUST.p[1] - 0.001, BUST.p[2]]} scale={veil ? [1.006, 1.003, 1.014] : [1.03, 1.012, 1.075]} geometry={bustGeo()} material={veil ? memo("a18s2:veil", () => { const m = std("#1d1822", 0.95); m.transparent = true; m.opacity = 0.8; return m; }) : memo("a18s2:velvet", () => std("#1d1822", 0.95))} castShadow receiveShadow layers={NOINK} />;
 const smearTex = () => canvasTex("a18s2smear", 1024, 512, (g) => { g.clearRect(0, 0, 1024, 512); g.filter = "blur(26px)"; g.fillStyle = "rgba(10,6,12,1)"; g.beginPath(); g.moveTo(60, 330); g.bezierCurveTo(260, 130, 560, 60, 800, 150); g.bezierCurveTo(960, 210, 960, 340, 800, 390); g.bezierCurveTo(560, 460, 300, 380, 60, 330); g.fill(); g.filter = "blur(12px)"; g.strokeStyle = "rgba(10,6,12,.8)"; g.lineWidth = 16; for (const [y, x] of [[170, 200], [430, 150], [90, 420]]) { g.beginPath(); g.moveTo(x, y + 20); g.quadraticCurveTo(x + 200, y - 30, x + 420, y); g.stroke(); } });
 const smearM = () => memo("a18s2:smearM", () => new THREE.MeshBasicMaterial({ map: smearTex(), transparent: true, depthWrite: false, depthTest: false }));
 /** a sheet of dark in front of the lens: the lights go down */
@@ -56,9 +56,9 @@ const s2 = sh("02-necklace", CUT.s2, CUT.s3, "golden", move(CUT.s2, CUT.s3, S2C.
     const eye = cam.pos as V3, look = cam.look as V3, sm = scr(eye, look, S2C.fov, 1.35 - 1.75 * u, 0.56 - 0.1 * S(Math.PI * clamp01(u)), 0.62);
     return (<>
       <NoCard><JewelShop f={f} target={BUST.chest} size={1.5} keyDir={KEY_FRONT} street={false} keyI={k ? 1.2 : 2.5} fillI={k ? 0.35 : 0.6} /></NoCard><Price />
-      {there ? <><FullBust /><Necklace f={f} /></> : null}
+      {there ? <><FullBust /><Necklace f={f} /></> : <FullBust veil />}
       {there && !k ? <Halo p={[-0.3, 1.2, -12.55]} s={0.4} c="#dff2ff" k={0.15} /> : null}
-      {trail > 0 ? <><Halo p={[-0.3, 1.2, -12.56]} s={0.3} c="#cfe6ff" k={0.4 * trail} />{Array.from({ length: 9 }, (_, i) => { const a = (f - DARK1 + 1) / 30, life = 0.5 + 0.09 * (i % 4), q = clamp01(a / life), st = STONES[(i * 5 + 2) % 24]; return q >= 1 ? null : <Gem key={i} position={[st.p[0] + 0.03 * S(i * 2.1) * q, st.p[1] - 0.08 * q * q - 0.01 * i * q, st.p[2] + 0.05 + 0.03 * q]} size={0.003} star={9 * (1 - q)} seed={i} />; })}</> : null}
+      {trail > 0 ? <><Halo p={[-0.3, 1.2, -12.56]} s={0.3} c="#cfe6ff" k={0.14 * trail} />{Array.from({ length: 9 }, (_, i) => { const a = (f - DARK1 + 1) / 30, life = 0.5 + 0.09 * (i % 4), q = clamp01(a / life), st = STONES[(i * 5 + 2) % 24]; return q >= 1 ? null : <Gem key={i} position={[st.p[0] + 0.03 * S(i * 2.1) * q, st.p[1] - 0.08 * q * q - 0.01 * i * q, st.p[2] + 0.05 + 0.03 * q]} size={0.003} star={9 * (1 - q)} seed={i} />; })}</> : null}
       {f >= DARK0 + 1 && f < DARK1 ? <mesh position={sm} quaternion={new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...eye), new THREE.Vector3(...look), new THREE.Vector3(0, 1, 0)))} scale={[0.62, 0.3, 1]} material={smearM()} renderOrder={95} layers={NOINK}><planeGeometry args={[1, 1]} /></mesh> : null}
       <Dim at={scr(eye, look, S2C.fov, 0.5, 0.5, 0.3)} k={k} />
     </>);
