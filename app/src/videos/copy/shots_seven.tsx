@@ -44,22 +44,25 @@ const t6 = sh("t6", CUT.t6, CUT.t7, "interior", move(CUT.t6, CUT.t7, hw([-0.42, 
 const FP = { position: KT.seat[4].p, rotationY: KT.seat[4].yaw }, fw = (p: V3): V3 => toW(FP, p);
 const SIT: PoseDef = { root: [0, -0.28, 0], pelvis: [0, 0, 0], spine: [5, 0, 0], neck: [0, 0, 0], head: [0, 0, 0], ikFL: { ankle: [0.13, 0.08, 0.34], yaw: 8 }, ikFR: { ankle: [-0.13, 0.08, 0.34], yaw: 8 }, shL: [-24, 0, 12], elL: -62, shR: [-24, 0, -12], elR: -62 };
 const four = (f: number, pose: Partial<PoseDef> = {}, act: Partial<Act> = {}): Act => ({ pose: liveOn({ ...SIT, ...pose } as Record<string, unknown>, f, 0.7), t: tt(f), ...FP, expr: "sad", ...act });
-/** a soft voice: only the mouth moves (both faces have the same lids and brows) */
-const pity = (f: number, b: [number, number][]) => ({ expr: b.some(([x, y]) => f >= x && f < y) ? "blowOpen" as const : "worried" as const });
+/** a soft voice. One short word: the big sorry eyes stay (blowOpen). A phrase: a clean open mouth (talk), closed for the 2-3 frames between the words (neutral, the same eyes); before the first and after the last word the sorry face */
+const pity = (f: number, b: [number, number][], phrase = false) => ({ expr: b.some(([x, y]) => f >= x && f < y) ? (phrase ? "talk" as const : "blowOpen" as const) : phrase && f >= b[0][0] && f < b[b.length - 1][1] ? "neutral" as const : "worried" as const });
 /** the brows of a man who is sorry: the inner ends up. The fringe hides the painted ones, so these lie on top of it, with a rim of skin */
 const SorryBrows: React.FC<{ a: Act }> = ({ a }) => { const m = youMats(placed(COPY[4], a)).head; return (<>{([1, -1] as const).flatMap((q) => ([["#f1c6a2", 0.0098, 0], ["#2b1e18", 0.0062, 0.0075]] as [string, number, number][]).map(([c, w, z]) => <Toon key={`${q}${c}`} geo={tubePath(`k20brow${q}${z}`, [[q * 0.112, 0.047, 0.158 + z], [q * 0.088, 0.063, 0.171 + z], [q * 0.058, 0.077, 0.18 + z], [q * 0.032, 0.088, 0.184 + z]], w, 20)} color={c} matrix={m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.18, 0))} hull={0} seed={3} shadows={false} />))}</>); };
 const lap = (a: Act, q: 1 | -1): FH => hnd(a, q, [q * 0.115, KT.table.y + (q > 0 ? 0.045 : 0.075), 0.335 + (q > 0 ? 0 : 0.02)], [-q * 0.93, q > 0 ? -0.08 : -0.16, 0.36], [0, -1, -0.1], HAND.rest, { pole: [q * 0.95, 0.7, -0.35], s: 1.16 });
-const t9 = sh("t9", CUT.t9, CUT.t10, "interior", move(CUT.t9, CUT.t10, fw([0.12, 1.22, 1.5]), fw([0.05, 1.22, 1.34]), fw([-0.02, 1.13, 0]), fw([-0.03, 1.14, 0]), 41, 40),
+/** his left forearm stands upright beside his face, the elbow at the edge of the table: the printed 4 looks straight at the camera; near = the hand leans to his cheek */
+const showNo = (a: Act, near: number): FH => hnd(a, 1, [0.2, 1.01, 0.31], [-0.1 * near, 0.97, 0.06], [-0.55, 0, -0.83], HAND.relaxed, { pole: [0.5, -0.9, 0.2], s: 1.12 });
+const t9 = sh("t9", CUT.t9, CUT.t10, "interior", move(CUT.t9, CUT.t10, fw([0.1, 1.2, 1.54]), fw([0.08, 1.2, 1.44]), fw([0.045, 1.03, 0]), fw([0.045, 1.03, 0]), 49, 49),
   ({ f }) => {
     const n = ss(CUT.t9, W.buddy, f), a = four(f, { spine: [6 + 4 * n, 0, 2 * n], head: [0, 0, 4 * n] }, { look: [2 + 4 * S((f - W.buddyEnd) / 6) * ss(W.buddyEnd + 4, W.buddyEnd + 12, f), -3 * n, 4 * n], ...(f < W.buddyEnd + 3 ? pity(f, beats(W.buddy, W.buddyEnd)) : exprs(f, [[0, "worried"], [W.buddyEnd + 16, "worried"]])) });
-    return (<><Kitchen f={f} target={fw([0, 1, 0.2])} size={1.8} {...LF} /><CopyMan n={4} f={f} a={a} flip hands={[lap(a, 1), lap(a, -1)]} /><SorryBrows a={a} /></>);
+    return (<><Kitchen f={f} target={fw([0, 1, 0.2])} size={1.8} {...LF} /><CopyMan n={4} f={f} a={a} hands={[showNo(a, 1), lap(a, -1)]} /><SorryBrows a={a} /></>);
   }, { dof: { blur: 3, focus: fw([0, 1.2, 0.1]) } });
 const DOWN = handPose({ index: [3, 4, 8], middle: [0, 58, 72], ring: [-3, 66, 80], pinky: [-7, 70, 82], thumb: [0.082, 0.036, 0.028] });
-const t10 = sh("t10", CUT.t10, CUT.t11, "interior", move(CUT.t10, CUT.t11, fw([-0.2, 1.34, 1.6]), fw([-0.16, 1.32, 1.5]), fw([0, 1.07, 0.1]), fw([0, 1.07, 0.1]), 42, 42),
+const t10 = sh("t10", CUT.t10, CUT.t11, "interior", move(CUT.t10, CUT.t11, fw([0.02, 1.2, 1.56]), fw([0.04, 1.19, 1.46]), fw([0.055, 1.02, 0.1]), fw([0.055, 1.02, 0.1]), 41, 41),
   ({ f }) => {
-    const u = ss(CUT.t10 - 3, W.look + 5, f), nod = hit(f, W.look + 2, 9) + hit(f, W.arm2, 9), a = four(f, { spine: [11, 4, 0], head: [3 * nod, 0, 3] }, { look: [-4, 3 - 11 * ss(W.arm2 - 7, W.arm2 + 2, f), 6], ...pity(f, beats(W.look, W.arm2End)) });
-    const show = hnd(a, -1, [-0.235, 1.045 - 0.03 * nod, 0.36], [0.2, -0.86, 0.45 + 0.1 * nod], [0.35, -0.3, -0.8], DOWN, { pole: [-0.95, 0.8, -0.15] });
-    return (<><Kitchen f={f} target={fw([0, 1, 0.2])} size={1.8} {...LF} /><CopyMan n={4} f={f} a={a} flip hands={[lap(a, 1), mixH(lap(a, -1), show, u)]} /><SorryBrows a={a} /></>);
+    const u = ss(CUT.t10 - 3, W.look + 5, f), nod = hit(f, W.look + 2, 9) + hit(f, W.arm2, 9), a = four(f, { spine: [11, 4, 0], head: [1.2 * nod, 0, 2] }, { look: [2, 4 - 3 * ss(W.arm2 - 7, W.arm2 + 2, f), 4], ...pity(f, beats(W.look, W.arm2End), true) });
+    // the right forefinger points at the number from the side and taps toward it on the two words
+    const show = hnd(a, -1, [-0.075 + 0.014 * nod, 0.9, 0.385], [0.97, -0.03, -0.08], [0.05, -0.35, -0.93], DOWN, { pole: [-0.9, -0.3, 0.1], s: 1.12 });
+    return (<><Kitchen f={f} target={fw([0, 1, 0.2])} size={1.8} {...LF} /><CopyMan n={4} f={f} a={a} hands={[showNo(a, 1 - u), mixH(lap(a, -1), show, u)]} /><SorryBrows a={a} /></>);
   }, { dof: { blur: 2.6, focus: fw([0, 1.15, 0.2]) } });
 
 // ================================================================ t11: the anger leaves his face
