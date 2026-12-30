@@ -48,8 +48,8 @@ const CP: V3 = [0.27, 0, -0.64], CY = -40;
 const PADW = 0.095, PADH = 0.135;
 const Pad: React.FC<{ m: THREE.Matrix4; lines?: number }> = ({ m, lines = 3 }) => (<group matrixAutoUpdate={false} matrix={m}>
   <mesh position={[0, 0.004, 0]} geometry={memo("t19:pad", () => new THREE.BoxGeometry(PADW, 0.008, PADH))} material={memo("t19:padM", () => std("#fbf5e4", 0.9))} castShadow receiveShadow layers={NOINK} />
-  <mesh position={[0, -0.0022, 0]} geometry={memo("t19:padB", () => new THREE.BoxGeometry(PADW + 0.004, 0.003, PADH + 0.004))} material={memo("t19:padBM", () => std("#2f6a4a", 0.8))} castShadow layers={NOINK} />
-  <mesh position={[0, 0.005, -PADH / 2 + 0.008]} geometry={memo("t19:padT", () => new THREE.BoxGeometry(PADW + 0.005, 0.0115, 0.02))} material={memo("t19:padTM", () => std("#b8352a", 0.7))} layers={NOINK} />
+  <mesh position={[0, -0.0022, 0]} geometry={memo("t19:padB", () => new THREE.BoxGeometry(PADW + 0.004, 0.008, PADH + 0.004))} material={memo("t19:padBM", () => std("#2f6a4a", 0.8))} castShadow layers={NOINK} />
+  <mesh position={[0, 0.0075, -PADH / 2 + 0.0055]} geometry={memo("t19:padT", () => new THREE.BoxGeometry(PADW + 0.009, 0.0165, 0.02))} material={memo("t19:padTM", () => std("#b8352a", 0.7))} layers={NOINK} />
   {Array.from({ length: lines }, (_, i) => <mesh key={i} position={[-0.006 * (i % 2), 0.0086, -0.034 + i * 0.02]} geometry={memo(`t19:ln${i}`, () => new THREE.BoxGeometry(0.07 - 0.012 * (i % 3), 0.0008, 0.0045))} material={memo("t19:lnM", () => std("#2a3350", 0.9))} layers={NOINK} />)}
 </group>);
 const padAt = (a: Act): THREE.Matrix4 => noteM(toW(a, [0.07, 1.075, 0.3], 0.95), dirW(a, [0, 0.78, -0.62]), dirW(a, [0.05, 0.62, 0.78]));
@@ -105,7 +105,7 @@ const n1 = sh("n1-everynight", CUT.n1, CUT.n2, "interior", move(CUT.n1, CUT.n2, 
 
 // ================================================================ n2: the man gets up and walks past
 const PATH: V3[] = [[1.32, 0, -1.22], [0.92, 0, -0.86], [0.44, 0, -0.22], [0.52, 0, 0.7], [0.95, 0, 1.75], [1.5, 0, 2.6]];
-const WALK = { go: W.man1 - 6, v: 0.0305 };
+const WALK = { go: W.man1 - 6, v: 0.036 };
 /** metres walked at the frame f (one clock for n2 and n3) */
 const walked = (f: number) => { const t = Math.max(0, f - WALK.go), r = 12; return Math.min(pathLen(PATH), WALK.v * (t < r ? (t * t) / (2 * r) : t - r / 2)); };
 const manWalk = (f: number, pose: Partial<PoseDef> = {}): Act => walkAct(MAN, PATH, walked(f), f, { pose, act: { look: [0, -2, 0], expr: "deadpan" } });
@@ -128,18 +128,18 @@ const fallM = (f: number): THREE.Matrix4 => {
   const t = f - FALL.hit; if (t < 0) { const u = clamp01((f - FALL.from) / (FALL.hit - FALL.from)), A = pocketM(manWalk(FALL.from), 0.034), B = floorM(0.004, [0.1, -0.16]), M = mixM(A, B, u), p = new THREE.Vector3().setFromMatrixPosition(A), q = new THREE.Vector3().setFromMatrixPosition(B); M.setPosition(lerp(p.x, q.x, u), p.y + (q.y - p.y) * u * u, lerp(p.z, q.z, u)); return M; }
   const hop = t < 8 ? 0.05 * 4 * (t / 8) * (1 - t / 8) : t < 12 ? 0.011 * 4 * ((t - 8) / 4) * (1 - (t - 8) / 4) : 0, w = Math.max(0, 1 - t / 12); return floorM(0.004 + hop, [0.1 * w * Math.cos(t * 0.8), -0.16 * w * Math.cos(t * 0.8)]);
 };
-const n3 = sh("n3-falls", CUT.n3, CUT.p1, "interior", move(CUT.n3, CUT.p1, [0.16, 0.62, 1.62], [0.13, 0.57, 1.54], [-0.06, 0.2, -0.05], [-0.09, 0.16, -0.045], 36, 35),
-  ({ f }) => { const a = eats(f), m = manWalk(f); return (<><Trattoria f={f} target={[-0.1, 0.2, 0]} size={1.0} skip={["glass", "table2"]} /><HeroSeated f={f} a={a} />{f < FALL.hit + 26 ? <ManIn f={f} a={m} sway={1} /> : null}{f >= FALL.from ? <Book kind="note" matrix={fallM(f)} /> : null}</>); }, { dof: { blur: 2.5, focus: [-0.1, 0.05, 0] } });
+const n3 = sh("n3-falls", CUT.n3, CUT.p1, "interior", move(CUT.n3, CUT.p1, [0.16, 0.62, 1.62], [0.13, 0.57, 1.54], [0.035, 0.18, -0.05], [-0.08, 0.16, -0.045], 38, 35.5),
+  ({ f }) => { const a = eats(f), m = manWalk(f); return (<><Trattoria f={f} target={[-0.1, 0.2, 0]} size={1.0} keyI={3} fillI={1.7} skip={["glass", "table2"]} /><pointLight position={[0.15, 1.0, 1.0]} color="#ffdcb0" intensity={2.6} distance={3} decay={1.4} /><HeroSeated f={f} a={a} />{f < FALL.hit + 26 ? <ManIn f={f} a={m} sway={1} /> : null}{f >= FALL.from ? <Book kind="note" matrix={fallM(f)} /> : null}</>); }, { dof: { blur: 2.5, focus: [-0.1, 0.05, 0] } });
 
 // ================================================================ p1: he picks it up: "hey, you dropped this"
 const P1 = { grab: W.pick + 1, up: W.up + 5, out: W.give + 3 };
 /** the notebook in his left hand: on the floor, in front of him, held out toward the door */
-const giveB = (f: number) => noteM(hw([0.54, 1.0 + 0.006 * S(f / 6), 0.33]), [0.2, 0.66, 0.72], [0.78, 0.34, 0.42]);
-const p1B = (f: number): THREE.Matrix4 => { const q = 0.6 * ss(P1.grab - 5, P1.grab, f), F = noteM([TR.drop[0] + 0.02, 0.004 + 0.071 * S(q), TR.drop[2]], [S(q), Math.cos(q), 0], [Math.cos(q), -S(q), 0.1]), M = noteM(hw([0.5, 1.0, 0.2]), [0.1, 0.8, 0.5], [0.7, 0.35, 0.4]); return mixM(mixM(F, M, ss(P1.grab, P1.up, f)), giveB(f), ss(P1.up - 2, P1.out, f)); };
+const giveB = (f: number) => noteM(hw([0.57, 1.0 + 0.006 * S(f / 6), 0.32]), [-0.33, 0.3, -0.9], [0.26, 0.94, 0.22]);
+const p1B = (f: number): THREE.Matrix4 => { const q = 0.6 * ss(P1.grab - 5, P1.grab, f), F = noteM([TR.drop[0] + 0.02, 0.004 + 0.071 * S(q), TR.drop[2]], [S(q), Math.cos(q), 0], [Math.cos(q), -S(q), 0.1]), M = noteM(hw([0.54, 0.9, 0.24]), [-0.33, 0.4, -0.86], [0.4, 0.88, 0.25]); return mixM(mixM(F, M, ss(P1.grab, P1.up, f)), giveB(f), ss(P1.up - 2, P1.out, f)); };
 const p1 = sh("p1-giveback", CUT.p1, CUT.b1, "interior", move(CUT.p1, CUT.b1, [0.98, 1.16, 1.62], [0.72, 1.3, 1.42], [-0.2, 0.72, -0.35], [-0.29, 1.03, -0.3], 48, 47),
   ({ f }) => {
     const dn = ss(CUT.p1 - 18, P1.grab - 1, f) * (1 - ss(P1.grab + 1, P1.up + 2, f)), g = ss(P1.up - 2, P1.out, f), wave = g * S(f / 5);
-    const a = heroAct(f, { root: [0.1 * dn, -0.28, 0.03 * dn], pelvis: [0, 0, -30 * dn], spine: [lerp(6, 10, dn), -8 * g, -74 * dn - 7 * g], neck: [0, 0, 22 * dn], head: [-4 * g, 0, 24 * dn] }, { look: [lerp(20, 26, g), lerp(-10, 9, g), 0], ...exprs(f, [[0, "curious"], [P1.up - 1, "smile"], [P1.out + 1, "munch"], [P1.out + 13, "smile"]]) }, 1 - dn), B = p1B(f), left = holdNote(1, B.clone().premultiply(mtx([0, 0.24 * (1 - ss(CUT.p1 - 1, P1.grab - 1, f)), 0])), { along: -0.04, pole: [0.8, lerp(-0.6, 0.9, dn), -0.5] });
+    const a = heroAct(f, { root: [0.1 * dn, -0.28, 0.03 * dn], pelvis: [0, 0, -30 * dn], spine: [lerp(6, 10, dn), -8 * g, -74 * dn - 7 * g], neck: [0, 0, 22 * dn], head: [-4 * g, 0, 24 * dn] }, { look: [lerp(20, 26, g), lerp(-10, 9, g), 0], ...exprs(f, [[0, "curious"], [P1.up - 1, "smile"], [P1.out + 1, "munch"], [P1.out + 11, "smile"]]), ...(f >= P1.out + 14 ? { blink: 0 } : {}) }, 1 - dn), B = p1B(f), left = mixH(hnd(a, 1, [0.3, 0.42, 0.34], [-0.8, -0.2, 0.5], [-0.3, -0.1, -0.95], HAND.open, { pole: [0.3, 0.2, 0.9] }), holdNote(1, B.clone().premultiply(mtx([0, 0.24 * (1 - ss(CUT.p1 - 1, P1.grab - 1, f)), 0])), { along: -0.04, pole: lerp3([0.9, -0.6, -0.4], lerp3([0.3, 0.2, 0.9], [-0.2, 0.9, 0.6], ss(P1.grab, P1.grab + 4, f)), dn) }), ss(CUT.p1 - 3, P1.grab - 1, f));
     const right = mixH(tableHand(a, -1, lerp(0.2, -0.14, dn), 0.33, 0.3), hnd(a, -1, [-0.24, 1.0 + 0.012 * wave, 0.27], [-0.1, 0.95, 0.25], [0.2, 0.1, 1], HAND.open, { pole: [-0.9, -0.6, 0] }), g);
     return (<><Trattoria f={f} target={[-0.2, 0.8, -0.1]} size={1.6} skip={["glass"]} /><Guests f={f} /><HeroSeated f={f} a={a} hands={[left, right]} /><Book kind="note" matrix={B} /><Pizza p={PZ} yaw={0.6} gone={7} /><Plates n={7} /></>);
   }, { dof: { blur: 2, focus: [-0.4, 1.1, -0.2] } });
@@ -158,10 +158,10 @@ const Storm: React.FC<{ f: number; from: number; B: THREE.Matrix4; a: Act; k?: n
 const OnTable = () => <><Pizza p={PZ} yaw={0.6} gone={7} /><Plates n={7} /></>;
 
 // ================================================================ b1: "But you touched it"
-const B1 = { hit: W.touched, go: W.touched + 4 };
+const B1 = { hit: W.touched, go: W.touched + 2 };
 const b1 = sh("b1-touched", CUT.b1, CUT.b2, "interior", move(CUT.b1, CUT.b2, [-0.74, 1.36, 0.98], [-0.69, 1.35, 0.84], [-0.49, 1.055, -0.25], [-0.49, 1.055, -0.25], 46, 45),
   ({ f, cam }) => {
-    const d = ss(B1.hit - 2, B1.hit + 14, f), t = ss(CUT.b1, B1.hit, f), B = heldB(f), a = heroAct(f, { spine: [3 - 3 * ss(B1.go, B1.go + 8, f), 0, 0] }, { look: [0, lerp(-13, -11, d), 0], ...(f < B1.hit ? { expr: "smile" as const, blink: 0 } : exprs(f, [[0, "smile"], [B1.hit + 3, "worried"], [B1.go + 14, "alarm"]])) }, 0.6), h = headOf(a);
+    const d = ss(B1.hit - 2, B1.hit + 9, f), t = ss(CUT.b1, B1.hit, f), B = heldB(f), a = heroAct(f, { spine: [3 - 3 * ss(B1.go, B1.go + 8, f), 0, 0] }, { look: [0, lerp(-13, -11, d), 0], ...(f < B1.hit ? { expr: "smile" as const, blink: 0 } : exprs(f, [[0, "smile"], [B1.hit + 2, "worried"], [B1.hit + 11, "alarm"]])) }, 0.6), h = headOf(a);
     return (<><Dark f={f} d={d} book={topOf(B)} head={h} size={1.1} k={0.6} /><Guests f={f} dim={d} /><HeroSeated f={f} a={a} hands={[spineHand(B), fingerOn(B, 0.035 * (1 - t))]} /><Book kind="note" matrix={B} glow={0.8 * d} /><OnTable /><Storm f={f} from={B1.go} B={B} a={a} n={64} r={0.5} h={0.95} near={2} eye={cam.pos} light={0.55} /></>);
   }, { dof: { blur: 3, focus: [-0.5, 1.15, -0.2] }, bloom: 0.55 });
 
@@ -179,14 +179,14 @@ const fear = (a: Act, f: number): FH => hnd(a, -1, [-0.31 + 0.004 * S(f * 1.9), 
 const e1 = sh("e1-everything", CUT.e1, CUT.e2, "interior", move(CUT.e1, CUT.e2, hw([0.62, 1.12, 1.92]), hw([0.24, 1.14, 1.86]), hw([0.02, 1.13, 0]), hw([0.0, 1.14, 0]), 45, 43),
   ({ f, cam }) => {
     const B = heldB(f), a = heroAct(f, { spine: [-1, 0, 0] }, { look: [14 * S((f - CUT.e1) / 7), 3 * S(f / 5), 2 * S(f / 9)], ...exprs(f, [[0, "alarm"], [W.everything, "scared"]]) });
-    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} size={1.8} /><Guests f={f} dim={1} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><OnTable /><Storm f={f} from={B1.go - 40} B={B} a={a} n={110} h={1.3} r={0.68} clear={0.32} eye={cam.pos} /></>);
+    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} size={1.8} /><Guests f={f} dim={1} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><OnTable /><Storm f={f} from={B1.go - 40} B={B} a={a} n={110} h={1.3} r={0.68} clear={0.28} seed={57} eye={cam.pos} /></>);
   }, { dof: { blur: 3, focus: [-0.5, 1.2, -0.3] }, bloom: 0.6 });
 
 // ================================================================ e2: every name
 const e2 = sh("e2-names", CUT.e2, CUT.e3, "interior", move(CUT.e2, CUT.e3, hw([0.32, 1.27, 1.78]), hw([0.29, 1.26, 1.64]), hw([-0.16, 1.12, 0.2]), hw([-0.16, 1.12, 0.2]), 43, 42),
   ({ f, cam }) => {
     const B = heldB(f), a = heroAct(f, { spine: [2, -8, 0] }, { look: [-34, -6, 0], expr: "alarm" }, 0.6), M = pageM(hw([-0.27, 1.18 + 0.005 * S(f / 8), 0.42]), hw([0.5, 1.25, 1.3]), 1.08, 0.03);
-    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><Page tex="names" matrix={M} p={0.3 + 0.7 * u01(f, CUT.e2, W.name + 6)} glow={0.55} /><Storm f={f} from={B1.go - 60} B={B} a={a} n={40} near={0} signs={8} r={0.85} clear={0.5} eye={cam.pos} light={0.3} /></>);
+    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><Page tex="names" matrix={M} p={0.3 + 0.7 * u01(f, CUT.e2, W.name + 6)} glow={0.55} /><Storm f={f} from={B1.go - 60} B={B} a={a} n={40} near={0} signs={8} r={0.85} clear={0.37} seed={7} eye={cam.pos} light={0.3} /></>);
   }, { dof: { blur: 2, focus: hw([-0.15, 1.15, 0.3]) }, bloom: 0.5 });
 
 // ================================================================ e3: every bank his gang robbed: struck out one after another
@@ -203,7 +203,7 @@ const e3 = sh("e3-banks", CUT.e3, CUT.e4, "interior", move(CUT.e3, CUT.e4, hw([-
 const halo = (q: number) => memo(`t19:halo${q}`, () => new THREE.SpriteMaterial({ map: glowTex(), color: new THREE.Color("#ffc46a"), transparent: true, opacity: q / 40, depthWrite: false, blending: THREE.AdditiveBlending }));
 const e4 = sh("e4-money", CUT.e4, CUT.e5, "interior", move(CUT.e4, CUT.e5, [-1.66, 1.8, 1.22], [-1.5, 1.72, 1.06], [0.02, 0.98, -0.5], [0.08, 0.99, -0.54], 43, 42),
   ({ f, cam }) => {
-    const l = 0.12 * ss(W.hid1 + 3, W.money - 3, f) + 0.88 * ss(W.money - 2, W.money + 5, f), t = ss(W.money - 2, W.money + 9, f), B = heldB(f), a = heroAct(f, { spine: [2, 6 * t + 4, 0] }, { look: [lerp(24, 36, t), lerp(-14, 2, t), 0], ...exprs(f, [[0, "wonder"], [W.money + 1, "shock"]]) }, 0.6), M = pageM(hw([0.34, 0.955 + 0.004 * S(f / 8), 0.5]), [-1.45, 1.6, 0.75], 0.84, -0.05);
+    const l = 0.12 * ss(W.hid1 - 4, W.money - 3, f) + 0.88 * ss(W.money - 2, W.money + 5, f), t = ss(W.money - 2, W.money + 9, f), B = heldB(f), a = heroAct(f, { spine: [2, 6 * t + 4, 0] }, { look: [lerp(24, 36, t), lerp(-14, 2, t), 0], ...exprs(f, [[0, "wonder"], [W.money + 1, "shock"]]) }, 0.6), M = pageM(hw([0.34, 0.955 + 0.004 * S(f / 8), 0.5]), [-1.45, 1.6, 0.75], 0.84, -0.05);
     return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} size={1.6} skip={["candle"]} /><HeroSeated f={f} a={a} hands={[spineHand(B), tableHand(a, -1, 0.2, 0.33)]} /><Book kind="note" matrix={B} glow={0.8} /><Page tex="money" matrix={M} p={0.35 + 0.65 * u01(f, CUT.e4, W.money + 2)} glow={0.55} />
       <pointLight position={[1.75, 1.6, -1.25]} color="#ffd08a" intensity={11 * l} distance={3.2} decay={1.4} /><pointLight position={[TR.bill[0] - 0.15, TR.bill[1] + 0.35, TR.bill[2] + 0.2]} color="#ffe7b0" intensity={2.4 * l} distance={1.4} decay={1.5} /><sprite position={[2.45, 1.05, -2.25]} scale={[1.9, 1.5, 1]} material={halo(Math.round(16 * l))} renderOrder={4} />
       <PageStorm kind="note" f={f} from={B1.go - 60} book={[1.0, 0.9, -0.3]} center={[1.0, 1.4, -0.5]} eye={cam.pos} n={12} r={0.55} h={1.1} near={0} signs={0} clear={0.5} seed={6} /><StormLight f={f} from={0} book={topOf(B)} center={headOf(a)} k={0.3} /></>);
@@ -214,17 +214,17 @@ const e5 = sh("e5-tony", CUT.e5, CUT.e6, "interior", move(CUT.e5, CUT.e6, [0.18,
   ({ f, cam }) => {
     const dn = ss(W.tony + 1, W.tony + 8, f), B = heldB(f), a = heroAct(f, { spine: [2, 0, 0] }, { look: [lerp(-16, 0, dn), lerp(-8, -28, dn), 0], ...exprs(f, [[0, "alarm"], [W.tony + 4, "panic"]]) }, 0.6), M = pageM(hw([-0.29, 1.04 + 0.005 * S(f / 8), 0.42]), [0.0, 1.2, 1.2], 1.0, 0.05);
     return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} size={1.4} /><HeroSeated f={f} a={a} hands={[spineHand(B), tableHand(a, -1, 0.2, 0.33)]} /><Book kind="note" matrix={B} glow={0.8} /><OnTable /><Page tex="tony" matrix={M} p={0.5 + 0.5 * u01(f, CUT.e5, W.tony - 1)} glow={0.55} />
-      <Storm f={f} from={B1.go - 60} B={B} a={a} n={34} near={0} signs={8} clear={0.45} light={0.4} eye={cam.pos} /></>);
+      <Storm f={f} from={B1.go - 60} B={B} a={a} n={34} near={0} signs={8} clear={0.32} seed={24} light={0.4} eye={cam.pos} /></>);
   }, { dof: { blur: 1.5, focus: [-0.4, 1.05, 0] }, bloom: 0.5 });
 
 // ================================================================ e6: under the table: the fresh patch in the floor, both feet slowly go up, the lace hangs
-const E6 = { up: CUT.e6 + 6 };
+const E6 = { up: CUT.e6 + 3 };
 const e6 = sh("e6-feet", CUT.e6, CUT.c1, "interior", move(CUT.e6, CUT.c1, [0.42, 0.5, 1.5], [0.4, 0.49, 1.46], [-0.38, 0.3, 0.02], [-0.38, 0.3, 0.02], 42, 42),
   ({ f }) => {
-    const up = ss(E6.up, E6.up + 27, f), lift = 0.2 * up + up * 0.004 * S(f * 2.1), B = heldB(f);
+    const up = ss(E6.up, E6.up + 22, f), lift = 0.2 * up + up * 0.004 * S(f * 2.1), B = heldB(f);
     const a = heroAct(f, { spine: [2 - 6 * up, 0, 0], ikFL: { ankle: [FEET.L[0], FEET.L[1] + lift, FEET.L[2] + 0.02 * up], yaw: 9, toe: -6 * up }, ikFR: { ankle: [FEET.R[0], FEET.R[1] + lift * 0.94, FEET.R[2] + 0.03 * up], yaw: 11, toe: -4 * up } }, { look: [0, -28, 0], expr: "panic" }, 0.6);
     return (<><Dark f={f} d={1} book={topOf(B)} head={[-0.45, 0.4, -0.1]} size={1.4} /><HeroSeated f={f} a={a} hands={[spineHand(B), tableHand(a, -1, 0.2, 0.33)]} /><Book kind="note" matrix={B} glow={0.8} /><OnTable />
-      <pointLight position={[0.15, 0.62, 0.95]} color="#ffe0b4" intensity={7} distance={2.4} decay={1.5} /></>);
+      <pointLight position={[0.15, 0.36, 0.86]} color="#ffe6c8" intensity={4.2} distance={2.2} decay={1.5} /></>);
   }, { dof: { blur: 1.5, focus: [-0.45, 0.2, 0] }, bloom: 0.5 });
 void manAct; void tableHand; void PG;
 export const shots_table = (): Shot[] => [r1, r2, n1, n2, n3, p1, b1, b2, e1, e2, e3, e4, e5, e6];
