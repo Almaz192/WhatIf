@@ -24,7 +24,7 @@ export const W = {
 /** the end of the film: a short hold on the last picture, then a hard cut */
 export const TOTAL = W.shoeEnd + 26;
 /** s3 "He just says" | s3b "something in Italian" | s4 "Really quietly" + the Italian line: on these words, but no shot is shorter than one second */
-const S3 = W.just2 - 7, S3B = Math.max(W.something - 6, S3 + 30), S4 = Math.max(W.really - 5, S3B + 30);
+const S3 = Math.min(W.just2 - 7, W.aroundEnd + 3), S3B = Math.max(W.something - 6, S3 + 30), S4 = Math.max(W.really - 5, S3B + 30);
 /** shot starts; a shot runs to the next start (videos/19-read-by-touch/shotlist.md) */
 export const CUT = {
   h1: 0, h2: W.touching - 8,
