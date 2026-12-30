@@ -1,0 +1,18 @@
+Vertical 9:16 YouTube Shorts thumbnail for the cartoon channel "What If".
+
+STYLE REFERENCES: the first 4 attached images are earlier thumbnails of this channel. Match them exactly: the same clean bold-outline cartoon drawing, the same hero (young man with messy short dark-brown hair with one spiky tuft, big ears, big round white eyes with small pupils, freckles on the cheeks, plain coral-orange sweater without any print, blue jeans, white sneakers), the same painted cinematic background, the same lighting and the same title typography. Do not copy their titles or scenes. The remaining images are frames from this video: use them only for what the objects, animals, people and rooms look like, not for the drawing style.
+
+TITLE, centered, exactly two lines tightly stacked:
+Line 1: "COPY"
+Line 2: "YOURSELF?"
+Font exactly as in the references: one tall, narrow, condensed ultra-bold sans-serif in capital letters. Line 2 is much bigger, about 85% of the frame width. Line 1 is smaller. Letters are clean solid warm white, and line 2 is warm golden yellow. Only a soft dark shadow. High contrast: the picture behind the title is dark and calm. The top 13% of the image contains ONLY dark background with no letters. The top of Line 1 starts at about 14% of the height, and the title ends by about 35%. Every letter is fully visible and at least 6% away from the side edges. No other text, letters or numbers anywhere.
+
+SCENE: The hero in his coral-orange sweater stands in front of an office photocopier in his bedroom and grins with both thumbs up, very pleased with himself. Out of the glowing photocopier behind him comes a stream of life-size paper sheets, and from every sheet one more copy of him climbs out, exactly five copies with the same face and different clothes: one in thick black glasses and a teal T-shirt carrying a stack of homework, one in a white T-shirt and yellow rubber gloves with a tower of dirty plates, one in a green vest and bow tie with flowers, one in a striped light-blue T-shirt with a toothbrush full of foam in his mouth, one in a grey T-shirt looking sad and tired. The copies are smaller than the hero, on both sides and behind him. One of the copies gives the hero a suspicious look. Bright light bursts out of the photocopier, sheets of paper fly in the air. Every person has exactly two hands and bare arms without marks.
+
+COMPOSITION: one big hero in the center, readable on a small phone, his face between 42% and 65% of the height, clearly below the title and never touching it. Strong warm glow and rim light right behind him, soft light rays, dark vignette at the edges, background softer and darker than the hero but its funny objects are easy to recognize. Keep the bottom 10% free of faces. Friendly and funny, nothing scary.
+
+Avoid: any other text, logos, brand names, numbers, watermarks, cropped letters, extra fingers, extra hands, real people, flat or empty background.
+
+STYLE REFS: What If 16 word, 15 rain, 12 card, 15 rescue
+FRAMES (секунды черновика 1): 5 6 18 37
+MODEL: flash 2K
