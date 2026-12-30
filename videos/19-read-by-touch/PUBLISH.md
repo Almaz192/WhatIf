@@ -3,7 +3,7 @@
 Формат: `docs/PUBLISH_GUIDE.md` (Generations). Видео: `out/whatif19_draft1.mp4`, ещё не «финал»: после правок сверить текст с роликом.
 
 ## Обложка
-Обложка ещё не нарисована: 2026-12-30 Google ответил 403 («eligible paid billing account»). Промпт готов: `thumb/wi19_thumb_you_know_too_much_prompt.txt`, надпись «YOU KNOW / TOO MUCH», в центре герой с чёрным блокнотом, за спиной старик в пальто.
+`thumb/wi19_thumb_you_know_too_much.png`: «YOU KNOW / TOO MUCH» (Nano Banana 2, 2026-12-30; вручную стёрто слово «BANK» с листка). Запасная из кадра ролика: `thumb/wi19_thumb_you_know_too_much_frame.png`.
 
 ## Title
 ```

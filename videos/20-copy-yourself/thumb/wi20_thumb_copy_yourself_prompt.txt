@@ -11,8 +11,10 @@ SCENE: The hero in his coral-orange sweater stands in front of an office photoco
 
 COMPOSITION: one big hero in the center, readable on a small phone, his face between 42% and 65% of the height, clearly below the title and never touching it. Strong warm glow and rim light right behind him, soft light rays, dark vignette at the edges, background softer and darker than the hero but its funny objects are easy to recognize. Keep the bottom 10% free of faces. Friendly and funny, nothing scary.
 
+Return exactly one finished image, not a description.
+
 Avoid: any other text, logos, brand names, numbers, watermarks, cropped letters, extra fingers, extra hands, real people, flat or empty background.
 
 STYLE REFS: What If 16 word, 15 rain, 12 card, 15 rescue
-FRAMES (секунды черновика 1): 5 6 18 37
+FRAMES: w20_5 w20_6 w20_18 w20_37
 MODEL: flash 2K

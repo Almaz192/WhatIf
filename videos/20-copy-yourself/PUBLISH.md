@@ -3,7 +3,7 @@
 Формат: `docs/PUBLISH_GUIDE.md` (Generations). Видео: `out/whatif20_draft1.mp4`, ещё не «финал»: после правок сверить текст с роликом.
 
 ## Обложка
-Обложка ещё не нарисована: 2026-12-30 Google ответил 403 («eligible paid billing account»). Промпт готов: `thumb/wi20_thumb_copy_yourself_prompt.txt`, надпись «COPY / YOURSELF?», в центре герой у копира, из листов вылезают копии.
+`thumb/wi20_thumb_copy_yourself.png`: «COPY / YOURSELF?» (Nano Banana 2, 2026-12-30; вручную убраны машина на стене и краснота лица, они пришли с обложек-образцов 15 и 16). Запасная из кадра ролика: `thumb/wi20_thumb_copy_yourself_frame.png`.
 
 ## Title
 ```

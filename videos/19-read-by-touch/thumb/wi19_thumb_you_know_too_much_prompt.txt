@@ -11,8 +11,10 @@ SCENE: The hero sits at a small restaurant table with a red-and-white checkered 
 
 COMPOSITION: one big hero in the center, readable on a small phone, his face between 42% and 65% of the height, clearly below the title and never touching it. Strong warm glow and rim light right behind him, soft light rays, dark vignette at the edges, background softer and darker than the hero but its funny objects are easy to recognize. Keep the bottom 10% free of faces. Friendly and funny, nothing scary.
 
+Return exactly one finished image, not a description.
+
 Avoid: any other text, logos, brand names, numbers, watermarks, cropped letters, extra fingers, extra hands, a second copy of the hero, real people, flat or empty background.
 
 STYLE REFS: What If 16 word, 15 rain, 12 card, 15 rescue
-FRAMES (секунды черновика 1): 39 40 8 45
+FRAMES: w19_39 w19_40 w19_8 w19_45
 MODEL: flash 2K
