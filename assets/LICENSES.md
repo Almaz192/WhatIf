@@ -388,3 +388,266 @@ Pixabay Content License: бесплатно, в том числе в комме�
 | `amb_candle.wav` | `Generations/assets/sfx/natural/PX29_candle_crackle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
 
 Второй проход сведения (повторно, без копирования, читаются из исходных папок): `Generations/assets/sfx/natural/` `PX30_suction_pop`, `PX29_leather_stretch`, `PX22_light_switch`, `PX30_car_modern_away`; `WhatIf/assets/sfx_mid/px_ding_0.mp3` (источники и лицензии, как в разделах этих папок).
+
+## What If 20 «Copy Yourself», звук (2026-12-30): папка assets/sfx_copy
+
+Всё настоящие записи, уже лежавшие в студии: ничего не скачано и не синтезировано. Нарезка, фильтры и скорость: `tools/audio/sound_copy.py palette` (отрезки и изменения по каждому файлу: `assets/sfx_copy/SOURCES.txt`).
+
+| Файл в sfx_copy | Из чего | Лицензия |
+|---|---|---|
+| `scan_pass_1.wav` | `Generations/assets/sfx/natural/PX30_servo_long.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scan_pass_2.wav` | `Generations/assets/sfx_library/judy/motors_cu_servo_motor_bed_lower.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_1.wav` | `Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_2.wav` | `Generations/assets/sfx_library/judy/machines_cu_uspo_register_receipt_printout.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_3.wav` | `Generations/assets/sfx_library/judy/machines_cu_cvs_register_reciept_printout.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_short_1.wav` | `Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_short_2.wav` | `Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_short_3.wav` | `Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `eject_short_4.wav` | `Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `print_1.wav` | `Generations/assets/sfx/natural/PB19_receipt_printer.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `print_ticks_1.wav` | `Generations/assets/sfx/natural/PX29_hard_drive.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `copier_click_1.wav` | `Generations/assets/sfx/natural/PX37_switch_toggle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `copier_click_2.wav` | `Generations/assets/sfx_library/oga/10_clicks_and_switches/click_3.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `copier_click_3.wav` | `Generations/assets/sfx_library/oga/10_clicks_and_switches/click_7.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `copier_click_4.wav` | `Generations/assets/sfx/natural/PX22_cassette_button.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `glass_squeak_1.wav` | `Generations/assets/sfx/natural/TF25_glass_squeak_a.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `glass_squeak_2.wav` | `Generations/assets/sfx/natural/TF25_glass_squeak_b.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flap_1.wav` | `Generations/assets/sfx/natural/TF25_box_flap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flap_2.wav` | `Generations/assets/sfx/natural/PX34_mail_flap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flap_3.wav` | `Generations/assets/sfx_library/judy/paper_cu_clap_like.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `flap_4.wav` | `Generations/assets/sfx_library/judy/paper_paper_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `flap_5.wav` | `Generations/assets/sfx/natural/HA30_paper_fly.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flap_6.wav` | `Generations/assets/sfx/natural/PX30_duster_flutter.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `rustle_1.wav` | `Generations/assets/sfx/natural/HR29_paper_rustle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `rustle_2.wav` | `WhatIf/assets/sfx_ten/paper_rustle.mp3` | как в разделе папки `assets/sfx_ten` этого файла |
+| `rustle_3.wav` | `Generations/assets/sfx_library/judy/paper_cu_paper_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `inflate_1.wav` | `Generations/assets/sfx/natural/HA30v_balloon_deflate.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `inflate_2.wav` | `Generations/assets/sfx/natural/HA30v_balloon_deflate.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pop_1.wav` | `Generations/assets/sfx/natural/TF25_chpok.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pop_2.wav` | `Generations/assets/sfx/natural/TF25_chpok_b.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pop_3.wav` | `WhatIf/assets/sfx_mid/px_pop_1.mp3` | как в разделе папки `assets/sfx_mid` этого файла |
+| `pop_4.wav` | `WhatIf/assets/sfx_mid/px_pop_7.mp3` | как в разделе папки `assets/sfx_mid` этого файла |
+| `pop_5.wav` | `Generations/assets/sfx/natural/PX39_bubble_pop.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pop_6.wav` | `Generations/assets/sfx_library/oga/3_pop_sounds/pop2.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `whump_1.wav` | `Generations/assets/sfx/natural/PX30_pillow_pop.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `cloth_1.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_2.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_3.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_03.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_4.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_04.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_5.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_05.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_6.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_06.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `cloth_7.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_07.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `sleeve_quick_1.wav` | `Generations/assets/sfx/natural/HA30_cloth_quick.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sleeve_quick_2.wav` | `Generations/assets/sfx/natural/HA30_cloth_move.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scratch_1.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scratch_2.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scratch_3.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scratch_4.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `cloth_grab_1.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sleeve_slow_1.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_03.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `sleeve_slow_2.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `sleeve_slow_3.wav` | `Generations/assets/sfx/natural/PX22_cloth_grab.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `fabric_strain_1.wav` | `Generations/assets/sfx/natural/PX29_leather_stretch.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `blanket_1.wav` | `Generations/assets/sfx/natural/PB19_blanket_movement.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `blanket_2.wav` | `Generations/assets/sfx/natural/PB19_blanket_movement.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `blanket_3.wav` | `Generations/assets/sfx/natural/PB19_blanket_movement.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_tile_1.wav` | `WhatIf/assets/sfx_touch/step_tile_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_2.wav` | `WhatIf/assets/sfx_touch/step_tile_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_3.wav` | `WhatIf/assets/sfx_touch/step_tile_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_4.wav` | `WhatIf/assets/sfx_touch/step_tile_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_5.wav` | `WhatIf/assets/sfx_touch/step_tile_5.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_6.wav` | `WhatIf/assets/sfx_touch/step_tile_6.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_7.wav` | `WhatIf/assets/sfx_touch/step_tile_7.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_tile_8.wav` | `WhatIf/assets/sfx_touch/step_tile_8.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_1.wav` | `WhatIf/assets/sfx_touch/step_man_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_2.wav` | `WhatIf/assets/sfx_touch/step_man_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_3.wav` | `WhatIf/assets/sfx_touch/step_man_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_4.wav` | `WhatIf/assets/sfx_touch/step_man_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_5.wav` | `WhatIf/assets/sfx_touch/step_man_5.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_man_6.wav` | `WhatIf/assets/sfx_touch/step_man_6.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `step_sock_1.wav` | `Generations/assets/sfx/natural/PX30_socks_steps.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_sock_2.wav` | `Generations/assets/sfx/natural/PX30_socks_steps.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_sock_3.wav` | `Generations/assets/sfx/natural/PX30_socks_steps.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_sock_4.wav` | `Generations/assets/sfx/natural/PX30_socks_steps.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `step_sock_5.wav` | `Generations/assets/sfx/natural/PX30_socks_steps.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `floor_creak_1.wav` | `Generations/assets/sfx/natural/PX29_floor_creak_a.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `floor_creak_2.wav` | `Generations/assets/sfx/natural/PX29_floor_creak_b.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bus_door_1.wav` | `Generations/assets/sfx/natural/PX27_bus_door.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bus_door_2.wav` | `WhatIf/assets/sfx_rewind/px_busdoor2.mp3` | как в разделе папки `assets/sfx_rewind` этого файла |
+| `bus_go_1.wav` | `WhatIf/assets/sfx_luck/bus_pull_away.mp3` | как в разделе папки `assets/sfx_luck` этого файла |
+| `backpack_1.wav` | `WhatIf/assets/sfx_unrob/px_backpack.mp3` | как в разделе папки `assets/sfx_unrob` этого файла |
+| `bed_flop_1.wav` | `Generations/assets/sfx/natural/PX30_couch_flop.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bed_spring_1.wav` | `Generations/assets/sfx/natural/PX29_bed_spring.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bed_creak_1.wav` | `Generations/assets/sfx/natural/TF25_bed_creak.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bed_creak_2.wav` | `Generations/assets/sfx/natural/PX29_bed_creak.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pillow_1.wav` | `Generations/assets/sfx/natural/PX30_pillow_put.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pillow_2.wav` | `Generations/assets/sfx/natural/PX29_pillow_poof.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `front_door_open_1.wav` | `Generations/assets/sfx/natural/PX30_front_door_open.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `front_door_close_1.wav` | `Generations/assets/sfx/natural/HA30_front_door_close.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `door_handle_1.wav` | `WhatIf/assets/sfx_touch/door_handle_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `door_creak_1.wav` | `WhatIf/assets/sfx_touch/door_creak.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `car_door_1.wav` | `Generations/assets/sfx/natural/PX30_car_door_modern.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `car_door_2.wav` | `WhatIf/assets/sfx_mid/px_car_door_close_0.mp3` | как в разделе папки `assets/sfx_mid` этого файла |
+| `whoop_1.wav` | `WhatIf/assets/sfx_ten/police_whoop_siren.mp3` | как в разделе папки `assets/sfx_ten` этого файла |
+| `radio_1.wav` | `Generations/assets/sfx/natural/PX35_radio_short.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `radio_2.wav` | `Generations/assets/sfx/natural/PX35_radio_short.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `blink_tick_1.wav` | `Generations/assets/sfx/natural/PX27_blinker.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `blink_tock_1.wav` | `Generations/assets/sfx/natural/PX27_blinker.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `pencil_1.wav` | `WhatIf/assets/sfx_touch/pencil_write_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pencil_2.wav` | `WhatIf/assets/sfx_touch/pencil_write_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pencil_3.wav` | `WhatIf/assets/sfx_touch/pencil_write_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pencil_4.wav` | `WhatIf/assets/sfx_touch/pencil_write_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `scribble_1.wav` | `WhatIf/assets/sfx_touch/scribble_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `scribble_2.wav` | `WhatIf/assets/sfx_touch/scribble_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pen_click_1.wav` | `Generations/assets/sfx/natural/PX22_pen_click.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `clipboard_1.wav` | `Generations/assets/sfx/natural/PX22_clipboard.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `page_flip_1.wav` | `WhatIf/assets/sfx_touch/page_flip_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `page_flip_2.wav` | `WhatIf/assets/sfx_touch/page_flip_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pen_tap_1.wav` | `WhatIf/assets/sfx_touch/tap_finger_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pen_tap_2.wav` | `WhatIf/assets/sfx_touch/tap_finger_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pen_tap_3.wav` | `WhatIf/assets/sfx_touch/tap_finger_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `pen_tap_4.wav` | `WhatIf/assets/sfx_touch/tap_finger_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `gamepad_1.wav` | `Generations/assets/sfx/natural/PX23_pad_mash.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `gamepad_2.wav` | `Generations/assets/sfx/natural/PX23_pad_clicks.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `steam_1.wav` | `Generations/assets/sfx/natural/HA30v_steam_release.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `plate_1.wav` | `WhatIf/assets/sfx_touch/plate_clink_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_2.wav` | `WhatIf/assets/sfx_touch/plate_clink_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_3.wav` | `WhatIf/assets/sfx_touch/plate_clink_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_4.wav` | `WhatIf/assets/sfx_touch/plate_clink_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_5.wav` | `WhatIf/assets/sfx_touch/plate_clink_5.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_stack_1.wav` | `WhatIf/assets/sfx_touch/plate_stack_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `plate_stack_2.wav` | `WhatIf/assets/sfx_touch/plate_stack_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `dishes_1.wav` | `Generations/assets/sfx/natural/PB19_dishes_clink.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `dishes_2.wav` | `Generations/assets/sfx/natural/PB19_dishes_clink.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `dishes_3.wav` | `Generations/assets/sfx/natural/PB19_dishes_clink.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `slosh_1.wav` | `Generations/assets/sfx/natural/PX26_water_slosh.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `slosh_2.wav` | `Generations/assets/sfx/natural/PX26_water_slosh.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `bubble_1.wav` | `Generations/assets/sfx_library/oga/bubble_sound_effects/bubbles_single1.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `bubble_2.wav` | `Generations/assets/sfx_library/oga/bubble_sound_effects/bubbles_single2.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `needle_1.wav` | `Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `needle_2.wav` | `Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `needle_3.wav` | `Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `needle_4.wav` | `Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `needle_5.wav` | `Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `yarn_1.wav` | `Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_04.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `hum_woman_1.wav` | `Generations/assets/sfx/natural/PX29_question_mm.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chuckle_woman_1.wav` | `Generations/assets/sfx/natural/PX29_woman_chuckle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `frame_knock_1.wav` | `Generations/assets/sfx/natural/PX29_tap_wood.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `frame_knock_2.wav` | `Generations/assets/sfx/natural/PX38_desk_knock.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hammer_1.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/hammer_02.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `hammer_2.wav` | `Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/hammer_03.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `swish_1.wav` | `WhatIf/assets/sfx_touch/whoosh_swish_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `swish_2.wav` | `WhatIf/assets/sfx_touch/whoosh_swish_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `swish_3.wav` | `WhatIf/assets/sfx_touch/whoosh_swish_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `swish_4.wav` | `WhatIf/assets/sfx_touch/whoosh_swish_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `whoosh_1.wav` | `WhatIf/assets/sfx_touch/whoosh_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `whoosh_2.wav` | `WhatIf/assets/sfx_touch/whoosh_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `basket_1.wav` | `Generations/assets/sfx/natural/PX26_box_fumble.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_1.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_2.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_3.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_4.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_5.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_6.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `brush_fast_1.wav` | `Generations/assets/sfx/natural/TF25_brush.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `spit_1.wav` | `Generations/assets/sfx/natural/PX39_spit.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `tooth_tick_1.wav` | `Generations/assets/sfx/natural/TF25_tooth_tick.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `tooth_click_1.wav` | `Generations/assets/sfx/natural/TF25_teeth_click.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `lolly_suck_1.wav` | `WhatIf/assets/sfx_stop/px_slurp.mp3` | как в разделе папки `assets/sfx_stop` этого файла |
+| `lolly_pop_1.wav` | `Generations/assets/sfx/natural/PX30_suction_pop.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `ow_gasp_1.wav` | `Generations/assets/sfx/natural/TF25_gasp_kid_a.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `ow_gasp_2.wav` | `Generations/assets/sfx/natural/TF25_gasp_kid_b.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `ow_grunt_1.wav` | `WhatIf/assets/sfx_unrob/px_grunt1.mp3` | как в разделе папки `assets/sfx_unrob` этого файла |
+| `heart_1.wav` | `Generations/assets/sfx/natural/HR29_heart_single.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `slap_1.wav` | `Generations/assets/sfx/natural/PX38_palm_hit.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `slap_2.wav` | `Generations/assets/sfx/natural/PX38_table_hits.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `slap_3.wav` | `Generations/assets/sfx/natural/PX39_rubber_slap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `scold_1.wav` | `WhatIf/assets/sfx_stop/px_muffled_talk.mp3` | как в разделе папки `assets/sfx_stop` этого файла |
+| `scold_2.wav` | `WhatIf/assets/sfx_stop/px_muffled_talk.mp3` | как в разделе папки `assets/sfx_stop` этого файла |
+| `shards_1.wav` | `WhatIf/assets/sfx_unrob/px_glass_steps.mp3` | как в разделе папки `assets/sfx_unrob` этого файла |
+| `shards_2.wav` | `WhatIf/assets/sfx_unrob/px_glass_steps.mp3` | как в разделе папки `assets/sfx_unrob` этого файла |
+| `ball_1.wav` | `Generations/assets/sfx/natural/PX39_ball_one.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `lever_1.wav` | `Generations/assets/sfx/natural/PB19_toaster_lever.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `lever_2.wav` | `Generations/assets/sfx/natural/PX28_ratchet.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_pour_1.wav` | `Generations/assets/sfx/natural/PX34_beans_pour.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_pour_2.wav` | `Generations/assets/sfx/natural/PX34_pasta_pour.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_pour_3.wav` | `Generations/assets/sfx/natural/PX30_popcorn_scatter_b.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_pour_4.wav` | `Generations/assets/sfx/natural/PX30_popcorn_scatter.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_drop_1.wav` | `Generations/assets/sfx/natural/PX34_marble_bounce.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `candy_tick_1.wav` | `Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_1.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `candy_tick_2.wav` | `Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_2.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `candy_tick_3.wav` | `Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_3.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `candy_tick_4.wav` | `Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_4.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `sack_1.wav` | `Generations/assets/sfx/natural/PX30_bags_rustle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sack_2.wav` | `Generations/assets/sfx/natural/PX30_bags_rustle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flashlight_1.wav` | `Generations/assets/sfx/natural/PX29_flashlight_click.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `flashlight_2.wav` | `WhatIf/assets/sfx_unrob/px_torch1.mp3` | как в разделе папки `assets/sfx_unrob` этого файла |
+| `wrapper_1.wav` | `Generations/assets/sfx/natural/PX22_wrapper.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `crunch_1.wav` | `Generations/assets/sfx_library/oga/7_eating_crunches/crunch_1.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `crunch_2.wav` | `Generations/assets/sfx_library/oga/7_eating_crunches/crunch_3.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `crunch_3.wav` | `Generations/assets/sfx_library/oga/7_eating_crunches/crunch_4.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `crunch_4.wav` | `Generations/assets/sfx_library/oga/7_eating_crunches/crunch_5.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `crunch_5.wav` | `Generations/assets/sfx_library/oga/7_eating_crunches/crunch_7.ogg` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `chew_1.wav` | `WhatIf/assets/sfx_touch/chew_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chew_2.wav` | `WhatIf/assets/sfx_touch/chew_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chew_3.wav` | `WhatIf/assets/sfx_touch/chew_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `kids_laugh_1.wav` | `Generations/assets/sfx/natural/PX31_class_laugh1.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `kids_laugh_2.wav` | `Generations/assets/sfx/natural/PX31_class_laugh2.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `photo_1.wav` | `Generations/assets/sfx_library/judy/paper_cu_card.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `hat_1.wav` | `Generations/assets/sfx/natural/PX30_pillow_put.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_creak_1.wav` | `WhatIf/assets/sfx_touch/chair_creak_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chair_creak_2.wav` | `WhatIf/assets/sfx_touch/chair_creak_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chair_creak_3.wav` | `WhatIf/assets/sfx_touch/chair_creak_3.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chair_creak_4.wav` | `WhatIf/assets/sfx_touch/chair_creak_4.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chair_creak_5.wav` | `Generations/assets/sfx/natural/PX30_seat_squeak.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_creak_6.wav` | `Generations/assets/sfx/natural/PX22_chair_wood.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chair_move_1.wav` | `WhatIf/assets/sfx_touch/chair_move_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `chair_scrape_1.wav` | `WhatIf/assets/sfx_touch/chair_scrape_1.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `switch_1.wav` | `Generations/assets/sfx/natural/PX22_light_switch.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `lamp_on_1.wav` | `Generations/assets/sfx/natural/HA30_lights_click.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `magnet_1.wav` | `Generations/assets/sfx/natural/PX31_magnet.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `magnet_2.wav` | `Generations/assets/sfx/natural/PX31_magnet.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `cup_1.wav` | `WhatIf/assets/sfx_touch/cup_saucer.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `clap_1.wav` | `Generations/assets/sfx/natural/PX26_hand_clap.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chest_1.wav` | `Generations/assets/sfx/natural/PX30_body_thud.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `chest_2.wav` | `Generations/assets/sfx/natural/PX29_pillow_punch.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `glasses_1.wav` | `Generations/assets/sfx/natural/PX26_glasses.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `glasses_2.wav` | `WhatIf/assets/sfx_ten/glasses_fold.mp3` | как в разделе папки `assets/sfx_ten` этого файла |
+| `table_knock_1.wav` | `WhatIf/assets/sfx_touch/tap_cover_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `gulp_1.wav` | `Generations/assets/sfx/natural/TF25_swallow.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `gulp_2.wav` | `Generations/assets/sfx/natural/PX30_gulp_held.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sigh_1.wav` | `Generations/assets/sfx/natural/TF25_sigh.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `sigh_2.wav` | `WhatIf/assets/sfx_touch/sigh_short.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `sigh_relief_1.wav` | `WhatIf/assets/sfx_touch/sigh_relief.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `breath_in_1.wav` | `Generations/assets/sfx/natural/PX22_breath_in.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `breath_slow_1.wav` | `Generations/assets/sfx/natural/PX29_breath_slow.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `exhale_1.wav` | `WhatIf/assets/sfx_touch/exhale_2.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `hit_sub_1.wav` | `Generations/assets/sfx/natural/HR29_hit_sub_boom.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `hit_body_1.wav` | `WhatIf/assets/sfx_touch/hit_fist_low.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `hit_wood_1.wav` | `WhatIf/assets/sfx_touch/hit_door_boom.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `postcard_slide_1.wav` | `Generations/assets/sfx_library/judy/paper_paper_slow.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `postcard_fall_1.wav` | `Generations/assets/sfx_library/judy/paper_paper_slow.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `drip_1.wav` | `WhatIf/assets/sfx_stop/px_drip.mp3` | как в разделе папки `assets/sfx_stop` этого файла |
+| `drip_2.wav` | `Generations/assets/sfx/natural/PX29_drip.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `shush_1.wav` | `WhatIf/assets/sfx_sleep/shush_baby.mp3` | как в разделе папки `assets/sfx_sleep` этого файла |
+| `giggle_1.wav` | `Generations/assets/sfx/natural/PX30v_boy_giggle.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `postcard_slide_2.wav` | `Generations/assets/sfx_library/judy/games_card_swipe_from_other_hand_01.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `accent_scratch_1.wav` | `Generations/assets/sfx/natural/PX30_record_scratch.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `accent_slide_1.wav` | `Generations/assets/sfx_library/judy/cartoon_cu_slide_down_02.mp3` | CC0 (`Generations/assets/sfx_library/index.json`) |
+| `amb_birds_room.wav` | `WhatIf/assets/sfx_touch/amb_room_birds.wav` | как в разделе папки `assets/sfx_touch` этого файла |
+| `amb_birds_street.wav` | `WhatIf/assets/sfx_last/city_morning_birds_loop.mp3` | как в разделе папки `assets/sfx_last` этого файла |
+| `amb_copier_hum.wav` | `Generations/assets/sfx/natural/PX36_printer_motors.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_copier_fan.wav` | `Generations/assets/sfx/natural/PX36_printer_fan.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_bus_idle.wav` | `WhatIf/assets/sfx_rewind/px_busidle1.mp3` | как в разделе папки `assets/sfx_rewind` этого файла |
+| `amb_kitchen_day.wav` | `Generations/assets/sfx/natural/PX30_kitchen_day.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_tap_water.wav` | `Generations/assets/sfx/natural/PX30v_tap_running.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_room_tone.wav` | `Generations/assets/sfx/natural/PX30_room_2026.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_clock.wav` | `Generations/assets/sfx/natural/PX29_clock_tick.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_drips.wav` | `Generations/assets/sfx/natural/PX27_drips.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_shop.wav` | `Generations/assets/sfx/natural/PX22_amb_mall.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_class.wav` | `Generations/assets/sfx/natural/PX26_amb_assembly.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_street_day.wav` | `WhatIf/assets/sfx_ten/city_traffic_loop.mp3` | как в разделе папки `assets/sfx_ten` этого файла |
+| `amb_car_inside.wav` | `Generations/assets/sfx/natural/PX27_amb_car.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_night_room.wav` | `Generations/assets/sfx/natural/PX29_room_night.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_fridge.wav` | `Generations/assets/sfx/natural/PX30_fridge_hum.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |
+| `amb_lamp.wav` | `Generations/assets/sfx/natural/PX30_tube_hum.mp3` | как в `Generations/assets/sfx/index.json` (Pixabay Content License, CC0 или Mixkit SFX) |

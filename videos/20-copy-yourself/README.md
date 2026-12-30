@@ -1,2 +1,4 @@
 # 20 · What if you could copy yourself?
 Сценарий-идея Devokrite (2026-12-30). Делает: Devokrite, чат «WhatIf20 · Copy yourself». Третий в очереди: начать, когда 18 или 19 дойдёт до черновика 1.
+- 2026-12-30: сценарий v3 (`SCRIPT.md`: текст и «Что изменено и почему»), раскадровка `shotlist.md`, задания `BRIEF.md`. Голос Mike Mills, один дубль (`voice/build_voice.sh`): бесплатный тариф, перед публикацией нужна платная лицензия ElevenLabs. Ролик 1852 кадра (61,7 с), всё привязано к словам (`CUT`, `W` в `timeline.ts`).
+- Код: `app/src/videos/copy/`, мир `app/src/world/copy/`. Стоп-кадры `app/scripts/copyStills.sh`, проверки `app/scripts/copyQA.mjs` и `tools/qa/copy20_qa.sh`. Звук `tools/audio/sound_copy.py` (`audio/README.md`). Рендер `render20.sh part 0 end`, затем `join draft1`; после правки `drop A B`, `part`, `join`; куски в `remotion-tmp/whatif20-render`.

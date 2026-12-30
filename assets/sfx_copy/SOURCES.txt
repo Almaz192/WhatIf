@@ -1,0 +1,258 @@
+Sources of assets/sfx_copy (What If 20). Cut by tools/audio/sound_copy.py palette: trim, fade, level; no synthesis.
+file | source (from-to s) | change
+scan_pass_1.wav | Generations/assets/sfx/natural/PX30_servo_long.mp3 (0.0-end) | rate 0.8, lp 8000
+scan_pass_2.wav | Generations/assets/sfx_library/judy/motors_cu_servo_motor_bed_lower.mp3 (0.0-1.8) | 
+eject_1.wav | Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3 (0.0-end) | 
+eject_2.wav | Generations/assets/sfx_library/judy/machines_cu_uspo_register_receipt_printout.mp3 (0.0-end) | 
+eject_3.wav | Generations/assets/sfx_library/judy/machines_cu_cvs_register_reciept_printout.mp3 (0.0-end) | 
+eject_short_1.wav | Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3 (0.0-0.36) | 
+eject_short_2.wav | Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3 (0.5-0.86) | 
+eject_short_3.wav | Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3 (1.0-1.36) | 
+eject_short_4.wav | Generations/assets/sfx_library/judy/motors_cu_enmotion_automatic_paper_towel_dispenser.mp3 (1.5-1.9) | 
+print_1.wav | Generations/assets/sfx/natural/PB19_receipt_printer.mp3 (0.35-2.95) | 
+print_ticks_1.wav | Generations/assets/sfx/natural/PX29_hard_drive.mp3 (0.0-1.4) | 
+copier_click_1.wav | Generations/assets/sfx/natural/PX37_switch_toggle.mp3 (0.2-0.5) | 
+copier_click_2.wav | Generations/assets/sfx_library/oga/10_clicks_and_switches/click_3.ogg (0.0-end) | 
+copier_click_3.wav | Generations/assets/sfx_library/oga/10_clicks_and_switches/click_7.ogg (0.0-end) | 
+copier_click_4.wav | Generations/assets/sfx/natural/PX22_cassette_button.mp3 (0.0-end) | 
+glass_squeak_1.wav | Generations/assets/sfx/natural/TF25_glass_squeak_a.mp3 (0.0-end) | 
+glass_squeak_2.wav | Generations/assets/sfx/natural/TF25_glass_squeak_b.mp3 (0.0-end) | 
+flap_1.wav | Generations/assets/sfx/natural/TF25_box_flap.mp3 (0.0-end) | 
+flap_2.wav | Generations/assets/sfx/natural/PX34_mail_flap.mp3 (0.0-end) | 
+flap_3.wav | Generations/assets/sfx_library/judy/paper_cu_clap_like.mp3 (0.0-end) | 
+flap_4.wav | Generations/assets/sfx_library/judy/paper_paper_01.mp3 (0.0-end) | 
+flap_5.wav | Generations/assets/sfx/natural/HA30_paper_fly.mp3 (0.0-end) | 
+flap_6.wav | Generations/assets/sfx/natural/PX30_duster_flutter.mp3 (0.0-0.7) | 
+rustle_1.wav | Generations/assets/sfx/natural/HR29_paper_rustle.mp3 (0.0-end) | 
+rustle_2.wav | WhatIf/assets/sfx_ten/paper_rustle.mp3 (0.2-1.1) | 
+rustle_3.wav | Generations/assets/sfx_library/judy/paper_cu_paper_02.mp3 (0.0-end) | 
+inflate_1.wav | Generations/assets/sfx/natural/HA30v_balloon_deflate.mp3 (0.0-0.55) | rev 1, rate 1.25, lp 5000
+inflate_2.wav | Generations/assets/sfx/natural/HA30v_balloon_deflate.mp3 (0.55-1.0) | rev 1, rate 1.35, lp 5000
+pop_1.wav | Generations/assets/sfx/natural/TF25_chpok.mp3 (0.0-end) | 
+pop_2.wav | Generations/assets/sfx/natural/TF25_chpok_b.mp3 (0.0-end) | 
+pop_3.wav | WhatIf/assets/sfx_mid/px_pop_1.mp3 (0.1-0.5) | 
+pop_4.wav | WhatIf/assets/sfx_mid/px_pop_7.mp3 (0.06-0.45) | 
+pop_5.wav | Generations/assets/sfx/natural/PX39_bubble_pop.mp3 (0.0-end) | 
+pop_6.wav | Generations/assets/sfx_library/oga/3_pop_sounds/pop2.ogg (0.0-end) | 
+whump_1.wav | Generations/assets/sfx/natural/PX30_pillow_pop.mp3 (0.0-end) | 
+cloth_1.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_01.mp3 (0.0-end) | 
+cloth_2.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_02.mp3 (0.0-end) | 
+cloth_3.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_03.mp3 (0.0-end) | 
+cloth_4.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_04.mp3 (0.0-end) | 
+cloth_5.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_05.mp3 (0.0-end) | 
+cloth_6.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_06.mp3 (0.0-end) | 
+cloth_7.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_07.mp3 (0.0-end) | 
+sleeve_quick_1.wav | Generations/assets/sfx/natural/HA30_cloth_quick.mp3 (0.0-end) | 
+sleeve_quick_2.wav | Generations/assets/sfx/natural/HA30_cloth_move.mp3 (0.0-end) | 
+scratch_1.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (2.28-2.55) | rate 1.25, hp 350
+scratch_2.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (2.55-2.85) | rate 1.25, hp 350
+scratch_3.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (2.9-3.2) | rate 1.25, hp 350
+scratch_4.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (7.38-7.65) | rate 1.25, hp 350
+cloth_grab_1.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (0.35-1.0) | 
+sleeve_slow_1.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_03.mp3 (0.1-1.65) | rate 0.68, hp 140
+sleeve_slow_2.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_02.mp3 (0.1-1.45) | rate 0.7, hp 140
+sleeve_slow_3.wav | Generations/assets/sfx/natural/PX22_cloth_grab.mp3 (2.25-3.3) | rate 0.72, hp 140
+fabric_strain_1.wav | Generations/assets/sfx/natural/PX29_leather_stretch.mp3 (0.4-1.6) | rate 1.15, hp 300, lp 6000
+blanket_1.wav | Generations/assets/sfx/natural/PB19_blanket_movement.mp3 (0.6-2.1) | 
+blanket_2.wav | Generations/assets/sfx/natural/PB19_blanket_movement.mp3 (3.75-4.7) | 
+blanket_3.wav | Generations/assets/sfx/natural/PB19_blanket_movement.mp3 (18.0-19.0) | 
+step_tile_1.wav | WhatIf/assets/sfx_touch/step_tile_1.wav (0-end) | 
+step_tile_2.wav | WhatIf/assets/sfx_touch/step_tile_2.wav (0.0-end) | 
+step_tile_3.wav | WhatIf/assets/sfx_touch/step_tile_3.wav (0.0-end) | 
+step_tile_4.wav | WhatIf/assets/sfx_touch/step_tile_4.wav (0.0-end) | 
+step_tile_5.wav | WhatIf/assets/sfx_touch/step_tile_5.wav (0.0-end) | 
+step_tile_6.wav | WhatIf/assets/sfx_touch/step_tile_6.wav (0.0-end) | 
+step_tile_7.wav | WhatIf/assets/sfx_touch/step_tile_7.wav (0.0-end) | 
+step_tile_8.wav | WhatIf/assets/sfx_touch/step_tile_8.wav (0.0-end) | 
+step_man_1.wav | WhatIf/assets/sfx_touch/step_man_1.wav (0.0-end) | 
+step_man_2.wav | WhatIf/assets/sfx_touch/step_man_2.wav (0.0-end) | 
+step_man_3.wav | WhatIf/assets/sfx_touch/step_man_3.wav (0.0-end) | 
+step_man_4.wav | WhatIf/assets/sfx_touch/step_man_4.wav (0.0-end) | 
+step_man_5.wav | WhatIf/assets/sfx_touch/step_man_5.wav (0.0-end) | 
+step_man_6.wav | WhatIf/assets/sfx_touch/step_man_6.wav (0.0-end) | 
+step_sock_1.wav | Generations/assets/sfx/natural/PX30_socks_steps.mp3 (0.0-0.34) | 
+step_sock_2.wav | Generations/assets/sfx/natural/PX30_socks_steps.mp3 (0.4-0.74) | 
+step_sock_3.wav | Generations/assets/sfx/natural/PX30_socks_steps.mp3 (0.8-1.14) | 
+step_sock_4.wav | Generations/assets/sfx/natural/PX30_socks_steps.mp3 (1.2-1.54) | 
+step_sock_5.wav | Generations/assets/sfx/natural/PX30_socks_steps.mp3 (1.6-2.0) | 
+floor_creak_1.wav | Generations/assets/sfx/natural/PX29_floor_creak_a.mp3 (0.0-end) | 
+floor_creak_2.wav | Generations/assets/sfx/natural/PX29_floor_creak_b.mp3 (0.0-end) | 
+bus_door_1.wav | Generations/assets/sfx/natural/PX27_bus_door.mp3 (5.1-6.3) | 
+bus_door_2.wav | WhatIf/assets/sfx_rewind/px_busdoor2.mp3 (0.0-end) | 
+bus_go_1.wav | WhatIf/assets/sfx_luck/bus_pull_away.mp3 (0.0-3.0) | 
+backpack_1.wav | WhatIf/assets/sfx_unrob/px_backpack.mp3 (0.0-1.0) | 
+bed_flop_1.wav | Generations/assets/sfx/natural/PX30_couch_flop.mp3 (0.0-end) | 
+bed_spring_1.wav | Generations/assets/sfx/natural/PX29_bed_spring.mp3 (0.0-1.5) | 
+bed_creak_1.wav | Generations/assets/sfx/natural/TF25_bed_creak.mp3 (0.0-end) | 
+bed_creak_2.wav | Generations/assets/sfx/natural/PX29_bed_creak.mp3 (0.0-end) | 
+pillow_1.wav | Generations/assets/sfx/natural/PX30_pillow_put.mp3 (0.0-end) | 
+pillow_2.wav | Generations/assets/sfx/natural/PX29_pillow_poof.mp3 (0.0-end) | 
+front_door_open_1.wav | Generations/assets/sfx/natural/PX30_front_door_open.mp3 (0.0-end) | 
+front_door_close_1.wav | Generations/assets/sfx/natural/HA30_front_door_close.mp3 (0.0-end) | 
+door_handle_1.wav | WhatIf/assets/sfx_touch/door_handle_1.wav (0.0-end) | 
+door_creak_1.wav | WhatIf/assets/sfx_touch/door_creak.wav (0.0-end) | 
+car_door_1.wav | Generations/assets/sfx/natural/PX30_car_door_modern.mp3 (0.0-end) | 
+car_door_2.wav | WhatIf/assets/sfx_mid/px_car_door_close_0.mp3 (0.0-end) | 
+whoop_1.wav | WhatIf/assets/sfx_ten/police_whoop_siren.mp3 (0.28-1.25) | lp 3500
+radio_1.wav | Generations/assets/sfx/natural/PX35_radio_short.mp3 (0.0-0.55) | hp 600, lp 3200
+radio_2.wav | Generations/assets/sfx/natural/PX35_radio_short.mp3 (3.0-3.4) | hp 600, lp 3200
+blink_tick_1.wav | Generations/assets/sfx/natural/PX27_blinker.mp3 (4.15-4.42) | 
+blink_tock_1.wav | Generations/assets/sfx/natural/PX27_blinker.mp3 (5.93-6.2) | 
+pencil_1.wav | WhatIf/assets/sfx_touch/pencil_write_1.wav (0.0-end) | 
+pencil_2.wav | WhatIf/assets/sfx_touch/pencil_write_2.wav (0.0-end) | 
+pencil_3.wav | WhatIf/assets/sfx_touch/pencil_write_3.wav (0.0-end) | 
+pencil_4.wav | WhatIf/assets/sfx_touch/pencil_write_4.wav (0.0-end) | 
+scribble_1.wav | WhatIf/assets/sfx_touch/scribble_1.wav (0.0-end) | 
+scribble_2.wav | WhatIf/assets/sfx_touch/scribble_2.wav (0.0-end) | 
+pen_click_1.wav | Generations/assets/sfx/natural/PX22_pen_click.mp3 (0.0-end) | 
+clipboard_1.wav | Generations/assets/sfx/natural/PX22_clipboard.mp3 (0.0-end) | 
+page_flip_1.wav | WhatIf/assets/sfx_touch/page_flip_1.wav (0.0-end) | 
+page_flip_2.wav | WhatIf/assets/sfx_touch/page_flip_4.wav (0.0-end) | 
+pen_tap_1.wav | WhatIf/assets/sfx_touch/tap_finger_1.wav (0.0-end) | 
+pen_tap_2.wav | WhatIf/assets/sfx_touch/tap_finger_2.wav (0.0-end) | 
+pen_tap_3.wav | WhatIf/assets/sfx_touch/tap_finger_3.wav (0.0-end) | 
+pen_tap_4.wav | WhatIf/assets/sfx_touch/tap_finger_4.wav (0.0-end) | 
+gamepad_1.wav | Generations/assets/sfx/natural/PX23_pad_mash.mp3 (0.0-1.3) | 
+gamepad_2.wav | Generations/assets/sfx/natural/PX23_pad_clicks.mp3 (0.0-1.2) | 
+steam_1.wav | Generations/assets/sfx/natural/HA30v_steam_release.mp3 (0.0-1.2) | 
+plate_1.wav | WhatIf/assets/sfx_touch/plate_clink_1.wav (0.0-end) | 
+plate_2.wav | WhatIf/assets/sfx_touch/plate_clink_2.wav (0.0-end) | 
+plate_3.wav | WhatIf/assets/sfx_touch/plate_clink_3.wav (0.0-end) | 
+plate_4.wav | WhatIf/assets/sfx_touch/plate_clink_4.wav (0.0-end) | 
+plate_5.wav | WhatIf/assets/sfx_touch/plate_clink_5.wav (0.0-end) | 
+plate_stack_1.wav | WhatIf/assets/sfx_touch/plate_stack_1.wav (0.0-end) | 
+plate_stack_2.wav | WhatIf/assets/sfx_touch/plate_stack_2.wav (0.0-end) | 
+dishes_1.wav | Generations/assets/sfx/natural/PB19_dishes_clink.mp3 (2.3-3.1) | 
+dishes_2.wav | Generations/assets/sfx/natural/PB19_dishes_clink.mp3 (7.8-8.45) | 
+dishes_3.wav | Generations/assets/sfx/natural/PB19_dishes_clink.mp3 (14.25-14.75) | 
+slosh_1.wav | Generations/assets/sfx/natural/PX26_water_slosh.mp3 (0.0-1.0) | 
+slosh_2.wav | Generations/assets/sfx/natural/PX26_water_slosh.mp3 (1.6-2.6) | 
+bubble_1.wav | Generations/assets/sfx_library/oga/bubble_sound_effects/bubbles_single1.mp3 (0.0-end) | 
+bubble_2.wav | Generations/assets/sfx_library/oga/bubble_sound_effects/bubbles_single2.mp3 (0.0-end) | 
+needle_1.wav | Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3 (0.115-0.2) | rate 1.2, hp 1800, lp 9000
+needle_2.wav | Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3 (0.335-0.42) | rate 1.2, hp 1800, lp 9000
+needle_3.wav | Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3 (0.545-0.63) | rate 1.2, hp 1800, lp 9000
+needle_4.wav | Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3 (0.935-1.01) | rate 1.2, hp 1800, lp 9000
+needle_5.wav | Generations/assets/sfx_library/judy/musical_cu_musical_spoons_fast_clacking_looped.mp3 (1.135-1.22) | rate 1.2, hp 1800, lp 9000
+yarn_1.wav | Generations/assets/sfx_library/oga/202_more_sound_effects/cloth_04.mp3 (0.0-end) | 
+hum_woman_1.wav | Generations/assets/sfx/natural/PX29_question_mm.mp3 (0.0-end) | lp 3000
+chuckle_woman_1.wav | Generations/assets/sfx/natural/PX29_woman_chuckle.mp3 (0.0-end) | lp 3500
+frame_knock_1.wav | Generations/assets/sfx/natural/PX29_tap_wood.mp3 (0.0-0.6) | 
+frame_knock_2.wav | Generations/assets/sfx/natural/PX38_desk_knock.mp3 (0.0-0.7) | 
+hammer_1.wav | Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/hammer_02.ogg (0.0-end) | 
+hammer_2.wav | Generations/assets/sfx_library/oga/100_cc0_metal_and_wood_sfx/hammer_03.ogg (0.0-end) | 
+swish_1.wav | WhatIf/assets/sfx_touch/whoosh_swish_1.wav (0.0-end) | 
+swish_2.wav | WhatIf/assets/sfx_touch/whoosh_swish_2.wav (0.0-end) | 
+swish_3.wav | WhatIf/assets/sfx_touch/whoosh_swish_3.wav (0.0-end) | 
+swish_4.wav | WhatIf/assets/sfx_touch/whoosh_swish_4.wav (0.0-end) | 
+whoosh_1.wav | WhatIf/assets/sfx_touch/whoosh_1.wav (0.0-end) | 
+whoosh_2.wav | WhatIf/assets/sfx_touch/whoosh_4.wav (0.0-end) | 
+basket_1.wav | Generations/assets/sfx/natural/PX26_box_fumble.mp3 (0.0-0.8) | 
+brush_1.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.17-0.35) | hp 1200
+brush_2.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.4-0.59) | hp 1200
+brush_3.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.63-0.74) | hp 1200
+brush_4.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.75-0.87) | hp 1200
+brush_5.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.17-0.35) | rate 0.9, hp 1200
+brush_6.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.4-0.59) | rate 0.9, hp 1200
+brush_fast_1.wav | Generations/assets/sfx/natural/TF25_brush.mp3 (0.0-end) | 
+spit_1.wav | Generations/assets/sfx/natural/PX39_spit.mp3 (0.0-end) | 
+tooth_tick_1.wav | Generations/assets/sfx/natural/TF25_tooth_tick.mp3 (0.0-end) | 
+tooth_click_1.wav | Generations/assets/sfx/natural/TF25_teeth_click.mp3 (0.0-end) | 
+lolly_suck_1.wav | WhatIf/assets/sfx_stop/px_slurp.mp3 (0.38-1.15) | 
+lolly_pop_1.wav | Generations/assets/sfx/natural/PX30_suction_pop.mp3 (0.0-end) | 
+ow_gasp_1.wav | Generations/assets/sfx/natural/TF25_gasp_kid_a.mp3 (0.0-end) | 
+ow_gasp_2.wav | Generations/assets/sfx/natural/TF25_gasp_kid_b.mp3 (0.0-end) | 
+ow_grunt_1.wav | WhatIf/assets/sfx_unrob/px_grunt1.mp3 (0.55-1.2) | rate 1.3
+heart_1.wav | Generations/assets/sfx/natural/HR29_heart_single.mp3 (0.0-end) | 
+slap_1.wav | Generations/assets/sfx/natural/PX38_palm_hit.mp3 (1.08-1.4) | lp 4500
+slap_2.wav | Generations/assets/sfx/natural/PX38_table_hits.mp3 (0.0-0.45) | lp 3500
+slap_3.wav | Generations/assets/sfx/natural/PX39_rubber_slap.mp3 (0.0-end) | lp 3000
+scold_1.wav | WhatIf/assets/sfx_stop/px_muffled_talk.mp3 (1.12-2.75) | rev 1, rate 1.3, hp 260, lp 800
+scold_2.wav | WhatIf/assets/sfx_stop/px_muffled_talk.mp3 (12.15-13.95) | rev 1, rate 1.3, hp 260, lp 800
+shards_1.wav | WhatIf/assets/sfx_unrob/px_glass_steps.mp3 (1.25-1.98) | 
+shards_2.wav | WhatIf/assets/sfx_unrob/px_glass_steps.mp3 (3.63-4.5) | 
+ball_1.wav | Generations/assets/sfx/natural/PX39_ball_one.mp3 (0.0-end) | rate 1.2, lp 2500
+lever_1.wav | Generations/assets/sfx/natural/PB19_toaster_lever.mp3 (0.12-0.6) | 
+lever_2.wav | Generations/assets/sfx/natural/PX28_ratchet.mp3 (0.2-0.9) | rate 0.8
+candy_pour_1.wav | Generations/assets/sfx/natural/PX34_beans_pour.mp3 (0.0-end) | 
+candy_pour_2.wav | Generations/assets/sfx/natural/PX34_pasta_pour.mp3 (0.0-end) | 
+candy_pour_3.wav | Generations/assets/sfx/natural/PX30_popcorn_scatter_b.mp3 (0.0-end) | hp 500
+candy_pour_4.wav | Generations/assets/sfx/natural/PX30_popcorn_scatter.mp3 (0.0-end) | 
+candy_drop_1.wav | Generations/assets/sfx/natural/PX34_marble_bounce.mp3 (0.0-end) | 
+candy_tick_1.wav | Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_1.ogg (0.0-end) | 
+candy_tick_2.wav | Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_2.ogg (0.0-end) | 
+candy_tick_3.wav | Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_3.ogg (0.0-end) | 
+candy_tick_4.wav | Generations/assets/sfx_library/oga/54_casino_sound_effects_cards_dice_chips/chips_collide_4.ogg (0.0-end) | 
+sack_1.wav | Generations/assets/sfx/natural/PX30_bags_rustle.mp3 (0.0-1.0) | 
+sack_2.wav | Generations/assets/sfx/natural/PX30_bags_rustle.mp3 (1.2-2.2) | 
+flashlight_1.wav | Generations/assets/sfx/natural/PX29_flashlight_click.mp3 (0.0-end) | 
+flashlight_2.wav | WhatIf/assets/sfx_unrob/px_torch1.mp3 (0.0-end) | 
+wrapper_1.wav | Generations/assets/sfx/natural/PX22_wrapper.mp3 (0.0-1.0) | 
+crunch_1.wav | Generations/assets/sfx_library/oga/7_eating_crunches/crunch_1.ogg (0.0-end) | 
+crunch_2.wav | Generations/assets/sfx_library/oga/7_eating_crunches/crunch_3.ogg (0.0-end) | 
+crunch_3.wav | Generations/assets/sfx_library/oga/7_eating_crunches/crunch_4.ogg (0.0-end) | 
+crunch_4.wav | Generations/assets/sfx_library/oga/7_eating_crunches/crunch_5.ogg (0.0-end) | 
+crunch_5.wav | Generations/assets/sfx_library/oga/7_eating_crunches/crunch_7.ogg (0.0-end) | 
+chew_1.wav | WhatIf/assets/sfx_touch/chew_1.wav (0.0-end) | 
+chew_2.wav | WhatIf/assets/sfx_touch/chew_2.wav (0.0-end) | 
+chew_3.wav | WhatIf/assets/sfx_touch/chew_3.wav (0.0-end) | 
+kids_laugh_1.wav | Generations/assets/sfx/natural/PX31_class_laugh1.mp3 (0.0-3.1) | lp 6000
+kids_laugh_2.wav | Generations/assets/sfx/natural/PX31_class_laugh2.mp3 (0.0-1.6) | lp 6000
+photo_1.wav | Generations/assets/sfx_library/judy/paper_cu_card.mp3 (0.0-end) | 
+hat_1.wav | Generations/assets/sfx/natural/PX30_pillow_put.mp3 (0.1-0.45) | rate 1.3
+chair_creak_1.wav | WhatIf/assets/sfx_touch/chair_creak_1.wav (0.0-end) | 
+chair_creak_2.wav | WhatIf/assets/sfx_touch/chair_creak_2.wav (0.0-end) | 
+chair_creak_3.wav | WhatIf/assets/sfx_touch/chair_creak_3.wav (0.0-end) | 
+chair_creak_4.wav | WhatIf/assets/sfx_touch/chair_creak_4.wav (0.0-end) | 
+chair_creak_5.wav | Generations/assets/sfx/natural/PX30_seat_squeak.mp3 (1.0-1.68) | 
+chair_creak_6.wav | Generations/assets/sfx/natural/PX22_chair_wood.mp3 (2.25-3.35) | 
+chair_move_1.wav | WhatIf/assets/sfx_touch/chair_move_1.wav (0.0-end) | 
+chair_scrape_1.wav | WhatIf/assets/sfx_touch/chair_scrape_1.wav (0.0-end) | 
+switch_1.wav | Generations/assets/sfx/natural/PX22_light_switch.mp3 (0.0-end) | 
+lamp_on_1.wav | Generations/assets/sfx/natural/HA30_lights_click.mp3 (0.0-end) | 
+magnet_1.wav | Generations/assets/sfx/natural/PX31_magnet.mp3 (0.0-end) | 
+magnet_2.wav | Generations/assets/sfx/natural/PX31_magnet.mp3 (0.0-end) | rate 0.85
+cup_1.wav | WhatIf/assets/sfx_touch/cup_saucer.wav (0.0-end) | 
+clap_1.wav | Generations/assets/sfx/natural/PX26_hand_clap.mp3 (0.0-0.5) | lp 3500
+chest_1.wav | Generations/assets/sfx/natural/PX30_body_thud.mp3 (0.0-0.5) | rate 1.25, lp 2500
+chest_2.wav | Generations/assets/sfx/natural/PX29_pillow_punch.mp3 (0.0-0.5) | lp 2500
+glasses_1.wav | Generations/assets/sfx/natural/PX26_glasses.mp3 (0.0-end) | 
+glasses_2.wav | WhatIf/assets/sfx_ten/glasses_fold.mp3 (0.0-end) | 
+table_knock_1.wav | WhatIf/assets/sfx_touch/tap_cover_2.wav (0.0-end) | 
+gulp_1.wav | Generations/assets/sfx/natural/TF25_swallow.mp3 (0.0-end) | 
+gulp_2.wav | Generations/assets/sfx/natural/PX30_gulp_held.mp3 (0.0-end) | 
+sigh_1.wav | Generations/assets/sfx/natural/TF25_sigh.mp3 (0.0-end) | 
+sigh_2.wav | WhatIf/assets/sfx_touch/sigh_short.wav (0.0-end) | 
+sigh_relief_1.wav | WhatIf/assets/sfx_touch/sigh_relief.wav (0.0-end) | 
+breath_in_1.wav | Generations/assets/sfx/natural/PX22_breath_in.mp3 (0.0-end) | 
+breath_slow_1.wav | Generations/assets/sfx/natural/PX29_breath_slow.mp3 (0.3-2.6) | 
+exhale_1.wav | WhatIf/assets/sfx_touch/exhale_2.wav (0.0-end) | 
+hit_sub_1.wav | Generations/assets/sfx/natural/HR29_hit_sub_boom.mp3 (0.0-end) | lp 900
+hit_body_1.wav | WhatIf/assets/sfx_touch/hit_fist_low.wav (0.0-end) | lp 1200
+hit_wood_1.wav | WhatIf/assets/sfx_touch/hit_door_boom.wav (0.0-end) | lp 800
+postcard_slide_1.wav | Generations/assets/sfx_library/judy/paper_paper_slow.mp3 (0.0-end) | rate 0.86, hp 250
+postcard_fall_1.wav | Generations/assets/sfx_library/judy/paper_paper_slow.mp3 (0.34-0.66) | rate 0.86, hp 250
+drip_1.wav | WhatIf/assets/sfx_stop/px_drip.mp3 (0.0-0.5) | 
+drip_2.wav | Generations/assets/sfx/natural/PX29_drip.mp3 (0.0-0.5) | rate 1.15
+shush_1.wav | WhatIf/assets/sfx_sleep/shush_baby.mp3 (0.25-0.95) | hp 800, lp 7000
+giggle_1.wav | Generations/assets/sfx/natural/PX30v_boy_giggle.mp3 (0.2-1.45) | rate 0.95, lp 3000
+postcard_slide_2.wav | Generations/assets/sfx_library/judy/games_card_swipe_from_other_hand_01.mp3 (0.0-end) | rate 0.6
+accent_scratch_1.wav | Generations/assets/sfx/natural/PX30_record_scratch.mp3 (0.0-end) | 
+accent_slide_1.wav | Generations/assets/sfx_library/judy/cartoon_cu_slide_down_02.mp3 (0.0-end) | 
+amb_birds_room.wav | WhatIf/assets/sfx_touch/amb_room_birds.wav (0.0-13.0) | 
+amb_birds_street.wav | WhatIf/assets/sfx_last/city_morning_birds_loop.mp3 (0.0-13.0) | 
+amb_copier_hum.wav | Generations/assets/sfx/natural/PX36_printer_motors.mp3 (0.0-13.0) | lp 2500
+amb_copier_fan.wav | Generations/assets/sfx/natural/PX36_printer_fan.mp3 (0.0-13.0) | lp 4000
+amb_bus_idle.wav | WhatIf/assets/sfx_rewind/px_busidle1.mp3 (0.0-13.0) | 
+amb_kitchen_day.wav | Generations/assets/sfx/natural/PX30_kitchen_day.mp3 (0.0-13.0) | 
+amb_tap_water.wav | Generations/assets/sfx/natural/PX30v_tap_running.mp3 (0.0-13.0) | lp 6000
+amb_room_tone.wav | Generations/assets/sfx/natural/PX30_room_2026.mp3 (0.0-13.0) | 
+amb_clock.wav | Generations/assets/sfx/natural/PX29_clock_tick.mp3 (0.0-13.0) | 
+amb_drips.wav | Generations/assets/sfx/natural/PX27_drips.mp3 (0.0-13.0) | 
+amb_shop.wav | Generations/assets/sfx/natural/PX22_amb_mall.mp3 (0.0-13.0) | lp 1800
+amb_class.wav | Generations/assets/sfx/natural/PX26_amb_assembly.mp3 (0.0-13.0) | lp 1800
+amb_street_day.wav | WhatIf/assets/sfx_ten/city_traffic_loop.mp3 (0.0-13.0) | lp 3500
+amb_car_inside.wav | Generations/assets/sfx/natural/PX27_amb_car.mp3 (0.0-13.0) | 
+amb_night_room.wav | Generations/assets/sfx/natural/PX29_room_night.mp3 (0.0-13.0) | 
+amb_fridge.wav | Generations/assets/sfx/natural/PX30_fridge_hum.mp3 (0.0-13.0) | 
+amb_lamp.wav | Generations/assets/sfx/natural/PX30_tube_hum.mp3 (0.0-13.0) | lp 3000

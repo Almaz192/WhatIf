@@ -40,7 +40,7 @@ const build = (): Parts => {
   // the main cabinet, the darker plinth, the deck round the glass
   rbox(P, "greyD", [(x0 + x1) / 2, 0.12, 0], [x1 - x0 - 0.03, 0.09, z1 - z0 - 0.03], 0.015);
   rbox(P, "body", [(x0 + x1) / 2, 0.42, 0], [x1 - x0, 0.56, z1 - z0], 0.022);
-  rbox(P, "body2", [(x0 + x1) / 2, 0.74, 0], [x1 - x0 + 0.03, 0.116, z1 - z0 + 0.03], 0.026);
+  rbox(P, "body2", [(x0 + x1) / 2, 0.736, 0], [x1 - x0 + 0.03, 0.116, z1 - z0 + 0.03], 0.026);
   box(P, "greyD", [x0 + 0.01, x1 - 0.01], [0.688, 0.7], [z1 - 0.02, z1 + 0.004]);
   rbox(P, "deck", [(x0 + x1) / 2 - 0.03, 0.794, -0.02], [x1 - x0 - 0.1, 0.014, 0.6], 0.004);
   // three paper drawers on the left of the front
