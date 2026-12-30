@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."; source ../../Generations/tools/env.sh >/dev/null
 A=$1; O=$2; shift 2; L="$STUDIO_TMP/whatif18-stills.slot"; mkdir -p "$(dirname "$O")"
 n=0; while :; do
   n=$((n+1)); [ $n -gt 105 ] && { echo "still busy (render: $(grep 'GPU-рендер' ../../Generations/docs/LOCKS.md); slot: $(cat "$L/who" 2>/dev/null)): go on with the code and try again"; exit 4; }
-  if tasklist 2>/dev/null | grep -qi "FortniteClient-Win64-Shipping" || grep "GPU-рендер" ../../Generations/docs/LOCKS.md | grep -qv whatif20; then sleep 5; continue; fi
+  if [ -e "$STUDIO_TMP/whatif20-hold" ] || tasklist 2>/dev/null | grep -qi "FortniteClient-Win64-Shipping" || grep "GPU-рендер" ../../Generations/docs/LOCKS.md | grep -qv whatif20; then sleep 5; continue; fi
   mkdir "$L" 2>/dev/null && break; sleep 5
 done
 trap 'rm -rf "$L"' EXIT; echo "20 agent $A $(date +%H:%M:%S)" > "$L/who"
