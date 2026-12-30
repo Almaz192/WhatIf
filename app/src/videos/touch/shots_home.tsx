@@ -32,7 +32,7 @@ const Him: React.FC<{ a: Act; hands: FH[]; gain?: number; tint?: number; feet?: 
     {feet ? <Grounded s={s} a={a} /> : null}</>);
 };
 /** the light of the window behind him: a flat bright copy a centimetre toward the window, only its edge is seen (people are printed and take no light from behind) */
-const RB = 0.11, RC = "#ffcf98", RIM: YouSpec = { ...HERO, skin: RC, hair: RC, hairDots: RC, hoodie: RC, jeans: RC, shoe: RC, sole: RC, accent: RC, noseInk: false, whites: false };
+const RB = 0.17, RC = "#ffcf98", RIM: YouSpec = { ...HERO, skin: RC, hair: RC, hairDots: RC, hoodie: RC, jeans: RC, shoe: RC, sole: RC, accent: RC, noseInk: false, whites: false };
 /** the tip of the index finger in hand space (right hand; the numbers of handC.tsx) */
 const tipOf = (p: FH["pose"], side: 1 | -1): THREE.Vector3 => { const c = p.f[0], L = [0.034, 0.0235, 0.0195], v = new THREE.Vector3(0.079, 0, 0.0275); c.a.forEach((a, i) => v.add(new THREE.Vector3(...c.e1).multiplyScalar(Math.cos(a) * L[i])).add(new THREE.Vector3(...c.e2).multiplyScalar(S(a) * L[i]))); if (side > 0) v.z *= -1; return v; };
 /** a hand whose index fingertip rests on the world point T of a surface with the normal n (dir, palm: world) */
