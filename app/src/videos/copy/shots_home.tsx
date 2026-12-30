@@ -130,7 +130,7 @@ const N5: CopyNo[] = [2, 3, 4, 5, 6];
 const flight = (f: number, i: number): THREE.Matrix4 | null => {
   const u = (f - LAUNCH(i)) / FLY; if (u < 0) return null; const s = CP.slit, T = ROW[i], e = clamp01((u - 0.3) / 0.7), up = clamp01(u / 0.34), q = 1 - (1 - e) ** 1.4;
   if (u < 0.3) return mtx([s.x, lerp(-1.4, 0.55, up), s.z], [0, 0, 0]);
-  const w = u > 1 ? Math.exp(-(f - LAUNCH(i) - FLY) / 4) : 0; return mtx([lerp(s.x, T[0], q), lerp(0.55, 0, e * e) + 1.9 * e * (1 - e), lerp(s.z, T[2], q)], [-0.7 * S(Math.PI * e) + 0.1 * w * S(f / 1.5), Math.PI * 2 * ss(0, 0.95, e) * (i % 2 ? 1 : -1), 0.35 * S(Math.PI * e) * (T[0] < s.x ? 1 : -1)]);
+  const w = u > 1 ? Math.exp(-(f - LAUNCH(i) - FLY) / 4) : 0; return mtx([lerp(s.x, T[0], q), lerp(0.55, 0, e * e) + 1.9 * e * (1 - e), lerp(s.z, T[2], q)], [-0.7 * S(Math.PI * e) + 0.1 * w * S(f / 1.5), 0.62 * S(Math.PI * 2 * ss(0, 0.95, e)) * (i % 2 ? 1 : -1), 0.35 * S(Math.PI * e) * (T[0] < s.x ? 1 : -1)]);
 };
 const MOOD: Record<number, [Act["expr"], Act["expr"]]> = { 2: ["alarm", "worried"], 3: ["wonder", "tired"], 4: ["wonder", "smile"], 5: ["eyebrow", "smirk"], 6: ["scared", "sad"] };
 const n1 = sh("n1", CUT.n1, CUT.n2, "interior", move(CUT.n1, CUT.n2, [0.0, 2.05, 5.6], [0.0, 2.0, 5.3], [0.0, 1.08, 0.8], [0.0, 1.1, 0.8], 41, 41),
@@ -144,15 +144,15 @@ const n1 = sh("n1", CUT.n1, CUT.n2, "interior", move(CUT.n1, CUT.n2, [0.0, 2.05,
   }, { dof: { blur: 0.8, focus: [0, 1.2, 1.1] }, bloom: 0.55 });
 
 // ================================================================ n2: the forearms, 2 to 6
-const n2 = sh("n2", CUT.n2, CUT.n3, "interior", move(CUT.n2, CUT.n3, [-0.5, 1.34, 2.85], [0.8, 1.34, 2.85], [-0.5, 1.29, 0.9], [0.8, 1.29, 0.9], 40, 40),
+const n2 = sh("n2", CUT.n2, CUT.n3, "interior", move(CUT.n2, CUT.n3, [-0.27, 1.4, 3.7], [0.66, 1.4, 3.7], [-0.27, 1.27, 0.9], [0.66, 1.27, 0.9], 38, 38),
   ({ f, cam }) => {
-    const cx = cam.pos[0];
+    const cx = lerp(-0.5, 0.8, clamp01((cam.pos[0] + 0.27) / 0.93));
     return (<Bedroom target={[0, 1.1, 0.9]} size={1.9} gobo={null}><Copier lid={0} />
-      {N5.map((n, i) => { const x = -0.74 + i * 0.37, near = Math.exp(-(((cx - x - 0.05) / 0.26) ** 2)), s6 = n === 6, s5 = n === 5, z = i % 2 ? 0.82 : 0.92;
-        const a = act(f + i * 23, [x, 0, z], 0, { ...STAND, spine: [s6 ? 8 : 1, 0, 0], neck: [s6 ? 8 : 0, 0, 0], head: [s6 ? 6 : s5 ? -6 : 0, 0, n === 4 ? 6 : n === 3 ? -7 : 0] }, { look: [lerp(14, 22 * clamp01((cx - x) * 2) - 4, 0.6) * (n === 2 ? 1 : 0.5), (n === 2 ? -10 * near : 0) - (s6 ? 4 : 0), 0], ...(n === 4 ? exprs(f, [[0, "neutral"], [CUT.n2 + 30, "smile"]]) : n === 5 ? exprs(f, [[0, "eyebrow"], [CUT.n2 + 42, "smirk"]]) : n === 2 ? exprs(f, [[0, "worried"], [CUT.n2 + 14, "alarm"]]) : { expr: n === 3 ? "tired" : "sad" }) }, 0.6);
+      {N5.map((n, i) => { const x = -0.84 + i * 0.42, x0 = -0.74 + i * 0.37, near = Math.exp(-(((cx - x0 - 0.05) / 0.26) ** 2)), s6 = n === 6, s5 = n === 5, z = i % 2 ? 0.82 : 0.92;
+        const a = act(f + i * 23, [x, 0, z], 0, { ...STAND, spine: [s6 ? 8 : 1, 0, 0], neck: [s6 ? 8 : 0, 0, 0], head: [s6 ? 6 : s5 ? -6 : 0, 0, n === 4 ? 6 : n === 3 ? -7 : 0] }, { look: [lerp(14, 22 * clamp01((cx - x0) * 2) - 4, 0.6) * (n === 2 ? 1 : 0.5), (n === 2 ? -10 * near : 0) - (s6 ? 4 : 0), 0], ...(n === 4 ? exprs(f, [[0, "neutral"], [CUT.n2 + 30, "smile"]]) : n === 5 ? exprs(f, [[0, "eyebrow"], [CUT.n2 + 42, "smirk"]]) : n === 2 ? exprs(f, [[0, "worried"], [CUT.n2 + 14, "alarm"]]) : { expr: n === 3 ? "tired" : "sad" }) }, 0.6);
         const y = 1.27 + 0.03 * near + (s5 ? 0.02 : 0) - (s6 ? 0.03 : 0), tr = n === 2 ? 0.004 * S(f * 1.9) : 0, L = hnd(a, 1, [0.205 + tr, y, 0.27], [-0.03, 1, s5 ? -0.12 : 0.02], [-0.35, 0, -1], n === 3 ? HAND.relaxed : FIST, { pole: [0.55, 0.5, 0.55], s: 1.12 });
-        return <CopyMan key={n} n={n} f={f} a={a} hands={[L, backR(a)]} props={false} toward={[x + 0.1, 1.3, 2.85]} />; })}</Bedroom>);
-  }, { dof: { blur: 2.4, focus: (f: number) => [lerp(-0.5, 0.8, u01(f, CUT.n2, CUT.n3)), 1.25, 1.05] } });
+        return <CopyMan key={n} n={n} f={f} a={a} hands={[L, backR(a)]} props={false} toward={[x + 0.1, 1.3, 3.7]} />; })}</Bedroom>);
+  }, { dof: { blur: 2.4, focus: (f: number) => [lerp(-0.27, 0.66, u01(f, CUT.n2, CUT.n3)), 1.25, 1.05] } });
 
 // ================================================================ n3: so nobody gets confused. He is confused; he scratches his LEFT forearm through the sleeve
 const boardT = () => canvasTex("w20h:board", 384, 512, (g) => { g.fillStyle = "#8a5a34"; g.fillRect(0, 0, 384, 512); g.fillStyle = "#fbf4e2"; g.fillRect(24, 44, 336, 446); g.lineCap = "round"; for (let i = 0; i < 6; i++) { const y = 104 + i * 64; g.strokeStyle = "#26242c"; g.lineWidth = 7; g.strokeRect(52, y - 20, 38, 38); g.strokeStyle = "rgba(60,70,90,.55)"; g.lineWidth = 9; g.beginPath(); g.moveTo(116, y); g.bezierCurveTo(170, y - 14, 230, y + 12, 326, y - 2); g.stroke(); if (i < 4) { g.strokeStyle = "#c23a2c"; g.lineWidth = 11; g.beginPath(); g.moveTo(54, y - 6); g.lineTo(70, y + 14); g.lineTo(102, y - 34); g.stroke(); } if (i === 2 || i === 3) { g.beginPath(); g.moveTo(108, y + 6); g.lineTo(330, y - 8); g.stroke(); } } });
