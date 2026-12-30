@@ -1,5 +1,5 @@
 // What If 19 "Read by Touch" timeline: every beat is anchored to a word of the voice (videos/19-read-by-touch/voice/words.json). 30 fps.
-// The words are an ESTIMATE until the voice is recorded: use only CUT.* and W.* (plus small offsets), never absolute frame numbers, and let a shot stretch or shrink by ~20 %.
+// The words are the real voice (voice/build_voice.sh): use only CUT.* and W.* (plus small offsets), never absolute frame numbers, and let a shot stretch or shrink by ~20 %.
 import WORDS from "../../../../videos/19-read-by-touch/voice/words.json";
 import { makeTimeline } from "../../engine/words";
 export const FPS = 30;
@@ -18,14 +18,16 @@ export const W = {
   man2: at("man#2"), comes: at("comes"), back2: at("back#2"), back2End: at("back#2>"), did: at("did"), read2: at("read#2"), read2End: at("it#6>"), i: at("i"), open2: at("open#2"), open2End: at("it#7>"), truth: at("truth"), truthEnd: at("truth>"),
   do: at("do"), speak: at("speak"), italian4: at("italian#4"), italian4End: at("italian#4>"), no: at("no"), noEnd: at("no>"), lie: at("lie"), lieEnd: at("lie>"),
   smiles: at("smiles"), smilesEnd: at("smiles>"), takes: at("takes"), notebook2: at("notebook#2"), notebook2End: at("notebook#2>"), walks: at("walks"), door: at("door"), doorEnd: at("door>"), breathe: at("breathe"), again: at("again"), againEnd: at("again>"),
-  then: at("then"), stops: at("stops"), stopsEnd: at("stops>"), turn: at("turn"), aroundEnd: at("around>"), just2: at("just#2"), italian5: at("italian#5"), italian5End: at("italian#5>"), really: at("really"), quietly: at("quietly"), quietlyEnd: at("quietly>"),
+  then: at("then"), stops: at("stops"), stopsEnd: at("stops>"), turn: at("turn"), aroundEnd: at("around>"), just2: at("just#2"), something: at("something"), italian5: at("italian#5"), italian5End: at("italian#5>"), really: at("really"), quietly: at("quietly"), quietlyEnd: at("quietly>"),
   hai: at("hai"), scarpa: at("scarpa"), slacciata: at("slacciata"), slacciataEnd: at("slacciata>"), look: at("look"), shoe: at("shoe"), shoeEnd: at("shoe>"), end: T.end,
 };
 /** the end of the film: a short hold on the last picture, then a hard cut */
 export const TOTAL = W.shoeEnd + 26;
+/** s3 "He just says" | s3b "something in Italian" | s4 "Really quietly" + the Italian line: on these words, but no shot is shorter than one second */
+const S3 = W.just2 - 7, S3B = Math.max(W.something - 6, S3 + 30), S4 = Math.max(W.really - 5, S3B + 30);
 /** shot starts; a shot runs to the next start (videos/19-read-by-touch/shotlist.md) */
 export const CUT = {
-  h1: 0, h2: W.touching - 6,
+  h1: 0, h2: W.touching - 8,
   m1: W.hookEnd + 6, m2: W.now1 - 5,
   k1: W.touch2 - 7, k2: W.break1 - 8,
   d1: W.touch3 - 7, d2: W.diaryEnd + 5,
@@ -34,10 +36,10 @@ export const CUT = {
   n1: W.eat - 6, n2: W.oneNight - 6, n3: W.falls - 12,
   p1: W.pick - 7,
   b1: W.touched - 9, b2: W.italian3 - 12,
-  e1: W.now2 - 6, e2: W.name - 12, e3: W.bank - 10, e4: W.hid1 - 12, e5: W.hid2 - 12, e6: W.tonyEnd + 4,
+  e1: W.now2 - 6, e2: W.name - 12, e3: W.bank - 7, e4: W.hid1 - 12, e5: W.hid2 - 12, e6: W.tonyEnd + 4,
   c1: W.man2 - 6, c2: W.did - 9, c3: W.i - 9, c4: W.truth - 12, c5: W.do - 9, c6: W.no - 12, c7: W.lie - 14,
   g1: W.smiles - 10, g2: W.takes - 7, g3: W.walks - 7, g4: W.doorEnd + 5,
-  s1: W.then - 6, s2: W.turn - 14, s3: W.just2 - 7, s4: W.quietlyEnd + 8, s5: W.slacciataEnd + 9, s6: W.look + 4,
+  s1: W.then - 6, s2: W.turn - 14, s3: S3, s3b: S3B, s4: S4, s5: W.slacciataEnd + 9, s6: W.look + 4,
   end: TOTAL,
 };
 /** the spoken words (frames) between two frames: the mouth of whoever is quoted opens on each of them */

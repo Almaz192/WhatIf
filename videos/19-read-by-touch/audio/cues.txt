@@ -1,61 +1,62 @@
-NO VOICE YET: pink-noise stand-in (stems/voice.wav is the stand-in; it is NOT in mix.wav)
-mix.wav -22.9 LUFS, true peak -1.66 dBTP, 71.13 s (2134 frames); with the stand-in -14.0 LUFS, -1.90 dBTP
-stems (LUFS): voice -14.4 | effects -24.0 | beds -35.5 | music -28.6
-effects 283 (239 per minute; layers within 3 frames counted once: 196, 165 per minute), different recordings 168
+voice: voice/voice.wav
+mix.wav -14.0 LUFS, true peak -1.90 dBTP, 61.93 s (1858 frames)
+stems (LUFS): voice -14.4 | effects -23.8 | beds -35.4 | music -30.6
+effects 296 (287 per minute; layers within 3 frames counted once: 193, 187 per minute), different recordings 173
 
 shot  frames       events  kinds | voice-music  voice-effects (dB in the speech band on the words) | mix LUFS
- h1       0-65       14    14  |       15          13  |  -21.8
- h2      65-95        7     7  |       17           9  |  -20.5
- m1      95-193      15    15  |       16          12  |  -23.8
- m2     193-242       7     7  |       15          19  |  -23.6
- k1     242-294      13    13  |       16          10  |  -22.1
- k2     294-349      22    22  |       14           9  |  -19.3
- d1     349-397      11    11  |       13          18  |  -24.9
- d2     397-463      12    12  |       14           8  |  -22.7
- i1     463-511       9     9  |       16          13  |  -23.2
- r1     511-622      14    14  |       15          20  |  -25.2
- r2     622-662       5     5  |       26           8  |  -19.9
- n1     662-706      10    10  |       14           7  |  -21.0
- n2     706-790       9     9  |       16          15  |  -24.9
- n3     790-850       8     8  |       13          14  |  -20.6
- p1     850-925       6     6  |       16          13  |  -23.0
- b1     925-973       7     7  |       22           7  |  -18.3
- b2     973-1005      5     5  |       15          11  |  -19.9
- e1    1005-1053      8     8  |       14           8  |  -19.9
- e2    1053-1084      5     5  |       13          11  |  -19.4
- e3    1084-1144     10     6  |       12          14  |  -21.7
- e4    1144-1200      7     7  |       13          16  |  -22.8
- e5    1200-1231      5     5  |       16          19  |  -23.2
- e6    1231-1272      6     6  |       26          10  |  -24.8
- c1    1272-1310      7     7  |       14          12  |  -21.6
- c2    1310-1359      4     4  |       14          17  |  -24.6
- c3    1359-1424      4     4  |       13          23  |  -25.0
- c4    1424-1457      3     3  |       13          22  |  -24.8
- c5    1457-1511      4     4  |       13          17  |  -23.8
- c6    1511-1547      4     4  |        -           -  |  -29.9
- c7    1547-1592      5     5  |        -          12  |  -25.7
- g1    1592-1629      3     3  |       16          24  |  -24.3
- g2    1629-1673      5     5  |       14          18  |  -22.3
- g3    1673-1715      5     5  |       14          14  |  -24.0
- g4    1715-1777      5     5  |       14          17  |  -24.4
- s1    1777-1826      4     4  |        -          16  |  -25.0
- s2    1826-1871      3     3  |        -          20  |  -28.8
- s3    1871-1960      3     3  |        -          30  |  -34.2
- s4    1960-2033      3     3  |        -           -  |  -34.1
- s5    2033-2082      3     3  |        -          49  |  -30.5
- s6    2082-2134      3     3  |        -          20  |  -24.3
-shots with fewer than 3 different sounds: none
-words with the least room over everything else (speech band, dB): You 6.4 @f295, falls 6.5 @f802, your 6.5 @f311, everything. 6.5 @f1033, eat 6.5 @f668, every 6.5 @f684, Now 6.5 @f1011, you 6.6 @f1018
-words under 6 dB: 0 of 182
-beds: quietest 0.25 s -46.3 dBFS at 31.5 s; holes under -65 dBFS: none
-after the last word: -43.5 dBFS (room tone only); music after s1: -120 dBFS
-steady.py swing (pause minus words, dB, limit +1.5): beds -0.7, music -0.5
+ h1       0-63       14    14  |       14          11  |  -14.2
+ h2      63-93        7     7  |       15           7  |  -13.5
+ m1      93-159      15    15  |       18          11  |  -13.4
+ m2     159-212       7     7  |       17          10  |  -14.5
+ k1     212-256      13    13  |       17          11  |  -13.9
+ k2     256-311      22    22  |       16           8  |  -12.5
+ d1     311-358      11    11  |       15          14  |  -11.4
+ d2     358-411      12    12  |       29           8  |  -14.8
+ i1     411-466       9     9  |       15          12  |  -12.9
+ r1     466-567      17    17  |       20          16  |  -13.1
+ r2     567-613       5     5  |       14          10  |  -13.8
+ n1     613-659      10    10  |       12           8  |  -14.0
+ n2     659-728       8     8  |       18          13  |  -14.2
+ n3     728-774       8     8  |       14          12  |  -13.3
+ p1     774-822       6     6  |       12          12  |  -14.8
+ b1     822-853       8     8  |       30           7  |  -13.5
+ b2     853-887       5     5  |       13           8  |  -13.8
+ e1     887-938       8     8  |       13           8  |  -14.8
+ e2     938-968       8     8  |       12           8  |  -13.4
+ e3     968-1020     10     6  |       11          11  |  -14.4
+ e4    1020-1060      8     8  |       13          11  |  -14.1
+ e5    1060-1093      6     6  |       14          10  |  -14.0
+ e6    1093-1127      3     3  |        -           -  |  -26.3
+ c1    1127-1158      7     7  |       16          12  |  -13.2
+ c2    1158-1191      4     4  |       14          15  |  -14.6
+ c3    1191-1238      4     4  |       15          18  |  -13.5
+ c4    1238-1271      3     3  |       12          23  |  -13.9
+ c5    1271-1317      5     5  |       14          13  |  -12.8
+ c6    1317-1352      4     4  |        -          12  |  -16.0
+ c7    1352-1392      7     7  |        -           7  |  -15.1
+ g1    1392-1431      3     3  |       16          21  |  -12.6
+ g2    1431-1463      6     6  |       13          12  |  -12.3
+ g3    1463-1499      7     6  |       13          17  |  -13.3
+ g4    1499-1559      6     6  |       14          19  |  -13.6
+ s1    1559-1600      4     4  |        -          14  |  -12.8
+ s2    1600-1636      3     3  |        -          32  |  -13.7
+ s3    1636-1666      3     3  |        -          17  |  -10.6
+ s3b   1666-1696      0     0  |        -          29  |  -17.1
+ s4    1696-1781      4     4  |        -           -  |  -14.3
+ s5    1781-1816      3     3  |        -          21  |  -19.9
+ s6    1816-1858      3     3  |        -           7  |  -13.9
+shots with fewer than 3 different sounds: s3b
+words with the least room over everything else (speech band, dB): to 2.6 @f793, you 3.3 @f828, his 5.0 @f985, the 5.2 @f1246, you 5.5 @f499, it's 5.7 @f858, it 5.9 @f801, his 5.9 @f760
+words under 6 dB: 9 of 182
+beds: quietest 0.25 s -54.9 dBFS at 54.0 s; holes under -65 dBFS: none
+after the last word: -23.3 dBFS (room tone and the chopped low hit of s6); music after s1: -120 dBFS
+steady.py swing (pause minus words, dB, limit +1.5): beds -0.6, music +0.2
 
 frame    time    level  sound
-    0.0    0.00s   -39.0  bed:amb_room_birds
-    0.0    0.00s   -46.0  bed:amb_room_clock
+    0.0    0.00s   -38.0  bed:amb_room_birds
+    0.0    0.00s   -45.0  bed:amb_room_clock
     0.0    0.00s   -19.0  hand_on_book_1
-    0.0    0.00s   -27.5  music:toon_ins_sneaky
+    0.0    0.00s   -26.5  music:toon_ins_sneaky
     0.0    0.00s   -18.0  whoosh_deep_2
     1.0    0.03s   -20.0  page_riffle_1
     3.0    0.10s   -23.0  page_snap_1
@@ -69,279 +70,292 @@ frame    time    level  sound
    36.0    1.20s   -24.0  paper_swoosh_1
    42.0    1.40s   -29.0  chair_creak_1
    48.0    1.60s   -25.0  page_flip_4
-   66.0    2.20s   -21.0  tap_cover_1
-   67.0    2.23s   -21.0  page_sweep_3
+   64.0    2.13s   -21.0  tap_cover_1
+   65.0    2.17s   -21.0  page_sweep_3
+   69.0    2.30s   -22.0  whoosh_1
    71.0    2.37s   -22.0  hand_on_book_2
-   71.0    2.37s   -22.0  whoosh_1
-   77.0    2.57s   -23.0  page_flip_9
-   83.0    2.77s   -24.0  page_snap_2
-   89.0    2.97s   -25.0  page_flip_3
-   98.0    3.27s   -27.0  exhale_1
-  101.0    3.37s   -30.0  chair_creak_3
-  110.0    3.67s   -19.0  tap_finger_1
-  140.0    4.67s   -18.0  tap_cover_3
-  140.0    4.67s   -18.0  whoosh_2
-  141.0    4.70s   -19.0  page_fast_2
-  144.0    4.80s   -22.0  page_flip_1
-  147.0    4.90s   -22.0  page_snap_1
-  148.0    4.93s   -29.0  gasp
-  150.0    5.00s   -22.0  page_flip_3
-  153.0    5.10s   -27.0  pencil_write_1
-  156.0    5.20s   -23.0  page_snap_3
-  159.0    5.30s   -23.0  page_flutter_1
-  164.0    5.47s   -24.0  page_flip_5
-  173.0    5.77s   -27.0  tap_cover_4
-  193.0    6.43s   -26.0  page_flip_2
-  194.0    6.47s   -21.0  pencil_write_2
-  200.0    6.67s   -25.0  scribble_1
-  208.0    6.93s   -23.0  pencil_write_3
-  221.0    7.37s   -18.0  pencil_dot_1
-  224.0    7.47s   -30.0  pen_click
-  230.0    7.67s   -27.0  sigh_short
-  243.0    8.10s   -31.0  chair_creak_2
-  253.0    8.43s   -19.0  tap_finger_2
-  257.0    8.57s   -20.0  page_flutter_2
-  257.0    8.57s   -20.0  whoosh_swish_1
-  259.0    8.63s   -29.0  chair_scrape_1
-  260.0    8.67s   -21.0  whoosh_swish_2
-  262.0    8.73s   -23.0  cloth_4
-  263.0    8.77s   -22.0  page_sweep_1
-  264.0    8.80s   -23.0  sleeve_quick
-  266.0    8.87s   -23.0  cloth_5
-  268.0    8.93s   -22.0  whoosh_swish_3
-  270.0    9.00s   -24.0  cloth_7
-  273.0    9.10s   -24.0  page_snap_2
-  294.0    9.80s   -26.0  cloth_1
-  296.0    9.87s   -29.0  chair_creak_1
-  300.0   10.00s   -19.0  whoosh_swish_4
-  302.0   10.07s   -13.0  desk_break_1
-  302.0   10.07s   -15.0  desk_break_2
-  302.0   10.07s   -17.0  hit_fist_low
-  302.0   10.07s   -16.0  hit_stone
-  303.0   10.10s   -18.0  wood_crack_1
-  305.0   10.17s   -23.0  desk_debris
-  306.0   10.20s   -20.0  wood_crack_2
-  307.0   10.23s   -23.0  book_close
-  308.0   10.27s   -19.0  wood_fall_1
-  309.0   10.30s   -23.0  wood_crack_3
-  311.0   10.37s   -25.0  cup_saucer
-  312.0   10.40s   -23.0  pencils_fall_1
-  314.0   10.47s   -21.0  wood_fall_2
-  315.0   10.50s   -24.0  pencil_fall_1
-  317.0   10.57s   -25.0  pencils_roll
-  320.0   10.67s   -23.0  wood_fall_3
-  322.0   10.73s   -26.0  pencil_fall_2
-  324.0   10.80s   -24.0  gulp
-  326.0   10.87s   -27.0  wood_crack_4
-  351.0   11.70s   -29.0  wood_crack_2
-  361.0   12.03s   -30.0  wood_crack_3
-  365.0   12.17s   -31.0  chair_creak_4
-  378.0   12.60s   -22.0  latch_1
-  380.0   12.67s   -20.0  tap_finger_3
-  383.0   12.77s   -21.0  diary_flap
-  383.0   12.77s   -23.0  latch_2
-  384.0   12.80s   -24.0  page_flip_6
-  387.0   12.90s   -25.0  page_snap_4
-  390.0   13.00s   -25.0  page_flip_7
-  393.0   13.10s   -24.0  page_flutter_5
-  397.0   13.23s   -26.0  page_snap_5
-  399.0   13.30s   -28.0  latch_3
-  401.0   13.37s   -26.0  page_flip_8
-  416.0   13.87s   -22.0  whoosh_swish_4
-  417.0   13.90s   -20.0  gasp
-  418.0   13.93s   -23.0  cloth_grab
-  422.0   14.07s   -26.0  chair_move_1
-  431.0   14.37s   -23.0  cloth_2
-  434.0   14.47s   -24.0  cloth_6
-  436.0   14.53s   -17.0  accent_record_scratch
-  437.0   14.57s   -24.0  cloth_3
-  445.0   14.83s   -28.0  page_flip_7
-  464.0   15.47s   -18.0  book_heavy_drop
-  482.0   16.07s   -19.0  tap_cover_2
-  485.0   16.17s   -20.0  page_riffle_2
-  487.0   16.23s   -23.0  wind_swirl_2
-  491.0   16.37s   -23.0  page_flutter_4
-  495.0   16.50s   -22.0  page_riffle_3
-  501.0   16.70s   -24.0  page_snap_3
-  501.0   16.70s   -24.0  whoosh_4
-  505.0   16.83s   -46.0  bed:amb_candle
-  505.0   16.83s   -40.0  bed:amb_oven_fire
-  505.0   16.83s   -37.0  bed:amb_trattoria_1
-  506.0   16.87s   -23.0  page_close_1
-  515.0   17.17s   -27.0  cup_saucer
-  525.0   17.50s   -28.0  glass_tink
-  535.0   17.83s   -29.0  cloth_5
-  540.0   18.00s   -28.0  fork_plate_1
-  541.0   18.03s   -30.0  plate_clink_2
-  561.0   18.70s   -29.0  chair_creak_2
-  564.0   18.80s   -26.0  scribble_2
-  569.0   18.97s   -27.0  sleeve_quick
-  578.0   19.27s   -26.0  pen_click
-  585.0   19.50s   -27.0  cloth_3
-  597.0   19.90s   -28.0  cloth_7
-  606.0   20.20s   -24.0  chef_sniff_2
-  610.0   20.33s   -28.0  plate_down
-  611.0   20.37s   -27.0  whoosh_swish_3
-  622.0   20.73s   -26.0  cloth_4
-  624.0   20.80s   -22.0  chef_sniff_1
-  634.0   21.13s   -18.0  chef_cry_1
-  648.0   21.60s   -24.0  chef_cry_2
-  648.0   21.60s   -21.0  chef_cry_3
-  663.0   22.10s   -22.0  plate_stack_1
-  667.0   22.23s   -31.0  chair_creak_4
-  670.0   22.33s   -20.0  bite_crust_1
-  670.0   22.33s   -25.0  plate_stack_2
-  675.0   22.50s   -26.0  cheese_stretch_1
-  683.0   22.77s   -27.0  cheese_stretch_2
-  689.0   22.97s   -24.0  chew_1
-  695.0   23.17s   -26.0  chew_2
-  699.0   23.30s   -28.0  plate_clink_1
-  702.0   23.40s   -26.0  chew_3
-  708.0   23.60s   -23.0  chair_move_2
-  714.0   23.80s   -28.0  chew_4
-  726.0   24.20s   -22.0  coat_flap_1
-  733.0   24.43s   -24.0  coat_swish
-  736.0   24.53s   -30.0  fork_plate_2
-  742.0   24.73s   -30.0  cloth_2
-  745.0   24.83s   -23.0  step_man_1
-  763.0   25.43s   -23.3  step_man_2
-  780.0   26.00s   -23.6  step_man_3
-  789.0   26.30s   -26.0  coat_swish
-  792.0   26.40s   -23.0  whoosh_3
-  803.0   26.77s   -22.0  hit_heart
-  803.0   26.77s   -15.0  notebook_slap_1
-  805.0   26.83s   -26.0  step_man_7
-  811.0   27.03s   -25.0  notebook_slap_2
-  815.0   27.17s   -30.0  tap_cover_3
-  823.0   27.43s   -27.5  step_man_8
-  851.0   28.37s   -28.0  chair_creak_1
-  853.0   28.43s   -26.0  cloth_2
-  855.0   28.50s   -21.0  notebook_pickup_1
-  876.0   29.20s   -25.0  cloth_7
-  887.0   29.57s   -24.0  sleeve_quick
-  893.0   29.77s   -31.0  step_man_8
-  931.0   31.03s   -20.0  hand_on_book_3
-  932.0   31.07s   -40.0  bed:rumble_low
-  934.0   31.13s   -16.0  hit_piano_low
-  934.0   31.13s   -20.0  riser_cymbal
-  938.0   31.27s   -29.0  music:horror_pixabay_anomaly
-  938.0   31.27s   -19.0  whoosh_deep_3
-  940.0   31.33s   -23.0  page_snap_2
-  942.0   31.40s   -23.0  page_flutter_3
-  948.0   31.60s   -24.0  page_riffle_4
-  973.0   32.43s   -21.0  page_flip_6
-  976.0   32.53s   -26.0  pencil_write_4
-  985.0   32.83s   -19.0  hit_heart
-  993.0   33.10s   -24.0  page_flip_5
-  994.0   33.13s   -25.0  page_snap_4
- 1003.0   33.43s   -38.0  bed:heartbeat_slow
- 1005.0   33.50s   -18.0  whoosh_deep_1
- 1006.0   33.53s   -20.0  page_flutter_4
- 1009.0   33.63s   -21.0  page_riffle_4
- 1013.0   33.77s   -24.0  paper_spin_1
- 1017.0   33.90s   -23.0  wind_gust_1
- 1033.0   34.43s   -21.0  gasp
- 1041.0   34.70s   -24.0  page_snap_5
- 1047.0   34.90s   -24.0  page_flip_8
- 1053.0   35.10s   -21.0  page_flip_3
- 1061.0   35.37s   -22.0  page_flip_4
- 1063.0   35.43s   -22.0  page_sweep_4
- 1066.0   35.53s   -26.0  scribble_3
- 1067.0   35.57s   -19.0  hit_fist_low
- 1084.0   36.13s   -21.0  page_sweep_5
- 1094.0   36.47s   -20.0  scribble_1
- 1097.0   36.57s   -27.0  tap_finger_4
- 1105.5   36.85s   -20.0  scribble_2
- 1108.5   36.95s   -27.0  tap_finger_4
- 1117.0   37.23s   -21.0  hit_door_boom
- 1117.0   37.23s   -20.0  scribble_3
- 1120.0   37.33s   -27.0  tap_finger_4
- 1126.0   37.53s   -21.0  scribble_1
- 1129.0   37.63s   -27.0  tap_finger_4
- 1145.0   38.17s   -22.0  page_flip_1
- 1156.0   38.53s   -23.0  pencil_dot_2
- 1159.0   38.63s   -23.0  whoosh_4
- 1168.0   38.93s   -28.0  chair_creak_2
- 1170.0   39.00s   -21.0  hit_stone
- 1172.0   39.07s   -25.0  wood_crack_3
- 1178.0   39.27s   -26.0  gulp
- 1202.0   40.07s   -24.0  scribble_2
- 1219.0   40.63s   -20.0  pencil_dot_3
- 1220.0   40.67s   -21.0  hit_thunder
- 1222.0   40.73s   -25.0  whoosh_swish_2
- 1228.0   40.93s   -25.0  gulp
- 1232.0   41.07s   -27.0  tap_cover_4
- 1237.0   41.23s   -24.0  cloth_5
- 1239.0   41.30s   -23.0  chair_creak_3
- 1249.0   41.63s   -27.0  chair_creak_4
- 1253.0   41.77s   -29.0  cloth_1
- 1264.0   42.13s   -27.0  gulp
- 1272.0   42.40s   -24.0  step_man_1
- 1276.0   42.53s   -26.0  coat_swish
- 1281.0   42.70s   -22.8  step_man_2
- 1285.0   42.83s   -20.0  hit_heart
- 1289.0   42.97s   -21.6  step_man_3
- 1290.0   43.00s   -31.0  cloth_1
- 1298.0   43.27s   -19.0  step_shoe_7
- 1312.0   43.73s   -27.0  coat_swish
- 1323.0   44.10s   -30.0  chair_creak_1
- 1327.0   44.23s   -31.0  cloth_4
- 1333.0   44.43s   -25.0  hit_piano_low
- 1359.0   45.30s   -27.0  cloth_1
- 1367.0   45.57s   -25.0  notebook_pickup_2
- 1372.0   45.73s   -29.0  chair_creak_2
- 1407.0   46.90s   -26.0  gulp
- 1425.0   47.50s   -31.0  chair_creak_1
- 1437.0   47.90s   -30.0  cloth_4
- 1445.0   48.17s   -28.0  exhale_2
- 1457.0   48.57s   -28.0  chair_creak_3
- 1461.0   48.70s   -27.0  cloth_6
- 1465.0   48.83s   -29.0  plate_clink_3
- 1477.0   49.23s   -24.0  hand_on_book_4
- 1511.0   50.37s   -28.0  riser_violin
- 1512.0   50.40s   -33.0  glass_tink
- 1515.0   50.50s   -33.0  tap_finger_4
- 1531.0   51.03s   -27.0  gulp
- 1551.0   51.70s   -22.0  accent_slide_down
- 1553.0   51.77s   -28.0  cloth_3
- 1559.0   51.97s   -26.0  plate_down
- 1563.0   52.10s   -30.0  wood_crack_4
- 1569.0   52.30s   -29.0  plate_clink_4
- 1597.0   53.23s   -31.0  chair_creak_3
- 1598.0   53.27s   -29.0  cloth_7
- 1612.0   53.73s   -23.0  hit_heart
- 1630.0   54.33s   -28.0  coat_swish
- 1638.0   54.60s   -21.0  cloth_grab
- 1641.0   54.70s   -23.0  notebook_pickup_1
- 1651.0   55.03s   -26.0  cloth_3
- 1655.0   55.17s   -27.0  sleeve_quick
- 1673.0   55.77s   -25.0  coat_flap_1
- 1683.0   56.10s   -30.0  coat_swish
- 1690.0   56.33s   -23.0  step_tile_1
- 1699.0   56.63s   -32.0  chair_creak_4
- 1706.0   56.87s   -24.0  step_tile_2
- 1716.0   57.20s   -28.0  cloth_2
- 1737.0   57.90s   -21.0  sigh_relief
- 1759.0   58.63s   -26.0  chair_creak_2
- 1762.0   58.73s   -27.0  exhale_3
- 1765.0   58.83s   -29.0  step_shoe_2
- 1778.0   59.27s   -24.0  step_tile_7
- 1780.0   59.33s   -21.0  door_handle_1
- 1786.0   59.53s   -23.0  door_creak
- 1797.0   59.90s   -22.0  latch_4
- 1828.0   60.93s   -24.0  hit_piano_low
- 1840.0   61.33s   -27.0  door_handle_4
- 1856.0   61.87s   -32.0  cloth_7
- 1869.0   62.30s   -39.0  bed:amb_street_quiet
- 1874.0   62.47s   -27.0  wind_gust_2
- 1891.0   63.03s   -32.0  cloth_6
- 1949.0   64.97s   -33.0  door_handle_5
- 1962.0   65.40s   -30.0  chair_creak_2
- 1969.0   65.63s   -31.0  cloth_6
- 2026.0   67.53s   -29.0  latch_1
- 2035.0   67.83s   -28.0  gulp
- 2046.0   68.20s   -29.0  cloth_6
- 2052.0   68.40s   -29.0  chair_creak_1
- 2083.0   69.43s   -31.0  cloth_1
- 2086.0   69.53s   -33.0  chair_creak_3
- 2101.0   70.03s   -20.0  hit_heart
+   75.0    2.50s   -23.0  page_flip_9
+   81.0    2.70s   -24.0  page_snap_2
+   87.0    2.90s   -25.0  page_flip_3
+   96.0    3.20s   -27.0  exhale_1
+   99.0    3.30s   -30.0  chair_creak_3
+  101.0    3.37s   -19.0  tap_finger_1
+  125.0    4.17s   -18.0  tap_cover_3
+  125.0    4.17s   -18.0  whoosh_2
+  126.0    4.20s   -19.0  page_fast_2
+  129.0    4.30s   -22.0  page_flip_1
+  132.0    4.40s   -22.0  page_snap_1
+  133.0    4.43s   -29.0  gasp
+  135.0    4.50s   -22.0  page_flip_3
+  138.0    4.60s   -27.0  pencil_write_1
+  141.0    4.70s   -23.0  page_snap_3
+  143.0    4.77s   -27.0  tap_cover_4
+  144.0    4.80s   -23.0  page_flutter_1
+  149.0    4.97s   -24.0  page_flip_5
+  159.0    5.30s   -26.0  page_flip_2
+  160.0    5.33s   -21.0  pencil_write_2
+  166.0    5.53s   -25.0  scribble_1
+  174.0    5.80s   -23.0  pencil_write_3
+  192.0    6.40s   -18.0  pencil_dot_1
+  195.0    6.50s   -30.0  pen_click
+  201.0    6.70s   -27.0  sigh_short
+  213.0    7.10s   -31.0  chair_creak_2
+  223.0    7.43s   -19.0  tap_finger_2
+  227.0    7.57s   -20.0  page_flutter_2
+  227.0    7.57s   -20.0  whoosh_swish_1
+  229.0    7.63s   -29.0  chair_scrape_1
+  230.0    7.67s   -21.0  whoosh_swish_2
+  232.0    7.73s   -23.0  cloth_4
+  233.0    7.77s   -22.0  page_sweep_1
+  234.0    7.80s   -23.0  sleeve_quick
+  236.0    7.87s   -23.0  cloth_5
+  238.0    7.93s   -22.0  whoosh_swish_3
+  240.0    8.00s   -24.0  cloth_7
+  243.0    8.10s   -24.0  page_snap_2
+  256.0    8.53s   -26.0  cloth_1
+  258.0    8.60s   -29.0  chair_creak_1
+  262.0    8.73s   -19.0  whoosh_swish_4
+  264.0    8.80s   -13.0  desk_break_1
+  264.0    8.80s   -15.0  desk_break_2
+  264.0    8.80s   -17.0  hit_fist_low
+  264.0    8.80s   -16.0  hit_stone
+  265.0    8.83s   -18.0  wood_crack_1
+  267.0    8.90s   -23.0  desk_debris
+  268.0    8.93s   -20.0  wood_crack_2
+  269.0    8.97s   -23.0  book_close
+  270.0    9.00s   -19.0  wood_fall_1
+  271.0    9.03s   -23.0  wood_crack_3
+  273.0    9.10s   -25.0  cup_saucer
+  274.0    9.13s   -23.0  pencils_fall_1
+  276.0    9.20s   -21.0  wood_fall_2
+  277.0    9.23s   -24.0  pencil_fall_1
+  279.0    9.30s   -25.0  pencils_roll
+  282.0    9.40s   -23.0  wood_fall_3
+  284.0    9.47s   -26.0  pencil_fall_2
+  286.0    9.53s   -24.0  gulp
+  288.0    9.60s   -27.0  wood_crack_4
+  313.0   10.43s   -29.0  wood_crack_2
+  323.0   10.77s   -30.0  wood_crack_3
+  327.0   10.90s   -31.0  chair_creak_4
+  338.0   11.27s   -22.0  latch_1
+  340.0   11.33s   -20.0  tap_finger_3
+  343.0   11.43s   -21.0  diary_flap
+  343.0   11.43s   -23.0  latch_2
+  344.0   11.47s   -24.0  page_flip_6
+  347.0   11.57s   -25.0  page_snap_4
+  350.0   11.67s   -25.0  page_flip_7
+  353.0   11.77s   -24.0  page_flutter_5
+  357.0   11.90s   -26.0  page_snap_5
+  360.0   12.00s   -28.0  latch_3
+  361.0   12.03s   -26.0  page_flip_8
+  371.0   12.37s   -22.0  whoosh_swish_4
+  372.0   12.40s   -20.0  gasp
+  373.0   12.43s   -23.0  cloth_grab
+  377.0   12.57s   -26.0  chair_move_1
+  386.0   12.87s   -17.0  accent_record_scratch
+  386.0   12.87s   -23.0  cloth_2
+  389.0   12.97s   -24.0  cloth_6
+  392.0   13.07s   -24.0  cloth_3
+  395.0   13.17s   -28.0  page_flip_7
+  412.0   13.73s   -18.0  book_heavy_drop
+  428.0   14.27s   -19.0  tap_cover_2
+  431.0   14.37s   -20.0  page_riffle_2
+  433.0   14.43s   -23.0  wind_swirl_2
+  437.0   14.57s   -23.0  page_flutter_4
+  441.0   14.70s   -22.0  page_riffle_3
+  447.0   14.90s   -24.0  whoosh_4
+  452.0   15.07s   -24.0  page_snap_3
+  460.0   15.33s   -45.0  bed:amb_candle
+  460.0   15.33s   -40.0  bed:amb_oven_fire
+  460.0   15.33s   -36.0  bed:amb_trattoria_1
+  461.0   15.37s   -23.0  page_close_1
+  470.0   15.67s   -27.0  cup_saucer
+  472.0   15.73s   -29.0  pencil_write_2
+  476.0   15.87s   -29.0  cloth_5
+  480.0   16.00s   -28.0  glass_tink
+  481.0   16.03s   -28.0  fork_plate_1
+  496.0   16.53s   -30.0  plate_clink_2
+  499.0   16.63s   -29.0  pencil_write_3
+  500.0   16.67s   -29.0  chair_creak_2
+  503.0   16.77s   -26.0  scribble_2
+  508.0   16.93s   -27.0  sleeve_quick
+  514.0   17.13s   -26.0  pencil_dot_3
+  523.0   17.43s   -27.0  cloth_3
+  535.0   17.83s   -28.0  cloth_7
+  542.0   18.07s   -24.0  pal:PX30_suction_pop
+  544.0   18.13s   -24.0  chef_sniff_2
+  548.0   18.27s   -28.0  plate_down
+  549.0   18.30s   -27.0  whoosh_swish_3
+  567.0   18.90s   -26.0  cloth_4
+  571.0   19.03s   -21.0  chef_sniff_1
+  582.0   19.40s   -18.0  chef_cry_1
+  585.0   19.50s   -23.0  chef_wail
+  596.0   19.87s   -21.0  chef_cry_3
+  614.0   20.47s   -22.0  plate_stack_1
+  618.0   20.60s   -31.0  chair_creak_4
+  620.0   20.67s   -20.0  bite_crust_1
+  621.0   20.70s   -25.0  plate_stack_2
+  623.0   20.77s   -26.0  cheese_stretch_1
+  631.0   21.03s   -27.0  cheese_stretch_2
+  640.0   21.33s   -24.0  chew_1
+  646.0   21.53s   -26.0  chew_2
+  650.0   21.67s   -28.0  plate_clink_1
+  653.0   21.77s   -26.0  chew_3
+  661.0   22.03s   -23.0  chair_move_2
+  667.0   22.23s   -28.0  chew_4
+  676.0   22.53s   -22.0  coat_flap_1
+  683.0   22.77s   -24.0  coat_swish
+  689.0   22.97s   -30.0  fork_plate_2
+  692.0   23.07s   -30.0  cloth_2
+  695.0   23.17s   -23.0  step_man_1
+  713.0   23.77s   -23.3  step_man_2
+  727.0   24.23s   -26.0  coat_swish
+  729.0   24.30s   -23.0  whoosh_3
+  738.0   24.60s   -26.0  step_man_7
+  741.0   24.70s   -22.0  hit_heart
+  741.0   24.70s   -15.0  notebook_slap_1
+  750.0   25.00s   -25.0  notebook_slap_2
+  754.0   25.13s   -29.0  tap_cover_3
+  755.0   25.17s   -27.5  step_man_8
+  775.0   25.83s   -28.0  chair_creak_1
+  777.0   25.90s   -26.0  cloth_2
+  782.0   26.07s   -21.0  notebook_pickup_1
+  794.0   26.47s   -25.0  cloth_7
+  802.0   26.73s   -24.0  sleeve_quick
+  807.0   26.90s   -31.0  step_man_8
+  829.0   27.63s   -39.0  bed:rumble_low
+  831.0   27.70s   -20.0  hand_on_book_3
+  831.0   27.70s   -16.0  hit_piano_low
+  831.0   27.70s   -20.0  riser_cymbal
+  831.0   27.70s   -23.0  tap_finger_4
+  835.0   27.83s   -28.0  music:horror_pixabay_anomaly
+  835.0   27.83s   -19.0  whoosh_deep_3
+  837.0   27.90s   -23.0  page_snap_2
+  839.0   27.97s   -23.0  page_flutter_3
+  845.0   28.17s   -24.0  page_riffle_4
+  853.0   28.43s   -21.0  page_flip_6
+  856.0   28.53s   -26.0  pencil_write_4
+  865.0   28.83s   -19.0  hit_heart
+  874.0   29.13s   -25.0  page_snap_4
+  876.0   29.20s   -24.0  page_flip_5
+  885.0   29.50s   -37.0  bed:heartbeat_slow
+  887.0   29.57s   -18.0  whoosh_deep_1
+  888.0   29.60s   -20.0  page_flutter_4
+  891.0   29.70s   -21.0  page_riffle_4
+  895.0   29.83s   -24.0  paper_spin_1
+  899.0   29.97s   -23.0  wind_gust_1
+  919.0   30.63s   -21.0  gasp
+  927.0   30.90s   -24.0  page_snap_5
+  933.0   31.10s   -24.0  page_flip_8
+  939.0   31.30s   -21.0  page_snap_1
+  942.4   31.41s   -21.0  page_snap_2
+  945.8   31.53s   -21.0  page_snap_3
+  949.2   31.64s   -21.0  page_snap_4
+  951.0   31.70s   -27.0  scribble_3
+  952.6   31.75s   -21.0  page_snap_5
+  956.0   31.87s   -21.0  hit_fist_low
+  956.0   31.87s   -21.0  page_flip_4
+  968.0   32.27s   -21.0  page_sweep_5
+  975.0   32.50s   -20.0  scribble_1
+  978.0   32.60s   -27.0  tap_finger_4
+  986.0   32.87s   -20.0  scribble_2
+  989.0   32.97s   -27.0  tap_finger_4
+  997.0   33.23s   -21.0  hit_door_boom
+  997.0   33.23s   -20.0  scribble_3
+ 1000.0   33.33s   -27.0  tap_finger_4
+ 1006.0   33.53s   -21.0  scribble_1
+ 1009.0   33.63s   -27.0  tap_finger_4
+ 1021.0   34.03s   -22.0  page_flip_1
+ 1032.0   34.40s   -23.0  pencil_dot_2
+ 1035.0   34.50s   -20.0  pal:PX22_light_switch
+ 1039.0   34.63s   -28.0  chair_creak_2
+ 1039.0   34.63s   -23.0  mid:px_ding_0
+ 1041.0   34.70s   -25.0  hit_stone
+ 1043.0   34.77s   -27.0  wood_crack_3
+ 1049.0   34.97s   -26.0  gulp
+ 1061.0   35.37s   -24.0  page_flutter_6
+ 1062.0   35.40s   -24.0  scribble_2
+ 1075.0   35.83s   -19.0  pencil_dot_3
+ 1079.0   35.97s   -21.0  hit_thunder
+ 1081.0   36.03s   -28.0  whoosh_swish_2
+ 1091.0   36.37s   -24.0  chair_creak_3
+ 1099.0   36.63s   -28.0  cloth_5
+ 1111.0   37.03s   -29.0  chair_creak_4
+ 1115.0   37.17s   -31.0  cloth_1
+ 1126.0   37.53s   -29.0  gulp
+ 1127.0   37.57s   -24.0  step_man_1
+ 1131.0   37.70s   -26.0  coat_swish
+ 1136.0   37.87s   -20.0  hit_heart
+ 1137.0   37.90s   -22.8  step_man_2
+ 1145.0   38.17s   -31.0  cloth_1
+ 1146.0   38.20s   -19.0  step_shoe_7
+ 1160.0   38.67s   -27.0  coat_swish
+ 1171.0   39.03s   -30.0  chair_creak_1
+ 1174.0   39.13s   -25.0  hit_piano_low
+ 1175.0   39.17s   -31.0  cloth_4
+ 1191.0   39.70s   -27.0  cloth_1
+ 1196.0   39.87s   -24.0  notebook_pickup_2
+ 1204.0   40.13s   -29.0  chair_creak_2
+ 1228.0   40.93s   -26.0  gulp
+ 1239.0   41.30s   -31.0  chair_creak_1
+ 1251.0   41.70s   -30.0  cloth_4
+ 1259.0   41.97s   -28.0  exhale_2
+ 1271.0   42.37s   -28.0  chair_creak_3
+ 1275.0   42.50s   -27.0  cloth_6
+ 1279.0   42.63s   -29.0  plate_clink_3
+ 1289.0   42.97s   -27.0  chair_creak_4
+ 1289.0   42.97s   -23.0  hand_on_book_4
+ 1317.0   43.90s   -28.0  riser_violin
+ 1318.0   43.93s   -33.0  glass_tink
+ 1321.0   44.03s   -33.0  tap_finger_4
+ 1339.0   44.63s   -27.0  gulp
+ 1356.0   45.20s   -22.0  accent_slide_down
+ 1356.0   45.20s   -27.0  cloth_3
+ 1364.0   45.47s   -26.0  plate_down
+ 1368.0   45.60s   -29.0  cloth_1
+ 1368.0   45.60s   -30.0  wood_crack_4
+ 1374.0   45.80s   -29.0  plate_clink_4
+ 1378.0   45.93s   -29.0  cloth_2
+ 1397.0   46.57s   -31.0  chair_creak_3
+ 1398.0   46.60s   -29.0  cloth_7
+ 1412.0   47.07s   -23.0  hit_heart
+ 1432.0   47.73s   -28.0  coat_swish
+ 1440.0   48.00s   -23.0  cloth_grab
+ 1440.0   48.00s   -21.0  pal:PX29_leather_stretch
+ 1443.0   48.10s   -23.0  notebook_pickup_1
+ 1449.0   48.30s   -25.0  cloth_3
+ 1452.0   48.40s   -27.0  sleeve_quick
+ 1463.0   48.77s   -25.0  coat_flap_1
+ 1464.0   48.80s   -23.0  step_tile_8
+ 1473.0   49.10s   -30.0  coat_swish
+ 1480.0   49.33s   -23.0  step_tile_1
+ 1489.0   49.63s   -32.0  chair_creak_4
+ 1489.0   49.63s   -30.0  coat_swish
+ 1496.0   49.87s   -24.0  step_tile_2
+ 1500.0   50.00s   -28.0  cloth_2
+ 1514.0   50.47s   -21.0  sigh_relief
+ 1520.0   50.67s   -26.0  chair_creak_1
+ 1537.0   51.23s   -26.0  chair_creak_2
+ 1540.0   51.33s   -27.0  exhale_3
+ 1543.0   51.43s   -29.0  step_shoe_2
+ 1560.0   52.00s   -24.0  step_tile_7
+ 1567.0   52.23s   -21.0  door_handle_1
+ 1567.0   52.23s   -22.0  hand_on_book_5
+ 1569.0   52.30s   -23.0  door_creak
+ 1602.0   53.40s   -33.0  cloth_4
+ 1614.0   53.80s   -32.0  door_handle_4
+ 1630.0   54.33s   -33.0  cloth_7
+ 1634.0   54.47s   -39.0  bed:amb_street_quiet
+ 1638.0   54.60s   -29.0  pal:PX30_car_modern_away
+ 1639.0   54.63s   -30.0  wind_gust_2
+ 1656.0   55.20s   -34.0  cloth_6
+ 1698.0   56.60s   -34.0  chair_creak_2
+ 1705.0   56.83s   -35.0  cloth_6
+ 1705.0   56.83s   -35.0  door_handle_5
+ 1774.0   59.13s   -33.0  latch_1
+ 1783.0   59.43s   -28.0  gulp
+ 1794.0   59.80s   -29.0  cloth_6
+ 1799.0   59.97s   -28.0  chair_creak_1
+ 1816.0   60.53s   -17.0  hit_door_boom
+ 1817.0   60.57s   -31.0  cloth_1
+ 1820.0   60.67s   -33.0  chair_creak_3
