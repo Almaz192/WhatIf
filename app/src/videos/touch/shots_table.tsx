@@ -186,14 +186,14 @@ const e1 = sh("e1-everything", CUT.e1, CUT.e2, "interior", move(CUT.e1, CUT.e2, 
 const e2 = sh("e2-names", CUT.e2, CUT.e3, "interior", move(CUT.e2, CUT.e3, hw([0.32, 1.27, 1.78]), hw([0.29, 1.26, 1.64]), hw([-0.16, 1.12, 0.2]), hw([-0.16, 1.12, 0.2]), 43, 42),
   ({ f, cam }) => {
     const B = heldB(f), a = heroAct(f, { spine: [2, -8, 0] }, { look: [-34, -6, 0], expr: "alarm" }, 0.6), M = pageM(hw([-0.27, 1.18 + 0.005 * S(f / 8), 0.42]), hw([0.5, 1.25, 1.3]), 1.08, 0.03);
-    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><Page tex="names" matrix={M} p={0.3 + 0.7 * u01(f, CUT.e2, W.name + 6)} glow={0.55} /><Storm f={f} from={B1.go - 60} B={B} a={a} n={40} near={0} signs={8} r={0.85} clear={0.37} seed={7} eye={cam.pos} light={0.3} /></>);
+    return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} /><HeroSeated f={f} a={a} hands={[spineHand(B), fear(a, f)]} /><Book kind="note" matrix={B} glow={0.8} /><Page tex="names" matrix={M} p={0.3 + 0.7 * u01(f, CUT.e2, W.name + 6)} glow={0.55} /><Storm f={f} from={B1.go - 60} B={B} a={a} n={26} near={0} signs={8} r={0.85} clear={0.25} seed={61} eye={cam.pos} light={0.3} /></>);
   }, { dof: { blur: 2, focus: hw([-0.15, 1.15, 0.3]) }, bloom: 0.5 });
 
 // ================================================================ e3: every bank his gang robbed: struck out one after another
 const e3t = () => { const d = (W.robbed - W.bank) / 2; return [W.bank, W.bank + d, W.robbed, W.robbed + Math.min(d, 9)]; };
 const strikes = (f: number) => { let p = 0.012; e3t().forEach((t, i) => { if (f >= t - 1) p = lerp((i + 0.1) / 4, (i + 0.86) / 4, clamp01((f - t + 1) / 7)); }); return p; };
 const BKP = hw([0.0, 1.17, 0.5]);
-const e3 = sh("e3-banks", CUT.e3, CUT.e4, "interior", move(CUT.e3, CUT.e4, hw([-0.34, 1.3, -0.42]), hw([-0.16, 1.22, -0.36]), hw([0.02, 1.106, 0.5]), hw([0.0, 1.106, 0.5]), 37, 36),
+const e3 = sh("e3-banks", CUT.e3, CUT.e4, "interior", move(CUT.e3, CUT.e4, hw([-0.34, 1.3, -0.42]), hw([-0.21, 1.25, -0.43]), hw([0.02, 1.106, 0.5]), hw([0.0, 1.112, 0.5]), 37, 37),
   ({ f, cam }) => {
     const B = heldB(f), a = heroAct(f), M = pageM([BKP[0], BKP[1] + 0.004 * S(f / 9), BKP[2]], hw([-0.3, 1.24, -0.4]), 1.1, -0.02 + 0.012 * S(f / 13));
     return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} /><Page tex="banks" matrix={M} p={strikes(f)} glow={0.55} /><PageStorm kind="note" f={f} from={B1.go - 60} book={topOf(B)} center={BKP} eye={cam.pos} n={34} r={0.8} h={1.1} near={0} signs={0} clear={0.42} seed={7} /><StormLight f={f} from={0} book={topOf(B)} center={BKP} k={0} /></>);
@@ -214,7 +214,7 @@ const e5 = sh("e5-tony", CUT.e5, CUT.e6, "interior", move(CUT.e5, CUT.e6, [0.18,
   ({ f, cam }) => {
     const dn = ss(W.tony + 1, W.tony + 8, f), B = heldB(f), a = heroAct(f, { spine: [2, 0, 0] }, { look: [lerp(-16, 0, dn), lerp(-8, -28, dn), 0], ...exprs(f, [[0, "alarm"], [W.tony + 4, "panic"]]) }, 0.6), M = pageM(hw([-0.29, 1.04 + 0.005 * S(f / 8), 0.42]), [0.0, 1.2, 1.2], 1.0, 0.05);
     return (<><Dark f={f} d={1} book={topOf(B)} head={headOf(a)} size={1.4} /><HeroSeated f={f} a={a} hands={[spineHand(B), tableHand(a, -1, 0.2, 0.33)]} /><Book kind="note" matrix={B} glow={0.8} /><OnTable /><Page tex="tony" matrix={M} p={0.5 + 0.5 * u01(f, CUT.e5, W.tony - 1)} glow={0.55} />
-      <Storm f={f} from={B1.go - 60} B={B} a={a} n={34} near={0} signs={8} clear={0.32} seed={24} light={0.4} eye={cam.pos} /></>);
+      <Storm f={f} from={B1.go - 60} B={B} a={a} n={26} near={0} signs={8} clear={0.48} seed={71} light={0.4} eye={cam.pos} /></>);
   }, { dof: { blur: 1.5, focus: [-0.4, 1.05, 0] }, bloom: 0.5 });
 
 // ================================================================ e6: under the table: the fresh patch in the floor, both feet slowly go up, the lace hangs
