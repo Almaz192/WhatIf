@@ -1,0 +1,23 @@
+[
+ {"shot":"c1","f":708,"what":"heavy metal lever yanked down, ratchet clunk"},
+ {"shot":"c1","f":709,"what":"hatch opens, avalanche of hard candy pours into a cloth pillowcase (runs to 742)"},
+ {"shot":"c1","f":716,"what":"muffled gleeful giggle of the hero"},
+ {"shot":"c1","f":724,"what":"pillowcase is full, candies spill over the rim and bounce on a tile floor (to 742)"},
+ {"shot":"c1b","f":742,"what":"stealthy tiptoe squeak, heavy sack creaks and rustles"},
+ {"shot":"c1b","f":744,"what":"one wrapped candy drops on the tiles"},
+ {"shot":"c1b","f":751,"what":"another candy drops on the tiles"},
+ {"shot":"c1b","f":756,"what":"flashlight click, everything stops; caught (record-scratch style accent possible)"},
+ {"shot":"c1b","f":758,"what":"wobble on one leg, sack rustle, candies rattle inside"},
+ {"shot":"c3","f":772,"what":"classroom murmur, pencils on paper"},
+ {"shot":"c3","f":795,"what":"about twenty chairs creak and clothes swish at once: the whole class turns"},
+ {"shot":"c3","f":799,"what":"whoosh of many arms pointing, short crowd gasp and laugh"},
+ {"shot":"c3","f":804,"what":"small cheerful hand wave swish, sleeve"},
+ {"shot":"c4","f":838,"what":"evening street, idling car, soft cloth pat of a cap pressed to a chest"},
+ {"shot":"c4","f":840,"what":"wrapped candy slips out from under a sweatshirt"},
+ {"shot":"c4","f":852,"what":"candy hits the pavement, two little bounces, rolls to a boot (stops ~870)"},
+ {"shot":"c4","f":857,"what":"second candy slips out"},
+ {"shot":"c4","f":869,"what":"second candy hits the pavement"},
+ {"shot":"c5","f":874,"what":"car interior hum at night (to 911), half-unwrapped candy held at a full mouth"},
+ {"shot":"c5","f":878,"what":"wet crunchy chewing with a stuffed mouth, foil crinkle (to 911)"},
+ {"shot":"c5","f":890,"what":"passing street lamp / car whoosh, soft"}
+]
