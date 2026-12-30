@@ -13,7 +13,7 @@ import { NOINK } from "../../engine/ink";
 import { DIM } from "../../cast/rig";
 import { faceTexture, FACE_R } from "../../cast/face";
 import { blob, clip as clipP, dab, fill, halftone, movePts, outline, Pt, roundPoly, stroke } from "../../cast/brush";
-import { INK, mixHex, sblob } from "../../cast/toon";
+import { geo, INK, mixHex, sblob, smoothNormals } from "../../cast/toon";
 import { memo } from "../util";
 import { rng } from "../usb/kitB";
 import { add, box, canvasTex, cyl, Parts, PartsB, rbox, std, V3, worldUV } from "../death/kitB";
@@ -338,6 +338,14 @@ export const BrokenVase: React.FC<{ f: number }> = ({ f }) => { const { p, y, r 
 /** a football with real panels: origin = its centre */
 export const BALL_R = 0.105;
 export const SoccerBall: React.FC<{ matrix: THREE.Matrix4 }> = ({ matrix }) => <mesh matrixAutoUpdate={false} matrix={matrix} castShadow receiveShadow layers={NOINK} geometry={G("soccer", () => new THREE.SphereGeometry(BALL_R, 48, 36))} material={M("soccer", () => std("#ffffff", 0.45, 0, { map: tex("soccer", 1024, 512, (g) => { const q = (1 + Math.sqrt(5)) / 2, V: THREE.Vector3[] = [], H: THREE.Vector3[] = []; for (const a of [-1, 1]) for (const b of [-q, q]) V.push(new THREE.Vector3(0, a, b), new THREE.Vector3(a, b, 0), new THREE.Vector3(b, 0, a)); for (const a of [-1, 1]) for (const b of [-1, 1]) { for (const c of [-1, 1]) H.push(new THREE.Vector3(a, b, c)); H.push(new THREE.Vector3(0, a / q, b * q), new THREE.Vector3(a / q, b * q, 0), new THREE.Vector3(a * q, 0, b / q)); } V.forEach((v) => v.normalize()); H.forEach((v) => v.normalize()); const im = g.createImageData(1024, 512), p = new THREE.Vector3(); for (let y = 0; y < 512; y++) for (let x = 0; x < 1024; x++) { const u = (x / 1024) * TAU, w = (y / 512) * Math.PI; p.set(-C(u) * S(w), C(w), S(u) * S(w)); let m = -1; for (const v of V) m = Math.max(m, v.dot(p)); let a = -1, b = -1; for (const v of H) { const d = v.dot(p); if (d > a) { b = a; a = d; } else if (d > b) b = d; } const k = m > 0.935 ? 34 : Math.acos(Math.min(1, b)) - Math.acos(Math.min(1, a)) < 0.028 ? 70 : 240, i = (y * 1024 + x) * 4; im.data[i] = k; im.data[i + 1] = k; im.data[i + 2] = k + 6; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }) }))} />;
+
+// ---------------------------------------------------------------- a buttoned front for Mom's and Grandma's tops (spine bone space): lies on the chest, a tone darker than the top
+const CHEST: XY[] = [[0.176, -0.12], [0.176, -0.08], [0.172, 0.0], [0.172, 0.1], [0.174, 0.19], [0.166, 0.25], [0.142, 0.29], [0.12, 0.31]];
+const chestZ = (x: number, y: number, b: number) => { let R = CHEST[0][0]; for (let i = 1; i < CHEST.length; i++) if (y > CHEST[i - 1][1]) { const [r0, y0] = CHEST[i - 1], [r1, y1] = CHEST[i]; R = r0 + (r1 - r0) * Math.min(1, (y - y0) / (y1 - y0)); } return 0.66 * R * b * (1 - Math.min(1, Math.abs(x) / (R * b)) ** 3) ** (1 / 3); };
+const placketG = (b: number) => geo(`w20:placket${b}`, () => { const g = new THREE.BoxGeometry(1, 1, 1, 6, 26, 1), p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = p.getX(i) * 0.058, y = 0.092 + p.getY(i) * 0.4; p.setXYZ(i, x, y, chestZ(x, y, b) + (p.getZ(i) > 0 ? 0.013 : -0.004)); } g.deleteAttribute("normal"); g.computeVertexNormals(); smoothNormals(g); g.computeBoundingSphere(); return g; });
+const buttonG = () => geo("w20:button", () => { const g = new THREE.CylinderGeometry(0.0125, 0.014, 0.008, 28); g.rotateX(Math.PI / 2); return smoothNormals(g, false); });
+export const Placket: React.FC<{ m: THREE.Matrix4; color: string; button: string; build?: number }> = ({ m, color, button, build = 1 }) => (<><Toon geo={placketG(build)} color={mixHex(color, "#2a1230", 0.17)} matrix={m} hull={0.45} gain={1} tint={0.25} seed={71} />
+  {[0.235, 0.15, 0.065, -0.02].map((y, i) => <Toon key={i} geo={buttonG()} color={button} matrix={m.clone().multiply(mtx([0, y, chestZ(0, y, build) + 0.016], [Math.atan2(chestZ(0, y + 0.01, build) - chestZ(0, y - 0.01, build), 0.02), 0, 0]))} hull={0.4} gain={1} tint={0.2} seed={72 + i} shadows={false} />)}</>);
 
 /** the camera's turn: for flat things that must face it */
 export const useStageQ = () => { const c = useStage().cam, z = new THREE.Vector3(...c.pos).sub(new THREE.Vector3(...c.look)).normalize(), x = new THREE.Vector3(0, 1, 0).cross(z).normalize(); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z.clone().cross(x), z)); };

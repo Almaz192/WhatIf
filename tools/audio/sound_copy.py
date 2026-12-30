@@ -471,7 +471,7 @@ def effects(hero, clean):
     e(h + 24, "scribble_1", -27, until=h + 34)
     e(h + 33, "page_flip_1", -27, p=-0.2, until=h + 40)
     for i in range(3):
-        e(h + 38 + 5 * i, f"scratch_{1 + i}", -24, p=0.2, until=c["g2"] + 2)
+        e(h + 41 + 5 * i, f"scratch_{1 + i}", -24, p=0.2, until=c["g2"] + 2)
     # ---------------- g2: number two writes with both hands and smokes; the hero plays on the bed behind
     h = c["g2"]
     e(h, "pencil_1", -22, p=-0.35, until=c["g3"] - 2)

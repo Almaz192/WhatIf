@@ -3,10 +3,10 @@ import React from "react";
 import * as THREE from "three";
 import type { Shot } from "../../engine/Stage";
 import { CopyMan } from "../../world/copy/kit";
-import { BA, Bath, Brush, BRUSH, BrokenVase, Cup, facePt, Foam, GR, GranRoom, Lolly, Lounge, Mouth, Needle, Portrait, PH, PW, Scarf, Skein, SoccerBall, Star, Tooth, useStageQ, Yarn, YarnBasket } from "../../world/copy/jobs";
+import { BA, Bath, Brush, BRUSH, BrokenVase, Cup, facePt, Foam, GR, GranRoom, Lolly, Lounge, Mouth, Needle, Placket, Portrait, PH, PW, Scarf, Skein, SoccerBall, Star, Tooth, useStageQ, Yarn, YarnBasket } from "../../world/copy/jobs";
 import { GranHair } from "../../world/unrob/homeProps";
 import { Act, clamp01, dirW, exprs as exprs0, FH, FIST, gripPole, HAND, handPose, hnd, lerp, lerp3, liveOn, Man, mixPose, move, mtx, pathLen, placed, POINT, PoseDef, S, sh, ss, STAND, toW, tt, V3, v3, walkAct, withHands, youMats } from "./act";
-import { GRANDMA, HERO, MOM } from "./cast";
+import { GRANDMA as GRANDMA0, HERO, MOM as MOM0 } from "./cast";
 import { CUT, W } from "./timeline";
 
 const mixH = (a: FH, b: FH, t: number): FH => (t <= 0 ? a : t >= 1 ? b : { side: a.side, wrist: lerp3(a.wrist, b.wrist, t), dir: lerp3(a.dir, b.dir, t), palm: lerp3(a.palm, b.palm, t), pose: mixPose(a.pose, b.pose, t), pole: lerp3(a.pole ?? [a.side * 0.9, 0.3, -0.2], b.pole ?? [b.side * 0.9, 0.3, -0.2], t), s: lerp(a.s ?? 1.2, b.s ?? 1.2, t) });
@@ -21,7 +21,11 @@ const dirM = (m: THREE.Matrix4, d: V3): V3 => v3(new THREE.Vector3(...d).transfo
 const basis = (c: V3, y: V3, z: V3): THREE.Matrix4 => { const Y = new THREE.Vector3(...y).normalize(), Z = new THREE.Vector3(...z); Z.addScaledVector(Y, -Z.dot(Y)).normalize(); return new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(Y, Z), Y, Z).setPosition(...c); };
 /** the hero's lolly in the corner of his mouth: the sweet is inside, the cheek is round, the stick wags */
 const LollyIn: React.FC<{ m: THREE.Matrix4; wag?: number }> = ({ m, wag = 0 }) => { const c = facePt(0.05, -0.108, -0.018), d = new THREE.Vector3(0.86, -0.3 + 0.16 * wag, 0.42).normalize(); return (<><Lolly matrix={m.clone().multiply(basis(c, v3(d.clone().negate()), [0, 1, 0.2]))} /></>); };
-const Granny: React.FC<{ a: Act; hands: FH[] }> = ({ a, hands }) => (<><Man s={GRANDMA} a={a} hands={hands} seed={12} /><GranHair m={headOf(GRANDMA, a, hands)} /></>);
+/** their tops without the white shirt panel: plain and closed (stripes of the same colour = no pouch), the buttoned front is drawn by Placket. Only here */
+const plain = (s: typeof HERO): typeof HERO => ({ ...s, top: "sweat", stripes: s.hoodie });
+const GRANDMA = plain(GRANDMA0), MOM = plain(MOM0);
+const spineOf = (s: typeof HERO, a: Act, hands: FH[]) => youMats(placed(s, withHands(s, a, hands))).spine;
+const Granny: React.FC<{ a: Act; hands: FH[] }> = ({ a, hands }) => (<><Man s={GRANDMA} a={a} hands={hands} seed={12} /><Placket m={spineOf(GRANDMA, a, hands)} color={GRANDMA.hoodie} button="#f3e3c0" build={GRANDMA.build} /><GranHair m={headOf(GRANDMA, a, hands)} /></>);
 
 // ================================================================ g4: number four holds the wool, Grandma cannot take her eyes off him
 const chairSeat = (c: { p: V3; yaw: number }, z: number): P => ({ position: toW({ position: c.p, rotationY: c.yaw }, [0, 0, z]), rotationY: c.yaw });
@@ -120,7 +124,7 @@ const g6 = sh("g6", CUT.g6, CUT.c1, "interior", move(CUT.g6, CUT.c1, [0.02, 1.56
     const lh = mixH(hnd(ah, 1, [0.26, 1.02, 0.27], [0.1, 0.35, 0.9], [0, -0.95, 0.3], HAND.open), hnd(ah, 1, [0.012, 1.14, 0.335], [-0.3, 0.93, -0.12], [-0.35, -0.2, -0.9], POINT, { pole: [0.8, -0.6, 0.1], s: 1.16 }), hush);
     return (<><Lounge target={[0, 0.95, -0.7]} size={1.9} /><BrokenVase f={t} />
       <Man s={HERO} a={ah} hands={[carry, lh]} /><SoccerBall matrix={mtx(ball, [0.4 + d, 0.6, 0.2])} />
-      <CopyMan n={6} f={f} a={a6} hands={h6} flip /><Man s={MOM} a={am} hands={[fg, hip]} seed={11} /></>);
+      <CopyMan n={6} f={f} a={a6} hands={h6} flip /><Man s={MOM} a={am} hands={[fg, hip]} seed={11} /><Placket m={spineOf(MOM, am, [fg, hip])} color={MOM.hoodie} button="#f3dfc4" build={MOM.build} /></>);
   }, { dof: { blur: 1.4, focus: [0, 1.3, -0.3] } });
 
 export const shots_jobs = (): Shot[] => [g4, g4b, g5, g5b, g6];
