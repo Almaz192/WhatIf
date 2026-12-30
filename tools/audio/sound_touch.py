@@ -16,7 +16,7 @@ import sys
 import numpy as np
 from scipy import signal
 import sound_usb as U
-from dsp import SR, ns, dbg, hp, lp, bp, peq, fades, ramp, st, make_ir, convolve_st, integrated, momentary_max, true_peak, write_wav
+from dsp import SR, ns, dbg, hp, lp, bp, peq, fades, ramp, st, kfilt, make_ir, convolve_st, integrated, momentary_max, true_peak, write_wav
 
 VID = os.path.join(U.ROOT, "videos", "19-read-by-touch")
 AUD = os.path.join(VID, "audio")
@@ -406,9 +406,9 @@ def effects():
     ev(c["c3"] + 13, "chair_creak_2", -29, p=0.2)
     ev(w["open2End"] + 2, "gulp", -26, until=c["c4"] + 6)
     # ---------------- c4: that is the truth
-    ev(c["c4"] + 1, "chair_creak_1", -31)
-    ev(w["truth"] + 1, "cloth_4", -30)
-    ev(w["truth"] + 9, "exhale_2", -28, until=c["c5"] + 4)
+    ev(c["c4"] + 1, "chair_creak_1", -28)
+    ev(w["truth"] + 1, "cloth_4", -27)
+    ev(w["truth"] + 9, "exhale_2", -26, until=c["c5"] + 4)
     # ---------------- c5: he leans in; the cook freezes with a pizza
     ev(c["c5"], "chair_creak_3", -28, rate=0.85)
     ev(c["c5"] + 4, "cloth_6", -27, p=0.2)
@@ -457,27 +457,31 @@ def effects():
     ev(w["again"] + 12, "exhale_3", -27, until=c["s1"] + 6)
     ev(w["again"] + 15, "step_shoe_2", -29, p=-0.3, rate=0.85)
     # ---------------- s1: the palm on the brass at s1+8; everything stops on "stops"
-    ev(c["s1"] + 1, "step_tile_7", -24, rev=0.25, at="peak")
-    ev(c["s1"] + 8, "hand_on_book_5", -22, at="peak", until=w["stops"])
-    ev(c["s1"] + 8, "door_handle_1", -21, rev=R, until=w["stops"])
-    ev(c["s1"] + 10, "door_creak", -23, rev=R, until=w["stops"], fout=0.03)
+    ev(c["s1"] + 1, "step_tile_7", -28, rev=0.25, at="peak")
+    ev(c["s1"] + 8, "hand_on_book_5", -28, at="peak", until=w["stops"])
+    ev(c["s1"] + 8, "door_handle_1", -27, rev=R, until=w["stops"])
+    ev(c["s1"] + 10, "door_creak", -29, rev=R, until=w["stops"], fout=0.03)
     # ---------------- s2: his back, his face in the dark glass (very quiet: the hush holds)
     ev(c["s2"] + 2, "cloth_4", -33)
     ev(w["turn"], "door_handle_4", -32, rev=R)
     ev(c["s2"] + 30, "cloth_7", -33, until=c["s3"])
     # ---------------- s3: from the street, through the glass: a muffled street, a far car
-    ev(c["s3"] + 2, "pal:PX30_car_modern_away", -29, p=-0.4, high=60, low=1200, fin=0.5, until=c["s4"] + 4, fout=0.8)
+    ev(c["s3"] + 2, "pal:PX30_car_modern_away", -29, p=-0.4, high=60, low=1200, fin=0.5, until=c["s3b"] + 8, fout=0.5)
     ev(c["s3"] + 3, "wind_gust_2", -30, fin=0.15, low=3000)
     ev(c["s3"] + 20, "cloth_6", -34, low=3000)
     ev(w["quietly"] + 6, "door_handle_5", -35, low=2500)
+    # ---------------- s3b: inside again: he suspects nothing, turns in the chair and relaxes; the dark back at the door
+    ev(c["s3b"] + 2, "chair_creak_4", -33, rate=0.85, p=-0.2)
+    ev(c["s3b"] + 9, "cloth_1", -33, rate=0.9, p=0.15, low=5000)
+    ev(c["s3b"] + 17, "exhale_2", -33, until=c["s4"] + 2)
     # ---------------- s4: the Italian phrase: as good as silence
     ev(c["s4"] + 2, "chair_creak_2", -34, until=w["hai"])
     ev(c["s4"] + 9, "cloth_6", -35, low=4000)
     ev(w["slacciataEnd"] + 2, "latch_1", -33, until=c["s5"] + 6)
     # ---------------- s5: the eyes and the head go down by themselves
-    ev(c["s5"] + 2, "gulp", -28)
-    ev(c["s5"] + 13, "cloth_6", -29)
-    ev(c["s5"] + 18, "chair_creak_1", -28, until=c["s6"] + 8)
+    ev(c["s5"] + 2, "gulp", -31)
+    ev(c["s5"] + 13, "cloth_6", -32)
+    ev(c["s5"] + 18, "chair_creak_1", -31, until=c["s6"] + 8)
     # ---------------- s6: a low hit on the cut to the glass, chopped off by the end of the film; no sound after the words
     end = w["shoeEnd"]
     ev(c["s6"], "hit_door_boom", -17, at="start", low=600, buf=tail, cap=-8)
@@ -525,7 +529,7 @@ def beds():
         out[:] += y * np.interp(F, [k[0] for k in keys], g)[None]
         CUES.append((keys[0][0], "bed:" + name, max(VL + k[1] for k in keys if k[1] is not None)))
 
-    r1, b1, c1, s1, s3, s5 = c["r1"], w["touched"], c["c1"], c["s1"], c["s3"], c["s5"]
+    r1, b1, c1, s1, s3, s5 = c["r1"], w["touched"], c["c1"], c["s1"], c["s3"], c["s3b"]
     # the room at sunset: h1..i1, over before "At a little restaurant"
     nxt = min((x["start"] for x in WORDS if x["start"] * FPS >= r1 - 1), default=S(r1))
     room_end = min(r1 + 1, nxt * FPS)
@@ -549,7 +553,7 @@ def beds():
                              (g1, -27), (w["breathe"] - 6, -28), (w["breathe"] + 8, None)], most=3.0)
     # through the glass we stand in the street
     layer("amb_street_quiet", [(s3 - 2, None), (s3 + 2, -24), (s5 - 2, -24), (s5 + 2, None)], offset=3.0, low=2500, most=9.0)
-    cuts = [S(r1), S(b1 + 8), S(c1), S(s1), S(s3), S(s5)]
+    cuts = [S(r1), S(b1 + 8), S(c1), S(s1), S(s3), S(s5)]                     # s5 here = s3b: back inside
     return hp(out, 35), cuts
 
 
@@ -599,6 +603,27 @@ def spans():
     return [(ns(x["start"]), min(N, max(ns(x["end"]), ns(x["start"] + 0.1)))) for x in WORDS]
 
 
+def ride(v):
+    """the take gets louder on some lines ("He just says something", "He smiles"): a slow fader pulls those down (never up).
+    From "Then he stops" to the Italian line he is held lower: it is the hush before it. voice.wav itself is not touched."""
+    said = np.zeros(N)
+    for i, j in spans():
+        said[i:j] = 1
+    k = kfilt(st(v))
+    p = (k ** 2).sum(0) * said
+    h, win = ns(0.05), ns(1.0)
+    cp, cn = np.concatenate([[0], np.cumsum(p)]), np.concatenate([[0], np.cumsum(said)])
+    at = np.arange(0, N, h)
+    a, b = np.maximum(at - win // 2, 0), np.minimum(at + win // 2, N)
+    loud = -0.691 + 10 * np.log10((cp[b] - cp[a]) / np.maximum(cn[b] - cn[a], 1) + 1e-12)
+    cap = np.where((at >= ns(S(CUT["s1"]))) & (at < ns(S(CUT["s4"]))), VL - 0.6, VL + 2.0)
+    cap = np.where((at >= ns(S(CUT["s3"]))) & (at < ns(S(CUT["s3b"]))), VL - 1.6, cap)     # "He just says something": his loudest line there
+    g = np.where(cn[b] - cn[a] > 0, np.clip(cap - loud, -5.0, 0.0), 0.0)
+    w = np.hanning(9)
+    g = np.convolve(np.pad(g, 4, mode="edge"), w / w.sum(), "valid")
+    return v * dbg(np.interp(np.arange(N), at, g))
+
+
 def narrator():
     if HAS_VOICE:
         v = U.load(VOICE).mean(0)
@@ -617,6 +642,8 @@ def narrator():
             g += (x - g) * (up if x > g else down)
             out[i] = g
         v = v * dbg(-np.interp(np.arange(len(v)), np.arange(len(out)) * h, out))
+        v *= dbg(VL - integrated(v))
+        v = ride(v)
         v *= dbg(VL - integrated(v))
         return U.limiter(st(v), -3.5)
     # stand-in: pink noise in the places of the words
@@ -639,24 +666,38 @@ def pdb(x):
     return 10 * np.log10(np.mean(x ** 2) + 1e-12)
 
 
-def protect(voice, fx, rest, room=6.6):
-    """on every word the narrator stands `room` dB over everything behind him (speech band); only the speech band of the
-    one-shot effects is dipped, so the thumps keep their weight"""
-    sos = signal.butter(2, [250, 5000], "bandpass", fs=SR, output="sos")
-    vb = bp(voice, 300, 5000)
+def protect(voice, fx, rest, room=6.7):
+    """on every word the narrator stands `room` dB over everything else (speech band). First the speech band of the one-shot
+    effects is dipped (the thumps keep their weight); where that is not enough, the whole effect; and only where the bed or the
+    music alone is still too close (quiet little words like "to", "you") they give way for that one word, by 5 dB at most.
+    Returns fx, the gain for beds + music, and the words that needed each step"""
+    sos = signal.butter(2, [160, 7500], "bandpass", fs=SR, output="sos")
+    vb = bp(voice, 250, 5000)
     t = np.arange(N)
-    for _ in range(3):
-        band = signal.sosfiltfilt(sos, fx, axis=1)
-        q = bp(fx + rest, 300, 5000)
+    hit = [set(), set(), set()]
+
+    def dips(q, floor, pick, most):
         g = np.zeros(N)
-        for i, j in spans():
-            need = min(0.0, pdb(vb[:, i:j]) - pdb(q[:, i:j]) - room)
+        for n, (i, j) in enumerate(spans()):
+            need = min(0.0, pdb(vb[:, i:j]) - pdb(q[:, i:j]) - floor)
             if need < -0.1:
-                lo, hi = max(0, i - ns(0.07)), min(N, j + ns(0.14))
-                g[lo:hi] = np.minimum(g[lo:hi], np.interp(t[lo:hi], [i - ns(0.06), i, j, j + ns(0.12)], [0, need * 1.15, need * 1.15, 0]))
-        g = np.maximum(g, -24.0)
-        fx = fx - band * (1 - dbg(g))[None]
-    return fx
+                need = max(most, need * pick)
+                lo, hi = max(0, i - ns(0.09)), min(N, j + ns(0.16))
+                g[lo:hi] = np.minimum(g[lo:hi], np.interp(t[lo:hi], [i - ns(0.08), i, j, j + ns(0.14)], [0, need, need, 0]))
+                dips.who.add(n)
+        return g
+
+    for _ in range(3):
+        dips.who = hit[0]
+        band = signal.sosfiltfilt(sos, fx, axis=1)
+        fx = fx - band * (1 - dbg(dips(bp(fx + rest, 250, 5000), room, 1.15, -24.0)))[None]
+    dips.who = hit[1]
+    fx = fx * dbg(dips(bp(fx + rest, 250, 5000), room - 0.2, 1.5, -18.0))[None]
+    under = np.zeros(N)
+    for _ in range(2):
+        dips.who = hit[2]
+        under = np.maximum(under + dips(bp(fx + rest * dbg(under)[None], 250, 5000), room - 0.3, 1.2, -5.0), -5.0)
+    return fx, dbg(under), [len(h) for h in hit]
 
 
 def main():
@@ -675,7 +716,8 @@ def main():
     steady.until(sfx, S(W["shoeEnd"]) + 0.05, 0.12)               # after the last word: no new sound, no tail
     steady.until(mus, S(CUT["s1"]), 0.2)
     sfx += tail * trim
-    sfx = protect(v, sfx, bedw + mus)
+    sfx, under, dipped = protect(v, sfx, bedw + mus)
+    bedw, mus = bedw * under[None], mus * under[None]
 
     base = v + sfx + bedw + mus
     mix = base * dbg(-14.0 - integrated(base))
@@ -694,10 +736,10 @@ def main():
     write_wav(os.path.join(AUD, "sfx.wav"), so + be, 16)
     for name, x in (("voice", vo), ("sfx", so), ("beds", be), ("music", mo)):
         write_wav(os.path.join(AUD, "stems", name + ".wav"), x, 16)
-    report(out, lim, vo, so, be, mo)
+    report(out, lim, vo, so, be, mo, dipped)
 
 
-def report(out, full, vo, so, be, mo):
+def report(out, full, vo, so, be, mo, dipped):
     lu = integrated
     ones = [c for c in CUES if not c[1].startswith(("bed:", "music:"))]
     fr = sorted(c[0] for c in ones)
@@ -712,7 +754,7 @@ def report(out, full, vo, so, be, mo):
             f"stems (LUFS): voice {lu(vo):.1f} | effects {lu(so):.1f} | beds {lu(be):.1f} | music {lu(mo):.1f}",
             f"effects {len(ones)} ({len(ones) * 60 / dur:.0f} per minute; layers within 3 frames counted once: {mom}, {mom * 60 / dur:.0f} per minute), "
             f"different recordings {len(set(c[1] for c in ones))}"]
-    sb = lambda x: bp(x, 300, 5000)
+    sb = lambda x: bp(x, 250, 5000)                               # the same band as tools/qa/word_margins.py
     vb, mb, fb, ab = sb(vo), sb(mo), sb(so), sb(so + be + mo)
     lines = ["", "shot  frames       events  kinds | voice-music  voice-effects (dB in the speech band on the words) | mix LUFS"]
     thin = []
@@ -730,7 +772,19 @@ def report(out, full, vo, so, be, mo):
     lines.append("shots with fewer than 3 different sounds: " + (", ".join(thin) or "none"))
     room = sorted((pdb(vb[:, p:q]) - pdb(ab[:, p:q]), WORDS[i]["w"], p / SR * FPS) for i, (p, q) in enumerate(spans()))
     lines.append("words with the least room over everything else (speech band, dB): " + ", ".join(f"{w} {d:.1f} @f{f:.0f}" for d, w, f in room[:8]))
-    lines.append(f"words under 6 dB: {sum(1 for d, *_ in room if d < 6)} of {len(room)}")
+    lines.append(f"words under 6 dB: {sum(1 for d, *_ in room if d < 6)} of {len(room)}; words where the effects gave way: {dipped[0]} "
+                 f"(broadband too: {dipped[1]}), where beds and music gave way as well (5 dB at most): {dipped[2]}")
+    lines.append("")
+    lines.append("shot  stems, LUFS: voice  effects  beds  music | mix")
+    loud = []
+    for i, k in enumerate(SHOTS):
+        a, b = CUT[k], (CUT[SHOTS[i + 1]] if i + 1 < len(SHOTS) else TOTAL)
+        r = [lu(x[:, ns(S(a)):ns(S(b))]) for x in (vo, so, be, mo, out)]
+        if max(r[2], r[3]) > r[1]:
+            loud.append(k)
+        cl = lambda x: f"{x:6.1f}" if np.isfinite(x) and x > -68 else "     -"
+        lines.append(f" {k:3s}             " + " ".join(cl(x) for x in r[:4]) + f" | {cl(r[4])}")
+    lines.append("shots where the bed or the music is louder than the effects: " + (", ".join(loud) or "none"))
     # holes in the background: 0.25 s windows of the beds
     step = ns(0.25)
     levels = [(pdb(be[:, i:i + step]), i / SR) for i in range(0, N - step, step)]
