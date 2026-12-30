@@ -31,3 +31,51 @@ You pull up your sleeve.
 "Seven."
 [CUT]
 ```
+
+## Текст v3 (читает только диктор; 2026-12-30)
+```
+What if you could copy yourself?
+
+You make one copy. He goes to school. You go back to bed.
+
+So you make five more. Every copy gets a number on his arm, so nobody gets confused.
+
+Number two does your homework. Number three does the dishes. Number four visits Grandma. She says he's nicer than you.
+
+Number five brushes his teeth for you. That's not how teeth work.
+
+Number six gets yelled at for you.
+
+Then you rob a candy store. But thirty kids saw you in math class. The police say sorry. They drive you home.
+
+At home, it's dark. There's a postcard on the fridge, from Hawaii. You don't know anybody in Hawaii.
+
+You turn on the light. All six copies are sitting at the table.
+
+"We had a meeting," says number four. "Somebody has to go to the dentist. We voted. It's you."
+
+"You can't send me!" you say. "I'm the real one!"
+
+Nobody says anything. Number two looks at the floor.
+
+"Buddy," says number four. "Look at your arm."
+
+You've never looked at your arm.
+
+You pull up your sleeve.
+
+Seven.
+```
+Последний кадр без слов: открытка на холодильнике сползает. На ней настоящий ты: тёмные очки, пляж, рука без номера. Под открыткой была последняя строка списка дел: «7 DENTIST».
+
+## Что изменено и почему
+| Место | Было слабо | Стало |
+|---|---|---|
+| Счёт | Копий сделано четыре, а ты седьмой | «One copy» + «five more» = шесть, у каждой своё дело, за столом «all six copies». Потом «Seven» |
+| Зубы | Откуда взялся дентист | Номер пять чистит СВОИ зубы за тебя, поэтому твои болят: кто-то должен идти к врачу. Конфеты туда же |
+| Номер шесть | Не было | «gets yelled at for you» |
+| «alibi» | Слово не знает половина детей (проверка на слух) | «But thirty kids saw you in math class» говорит то же самое |
+| Открытка | Повисала без ответа | Возвращается последним кадром: настоящий ты на Гавайях, а строка 7 в списке дел с самого начала ждала тебя |
+| Свет | Открытку читали до того, как включили свет | «At home, it's dark»: открытка в полосе лунного света, а за спиной в темноте моргают шесть пар глаз |
+| Рукав | Почему он не смотрел | Рукава всегда опущены, раза три он чешет левую руку через рукав |
+Проверка на слух: два круга (2026-12-30), все must и should учтены, кроме просьбы убрать «You turn on the light»: на этом стоит появление стола.

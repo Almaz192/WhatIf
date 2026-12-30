@@ -1,0 +1,382 @@
+{
+ "fps": 30,
+ "font": "Montserrat Black",
+ "size": 72,
+ "groups": [
+  {
+   "text": "You make",
+   "f0": 60,
+   "f1": 69
+  },
+  {
+   "text": "one copy",
+   "f0": 69,
+   "f1": 99
+  },
+  {
+   "text": "He goes",
+   "f0": 99,
+   "f1": 108
+  },
+  {
+   "text": "to school",
+   "f0": 108,
+   "f1": 134
+  },
+  {
+   "text": "You go",
+   "f0": 134,
+   "f1": 143
+  },
+  {
+   "text": "back to bed",
+   "f0": 143,
+   "f1": 166
+  },
+  {
+   "text": "So you make",
+   "f0": 166,
+   "f1": 186
+  },
+  {
+   "text": "five more",
+   "f0": 186,
+   "f1": 210
+  },
+  {
+   "text": "Every copy",
+   "f0": 210,
+   "f1": 226
+  },
+  {
+   "text": "gets a number",
+   "f0": 226,
+   "f1": 244
+  },
+  {
+   "text": "on his arm,",
+   "f0": 244,
+   "f1": 267
+  },
+  {
+   "text": "so nobody",
+   "f0": 267,
+   "f1": 281
+  },
+  {
+   "text": "gets confused",
+   "f0": 281,
+   "f1": 305
+  },
+  {
+   "text": "Number two",
+   "f0": 324,
+   "f1": 333
+  },
+  {
+   "text": "does your homework",
+   "f0": 333,
+   "f1": 358
+  },
+  {
+   "text": "Number three",
+   "f0": 370,
+   "f1": 385
+  },
+  {
+   "text": "does the dishes",
+   "f0": 385,
+   "f1": 410
+  },
+  {
+   "text": "Number four",
+   "f0": 426,
+   "f1": 441
+  },
+  {
+   "text": "visits Grandma",
+   "f0": 441,
+   "f1": 476
+  },
+  {
+   "text": "She says",
+   "f0": 476,
+   "f1": 487
+  },
+  {
+   "text": "he's nicer than you",
+   "f0": 487,
+   "f1": 519
+  },
+  {
+   "text": "Number five",
+   "f0": 532,
+   "f1": 547
+  },
+  {
+   "text": "brushes his teeth",
+   "f0": 547,
+   "f1": 573
+  },
+  {
+   "text": "for you",
+   "f0": 573,
+   "f1": 594
+  },
+  {
+   "text": "That's not",
+   "f0": 594,
+   "f1": 610
+  },
+  {
+   "text": "how teeth work",
+   "f0": 610,
+   "f1": 634
+  },
+  {
+   "text": "Number six",
+   "f0": 648,
+   "f1": 661
+  },
+  {
+   "text": "gets yelled at",
+   "f0": 661,
+   "f1": 690
+  },
+  {
+   "text": "for you",
+   "f0": 690,
+   "f1": 700
+  },
+  {
+   "text": "Then you rob",
+   "f0": 713,
+   "f1": 737
+  },
+  {
+   "text": "a candy store",
+   "f0": 737,
+   "f1": 773
+  },
+  {
+   "text": "But thirty kids",
+   "f0": 773,
+   "f1": 797
+  },
+  {
+   "text": "saw you",
+   "f0": 797,
+   "f1": 810
+  },
+  {
+   "text": "in math class",
+   "f0": 810,
+   "f1": 842
+  },
+  {
+   "text": "The police",
+   "f0": 842,
+   "f1": 852
+  },
+  {
+   "text": "say sorry",
+   "f0": 852,
+   "f1": 878
+  },
+  {
+   "text": "They drive",
+   "f0": 878,
+   "f1": 886
+  },
+  {
+   "text": "you home",
+   "f0": 886,
+   "f1": 899
+  },
+  {
+   "text": "At home,",
+   "f0": 916,
+   "f1": 927
+  },
+  {
+   "text": "it's dark",
+   "f0": 939,
+   "f1": 961
+  },
+  {
+   "text": "There's a postcard",
+   "f0": 961,
+   "f1": 979
+  },
+  {
+   "text": "on the fridge,",
+   "f0": 979,
+   "f1": 1005
+  },
+  {
+   "text": "from Hawaii",
+   "f0": 1005,
+   "f1": 1029
+  },
+  {
+   "text": "You don't know",
+   "f0": 1029,
+   "f1": 1043
+  },
+  {
+   "text": "anybody in Hawaii",
+   "f0": 1043,
+   "f1": 1071
+  },
+  {
+   "text": "You turn on",
+   "f0": 1084,
+   "f1": 1096
+  },
+  {
+   "text": "the light",
+   "f0": 1096,
+   "f1": 1120
+  },
+  {
+   "text": "All six copies",
+   "f0": 1120,
+   "f1": 1147
+  },
+  {
+   "text": "are sitting",
+   "f0": 1147,
+   "f1": 1161
+  },
+  {
+   "text": "at the table",
+   "f0": 1161,
+   "f1": 1181
+  },
+  {
+   "text": "We had",
+   "f0": 1194,
+   "f1": 1201
+  },
+  {
+   "text": "a meeting,",
+   "f0": 1201,
+   "f1": 1221
+  },
+  {
+   "text": "says number four",
+   "f0": 1221,
+   "f1": 1252
+  },
+  {
+   "text": "Somebody has to",
+   "f0": 1252,
+   "f1": 1272
+  },
+  {
+   "text": "go to the dentist",
+   "f0": 1272,
+   "f1": 1292
+  },
+  {
+   "text": "We voted",
+   "f0": 1306,
+   "f1": 1329
+  },
+  {
+   "text": "It's you",
+   "f0": 1329,
+   "f1": 1341
+  },
+  {
+   "text": "You can't",
+   "f0": 1356,
+   "f1": 1369
+  },
+  {
+   "text": "send me!",
+   "f0": 1369,
+   "f1": 1395
+  },
+  {
+   "text": "you say",
+   "f0": 1395,
+   "f1": 1414
+  },
+  {
+   "text": "I'm the",
+   "f0": 1414,
+   "f1": 1426
+  },
+  {
+   "text": "real one!",
+   "f0": 1426,
+   "f1": 1445
+  },
+  {
+   "text": "Nobody says",
+   "f0": 1470,
+   "f1": 1486
+  },
+  {
+   "text": "anything",
+   "f0": 1486,
+   "f1": 1501
+  },
+  {
+   "text": "Number two",
+   "f0": 1518,
+   "f1": 1528
+  },
+  {
+   "text": "looks at the floor",
+   "f0": 1528,
+   "f1": 1554
+  },
+  {
+   "text": "Buddy,",
+   "f0": 1578,
+   "f1": 1587
+  },
+  {
+   "text": "says number four",
+   "f0": 1587,
+   "f1": 1622
+  },
+  {
+   "text": "Look at",
+   "f0": 1622,
+   "f1": 1629
+  },
+  {
+   "text": "your arm",
+   "f0": 1629,
+   "f1": 1642
+  },
+  {
+   "text": "You've never",
+   "f0": 1661,
+   "f1": 1676
+  },
+  {
+   "text": "looked at your arm",
+   "f0": 1676,
+   "f1": 1701
+  },
+  {
+   "text": "You pull up",
+   "f0": 1718,
+   "f1": 1729
+  },
+  {
+   "text": "your sleeve",
+   "f0": 1729,
+   "f1": 1745
+  },
+  {
+   "text": "Seven",
+   "f0": 1779,
+   "f1": 1791
+  }
+ ]
+}
