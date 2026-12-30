@@ -8,7 +8,7 @@
 set -e
 cd "$(dirname "$0")/../.."; source ../Generations/tools/env.sh >/dev/null
 W="${W:-$STUDIO_TMP/whatif20-render}"; V=videos/20-copy-yourself; O=$V/out; L="$STUDIO_TMP/whatif18-stills.slot"; mkdir -p "$W" $O
-N=${N:-$(node D:/Studio/remotion-tmp/whatif20-cuts.mjs | awk '/TOTAL/{print $2}')}
+N=${N:-$(node videos/20-copy-yourself/cuts.mjs | awk '/TOTAL/{print $2}')}
 fort() { tasklist 2>/dev/null | grep -qi "FortniteClient-Win64-Shipping"; }
 chunks() { ls "$W" | grep -E '^[0-9]{5}-[0-9]{5}\.mp4$' || true; }
 case "$1" in
